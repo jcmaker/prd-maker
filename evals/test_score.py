@@ -5,11 +5,13 @@ import getpass
 import json
 import os
 import stat
+import subprocess
 import sys
 import tempfile
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from unittest import mock
 
 import marks
 import score
@@ -306,6 +308,55 @@ class ControlTest(unittest.TestCase):
         self.assertTrue(loaded("cat ../plugin/skills/prd-maker/SKILL.md"))
         self.assertTrue(loaded("cat '/tmp/w-1/plugin/skills/prd-maker/SKILL.md' | head"))
         self.assertFalse(loaded("cat ../plugin/skills/prd-to-html/SKILL.md"))
+
+    def test_a_skill_the_user_called_directly_counts(self):
+        """Its text is not in the log, so a file only the skill names stands in for it."""
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder).resolve()
+            skill = root / "plugin/skills/prd-maker"
+
+            def loaded(*calls, skills=("prd-maker:prd-maker",)):
+                blocks = [{"type": "tool_use", "name": name, "input": given} for name, given in calls]
+                return isolation([
+                    {"type": "system", "subtype": "init", "plugins": [], "mcp_servers": [], "skills": list(skills)},
+                    {"type": "assistant", "message": {"content": blocks}}], root)["skill_loaded_from_ref"]
+
+            guide = ("Read", {"file_path": f"{skill}/references/interview-guide.md"})
+            elsewhere = ("Read", {"file_path": "/opt/x/skills/prd-maker/references/interview-guide.md"})
+            self.assertTrue(loaded(guide))
+            self.assertTrue(loaded(("Bash", {"command": f"cat {skill}/references/prd-template.md"})))
+            self.assertFalse(loaded())
+            self.assertFalse(loaded(elsewhere))
+            self.assertFalse(loaded(guide, elsewhere))
+            self.assertFalse(loaded(("Read", {"file_path": f"{skill}/SKILL.md"}), elsewhere))
+            self.assertFalse(loaded(("Read", {"file_path": f"{root}/work/references/interview-guide.md"})))
+            self.assertFalse(loaded(("Read", {"file_path": f"{root}/plugin/skills/prd-to-html/references/x.md"})))
+            self.assertFalse(loaded(guide, skills=()))
+            # A ref that still has the command loads that instead, so there the old proof is needed.
+            (root / "plugin/commands").mkdir(parents=True)
+            (root / "plugin/commands/prd-maker.md").touch()
+            self.assertFalse(loaded(guide))
+            self.assertTrue(loaded(guide, ("Read", {"file_path": f"{skill}/SKILL.md"})))
+
+    def test_refs_with_and_without_commands_unpack(self):
+        with tempfile.TemporaryDirectory() as folder:
+            repo = Path(folder) / "repo"
+
+            def git(*args):
+                return subprocess.run(["git", *args], cwd=repo, check=True, capture_output=True, text=True).stdout.strip()
+
+            for name in (".claude-plugin/plugin.json", "skills/prd-maker/SKILL.md", "commands/prd-maker.md", "evals/x"):
+                (repo / name).parent.mkdir(parents=True, exist_ok=True)
+                (repo / name).write_text("x")
+            git("init", "-q")
+            git("add", "-A")
+            old = git("write-tree")
+            git("rm", "-rqf", "commands")
+            with mock.patch.object(run, "REPO", repo):
+                for ref, expected in ((old, {".claude-plugin", "skills", "commands"}),
+                                      (git("write-tree"), {".claude-plugin", "skills"})):
+                    run.extract(ref, Path(folder) / ref)
+                    self.assertEqual({p.name for p in (Path(folder) / ref).iterdir()}, expected)
 
 
 class MarksTest(unittest.TestCase):

@@ -110,8 +110,6 @@ prd-maker/
 │       └── test_prd_to_html.py    # 변환기 유닛 테스트
 ├── skills/prd-to-html/
 │   └── SKILL.md                  # 얇은 진입점: 위 변환기를 실행
-├── commands/prd-maker.md          # /prd-maker 슬래시 커맨드 (Claude Code)
-├── commands/prd-to-html.md        # /prd-to-html 슬래시 커맨드 (Claude Code)
 ├── .claude-plugin/                # Claude Code 플러그인 + 셀프 마켓플레이스
 ├── .codex-plugin/                 # Codex 플러그인 매니페스트
 └── .agents/plugins/               # Codex 마켓플레이스
