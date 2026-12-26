@@ -157,13 +157,14 @@ class Session:
             if event["type"] == "system" and event.get("subtype") == "init":
                 self.init = event
             if event["type"] == "result":
-                self.models = sorted(event["modelUsage"])
+                used = event.get("modelUsage", {})  # an error may come without it
+                self.models = sorted(used)
                 self.tokens = {
-                    name: sum(m[key] for m in event["modelUsage"].values())
+                    name: sum(m[key] for m in used.values())
                     for name, key in (("input", "inputTokens"), ("output", "outputTokens"),
                                       ("cache_write", "cacheCreationInputTokens"),
                                       ("cache_read", "cacheReadInputTokens"))}
-                if event["is_error"] and not self.stopping:
+                if event.get("is_error") and not self.stopping:
                     text = str(event.get("result") or event.get("errors") or event["subtype"])
                     if re.search(r"limit|429|credit", text, re.I):
                         raise UsageLimit(text)
@@ -181,19 +182,54 @@ class Session:
         self.timer.cancel()
         self.process.kill()
         self.process.wait()
+        self.process.stdout.close()
+        try:
+            self.process.stdin.close()
+        except OSError:
+            pass  # unsent input for a session that is already gone
         self.log.close()
 
 
 def outside(tool, given, root):
-    """Paths in a tool call that are not under the run's own folder."""
-    text = given.get("command", "") if tool == "Bash" else " ".join(
-        str(given.get(k, "")) for k in ("file_path", "path", "pattern"))
-    # ponytail: reads the command text, does not sandbox it; use an OS sandbox if
-    # a skill ever has a reason to hide where it looks.
-    paths = re.findall(r"(?<![\w.:/])(?:~|\$HOME|/(?:Users|home|root|private|tmp|var|etc|opt|Library))[^\s'\";|&)]*", text)
-    allowed = {str(root), str(root.resolve())}
-    return [p for p in paths if not any(p == a or p.startswith(a + "/") for a in allowed)] + (
-        ["../.."] if "../.." in text else [])
+    """Places a tool call points at that are not under the run's own folder."""
+    root = root.resolve()
+    if tool == "Bash":
+        return outside_command(given.get("command", ""), root)
+    asked = [str(given[k]) for k in ("file_path", "path") if given.get(k)]
+    if tool == "Glob":
+        folder = re.split(r"[*?\[{]", given.get("pattern", ""))[0]
+        asked.append(os.path.join(given.get("path", ""), folder))
+    return [p for p in asked if not (root / "work" / os.path.expanduser(p)).resolve().is_relative_to(root)]
+
+
+def outside_command(command, root):
+    # ponytail: reads the text of the command, so a program can still build a path
+    # at run time. It catches a stray look around, not an attack; for that, run the
+    # skill session in an OS sandbox.
+    text = re.sub(r"(?<!\w)(?!file:)\w+://\S*", "", command)  # web addresses
+    # What the shell itself expands: neither a quoted here-document nor '...'.
+    shell = re.sub(r"<<-?\s*(['\"])(\w+)\1.*?^\s*\2$", "", text, flags=re.S | re.M)
+    shell = re.sub(r"\"(?:\\.|[^\"\\])*\"|'[^']*'", lambda m: m[0] if m[0][0] == '"' else "''", shell)
+    found = [m[0] for m in re.finditer(r"\$\{?([A-Za-z_]\w*)", shell)
+             if not re.search(rf"(?<!\w)(?:{m[1]}=|for\s+{m[1]}\s)", shell)]
+    found += re.findall(r"(?:^|[;&|(])\s*cd\s*(?=$|[;&|)])", shell, re.M)  # goes home
+    found += re.findall(r"(?:^|(?<=[\s=:]))(?:/+|~)(?=$|[\s;&|)])", shell, re.M)
+    found += re.findall(r"(?:^|(?<=[\s=:]))/+[\w.-]*[*?\[{]\S*", shell, re.M)
+    found += re.findall(r"(?<=['\"])/+(?=['\"])|(?<![\w./)~])~[A-Za-z]*/[\w.]*", text)
+
+    def absolute(match):
+        path, top = match[0], re.match(r"/+([\w.-]+)", match[0])
+        # A folder that does not exist gives nothing away, and `/api` is often just text.
+        real = top and (top[1] in ("Users", "Volumes", "home") or Path("/", top[1]).exists())
+        if real and path not in ("/dev/null", "/dev/stdin", "/dev/stdout", "/dev/stderr"):
+            if not Path(path).resolve().is_relative_to(root):
+                found.append(path)
+        return " "
+
+    rest = re.sub(r"(?:(?<=\s-[A-Za-z])|(?<![\w./)\]}*$\\]))/+[^\s'\"`;|&)<>:]+", absolute, text)
+    # The one step up the skill has a reason for is to its own files.
+    return found + [p for p in re.findall(r"(?<![\w.])\.\.(?![\w.])[^\s'\"`;|&)<>]*", rest)
+                    if not re.match(r"\.\./(?:plugin|work)(?:/(?!\S*\.\.)|$)", p)]
 
 
 def isolation(events, root):
@@ -324,10 +360,10 @@ def interview(persona, ref, logs):
     return json.loads(public(json.dumps(record, ensure_ascii=False), root)), prd and public(prd, root)
 
 
-def judge(persona, run, prd, logs):
+def judge(persona, run, prd, logs, criteria):
     asked = {
         "criteria": [{k: c[k] for k in ("id", "text", "note", "source")}
-                     for c in persona["criteria"] if c["method"] == "model"],
+                     for c in criteria],
         "facts": [{"id": f"F{i + 1}", "fact": f} for i, f in enumerate(persona["facts"])],
         "transcript": [{"index": i, **m} for i, m in enumerate(run["messages"])],
         "delivery": run["delivery"],
@@ -343,12 +379,33 @@ def judge(persona, run, prd, logs):
         shutil.rmtree(folder)
 
 
+def judgement(persona, run, prd, logs, path):
+    """The saved judgement, after asking about any criterion it does not cover yet."""
+    saved = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+    known = {a["id"] for a in saved["answers"]["criteria"]} if saved else set()
+    missing = [c for c in persona["criteria"] if c["method"] == "model" and c["id"] not in known]
+    if saved and not missing:
+        return saved
+    new = judge(persona, run, prd, logs, missing)
+    if saved:
+        # Questions and facts were settled the first time.
+        saved["answers"]["criteria"] += new["answers"]["criteria"]
+        saved["tokens"] = {k: v + new["tokens"][k] for k, v in saved["tokens"].items()}
+        saved["models"] = sorted({*saved["models"], *new["models"]})
+        new = saved
+    path.write_text(dump(new), encoding="utf-8")
+    return new
+
+
 def public(text, root):
-    """Take out what must not reach a public repository, before scoring and saving."""
+    """Take out what must not reach a public repository, before scoring and saving.
+
+    ASCII matching, because a Korean particle right after a name is a letter too.
+    """
     for path, name in ((root.resolve(), "<run>"), (root, "<run>"), (REPO, "<repo>"), (Path.home(), "~")):
         text = text.replace(str(path), name)
-    text = re.sub(rf"(?<!\w){re.escape(getpass.getuser())}(?!\w)", "<user>", text)
-    return re.sub(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+", "<email>", text)
+    text = re.sub(rf"(?<!\w){re.escape(getpass.getuser())}(?!\w)", "<user>", text, flags=re.ASCII)
+    return re.sub(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+", "<email>", text, flags=re.ASCII)
 
 
 def dump(data):
@@ -383,9 +440,7 @@ def main():
             (out / "transcript.json").write_text(dump(run), encoding="utf-8")
         result = {k: v for k, v in run.items() if k not in ("messages", "delivery")} | {"run": args.run}
         if run["status"] == "ok":
-            if not (out / "judgement.json").exists():
-                (out / "judgement.json").write_text(dump(judge(persona, run, prd, logs)), encoding="utf-8")
-            judged = json.loads((out / "judgement.json").read_text(encoding="utf-8"))
+            judged = judgement(persona, run, prd, logs, out / "judgement.json")
             result |= score(persona, run, prd, judged["answers"])
             result["tokens"]["judge"] = judged["tokens"]
             result["models"]["judge"] = judged["models"]

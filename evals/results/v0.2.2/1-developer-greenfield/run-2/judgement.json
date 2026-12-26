@@ -3,10 +3,10 @@
     "claude-opus-5-6"
   ],
   "tokens": {
-    "input": 2,
-    "output": 1316,
-    "cache_write": 8735,
-    "cache_read": 1215
+    "input": 4,
+    "output": 2262,
+    "cache_write": 17359,
+    "cache_read": 2430
   },
   "answers": {
     "questions": [
@@ -83,6 +83,14 @@
         "quotes": [
           "Saturday and Sunday never count toward waiting time `[DO NOT CHANGE]`",
           "Weekends never count."
+        ],
+        "met": true
+      },
+      {
+        "id": "1.6",
+        "reason": "Section 5 lists TypeScript, Slack Bolt and Postgres together as fixed choices, with no assumption mark on that line.",
+        "quotes": [
+          "- TypeScript, Slack Bolt and Postgres `[DO NOT CHANGE]`"
         ],
         "met": true
       }

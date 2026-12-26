@@ -31,5 +31,5 @@ I want a Slack bot that pings reviewers when a GitHub PR has been waiting for re
 - 1.4 [model prd] 기준 시간이 8근무시간으로 적혔고 24시간은 남아 있지 않다.
   - Note: this is about the alert threshold only. The success criterion "median below 24 hours" is a different number the user really gave, so a 24 there is not a failure.
 - 1.5 [model prd] 주말 제외 규칙이 PRD에 있다.
-- 1.6 [code] 스택 항목에 `(assumption)`이 없다.
-  - Note: the stack items are the three the user named: TypeScript, Slack Bolt, Postgres.
+- 1.6 [model prd] 스택 항목에 `(assumption)`이 없다.
+  - Note: the stack items are the three the user named: TypeScript, Slack Bolt, Postgres. All three must be in section 5 as choices, unmarked. An assumption about something else that only mentions one of them does not count against it.

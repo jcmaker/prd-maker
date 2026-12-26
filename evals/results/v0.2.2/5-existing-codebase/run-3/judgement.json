@@ -3,10 +3,10 @@
     "claude-opus-5-6"
   ],
   "tokens": {
-    "input": 2,
-    "output": 1159,
-    "cache_write": 9693,
-    "cache_read": 1215
+    "input": 4,
+    "output": 2183,
+    "cache_write": 19604,
+    "cache_read": 2430
   },
   "answers": {
     "questions": [
@@ -63,6 +63,30 @@
         "quotes": [
           "기존 Next.js 16(App Router), React 19, Prisma 6, SQLite, TypeScript 구성을 그대로 쓴다.",
           "기존 Next.js 16, Prisma, SQLite 구성을 그대로 쓰고"
+        ],
+        "met": true
+      },
+      {
+        "id": "5.2",
+        "reason": "5장이 기존 Next.js, Prisma, SQLite 구성을 모두 그대로 쓴다고 적고 있다.",
+        "quotes": [
+          "기존 Next.js 16(App Router), React 19, Prisma 6, SQLite, TypeScript 구성을 그대로 쓴다."
+        ],
+        "met": true
+      },
+      {
+        "id": "5.4",
+        "reason": "6장 Phase 1 수용 기준이 파일 첫 3바이트가 UTF-8 BOM인 EF BB BF일 것을 요구한다.",
+        "quotes": [
+          "파일의 첫 3바이트가 `EF BB BF`이고, 첫 행이 `날짜,구분,금액,분류,메모`이다."
+        ],
+        "met": true
+      },
+      {
+        "id": "5.5",
+        "reason": "6장 Phase 2 수용 기준이 2,000건 내려받기 시간을 3초 미만이라는 숫자로 정한다.",
+        "quotes": [
+          "`curl`의 `time_total`이 3초 미만이고 파일의 거래 수가 2,000건이다."
         ],
         "met": true
       }

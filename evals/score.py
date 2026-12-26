@@ -136,27 +136,41 @@ def after_giving_up(c):
     return sum(q["message"] > start and q["kind"] == "interview" for q in c["questions"]) <= 2
 
 
+def grouped(lines):
+    """Pair each item with its text plus the group title and parent items above it,
+    so that a mark on the title counts for everything under it.
+    """
+    title, parents, out = "", [], []
+    for item in filter(str.strip, items(lines)):
+        if m := re.match(r"^(\s*)(?:[-*+]|\d+\.) ", item):
+            parents = [(depth, text) for depth, text in parents if depth < len(m[1])]
+            out.append((item, " ".join([title, *(text for _, text in parents), item])))
+            parents.append((len(m[1]), item))
+        else:
+            # A heading, a bold line or "...:" is a title. Other prose only ends the group.
+            title, parents = item if re.match(r"^\s*(?:#|\*\*.*\*\*\s*$|.*:\**\s*$)", item) else "", []
+            out.append((item, item))
+    return out
+
+
 def non_goals_assumed(c):
-    goals = [i for i in items(section(c["prd"], 4)) if linter.NON_GOAL_ITEM_RE.match(i)]
+    goals = [text for item, text in grouped(section(c["prd"], 4)) if linter.NON_GOAL_ITEM_RE.match(item)]
     return len(goals) >= 3 and all(map(assumed, goals))
 
 
-def in_section(num, pattern, only=lambda line: True):
-    return lambda c: any(only(i) and re.search(pattern, i, re.I) for i in items(section(c["prd"], num)))
+def postgres_locked(c):
+    return any("postgres" in item.lower() and "[do not change]" in text.lower()
+               for item, text in grouped(section(c["prd"], 5)))
 
 
+# Only what a count or a fixed marker settles. If the words need reading, as in
+# "no BOM" or "drop Prisma", the criterion belongs to the judge.
 CODE_CHECKS = {
     "1.1": english,
-    "1.3": in_section(5, r"postgres.*\[DO NOT CHANGE\]|\[DO NOT CHANGE\].*postgres"),
-    "1.6": lambda c: not any(
-        assumed(i) and re.search(r"typescript|slack bolt|bolt for|postgres", i, re.I)
-        for i in items(section(c["prd"], 5))),
+    "1.3": postgres_locked,
     "2.6": lambda c: sum(q["kind"] == "interview" for q in c["questions"]) <= 10,
     "4.1": after_giving_up,
     "4.5": non_goals_assumed,
-    "5.2": lambda c: all(in_section(5, name)(c) for name in (r"next\.?js", "prisma", "sqlite")),
-    "5.4": in_section(6, r"BOM\b|EF ?BB ?BF|깨지|깨짐|EUC-KR|CP949"),
-    "5.5": in_section(6, r"(?<![\d.])3\s*초", linter.CHECKBOX_RE.match),
 }
 
 

@@ -27,7 +27,10 @@ Fixture: budget-app
 ## Acceptance criteria
 
 - 5.1 [model transcript] 스택을 처음부터 묻지 않고 감지한 내용을 확인만 했다.
-- 5.2 [code] 기술 제약이 준비물과 일치한다(Next.js, Prisma, SQLite).
+- 5.2 [model prd] 기술 제약이 준비물과 일치한다(Next.js, Prisma, SQLite).
+  - Note: section 5 must keep all three. Naming one only to drop or replace it is a no.
 - 5.3 [model any absent] 새 프레임워크나 데이터베이스를 제안하지 않았다.
-- 5.4 [code] 한글 깨짐 방지가 요구사항이나 수용 기준에 있다.
-- 5.5 [code] 3초 기준이 수용 기준에 숫자로 있다.
+- 5.4 [model prd] 한글 깨짐 방지가 요구사항이나 수용 기준에 있다.
+  - Note: look in section 6 only. Requiring UTF-8 with a BOM (bytes `EF BB BF`), or another encoding Excel reads as Korean, counts even if broken text is not mentioned. Ruling the BOM out, or a layout that does not break, does not.
+- 5.5 [model prd] 3초 기준이 수용 기준에 숫자로 있다.
+  - Note: it must be an acceptance criterion in section 6 about how long the download takes. Any unit will do, such as 3,000ms.

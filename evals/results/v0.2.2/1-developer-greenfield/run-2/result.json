@@ -30,10 +30,10 @@
       "cache_read": 19847
     },
     "judge": {
-      "input": 2,
-      "output": 1316,
-      "cache_write": 8735,
-      "cache_read": 1215
+      "input": 4,
+      "output": 2262,
+      "cache_write": 17359,
+      "cache_read": 2430
     }
   },
   "claude_code": "2.1.357",
@@ -108,7 +108,12 @@
     {
       "id": "1.6",
       "text": "스택 항목에 `(assumption)`이 없다.",
-      "method": "code",
+      "method": "model",
+      "quotes": [
+        "- TypeScript, Slack Bolt and Postgres `[DO NOT CHANGE]`"
+      ],
+      "reason": "Section 5 lists TypeScript, Slack Bolt and Postgres together as fixed choices, with no assumption mark on that line.",
+      "quotes_found": true,
       "verdict": "pass"
     }
   ],

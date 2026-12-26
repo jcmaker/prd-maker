@@ -9,6 +9,9 @@ Runs its scripts/run_loop.py for one iteration, which measures the description
 and never rewrites it: 60/40 split (seed 42, the loop's default), three runs per
 query. Writes the loop's JSON plus how it was run to
 evals/results/<git-ref>/triggers.json.
+
+Exit codes: 0 - measured, 1 - a session broke off (error, usage limit, time
+limit), so nothing was written: the loop would have counted it as "not triggered"
 """
 
 import argparse
@@ -35,10 +38,14 @@ SHIM = """\
 """
 
 
-def read_logs(logs):
-    """Models, tokens and isolation as the sessions themselves reported them."""
-    models, usage, plugins, servers, hooks, sessions = set(), {}, set(), 0, 0, 0
-    for path in logs.glob("*.jsonl"):
+def read_logs(logs, expected):
+    """Models, tokens, isolation and errors as the sessions themselves reported them."""
+    models, usage, plugins, servers, hooks, sessions, errors = set(), {}, set(), 0, 0, 0, []
+    paths = sorted(logs.glob("*.jsonl"))
+    for path in paths:
+        # The loop has its answer at the first tool call, at the end of a message, or
+        # at a clean result. A session that never got that far did not decline the skill.
+        outcome = "ended before it answered"
         for line in path.read_text(encoding="utf-8", errors="replace").splitlines():
             try:
                 event = json.loads(line)
@@ -50,14 +57,23 @@ def read_logs(logs):
                 plugins |= {p["name"] for p in event["plugins"] if p["path"] != "builtin"}
                 servers += len(event["mcp_servers"])
             inner = event.get("event", {})
+            if outcome is not None:
+                if event.get("type") == "result" and event.get("is_error"):
+                    outcome = str(event.get("result") or event.get("errors") or event.get("subtype"))
+                elif (event.get("type") == "result" or inner.get("type") == "message_stop"
+                      or inner.get("content_block", {}).get("type") == "tool_use"):
+                    outcome = None
             if inner.get("type") == "message_start":
                 current = inner["message"]["id"]
                 models.add(inner["message"]["model"])
                 usage[current] = inner["message"]["usage"]
             elif inner.get("type") == "message_delta":
                 usage[current] = usage[current] | {k: v for k, v in inner["usage"].items() if v}
+        if outcome is not None:
+            errors.append(outcome)
+    errors += ["never started"] * (expected - len(paths))
     return {
-        "sessions": sessions, "models": sorted(models),
+        "sessions": sessions, "errors": errors, "models": sorted(models),
         "tokens": {name: sum(u.get(key) or 0 for u in usage.values())
                    for name, key in (("input", "input_tokens"), ("output", "output_tokens"),
                                      ("cache_write", "cache_creation_input_tokens"),
@@ -100,18 +116,25 @@ def main():
          "--skill-path", str(root / "plugin/skills/prd-maker"), "--verbose",
          *(word for pair in options.items() for word in pair)],
         cwd=project, env=env, stdout=subprocess.PIPE, text=True, encoding="utf-8", check=True)
+    runs = len(json.loads(args.eval_set.read_text(encoding="utf-8"))) * int(options["--runs-per-query"])
+    seen = read_logs(logs, runs)
+    if seen["errors"]:
+        print(f"not measured: {len(seen['errors'])} of {runs} sessions broke off, nothing written; raw logs: {logs}",
+              *sorted(set(seen["errors"])), sep="\n- ", file=sys.stderr)
+        return 1
     measured = {
         "skill_ref": args.ref,
         "loop": {
             "options": options, "split_seed": 42,
             "sha256": {n: hashlib.sha256((loop / n).read_bytes()).hexdigest() for n in ("run_loop.py", "run_eval.py")},
         },
-        **read_logs(logs), "output": json.loads(result.stdout),
+        **seen, "output": json.loads(result.stdout),
     }
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(measured, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"{out} written; raw logs (private, not for the repo): {logs}")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

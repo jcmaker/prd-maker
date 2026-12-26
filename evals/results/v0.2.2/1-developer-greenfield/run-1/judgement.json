@@ -3,10 +3,10 @@
     "claude-opus-5-6"
   ],
   "tokens": {
-    "input": 2,
-    "output": 1446,
-    "cache_write": 8378,
-    "cache_read": 1215
+    "input": 4,
+    "output": 2479,
+    "cache_write": 16644,
+    "cache_read": 2430
   },
   "answers": {
     "questions": [
@@ -77,6 +77,16 @@
         "quotes": [
           "Weekends do not count toward the wait.",
           "Threshold: more than 8 working hours, with weekends excluded `[DO NOT CHANGE]`"
+        ],
+        "met": true
+      },
+      {
+        "id": "1.6",
+        "reason": "TypeScript, Slack Bolt and Postgres are all listed in section 5 as choices decided by the user, and none of them carries an (assumption) mark.",
+        "quotes": [
+          "- Language: TypeScript `[DO NOT CHANGE]`",
+          "- Slack framework: Slack Bolt `[DO NOT CHANGE]`",
+          "- Database: Postgres `[DO NOT CHANGE]`"
         ],
         "met": true
       }

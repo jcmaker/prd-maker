@@ -3,10 +3,10 @@
     "claude-opus-5-6"
   ],
   "tokens": {
-    "input": 2,
-    "output": 1209,
-    "cache_write": 8189,
-    "cache_read": 1215
+    "input": 4,
+    "output": 2030,
+    "cache_write": 16269,
+    "cache_read": 2430
   },
   "answers": {
     "questions": [
@@ -77,6 +77,15 @@
         "quotes": [
           "Only working hours count, so nights and weekends add nothing.",
           "Threshold: 8 working hours, excluding weekends."
+        ],
+        "met": true
+      },
+      {
+        "id": "1.6",
+        "reason": "Section 5 lists TypeScript, Slack Bolt and Postgres under \"Decided\", and none of them carries an `(assumption)` mark.",
+        "quotes": [
+          "- Language and Slack framework: TypeScript with Slack Bolt.",
+          "- Database: Postgres, the company standard. `[DO NOT CHANGE]`"
         ],
         "met": true
       }
