@@ -399,6 +399,62 @@ class TestAssumptions(unittest.TestCase):
         self.assertIn("ASSUMPTIONS (2):", out)
 
 
+def advisory_for_backticks(out):
+    return [l for l in out.splitlines() if "in backticks" in l]
+
+
+class TestBacktickedMarkerAdvisory(unittest.TestCase):
+    def test_korean_backticked_marker_in_body_is_advised_with_line_number(self):
+        text = make_valid_prd().replace(
+            "- 로컬 저장 — 혼자 쓰는 도구이므로 (가정)",
+            "- 로컬 저장 — 혼자 쓰는 도구이므로 `(가정)`",
+        )
+        code, out = run_validator(text)
+        self.assertEqual(code, 0, msg=out)
+        lines = advisory_for_backticks(out)
+        self.assertEqual(len(lines), 1, msg=out)
+        self.assertIn(str(line_of(text, "혼자 쓰는 도구이므로")), lines[0])
+        self.assertIn("not counted", lines[0])
+        self.assertIn("bare", lines[0])
+
+    def test_english_backticked_marker_in_body_is_advised(self):
+        text = make_valid_prd().replace(
+            "- 지표 1 (가정)", "- 지표 1 (가정)\n- Metric 2 `(assumption)`"
+        )
+        code, out = run_validator(text)
+        self.assertEqual(code, 0, msg=out)
+        lines = advisory_for_backticks(out)
+        self.assertEqual(len(lines), 1, msg=out)
+        self.assertIn(str(line_of(text, "Metric 2")), lines[0])
+        self.assertIn("ASSUMPTIONS (2):", out)  # exit code and count unchanged
+
+    def test_header_blockquote_mention_gives_no_advisory(self):
+        for marker in ("(가정)", "(assumption)"):
+            with self.subTest(marker=marker):
+                text = make_valid_prd().replace(
+                    "불명확한 부분은 추측하지 마세요.",
+                    f"`{marker}` 표시는 확인하지 않은 항목입니다.",
+                )
+                code, out = run_validator(text)
+                self.assertEqual(code, 0, msg=out)
+                self.assertEqual(advisory_for_backticks(out), [], msg=out)
+
+    def test_fenced_backticked_marker_gives_no_advisory(self):
+        text = make_valid_prd().replace(
+            "- 로컬 저장 — 혼자 쓰는 도구이므로 (가정)",
+            "- 로컬 저장 — 혼자 쓰는 도구이므로 (가정)\n```\n`(가정)`\n```",
+        )
+        _, out = run_validator(text)
+        self.assertEqual(advisory_for_backticks(out), [], msg=out)
+
+    def test_docs_examples_give_no_advisory(self):
+        examples = SCRIPT.parents[3] / "docs" / "examples"
+        for path in sorted(examples.glob("*.md")):
+            with self.subTest(path=path.name):
+                _, out = run_validator(path.read_text(encoding="utf-8"))
+                self.assertEqual(advisory_for_backticks(out), [], msg=out)
+
+
 def check_line(out, number):
     return next(l for l in out.splitlines() if f"CHECK {number} " in l)
 
