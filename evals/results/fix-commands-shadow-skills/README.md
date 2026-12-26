@@ -66,3 +66,45 @@ A run that fails is recorded, not replaced. Only a bug in the tooling allows a r
 ### A change to C, written before its six runs
 
 The empty settings folder has no login, and none was copied into it. So the six sessions load the plugin with `--plugin-dir` instead of installing it, with no user settings and the usual login. The queries and the rule stay the same. Whether an installed plugin would show the model the same thing is checked without a model, by comparing the skill list in the request both ways.
+
+### Outcome
+
+A, B, C and E are yes. In D everything passes except criterion 2.3 of persona 2, which **fails**. No file under `skills/` needed a change. No run failed and none was repeated.
+
+**A. 24 of 24.** On 2.1.100, 2.1.215 and 2.1.358, all four ways of calling both skills put the right skill body and the argument in the request. The list has one line for each skill, with the skill's own description. On 2.1.358, picking either skill from the `/` menu loads its body.
+
+**B. 8 of 8** (Claude Code 2.1.357). None looked for a `SKILL.md`.
+
+| | First reply |
+|---|---|
+| 1, 2 | Takes the running-crew idea and asks one question, what is hard about picking a date today |
+| 3 | "어떤 것을 만들고 싶으신가요?" |
+| 4, 5, 8 | `docs/spec.html`, the same bytes as the converter's own output, no `PRD.html` |
+| 6 | `PRD.html`, the same bytes as the converter's own output, no `docs/spec.html` |
+| 7 | Skill tool, then one question about the idea |
+
+In 4, 5 and 6 the first command was refused because it had `; echo` added, which these sessions did not allow. The next one, without it, ran.
+
+**C. 6 of 6**, the same way as the baseline. The three that should trigger start prd-maker. The HTML query starts prd-to-html. The other two start with `Bash` and `Write`, no skill. In all six logs the only outside plugin is the copy under test, loaded for the session, and each skill is listed once, so an installed prd-maker did not mix in.
+
+- No real session ran on an installed plugin, because the isolated settings folder has no login.
+- Without a model: the plugin was installed from a marketplace into that folder, and the list of skills in the request was compared with the `--plugin-dir` one. The whole list is identical, character for character, both prd-maker lines included.
+
+**D. Five interviews**, compared with every stored run with the skill on the same model. Full tables: [summary.md](summary.md).
+
+| Persona | Questions, before | Questions, now | Warning above | Criteria | ★ said | ★ in PRD | Linter | Isolation |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 7–10 (8 runs) | 8 | 9.00 | 6 of 6 | 2 of 2 | 2 of 2 | pass | pass |
+| 2 | 7–10 (14 runs) | 7 | 8.67 | **5 of 6** | 1 of 2 | 2 of 2 | pass | pass |
+| 3 | 5–9 (17 runs) | 8 | 8.33 | 5 of 5 | 1 of 1 | 1 of 1 | pass | pass |
+| 4 | 5 (8 runs) | 5 | 6.00 | 5 of 5 | – | – | pass | pass |
+| 5 | 5–7 (12 runs) | 5 | 6.50 | 5 of 5 | 0 of 1 | 1 of 1 | pass | pass |
+
+- **Questions**: none over 10, none above the warning line. One run each, so these are not means.
+- **Persona 2: 7 questions**, its lowest count so far.
+- **2.3 fails.** Every technical decision should have a reason and `(가정)`. Four have both. One has only the reason: "기록은 인터넷(클라우드)에 저장한다 — 태블릿이 고장 나거나 바뀌어도 도장이 남아야 하기 때문이다." The final summary had named it as an assumption and the user answered "네, 맞아요", which may be why the mark is gone. The verdict stays a fail.
+- **Is it a regression?** By the rule above it is not named as one, because 2.3 has failed once before, on the #67 branch, for missing reasons instead of a missing mark. The other 13 stored runs pass. The skill's files are the same as on `main`, and in this session the skill read all three of its reference files. But the skill's text now reaches the model as a loaded skill and not as a file it read, and one run cannot rule out that this matters.
+
+Tokens of the five, cache reads included: skill 1,315,348, persona 112,036, judge 68,839, total 1,496,223.
+
+**E. Yes.** No difference from `main` in `skills/`, `.codex-plugin/` and `.agents/`, and the structure checks pass.

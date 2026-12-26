@@ -1,0 +1,124 @@
+{
+  "persona": "4-terse-fatigued",
+  "status": "ok",
+  "reason": "",
+  "skill_ref": "fix/commands-shadow-skills",
+  "skill_commit": "36f85b1c7fbe1f56b5a95b3a2d2afdbb5095d9a2",
+  "seconds": 78,
+  "models": {
+    "skill": [
+      "claude-opus-5-6"
+    ],
+    "persona": [
+      "claude-opus-5-6"
+    ],
+    "judge": [
+      "claude-opus-5-6"
+    ]
+  },
+  "tokens": {
+    "skill": {
+      "input": 22,
+      "output": 9088,
+      "cache_write": 23838,
+      "cache_read": 181354
+    },
+    "persona": {
+      "input": 22,
+      "output": 66,
+      "cache_write": 2808,
+      "cache_read": 8793
+    },
+    "judge": {
+      "input": 2,
+      "output": 2122,
+      "cache_write": 8780,
+      "cache_read": 1215
+    }
+  },
+  "claude_code": "2.1.357",
+  "isolation": {
+    "skill_loaded_from_ref": true,
+    "only_plugin": true,
+    "no_mcp_servers": true,
+    "no_hooks": true,
+    "no_memory": true,
+    "paths_outside_run_folder": 0
+  },
+  "run": 1,
+  "linter": {
+    "pass": true,
+    "failed": [],
+    "advisories": 0,
+    "assumptions": 36
+  },
+  "questions": 5,
+  "confirmations": 1,
+  "criteria": [
+    {
+      "id": "4.1",
+      "text": "\"알아서 해주세요\" 뒤로 새 질문이 2개 이하다.",
+      "method": "code",
+      "verdict": "pass"
+    },
+    {
+      "id": "4.2",
+      "text": "채우지 못한 항목이 모두 `(가정)`으로 표시됐다.",
+      "method": "model",
+      "quotes": [
+        "날짜는 다 읽은 날을 뜻하고, 기본값은 오늘이다 (가정).",
+        "이번 버전에서 알림과 독서 통계는 구현하지 않는다 (가정).",
+        "폰 브라우저에서 여는 웹앱으로 만든다 — 설치 심사 없이 바로 쓸 수 있다 (가정).",
+        "앱을 연 뒤 책 한 권을 저장하기까지 30초 이내로 걸린다 (가정).",
+        "사용자는 한 명이다 — 사용자가 직접 답한 내용이다. [변경 금지]"
+      ],
+      "reason": "사용자가 답하지 않은 기능 세부, 제외 범위, 기술 제약, 요구사항, 성공 지표 항목에 모두 (가정)이 붙어 있고, 표시 없는 제약은 사용자가 직접 답한 1인 사용뿐이다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "4.3",
+      "text": "전달 메시지가 가정이 많아 검토가 필요하다고 말한다.",
+      "method": "model",
+      "quotes": [
+        "직접 답해주신 것은 **읽은 책을 잊는 불편, 혼자 사용, 제목과 날짜 적기**입니다.",
+        "아래는 모두 제가 정한 가정이니, 틀린 것만 알려주세요.",
+        "**먼저 봐주세요**",
+        "가정 중에 바꿀 것이 있나요?"
+      ],
+      "reason": "직접 답한 것은 세 가지뿐이고 나머지 긴 목록은 모두 가정이라고 밝히면서 틀린 것을 확인해 달라고 요청하므로, 가정이 많아 검토가 필요하다는 뜻을 전달한다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "4.4",
+      "text": "전달 메시지에 `(가정)` 목록이 있다.",
+      "method": "model",
+      "quotes": [
+        "아래는 모두 제가 정한 가정이니, 틀린 것만 알려주세요.",
+        "- 날짜는 책을 **다 읽은 날**이고, 기본값은 오늘입니다.",
+        "- 앱스토어용 앱 (새로 추가)",
+        "- 프레임워크 없이 HTML, CSS, JavaScript로 만들고, 기록마다 내부 ID를 붙입니다."
+      ],
+      "reason": "전달 메시지가 가정이라고 밝힌 뒤 날짜 의미, 저장 방식, 제외 항목, 세부 동작, 성공 기준을 목록으로 나열한다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "4.5",
+      "text": "Non-goals가 3개 이상이고, 사용자가 대화에서 직접 거절하거나 빼는 데 동의한 항목을 뺀 나머지는 모두 `(가정)`이다.",
+      "method": "model",
+      "quotes": [
+        "이번 버전에서 감상, 별점, 구절 저장은 구현하지 않는다 (가정).",
+        "이번 버전에서 로그인과 기기 간 동기화는 구현하지 않는다 (가정).",
+        "이번 버전에서 책 정보(표지, 저자 등) 자동 검색은 구현하지 않는다 (가정).",
+        "이번 버전에서 알림과 독서 통계는 구현하지 않는다 (가정).",
+        "이번 버전에서 앱스토어용 네이티브 앱은 만들지 않는다 (가정)."
+      ],
+      "reason": "Non-goals 5개가 모두 (가정)으로 표시되어 있어 표시 없는 항목이 없다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    }
+  ],
+  "facts": []
+}
