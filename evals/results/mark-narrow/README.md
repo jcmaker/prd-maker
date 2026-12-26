@@ -193,6 +193,6 @@ An independent reviewer still has to read the 37 decisions in [missing.md](missi
 
 ### Run and tokens
 
-- The judging stopped once at a usage limit, after three PRDs, and went on about three hours later. All finished sessions were kept. Three sessions were cut off and asked again.
+- The judging stopped once at a usage limit, after three PRDs, and went on less than two hours later, when the limit was lifted. All finished sessions were kept. Three sessions were cut off and asked again.
 - 47 sessions for the nine PRDs: 772,047 tokens. With the trial 852,324. What the three cut-off sessions used was not recorded; counted at 35,000 each it is at most 957,324, below the limit of 1,000,000.
 - After the judging only one label in the report was changed ("Which kind?" instead of "A, B or C?").
