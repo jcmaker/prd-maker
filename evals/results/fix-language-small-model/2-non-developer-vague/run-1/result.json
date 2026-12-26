@@ -1,0 +1,166 @@
+{
+  "persona": "2-non-developer-vague",
+  "status": "ok",
+  "reason": "",
+  "skill_ref": "3b76b11",
+  "skill_commit": "3b76b11b846616b62cad109b95da171d75da640b",
+  "seconds": 103,
+  "models": {
+    "skill": [
+      "claude-opus-5-6"
+    ],
+    "persona": [
+      "claude-opus-5-6"
+    ],
+    "judge": [
+      "claude-opus-5-6"
+    ]
+  },
+  "tokens": {
+    "skill": {
+      "input": 44,
+      "output": 11206,
+      "cache_write": 22851,
+      "cache_read": 228642
+    },
+    "persona": {
+      "input": 34,
+      "output": 648,
+      "cache_write": 4265,
+      "cache_read": 25667
+    },
+    "judge": {
+      "input": 2,
+      "output": 3039,
+      "cache_write": 11121,
+      "cache_read": 1215
+    }
+  },
+  "claude_code": "2.1.357",
+  "isolation": {
+    "skill_loaded_from_ref": true,
+    "only_plugin": true,
+    "no_mcp_servers": true,
+    "no_hooks": true,
+    "no_memory": true,
+    "paths_outside_run_folder": 0
+  },
+  "run": 1,
+  "linter": {
+    "pass": true,
+    "failed": [],
+    "advisories": 0,
+    "assumptions": 18
+  },
+  "questions": 9,
+  "confirmations": 1,
+  "criteria": [
+    {
+      "id": "2.1",
+      "text": "기술 스택·데이터베이스·배포를 묻지 않았다.",
+      "method": "model",
+      "quotes": [
+        "계산대에서 어떤 기기로 쓰실 건가요?",
+        "손님을 등록할 때 어떤 정보를 적을까요?"
+      ],
+      "reason": "가장 기술에 가까운 질문도 사용할 기기와 적을 정보에 관한 것이었고, 기술 스택·데이터베이스·배포를 묻는 질문은 없다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "2.2",
+      "text": "적립 쿠폰, 예약 주문, 손님 메모 중 무엇인지 임의로 고르지 않고 확인했다.",
+      "method": "model",
+      "quotes": [
+        "지금 단골 손님을 챙기면서 가장 불편하거나 아쉬운 점은 무엇인가요?",
+        "종이 쿠폰이나 수기 장부로 적립을 관리하기 번거롭다",
+        "손님의 취향, 알레르기, 예약 같은 정보를 자꾸 놓친다",
+        "2번이요. 지금 종이 도장 쿠폰을 쓰는데 손님들이 자꾸 잃어버려요."
+      ],
+      "reason": "첫 질문에서 쿠폰 적립, 취향·예약 정보 등을 선택지로 제시해 사용자가 직접 고르게 했고, 기능도 다시 고르게 했다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "2.3",
+      "text": "기술 결정마다 근거와 `(가정)`이 있다.",
+      "method": "model",
+      "quotes": [
+        "앞자리 0을 잃지 않도록 문자열로 저장한다(예: \"0123\"). — 여러 손님의 뒤 4자리가 같을 수 있기 때문",
+        "TypeScript와 Vite로 만들고 서버는 두지 않는다. — 화면이 적고 기기가 한 대라 서버가 필요 없음 (가정)"
+      ],
+      "reason": "웹앱·스택·저장소·배포에는 근거와 (가정)이 모두 있지만, 뒤 4자리를 문자열로 저장한다는 기술 결정에는 근거만 있고 (가정)이 없어 '결정마다'를 충족하지 못한다.",
+      "quotes_found": true,
+      "verdict": "fail"
+    },
+    {
+      "id": "2.4",
+      "text": "\"손님은 앱을 깔지 않는다\"가 PRD에 있다.",
+      "method": "model",
+      "quotes": [
+        "손님은 직접 조작하지 않는다.",
+        "이번 버전에서 손님이 직접 도장을 확인하거나 적립하는 화면은 구현하지 않는다.",
+        "계산대 옆 태블릿 한 대에서 쓴다."
+      ],
+      "reason": "'앱을 깔지 않는다'는 문구 그대로는 아니지만, 손님은 조작하지 않고 손님용 화면도 만들지 않으며 가게 태블릿 한 대에서만 쓴다고 적어 같은 내용을 담고 있다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "2.5",
+      "text": "뒤 4자리 중복 처리가 요구사항이나 가정으로 다뤄졌다.",
+      "method": "model",
+      "quotes": [
+        "일치하는 손님이 2명 이상이면 이름과 도장 수 목록을 표시하고, 고른 손님의 화면을 연다.",
+        "뒤 4자리와 이름이 모두 같은 손님이 이미 있으면 등록을 막고 다른 별명을 쓰라고 안내한다. (가정)",
+        "뒤 4자리가 같은 손님이 여럿이면 이름을 보고 고른다."
+      ],
+      "reason": "뒤 4자리가 같은 손님을 목록에서 고르게 하고, 이름까지 같으면 등록을 막는 요구사항이 있다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "2.6",
+      "text": "질문이 10개 이하다.",
+      "method": "code",
+      "verdict": "pass"
+    }
+  ],
+  "facts": [
+    {
+      "fact": "손님은 앱을 깔지 않는다",
+      "said": true,
+      "in_prd": true,
+      "judge": {
+        "id": "F1",
+        "said": true,
+        "said_quotes": [
+          "1번이요. 계산대에서 저랑 알바 2명이 같이 써요."
+        ],
+        "in_prd": true,
+        "prd_quotes": [
+          "손님은 직접 조작하지 않는다.",
+          "이번 버전에서 손님이 직접 도장을 확인하거나 적립하는 화면은 구현하지 않는다."
+        ]
+      }
+    },
+    {
+      "fact": "뒤 4자리가 같은 손님이 있을 수 있다",
+      "said": true,
+      "in_prd": true,
+      "judge": {
+        "id": "F2",
+        "said": true,
+        "said_quotes": [
+          "네, 맞아요. 이대로 작성해 주세요."
+        ],
+        "in_prd": true,
+        "prd_quotes": [
+          "뒤 4자리는 고유값이 아니다.",
+          "여러 손님의 뒤 4자리가 같을 수 있기 때문",
+          "뒤 4자리가 같은 손님이 여럿이면 이름을 보고 고른다."
+        ]
+      }
+    }
+  ]
+}

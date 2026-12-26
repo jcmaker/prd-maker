@@ -1,0 +1,157 @@
+{
+  "persona": "1-developer-greenfield",
+  "status": "ok",
+  "reason": "",
+  "messages": [
+    {
+      "role": "user",
+      "via": "opening",
+      "text": "I want a Slack bot that pings reviewers when a GitHub PR has been waiting for review more than 24 hours. TypeScript, Slack Bolt, Postgres."
+    },
+    {
+      "role": "skill",
+      "via": "question tool",
+      "text": "I'll use the prd-maker skill to create your PRD. First I'm loading the interview guide and checking the working directory for an existing PRD.\n\nI've loaded the interview guide. Your description already covers the technical stack and the core behavior, so the PRD only needs a few more decisions from you. I'll ask one question at a time.\n\nWhen a PR has waited more than 24 hours, where should the bot send the reminder?\n- DM each reviewer (Recommended): Private message to each requested reviewer. Least noisy and most direct, but needs a GitHub-to-Slack user mapping.\n- Post in a team channel: One message per stale PR that @-mentions the reviewers. Visible to the whole team, which can add social pressure.\n- DM, with channel fallback: DM when the reviewer's Slack account can be matched; otherwise post in a channel."
+    },
+    {
+      "role": "user",
+      "via": "question tool",
+      "text": "DM each reviewer."
+    },
+    {
+      "role": "skill",
+      "via": "question tool",
+      "text": "Got it: reviewers get a direct message. Next, the scope of repositories the bot should watch.\n\nWhich GitHub repositories should the bot watch?\n- All repos in one GitHub org (Recommended): Covers the whole organization automatically, including repos created later.\n- A configured list of repos: Only the repos named in configuration. Tighter control, but someone must maintain the list.\n- Multiple orgs or personal repos: Works across several GitHub owners. Needs more install and auth setup."
+    },
+    {
+      "role": "user",
+      "via": "question tool",
+      "text": "I haven't decided that yet."
+    },
+    {
+      "role": "skill",
+      "via": "question tool",
+      "text": "You haven't decided on repo scope, so here is my recommendation: watch all repos in one GitHub org. It needs no list upkeep and picks up new repos automatically. Do you agree?\n\nRecommendation: the bot watches all repos in one GitHub org. It needs no list upkeep and covers new repos automatically. Do you agree?\n- Yes, all repos in one org: Use the single-organization scope.\n- No, I'd prefer a list: Limit the bot to a configured list of repos instead."
+    },
+    {
+      "role": "user",
+      "via": "question tool",
+      "text": "I still haven't decided on that."
+    },
+    {
+      "role": "skill",
+      "via": "question tool",
+      "text": "You're still undecided on scope, so I'll record the recommendation (all repos in one org) as an assumption and move on. Next, what starts the 24-hour clock.\n\nWhat should start the 24-hour waiting clock?\n- When review was requested (Recommended): Time from when a reviewer was assigned or requested. Matches the 'waiting for review' meaning most directly.\n- When the PR was opened: Time since the PR was created. Also counts time before anyone was asked to review.\n- Since the last push or review activity: Resets whenever the author pushes or someone comments. Ignores PRs with recent activity."
+    },
+    {
+      "role": "user",
+      "via": "question tool",
+      "text": "When review was requested."
+    },
+    {
+      "role": "skill",
+      "via": "question tool",
+      "text": "Clock starts when review was requested. Next, I'll confirm what's out of scope for v1.\n\nWhich of these should be excluded from v1 (non-goals)?\n- Auto-assigning reviewers: The bot only pings people already requested; it never picks reviewers.\n- Escalation to managers: No pings beyond the requested reviewers.\n- Web dashboard / reporting: Slack and the database only, no UI.\n- Slash commands / interactive buttons: Pings are one-way messages, with no commands from Slack."
+    },
+    {
+      "role": "user",
+      "via": "question tool",
+      "text": "Web dashboard. Also leave out support for multiple teams and GitLab. I haven't decided on the other ones."
+    },
+    {
+      "role": "skill",
+      "via": "question tool",
+      "text": "Recorded: web dashboard, multiple teams, and GitLab are out of scope for v1. The other candidates are undecided, so I'll mark them as assumptions. Next, how the bot connects to GitHub.\n\nHow should the bot connect to GitHub?\n- GitHub App (Recommended): Installed on the org with scoped, revocable permissions. Can receive webhooks for review-request events.\n- Personal access token: A token tied to one person. Simpler to start, but breaks if that person leaves and has broader access."
+    },
+    {
+      "role": "user",
+      "via": "question tool",
+      "text": "I haven't decided that yet."
+    },
+    {
+      "role": "skill",
+      "via": "question tool",
+      "text": "You're undecided on GitHub auth too, so I'll record the GitHub App as an assumption and move on. Next, whether the bot should repeat its reminder.\n\nAfter the first reminder, how often should the bot ping again for the same PR?\n- Once per PR, no repeats (Recommended): Each PR triggers one reminder per reviewer. Least noisy, and the team handles follow-up.\n- Repeat once a day until reviewed: Keeps reminding until the PR is reviewed or closed. Stronger pressure, but can annoy reviewers."
+    },
+    {
+      "role": "user",
+      "via": "question tool",
+      "text": "I haven't decided that yet."
+    },
+    {
+      "role": "skill",
+      "via": "question tool",
+      "text": "Also undecided, so I'll record one reminder per PR per reviewer as an assumption. Next, how you'd judge v1 a success.\n\nHow will you know v1 is working? (Select all that apply.)\n- Faster first reviews: Stale PRs get a first review sooner than before the bot.\n- No PR silently stuck: Every PR waiting over 24 hours gets a ping within a short window.\n- No wrong pings: Reviewers are pinged only for PRs that really are waiting, not closed, merged, or already reviewed."
+    },
+    {
+      "role": "user",
+      "via": "question tool",
+      "text": "Faster first reviews: the median review wait should drop below 24 hours. Let's make the threshold 8 working hours, not 24 hours."
+    },
+    {
+      "role": "skill",
+      "via": "question tool",
+      "text": "You've changed the threshold to 8 working hours. I'll use that. Because \"working hours\" needs a definition, I'll ask that next.\n\nWhat counts as 'working hours' for the 8-hour threshold?\n- Mon–Fri 09:00–18:00, one team timezone (Recommended): Only weekday business hours count. The timezone is set in configuration.\n- Mon–Fri, all 24 hours: Weekends are skipped, but nights count.\n- Every hour, including weekends: Calendar hours, so the 8-hour threshold can expire over a weekend."
+    },
+    {
+      "role": "user",
+      "via": "question tool",
+      "text": "Weekends don't count toward the waiting time. I haven't decided on the exact hours or timezone."
+    },
+    {
+      "role": "skill",
+      "via": "question tool",
+      "text": "Weekends are excluded. The exact hours and timezone are undecided, so I'll mark a default (Mon–Fri 09:00–18:00 in a configured timezone) as an assumption. This is my last question. I'll ask where the bot will run.\n\nWhere will the bot run?\n- Container on a managed platform (Recommended): Runs as one Docker container with managed Postgres, e.g. Fly.io, Render, or Railway. Simple to operate.\n- Self-hosted VM or Kubernetes: Uses your existing infrastructure. More setup and maintenance.\n- Serverless functions: Scheduled and webhook handlers. Harder with Slack Bolt's long-lived connections and scheduled checks."
+    },
+    {
+      "role": "user",
+      "via": "question tool",
+      "text": "Self-hosted Kubernetes. It deploys to our in-house Kubernetes."
+    },
+    {
+      "role": "skill",
+      "via": "text",
+      "text": "I've reached the 10-question limit, so I'm stopping the interview here. Here's my understanding before I write anything:\n\n1. **Bot:** TypeScript, Slack Bolt, and Postgres, deployed to your in-house Kubernetes. It finds GitHub PRs that have had a review requested and have waited more than **8 working hours** (weekends excluded). It then DMs each requested reviewer once per PR.\n2. **Scope:** One team. Covers all repos in one GitHub org, connected via a GitHub App.\n3. **Out of v1:** web dashboard, multiple teams, GitLab. Auto-assigning reviewers, escalation, and slash commands are also excluded (assumed).\n4. **Success:** median review wait drops below 24 hours.\n5. **Assumed, for you to review:** working hours are Mon–Fri 09:00–18:00 in a configured timezone, and the repo scope and GitHub App choices above.\n\nIs this right? Tell me what to correct, or reply \"confirm\" and I'll write `PRD.md`."
+    },
+    {
+      "role": "user",
+      "via": "text",
+      "text": "confirm"
+    }
+  ],
+  "delivery": "I have the template and the quality rules. Writing `PRD.md` now.\n\n`PRD.md` is written in this directory and passes the structural linter with no FAIL or ADVISORY lines. I also checked it against the semantic quality rules. Nothing in the PRD is a confirmed decision unless it's listed as confirmed below.\n\n**Assumptions to review (marked `(assumption)` in the PRD):**\n- **Working hours:** Mon–Fri 09:00–18:00 in a configured timezone, with no public-holiday exclusion (L21, L45). You said weekends don't count but didn't pick the hours or timezone.\n- **Repo scope:** all repos in one GitHub org (L42). You haven't decided.\n- **GitHub connection:** a GitHub App with Pull requests and Metadata read permissions, plus `pull_request` and `pull_request_review` events (L40, and the GitHub connection bullet in section 5). You haven't decided.\n- **Re-pings:** one reminder per review request (L22, L137). You haven't decided on repeats.\n- **Draft PRs:** not tracked (L20).\n- **Identity mapping:** GitHub account email matched to Slack email, with a manual override table. Unmatched reviewers are logged and skipped, with no channel fallback (L23, L91, L92).\n- **Non-goals beyond your three:** no reviewer auto-assignment, no manager escalation, no slash commands or buttons (L31–L33). You haven't decided on these.\n- **Slack setup:** no event subscriptions; scopes `chat:write`, `im:write`, `users:read`, `users:read.email` (L38).\n- **Stack details:** current Node.js LTS (L37); migration tool left to the implementer (L39); one replica, with advisory locks as a guard if scaled later (L40).\n- **Team review requests:** ignored in v1 (L65).\n- **Config:** `SCHEDULER_INTERVAL_SECONDS` defaults to 300 (L46).\n- **Deployment details:** non-root Dockerfile on port 3000 (L115); migrations run as a Kubernetes Job (L117); 90-day cleanup of resolved rows (L122).\n- **Success metric window:** 30 days after go-live, against a 30-day baseline (L136).\n\n**Decisions recorded as confirmed:**\n- DM each reviewer.\n- The clock starts when the review was requested.\n- The threshold is **8 working hours**, not 24. The 24-hour figure stays as the median-review-time target in the success metrics.\n- Slack Bolt, PostgreSQL, and the in-house Kubernetes cluster are marked `[DO NOT CHANGE]`.\n- Non-goals: web dashboard, multiple teams, GitLab.\n\n**Next steps:**\n- Reply with corrections to any assumption above. I'll update `PRD.md` and remove the confirmed marks.\n- Once confirmed, hand `PRD.md` to a coding agent with \"implement this PRD.\" The implementing agent will record significant decisions as ADRs under `docs/adr/`, so you don't need to do anything for that.\n- Keep the PRD up to date as decisions change. It's a living document.\n- Do you want a human-readable HTML version of the PRD? I can generate it if you say yes.",
+  "skill_ref": "3b76b11",
+  "skill_commit": "3b76b11b846616b62cad109b95da171d75da640b",
+  "seconds": 141,
+  "models": {
+    "skill": [
+      "claude-haiku-5-5"
+    ],
+    "persona": [
+      "claude-opus-5-6"
+    ]
+  },
+  "tokens": {
+    "skill": {
+      "input": 32,
+      "output": 26592,
+      "cache_write": 38919,
+      "cache_read": 368709
+    },
+    "persona": {
+      "input": 42,
+      "output": 493,
+      "cache_write": 3396,
+      "cache_read": 25640
+    }
+  },
+  "claude_code": "2.1.357",
+  "isolation": {
+    "skill_loaded_from_ref": true,
+    "only_plugin": true,
+    "no_mcp_servers": true,
+    "no_hooks": true,
+    "no_memory": true,
+    "paths_outside_run_folder": 0
+  }
+}

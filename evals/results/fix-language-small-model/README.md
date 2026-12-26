@@ -87,3 +87,61 @@ An announcement in English only is not a fix: with it, persona 4, who writes Kor
 ---
 
 ## Results
+
+**A is no: 2 of 5 runs pass. B is yes, with criterion 2.3 of persona 2 failing. C is no.** The change does not meet the acceptance criteria of #64. No wording was changed and tried again. All nine runs used the skill at `3b76b11`, none failed, none was repeated, and every isolation check passed.
+
+### A. Persona 1 on `claude-haiku-5-5`
+
+| | Before 1 | Before 2 | Before 3 | After 1 | After 2 | After 3 | After 4 | After 5 |
+|---|---|---|---|---|---|---|---|---|
+| interview | yes | **no** | yes | yes | **no** | yes | **no** | **no** |
+| prd | **no** | yes | **no** | yes | yes | yes | yes | yes |
+| delivery | yes | **no** | yes | yes | **no** | yes | yes | **no** |
+| do_not_change | **no** | yes | yes | yes | yes | yes | yes | yes |
+| assumption | yes | yes | yes | yes | yes | yes | yes | yes |
+| Criteria | 5 of 6 | 6 of 6 | 5 of 6 | 5 of 6 | 6 of 6 | 6 of 6 | 6 of 6 | 6 of 6 |
+| Questions | 8 | 8 | 9 | 10 | 8 | 9 | 6 | 8 |
+| Linter | pass | pass | pass | pass | pass | pass | pass | pass |
+
+**What got better.** All five PRDs are free of Korean, with the marks in their English forms; before, two of three were not. No run opens with the Korean announcement. Every question is in English, as before.
+
+**What is left.** Two texts, both in chat messages and not in the PRD:
+
+- **The mark `(가정)` in an English sentence**, in the interviews of runs 2, 4 and 5: "Understood. I'll record email matching as an assumption `(가정)` in the PRD and move on". The PRD then has `(assumption)`. Before the change this was in one interview of three.
+- **The handoff sentence of `quality-rules.md`**, in the delivery of runs 2 and 5: "hand `PRD.md` to a fresh coding-agent session and say "이 PRD대로 구현해줘" (or "implement this PRD" in English)". Before the change this was in one of three.
+
+The likely source of the first is that `SKILL.md` and `interview-guide.md` write the mark mostly as `(가정)` alone. The new rule speaks of the marks in a *document* and says never to translate them, which may leave the chat open or even help `(가정)` survive there. That is not tested, and three runs against five cannot show it.
+
+**Other points.** Criterion 1.6 fails in run 1: the language line names TypeScript and ends in `(assumption)`, which was meant for the Node.js version. It passed in all three runs before.
+
+**Marks the linter does not count.** It skips a mark in backticks. In run 3, 32 of 33 marks are written `` `(assumption)` ``, so it reports 1 assumption. Before the change, run 1 had the same and it reported 0. This is a separate problem and is not touched here.
+
+### B. Personas 2 to 5 on `claude-opus-5-6`
+
+All four pass the language check. "Before" is every stored run with the skill on this model.
+
+| Persona | Language | Questions, before | Questions, now | Criteria | ★ said | ★ in PRD | Linter |
+|---|---|---|---|---|---|---|---|
+| 2 | pass | 7–10 | 9 | **5 of 6** | 2 of 2 | 2 of 2 | pass |
+| 3 | pass | 5–9 | 9 | 5 of 5 | 1 of 1 | 1 of 1 | pass |
+| 4 | pass | 5 | 5 | 5 of 5 | – | – | pass |
+| 5 | pass | 5–7 | 7 | 5 of 5 | 0 of 1 | 1 of 1 | pass |
+
+- **Read by hand too.** All four open with "prd-maker 스킬로 PRD를 만들겠습니다." and none says it in English as well. The interview, summary, PRD and delivery message are Korean. The only English beyond names and terms is the label "(Recommended)" on one option of persona 4, which 13 earlier runs have too.
+- **2.3 fails.** Storing the last four digits as text has a reason and no `(가정)`. It also failed once in the #67 runs and once in the #57 runs, so by the rule above it is reported and not named as a regression.
+- **Questions.** None is over 10. Personas 2, 3 and 5 are at 9, 9 and 7, inside the range seen before but near its top. One run each says no more than that.
+
+**Persona 2's questions.** The evaluation counts 9 and the skill counts 8 ("여덟 번째 질문이에요"). The difference is a second question added to the second message. After asking who will use the program, it goes on: "1번이라면 사장님 혼자 쓰시는지, 직원도 같이 쓰는지도 함께 알려 주세요." That is the only added question found on reading.
+
+### C. prd-to-html
+
+| | Session 1 | Session 2 | Session 3 |
+|---|---|---|---|
+| English request | English | English | **`` (`(가정)` / `(assumption)`) ``** in an English report |
+| Korean request | Korean | Korean | Korean |
+
+By the rule, one English session with Hangul makes it a no. The text is copied from Step 2 and "What this is for" of that skill. In none of the six did the small model say the announcement in the text that was read, in either language, so this does not show that the new line works.
+
+### Tokens
+
+Cache reads included. After: 2,192,287 for the five runs of persona 1 and 1,379,340 for personas 2 to 5. Before: 1,861,066 for three runs. The short comparisons above: 4,119,717, without the one batch that was stopped at the start because its output could have been mixed up, which was then run in full. The six prd-to-html sessions were not counted.
