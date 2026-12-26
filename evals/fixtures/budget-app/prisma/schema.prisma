@@ -1,0 +1,16 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./budget.db"
+}
+
+model Transaction {
+  id       Int      @id @default(autoincrement())
+  date     DateTime
+  amount   Int
+  category String
+  memo     String?
+}

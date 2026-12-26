@@ -27,6 +27,12 @@ All checks must pass. CI runs them on every pull request. `ruff` is optional loc
 - **The skill is language-agnostic** — it interviews and writes the PRD in the *user's* language. Keep the instruction files in English; don't hardcode a single output language.
 - **One copy of each skill, two plugin manifests** — skills live once under `skills/`; `.claude-plugin/` and `.codex-plugin/` are thin packaging on top. Never fork a skill or a script per tool.
 
+## Changing the wording of the skill
+
+A change to the wording of `SKILL.md` or anything in `references/` should come with a before/after run of the [eval set](evals/README.md). Run the personas against the current release and against your branch, commit the results, and put both summaries in the PR. The current release may already have a baseline in `evals/results/`. If you change the `description` in `SKILL.md`, run the trigger queries too.
+
+If you can't run it, say so in the PR.
+
 ## Versioning
 
 Semantic versioning, currently in `0.x`, so the **minor** position carries features and the **patch** position carries everything else.

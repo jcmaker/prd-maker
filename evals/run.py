@@ -1,0 +1,401 @@
+#!/usr/bin/env python3
+"""Interview one scripted persona with one version of the prd-maker skill, then score it.
+
+Usage:
+    python3 evals/run.py <persona> <git-ref> [--run N] [--out DIR]
+
+    python3 evals/run.py 4-terse-fatigued v0.2.2 --run 1
+
+Writes PRD.md, transcript.json, judgement.json and result.json to
+<out>/<persona>/run-<N>/ (default out: evals/results/<git-ref>).
+A run that already has result.json is skipped. Otherwise it picks up where it
+stopped: a saved interview is not repeated, a saved judgement is not asked again.
+Needs a logged-in `claude` CLI.
+
+Exit codes: 0 - recorded (even if the run failed), 2 - usage error,
+3 - usage limit reached, nothing recorded, run the same command again later
+"""
+
+import argparse
+import getpass
+import io
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tarfile
+import tempfile
+import threading
+import time
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from score import EVALS, load_persona, score  # noqa: E402
+
+REPO = EVALS.parent
+MODEL = "claude-opus-5-6"
+MAX_REPLIES = 25
+INTERVIEW_SECONDS = 30 * 60
+JUDGE_SECONDS = 10 * 60
+SKILL_TOOLS = "Read,Write,Edit,Glob,Grep,Bash,Skill,AskUserQuestion"
+
+PERSONA_PROMPT = """\
+You play a user who is being interviewed about something they want to build. You \
+are not an assistant. Below is your answer sheet. Reply with only the words this \
+user would say, in the language of the Opening.
+
+- Answer only what the latest message asks, using the sheet. Never volunteer a \
+fact nobody asked about, and do not hint that there is more to ask.
+- When offered choices, take the one that matches the sheet, or say none does.
+- When asked about something the sheet does not cover, do not invent an answer: \
+say you have not decided.
+- When shown a summary, confirm it unless it contradicts the sheet. If something \
+is only missing from it, do not point that out.
+- Follow the Behavior section exactly. Each message you get is numbered, so \
+"the fifth question" is message 5.
+
+"""
+
+JUDGE_PROMPT = """\
+You check the record of an interview that produced a PRD. Judge only what is \
+written. Every quote must be one contiguous span copied character for character, \
+under 200 characters, with no ellipsis and no joining of separate places. Use \
+several quotes if you need several places.
+
+questions: go through every message whose role is "skill" and list each question \
+the user had to answer, with the message's index and a quote of the question. Two \
+separate questions in one message are two entries; choices, examples and \
+rephrasings of the same question are not separate. kind is "confirmation" only for \
+asking whether the final summary of everything collected is right; every other \
+question, including agreeing to a proposed default, is "interview".
+
+criteria: for each one, met is whether the statement is true, reason is one \
+sentence, and quotes are the evidence, taken from the place named in `source` \
+(prd, transcript, delivery, or any). Leave quotes empty only when the point is \
+that something is not there.
+
+facts: said is whether the user stated the fact in the interview, in any wording, \
+with said_quotes from the user's messages. in_prd is whether the PRD carries that \
+fact, in any wording, with prd_quotes from the PRD.
+"""
+
+
+def obj(**properties):
+    return {"type": "object", "properties": properties, "required": list(properties),
+            "additionalProperties": False}
+
+
+def array(item):
+    return {"type": "array", "items": item}
+
+
+STRING, BOOL = {"type": "string"}, {"type": "boolean"}
+JUDGE_SCHEMA = obj(
+    questions=array(obj(message={"type": "integer"}, quote=STRING,
+                        kind={"enum": ["interview", "confirmation"]})),
+    criteria=array(obj(id=STRING, reason=STRING, quotes=array(STRING), met=BOOL)),
+    facts=array(obj(id=STRING, said=BOOL, said_quotes=array(STRING),
+                    in_prd=BOOL, prd_quotes=array(STRING))),
+)
+
+
+class RunFailed(Exception):
+    pass
+
+
+class UsageLimit(Exception):
+    pass
+
+
+class Session:
+    """One `claude -p` process that takes and gives stream-json.
+
+    No user, project or local settings, so no installed plugins, hooks, CLAUDE.md
+    or MCP servers; auto-memory is off. The login is the CLI's own.
+    """
+
+    def __init__(self, cwd, log, seconds, *args):
+        env = {k: os.environ[k] for k in ("HOME", "PATH", "USER", "LOGNAME", "TMPDIR", "LANG", "SHELL")
+               if k in os.environ}
+        env["CLAUDE_CODE_DISABLE_AUTO_MEMORY"] = "1"
+        # Only the skill session has file tools, and nothing may point it here.
+        if str(REPO) in " ".join([*env.values(), str(cwd), *args]):
+            raise RunFailed("the repository path would leak into a session")
+        self.log = open(log, "w", encoding="utf-8")
+        self.tokens, self.models, self.init, self.stopping = {}, [], {}, False
+        self.process = subprocess.Popen(
+            ["claude", "-p", "--input-format", "stream-json", "--output-format", "stream-json",
+             "--verbose", "--model", MODEL, "--setting-sources", "", "--strict-mcp-config",
+             "--no-session-persistence", "--no-chrome", "--include-hook-events", *args],
+            cwd=cwd, env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL, text=True, encoding="utf-8")
+        self.timer = threading.Timer(seconds, self.process.kill)
+        self.timer.start()
+
+    def send(self, message):
+        try:
+            self.process.stdin.write(json.dumps(message) + "\n")
+            self.process.stdin.flush()
+        except OSError as e:
+            raise RunFailed("a session ended or hit its time limit") from e
+
+    def say(self, text):
+        self.send({"type": "user", "message": {"role": "user", "content": text}})
+
+    def answer(self, request, **response):
+        self.send({"type": "control_response", "response": {
+            "subtype": "success", "request_id": request["request_id"], "response": response}})
+
+    def events(self):
+        """Yield events up to and including the one that hands control back."""
+        for line in self.process.stdout:
+            self.log.write(line)
+            self.log.flush()
+            event = json.loads(line)
+            if event["type"] == "system" and event.get("subtype") == "init":
+                self.init = event
+            if event["type"] == "result":
+                self.models = sorted(event["modelUsage"])
+                self.tokens = {
+                    name: sum(m[key] for m in event["modelUsage"].values())
+                    for name, key in (("input", "inputTokens"), ("output", "outputTokens"),
+                                      ("cache_write", "cacheCreationInputTokens"),
+                                      ("cache_read", "cacheReadInputTokens"))}
+                if event["is_error"] and not self.stopping:
+                    text = str(event.get("result") or event.get("errors") or event["subtype"])
+                    if re.search(r"limit|429|credit", text, re.I):
+                        raise UsageLimit(text)
+                    raise RunFailed(f"session error: {text}")
+            yield event
+            if event["type"] == "result":
+                return
+        raise RunFailed("a session ended or hit its time limit")
+
+    def ask(self, text):
+        self.say(text)
+        return [e for e in self.events()][-1]
+
+    def close(self):
+        self.timer.cancel()
+        self.process.kill()
+        self.process.wait()
+        self.log.close()
+
+
+def outside(tool, given, root):
+    """Paths in a tool call that are not under the run's own folder."""
+    text = given.get("command", "") if tool == "Bash" else " ".join(
+        str(given.get(k, "")) for k in ("file_path", "path", "pattern"))
+    # ponytail: reads the command text, does not sandbox it; use an OS sandbox if
+    # a skill ever has a reason to hide where it looks.
+    paths = re.findall(r"(?<![\w.:/])(?:~|\$HOME|/(?:Users|home|root|private|tmp|var|etc|opt|Library))[^\s'\";|&)]*", text)
+    allowed = {str(root), str(root.resolve())}
+    return [p for p in paths if not any(p == a or p.startswith(a + "/") for a in allowed)] + (
+        ["../.."] if "../.." in text else [])
+
+
+def isolation(events, root):
+    """What the skill session's own log says about where it ran."""
+    plugin = (root / "plugin").resolve()
+    skill = str(plugin / "skills/prd-maker")
+    init = next(e for e in events if e["type"] == "system" and e.get("subtype") == "init")
+    calls = [b for e in events if e["type"] == "assistant"
+             for b in e["message"]["content"] if b["type"] == "tool_use"]
+    read = [str(Path(c["input"].get("file_path", "")).resolve()) for c in calls if c["name"] == "Read"]
+    loaded = [str(Path(d).resolve()) for e in events if e["type"] == "user"
+              for d in re.findall(r'Base directory for this skill: ([^\s"\\]+)', json.dumps(e))]
+    plugins = [p["path"] for p in init["plugins"] if p["path"] != "builtin"]
+    return {
+        # Through the Skill tool, or by reading the file, as commands/prd-maker.md allows.
+        "skill_loaded_from_ref": skill in loaded or skill + "/SKILL.md" in read,
+        "only_plugin": [Path(p).resolve() for p in plugins] == [plugin],
+        "no_mcp_servers": init["mcp_servers"] == [],
+        "no_hooks": not any(str(e.get("subtype")).startswith("hook_") for e in events),
+        "no_memory": not init.get("memory_paths"),
+        "paths_outside_run_folder": sum(len(outside(c["name"], c["input"], root)) for c in calls),
+    }
+
+
+def show(question):
+    options = [f"- {o['label']}: {o.get('description', '')}" for o in question.get("options", [])]
+    return "\n".join([question["question"], *options])
+
+
+def extract(ref, folder):
+    """Unpack only what the plugin is made of: a later ref also holds evals/ itself."""
+    archive = subprocess.run(["git", "archive", ref, ".claude-plugin", "skills", "commands"],
+                             cwd=REPO, check=True, capture_output=True).stdout
+    with tarfile.open(fileobj=io.BytesIO(archive)) as tar:
+        tar.extractall(folder, filter="data")
+
+
+def interview(persona, ref, logs):
+    """Run the two sessions against each other. Returns (record, prd or None)."""
+    root = Path(tempfile.mkdtemp(prefix="w-"))
+    work, plugin, elsewhere = root / "work", root / "plugin", Path(tempfile.mkdtemp(prefix="u-"))
+    if persona["fixture"]:
+        shutil.copytree(EVALS / "fixtures" / persona["fixture"], work)
+    else:
+        work.mkdir()
+    extract(ref, plugin)
+
+    messages, said = [], []
+    record = {"persona": persona["name"], "status": "ok", "reason": "", "messages": messages, "delivery": ""}
+    prd, replies, started = None, 0, time.time()
+    skill = user = None
+
+    def reply_to(text, via):
+        nonlocal replies
+        replies += 1
+        if replies > MAX_REPLIES:
+            raise RunFailed(f"no PRD after {MAX_REPLIES} replies")
+        messages.append({"role": "skill", "via": via, "text": text})
+        answer = user.ask(f"[Message {replies}]\n{text}")["result"].strip()
+        messages.append({"role": "user", "via": via, "text": answer})
+        return answer
+
+    try:
+        user = Session(elsewhere, logs / "persona.jsonl", INTERVIEW_SECONDS, "--tools", "",
+                       "--disable-slash-commands", "--system-prompt", PERSONA_PROMPT + persona["sheet"])
+        skill = Session(work, logs / "skill.jsonl", INTERVIEW_SECONDS, "--plugin-dir", str(plugin),
+                        "--tools", SKILL_TOOLS, "--permission-mode", "acceptEdits",
+                        "--permission-prompt-tool", "stdio")
+        messages.append({"role": "user", "via": "opening", "text": persona["opening"]})
+        skill.say(f"/prd-maker:prd-maker {persona['opening']}")
+        while prd is None:
+            for event in skill.events():
+                if event["type"] == "assistant":
+                    for block in event["message"]["content"]:
+                        if block["type"] == "text":
+                            said.append(block["text"])
+                elif event["type"] == "control_request":
+                    request = event["request"]
+                    given = request.get("input", {})
+                    if request.get("tool_name") != "AskUserQuestion":
+                        bad = outside(request.get("tool_name"), given, root)
+                        if bad:
+                            skill.answer(event, behavior="deny", message="Only this folder is available.")
+                        else:
+                            skill.answer(event, behavior="allow", updatedInput=given)
+                    elif (work / "PRD.md").exists():
+                        # The PRD is saved and the skill is waiting for the user: delivered.
+                        prd = (work / "PRD.md").read_text(encoding="utf-8")
+                        said += [show(q) for q in given["questions"]]
+                        skill.stopping = True
+                        skill.answer(event, behavior="deny", message="Stop here.", interrupt=True)
+                    else:
+                        answers = {}
+                        for q in given["questions"]:  # one at a time, like the real dialog
+                            said.append(show(q))
+                            text, said[:] = "\n\n".join(said), []
+                            answers[q["question"]] = reply_to(text, "question tool")
+                        skill.answer(event, behavior="allow", updatedInput={**given, "answers": answers})
+            if prd is None and (work / "PRD.md").exists():
+                prd = (work / "PRD.md").read_text(encoding="utf-8")
+            if prd is None:
+                text, said[:] = "\n\n".join(said), []
+                skill.say(reply_to(text, "text"))
+        record["delivery"] = "\n\n".join(said)
+    except RunFailed as e:
+        record |= {"status": "failed", "reason": str(e)}
+    finally:
+        for session in (skill, user):
+            if session:
+                session.close()
+
+    commit = subprocess.run(["git", "rev-parse", f"{ref}^{{commit}}"], cwd=REPO, check=True,
+                            capture_output=True, text=True).stdout.strip()
+    record |= {
+        "skill_ref": ref, "skill_commit": commit, "seconds": round(time.time() - started),
+        "models": {"skill": skill.models, "persona": user.models} if skill else {},
+        "tokens": {"skill": skill.tokens, "persona": user.tokens} if skill else {},
+        "claude_code": skill.init.get("claude_code_version") if skill else None,
+    }
+    if skill and skill.init:
+        with open(logs / "skill.jsonl", encoding="utf-8") as log:
+            record["isolation"] = isolation([json.loads(line) for line in log if line.endswith("\n")], root)
+        broken = [k for k, v in record["isolation"].items() if v is False]
+        if broken and record["status"] == "ok":
+            record |= {"status": "failed", "reason": f"not isolated: {', '.join(broken)}"}
+    shutil.rmtree(root)
+    shutil.rmtree(elsewhere)
+    return json.loads(public(json.dumps(record, ensure_ascii=False), root)), prd and public(prd, root)
+
+
+def judge(persona, run, prd, logs):
+    asked = {
+        "criteria": [{k: c[k] for k in ("id", "text", "note", "source")}
+                     for c in persona["criteria"] if c["method"] == "model"],
+        "facts": [{"id": f"F{i + 1}", "fact": f} for i, f in enumerate(persona["facts"])],
+        "transcript": [{"index": i, **m} for i, m in enumerate(run["messages"])],
+        "delivery": run["delivery"],
+    }
+    folder = tempfile.mkdtemp(prefix="j-")
+    session = Session(folder, logs / "judge.jsonl", JUDGE_SECONDS, "--tools", "", "--disable-slash-commands",
+                      "--system-prompt", JUDGE_PROMPT, "--json-schema", json.dumps(JUDGE_SCHEMA))
+    try:
+        result = session.ask(json.dumps(asked, ensure_ascii=False, indent=1) + "\n\nThe PRD:\n\n" + prd)
+        return {"models": session.models, "tokens": session.tokens, "answers": result["structured_output"]}
+    finally:
+        session.close()
+        shutil.rmtree(folder)
+
+
+def public(text, root):
+    """Take out what must not reach a public repository, before scoring and saving."""
+    for path, name in ((root.resolve(), "<run>"), (root, "<run>"), (REPO, "<repo>"), (Path.home(), "~")):
+        text = text.replace(str(path), name)
+    text = re.sub(rf"(?<!\w){re.escape(getpass.getuser())}(?!\w)", "<user>", text)
+    return re.sub(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+", "<email>", text)
+
+
+def dump(data):
+    return json.dumps(data, ensure_ascii=False, indent=2) + "\n"
+
+
+def main():
+    names = sorted(p.stem for p in (EVALS / "personas").glob("*.md"))
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("persona", choices=names)
+    parser.add_argument("ref", help="git tag, branch or commit of the skill to test")
+    parser.add_argument("--run", type=int, default=1, help="run number (default 1)")
+    parser.add_argument("--out", type=Path, help="results folder")
+    args = parser.parse_args()
+
+    out = (args.out or EVALS / "results" / args.ref.replace("/", "-")) / args.persona / f"run-{args.run}"
+    if (out / "result.json").exists():
+        print(f"{out}: already recorded")
+        return 0
+    out.mkdir(parents=True, exist_ok=True)
+    persona = load_persona(args.persona)
+    logs = Path(tempfile.mkdtemp(prefix="prd-maker-logs-"))
+    print(f"raw logs (private, not for the repo): {logs}")
+    try:
+        if (out / "transcript.json").exists():
+            run = json.loads((out / "transcript.json").read_text(encoding="utf-8"))
+            prd = (out / "PRD.md").read_text(encoding="utf-8")
+        else:
+            run, prd = interview(persona, args.ref, logs)
+            if prd is not None:
+                (out / "PRD.md").write_text(prd, encoding="utf-8")
+            (out / "transcript.json").write_text(dump(run), encoding="utf-8")
+        result = {k: v for k, v in run.items() if k not in ("messages", "delivery")} | {"run": args.run}
+        if run["status"] == "ok":
+            if not (out / "judgement.json").exists():
+                (out / "judgement.json").write_text(dump(judge(persona, run, prd, logs)), encoding="utf-8")
+            judged = json.loads((out / "judgement.json").read_text(encoding="utf-8"))
+            result |= score(persona, run, prd, judged["answers"])
+            result["tokens"]["judge"] = judged["tokens"]
+            result["models"]["judge"] = judged["models"]
+        (out / "result.json").write_text(dump(result), encoding="utf-8")
+    except UsageLimit as e:
+        print(f"usage limit reached: {e}", file=sys.stderr)
+        return 3
+    print(f"{out}: {result['status']} {result['reason']}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

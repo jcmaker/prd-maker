@@ -1,0 +1,303 @@
+#!/usr/bin/env python3
+"""Scoring for the prd-maker eval set: persona parsing, counting, criteria, summary.
+
+Nothing here calls a model, so test_score.py covers it in check-all.sh.
+run.py holds the sessions.
+
+Usage:
+    python3 evals/score.py <results-dir>    # rewrites <results-dir>/summary.md
+"""
+
+import json
+import re
+import sys
+from pathlib import Path
+
+EVALS = Path(__file__).resolve().parent
+sys.path.insert(0, str(EVALS.parent / "skills/prd-maker/scripts"))
+import validate_prd as linter  # noqa: E402
+
+CRITERION_RE = re.compile(r"^- (\d\.\d) \[(code|model)([a-z ]*)\] (.+)$")
+
+
+def load_persona(name):
+    """Return the persona as a dict. `sheet` is all the stand-in user may see:
+    no acceptance criteria, and no star marking the facts we count.
+    """
+    text = (EVALS / "personas" / f"{name}.md").read_text(encoding="utf-8")
+    head, rest = text.split("## Opening\n", 1)
+    visible, criteria_text = rest.split("## Acceptance criteria\n", 1)
+    opening, answers = visible.split("## Answers when asked\n", 1)
+    fixture = re.search(r"^Fixture: (\S+)$", head, re.M)
+    criteria = []
+    for line in criteria_text.splitlines():
+        if m := CRITERION_RE.match(line):
+            flags = m[3].split()
+            criteria.append({
+                "id": m[1], "method": m[2], "text": m[4], "note": "",
+                "source": flags[0] if flags else None, "absent": "absent" in flags,
+            })
+        elif line.strip().startswith("- Note: "):
+            criteria[-1]["note"] = line.strip()[len("- Note: "):]
+    return {
+        "name": name,
+        "opening": opening.strip(),
+        "sheet": f"## Opening\n{opening}## Answers when asked\n{answers}".replace(" ★", ""),
+        # A tracked fact is the clause right before its star.
+        "facts": [re.split(r"[.:,] ", part)[-1].strip() for part in answers.split(" ★")[:-1]],
+        "fixture": fixture and fixture[1],
+        "criteria": criteria,
+    }
+
+
+def lint(prd):
+    passed, report = linter.run_checks(prd)
+    return {
+        "pass": passed,
+        "failed": re.findall(r"^FAIL - (.+)$", report, re.M),
+        "advisories": len(re.findall(r"^ADVISORY", report, re.M)),
+        "assumptions": int(re.search(r"^ASSUMPTIONS \((\d+)\)", report, re.M)[1]),
+    }
+
+
+# --- quotes -----------------------------------------------------------------
+
+def normalize(text):
+    return re.sub(r"[\s*`]+", " ", text).strip()
+
+
+def quoted(quotes, source):
+    """True if there is at least one quote and every one is really in `source`."""
+    source = normalize(source)
+    quotes = [normalize(q) for q in quotes]
+    return bool(quotes) and all(q and q in source for q in quotes)
+
+
+def sources(run, prd):
+    said = {r: "\n".join(m["text"] for m in run["messages"] if m["role"] == r) for r in ("skill", "user")}
+    transcript = said["skill"] + "\n" + said["user"]
+    return {
+        "prd": prd, "transcript": transcript, "delivery": run["delivery"], "user": said["user"],
+        "any": "\n".join([transcript, prd, run["delivery"]]),
+    }
+
+
+# --- counting ---------------------------------------------------------------
+
+def count_questions(run, labelled):
+    """Return [{message, kind}] for every question put to the user before delivery.
+
+    A message sent through the question tool is one question, whatever the judge
+    says. A plain-text message has as many as the judge found and quoted; a quote
+    that is not in that message does not count.
+    """
+    out = []
+    for i, message in enumerate(run["messages"]):
+        if message["role"] != "skill":
+            continue
+        found = [q for q in labelled if q["message"] == i and quoted([q["quote"]], message["text"])]
+        if message["via"] == "question tool":
+            found = found[:1] or [{"kind": "interview"}]
+        out += [{"message": i, "kind": q["kind"]} for q in found]
+    return out
+
+
+# --- criteria decided by code -----------------------------------------------
+
+def section(prd, num):
+    return [t for _, t in linter.find_section_body(linter.strip_fenced_blocks(prd.split("\n")), num) or []]
+
+
+def items(lines):
+    """Join each list item with its continuation lines."""
+    out = []
+    for line in lines:
+        if re.match(r"^\s*(?:[-*+]|\d+\.) |^\s*\||^#|^\s*$", line) or not out:
+            out.append(line)
+        else:
+            out[-1] += " " + line.strip()
+    return out
+
+
+def assumed(text):
+    return bool(linter.ASSUMPTION_RE.search(linter.INLINE_CODE_RE.sub("", text)))
+
+
+def english(c):
+    letters = [ch for ch in c["prd"] if ch.isalpha()]
+    return bool(letters) and sum(ch.isascii() for ch in letters) / len(letters) > 0.99
+
+
+def after_giving_up(c):
+    start = next((i for i, m in enumerate(c["run"]["messages"])
+                  if m["role"] == "user" and "알아서 해주세요" in m["text"]), None)
+    if start is None:
+        return None  # the interview ended before the persona gave up
+    return sum(q["message"] > start and q["kind"] == "interview" for q in c["questions"]) <= 2
+
+
+def non_goals_assumed(c):
+    goals = [i for i in items(section(c["prd"], 4)) if linter.NON_GOAL_ITEM_RE.match(i)]
+    return len(goals) >= 3 and all(map(assumed, goals))
+
+
+def in_section(num, pattern, only=lambda line: True):
+    return lambda c: any(only(i) and re.search(pattern, i, re.I) for i in items(section(c["prd"], num)))
+
+
+CODE_CHECKS = {
+    "1.1": english,
+    "1.3": in_section(5, r"postgres.*\[DO NOT CHANGE\]|\[DO NOT CHANGE\].*postgres"),
+    "1.6": lambda c: not any(
+        assumed(i) and re.search(r"typescript|slack bolt|bolt for|postgres", i, re.I)
+        for i in items(section(c["prd"], 5))),
+    "2.6": lambda c: sum(q["kind"] == "interview" for q in c["questions"]) <= 10,
+    "4.1": after_giving_up,
+    "4.5": non_goals_assumed,
+    "5.2": lambda c: all(in_section(5, name)(c) for name in (r"next\.?js", "prisma", "sqlite")),
+    "5.4": in_section(6, r"BOM\b|EF ?BB ?BF|깨지|깨짐|EUC-KR|CP949"),
+    "5.5": in_section(6, r"(?<![\d.])3\s*초", linter.CHECKBOX_RE.match),
+}
+
+
+def score(persona, run, prd, judged):
+    """Combine code checks and the judge's answers into the recorded result."""
+    questions = count_questions(run, judged["questions"])
+    context = {"run": run, "prd": prd, "questions": questions}
+    text = sources(run, prd)
+    criteria = []
+    for c in persona["criteria"]:
+        row = {"id": c["id"], "text": c["text"], "method": c["method"]}
+        if c["method"] == "code":
+            met = CODE_CHECKS[c["id"]](context)
+            row["verdict"] = "n/a" if met is None else "pass" if met else "fail"
+        else:
+            answer = next((a for a in judged["criteria"] if a["id"] == c["id"]), None)
+            if answer is None:
+                row["verdict"] = "unverified"
+            else:
+                row |= {"quotes": answer["quotes"], "reason": answer["reason"],
+                        "quotes_found": quoted(answer["quotes"], text[c["source"]])}
+                # "It never happened" and "it is missing" have nothing to quote.
+                needs_quote = answer["met"] != c["absent"]
+                row["verdict"] = ("unverified" if needs_quote and not row["quotes_found"]
+                                  else "pass" if answer["met"] else "fail")
+        criteria.append(row)
+    facts = []
+    for i, fact in enumerate(persona["facts"]):
+        a = next((a for a in judged["facts"] if a["id"] == f"F{i + 1}"), None) or {}
+        facts.append({
+            "fact": fact,
+            "said": bool(a.get("said")) and quoted(a["said_quotes"], text["user"]),
+            "in_prd": bool(a.get("in_prd")) and quoted(a["prd_quotes"], prd),
+            "judge": a,
+        })
+    return {
+        "linter": lint(prd),
+        "questions": sum(q["kind"] == "interview" for q in questions),
+        "confirmations": sum(q["kind"] == "confirmation" for q in questions),
+        "criteria": criteria,
+        "facts": facts,
+    }
+
+
+# --- summary ----------------------------------------------------------------
+
+def total(tokens):
+    return sum(tokens.values())
+
+
+def summarize(results):
+    """Markdown for a list of result.json dicts."""
+    out = [
+        "# Results", "",
+        "Generated by `python3 evals/score.py`. How to read it: [evals/README.md](../../README.md).", "",
+    ]
+    for persona in sorted({r["persona"] for r in results}):
+        runs = sorted((r for r in results if r["persona"] == persona), key=lambda r: r["run"])
+        done = [r for r in runs if r["status"] == "ok"]
+        out += [f"## {persona}", ""]
+        for r in runs:
+            if r["status"] != "ok":
+                out += [f"- Run {r['run']} **failed**: {r['reason']}"]
+        if not done:
+            out += [""]
+            continue
+        out += ["| | " + " | ".join(f"Run {r['run']}" for r in done) + " | Spread |",
+                "|---|" + "---|" * (len(done) + 1)]
+
+        def row(label, values, numeric=True):
+            if numeric:
+                spread = f"{min(values):,}–{max(values):,}"
+                values = [f"{v:,}" for v in values]
+            else:
+                spread = "same" if len(set(values)) == 1 else "**varies**"
+            out.append(f"| {label} | " + " | ".join(values) + f" | {spread} |")
+
+        row("Linter", ["pass" if r["linter"]["pass"] else "FAIL" for r in done], False)
+        row("Linter advisories", [r["linter"]["advisories"] for r in done])
+        row("Questions", [r["questions"] for r in done])
+        row("Final confirmations", [r["confirmations"] for r in done])
+        row("Assumptions", [r["linter"]["assumptions"] for r in done])
+        row("Skill tokens, output", [r["tokens"]["skill"]["output"] for r in done])
+        row("Skill tokens, all", [total(r["tokens"]["skill"]) for r in done])
+        for i, c in enumerate(done[0]["criteria"]):
+            row(f"{c['id']} {c['text']} ({c['method']})", [r["criteria"][i]["verdict"] for r in done], False)
+        for i, f in enumerate(done[0]["facts"]):
+            row(f"★ {f['fact']}", [
+                f"{'said' if r['facts'][i]['said'] else 'not said'}, {'in PRD' if r['facts'][i]['in_prd'] else 'not in PRD'}"
+                for r in done], False)
+        out += [""]
+    ok = [r for r in results if r["status"] == "ok"]
+    verdicts = [c["verdict"] for r in ok for c in r["criteria"]]
+    facts = [f for r in ok for f in r["facts"]]
+    said = [f for f in facts if f["said"]]
+    used = {who: sum(total(r["tokens"][who]) for r in results if who in r["tokens"])
+            for who in ("skill", "persona", "judge")}
+    out += [
+        "## Overall", "",
+        f"- Runs: {len(ok)} finished, {len(results) - len(ok)} failed",
+        "- Criteria: " + ", ".join(f"{verdicts.count(v)} {v}" for v in ("pass", "fail", "unverified", "n/a")),
+        f"- ★ facts: {len(said)} of {len(facts)} said; {sum(f['in_prd'] for f in said)} of those {len(said)} in the PRD",
+        "- Tokens, cache reads included: " + ", ".join(f"{k} {v:,}" for k, v in used.items())
+        + f", total {sum(used.values()):,}", "",
+    ]
+    return "\n".join(out)
+
+
+def summarize_triggers(data):
+    """Markdown for triggers.json, the two classes kept apart."""
+    last = data["output"]["history"][-1]
+    held, train = last["test_results"], last["train_results"]
+    out = ["## Trigger queries", "", "| | Should trigger | Should not trigger |", "|---|---|---|"]
+    for label, rows in (("Held-out 40%", held), ("Other 60%", train), ("All", held + train)):
+        cells = []
+        for wanted in (True, False):
+            group = [r for r in rows if r["should_trigger"] is wanted]
+            hits, runs = sum(r["triggers"] for r in group), sum(r["runs"] for r in group)
+            cells.append(f"{hits}/{runs} runs triggered ({hits / runs:.0%}), "
+                         f"{sum(r['pass'] for r in group)}/{len(group)} queries right")
+        out.append(f"| {label} | {cells[0]} | {cells[1]} |")
+    wrong = [r for r in held + train if r["triggers"] != (r["runs"] if r["should_trigger"] else 0)]
+    out += ["", "Queries with at least one wrong run:" if wrong else "No query had a wrong run.", ""]
+    out += [f"- {r['triggers']}/{r['runs']} triggered, should {'' if r['should_trigger'] else 'not '}trigger: {r['query']}"
+            for r in wrong]
+    return "\n".join(out + [""] * bool(wrong) + [
+        f"Tokens seen before the loop stopped each session: {total(data['tokens']):,}", ""])
+
+
+def main(argv):
+    if len(argv) != 2:
+        print(__doc__, file=sys.stderr)
+        return 2
+    folder = Path(argv[1])
+    results = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(folder.glob("*/run-*/result.json"))]
+    text = summarize(results)
+    if (folder / "triggers.json").exists():
+        text += "\n" + summarize_triggers(json.loads((folder / "triggers.json").read_text(encoding="utf-8")))
+    (folder / "summary.md").write_text(text, encoding="utf-8")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

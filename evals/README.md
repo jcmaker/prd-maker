@@ -1,0 +1,82 @@
+# Eval set
+
+Measures the prd-maker skill itself: does a change to `SKILL.md` or `references/` make the PRDs better, worse, or no different? The linter's own tests cannot tell. This folder is outside `skills/`, so it never loads into a user's context.
+
+It calls a model and costs tokens, so it is not part of `check-all.sh` or CI. Only the scoring code is tested there (`test_score.py`).
+
+## Run one interview
+
+```bash
+python3 evals/run.py 4-terse-fatigued v0.2.2 --run 1
+```
+
+The arguments are a file name from `personas/` and any git ref: a tag, a branch, or a commit. Commit a wording change first, then pass the branch. It needs Python 3.12+ and a logged-in `claude` CLI.
+
+It writes to `evals/results/<ref>/<persona>/run-<N>/`:
+
+| File | What it holds |
+|---|---|
+| `PRD.md` | The PRD, as it was when the skill handed it over |
+| `transcript.json` | Every message of the interview, and the delivery message |
+| `judgement.json` | The judge's answers and quotes, unprocessed |
+| `result.json` | Linter result, question count, `(가정)` count, tokens, criteria, ★ facts, models, isolation checks |
+
+## Compare two versions
+
+Run every persona three times on each version, three at a time. The commands skip what is already recorded, so rerun the same line after an interruption:
+
+```bash
+REF=my-branch
+for n in 1 2 3; do for p in evals/personas/*.md; do
+  echo "$(basename "$p" .md) $REF --run $n"
+done; done | xargs -P3 -L1 python3 evals/run.py
+python3 evals/score.py "evals/results/$REF"
+```
+
+The last line writes `summary.md`, with the three runs side by side and their spread. Compare it with [results/v0.2.2/summary.md](results/v0.2.2/summary.md). A difference smaller than the baseline's own spread is not a finding. Use the same `claude` CLI version and model on both sides where you can; `result.json` records both.
+
+Do not rerun until a result looks good. A run that fails or hits a limit is recorded as failed and stays. If a bug in this tooling forces a rerun, say so in the PR. After a fix to `score.py`, delete only `result.json` and run the command again: the interview and the judgement are reused, and no model is called.
+
+## Trigger queries
+
+`triggers.json` has 20 prompts: 10 that should start the skill and 10 near misses that should not. The measuring is done by the loop in Anthropic's [skill-creator](https://github.com/anthropics/skills/tree/main/skills/skill-creator), which is not copied here. Point the command at your copy:
+
+```bash
+python3 evals/run_triggers.py <path-to-skill-creator> v0.2.2
+```
+
+It runs the loop once: 60/40 split, three runs per query, no rewriting of the description. The split is made by the loop's own seed, 42, separately for the two classes. The output records the SHA-256 of the two loop scripts used. The v0.2.2 baseline used the scripts as of [anthropics/skills@b0cbd3d](https://github.com/anthropics/skills/tree/b0cbd3df1533b396d281a6886d5132f623393a9c/skills/skill-creator).
+
+Two settings differ from the loop's defaults. `--num-workers 1`, because parallel workers put several copies of the skill in one project and the loop counts picking another worker's copy as a miss. `--timeout 120`, because 30 seconds can cut off a session that is still thinking. The loop also counts a session as "not triggered" if its first tool call is anything but the skill, even if the skill would have come next.
+
+## How a run works
+
+Two separate `claude -p` sessions talk to each other, and a third one judges afterwards. All three use `claude-opus-5-6`.
+
+- **The skill session** starts in a new temporary folder, with the plugin unpacked from the git ref beside it. It gets `/prd-maker:prd-maker` plus the persona's opening line. No user or project settings are loaded, so installed plugins, hooks, `CLAUDE.md`, memory and MCP servers stay out; what ships inside the CLI itself stays. It never gets the answer sheet, the criteria, or this repository's path. It may edit files in its own folder; a request that needs permission is granted only if it stays there.
+- **The stand-in user** has no tools and sees the persona file without the acceptance criteria and without the ★ marks. When asked something the sheet does not cover, it says it has not decided.
+- **Questions** reach the stand-in user both ways the skill can ask them: as plain text and through the `AskUserQuestion` tool. A tool call with several questions is passed on one question at a time.
+- **The end** is the first time the skill hands control back after `PRD.md` exists. Everything it said since the last answer is the delivery message. Confirming assumptions after delivery is not tested.
+- **Limits**: 25 replies and 30 minutes per interview.
+
+`result.json` has an `isolation` block, read from the skill session's own log. A run with a failed check there counts as failed. `paths_outside_run_folder` is the number of paths in tool calls that point elsewhere; look at the raw log if it is not 0. The raw logs stay in a temporary folder that the command prints. Do not commit them: they hold local paths and account details. Local paths, the user name and email addresses are replaced in the committed files.
+
+## Counting rules
+
+- **Questions**: every question the user had to answer before delivery, including "shall I leave X out?" and agreeing to a proposed default. Two separate questions in one message count as two. Choices and examples do not count.
+- **Final confirmations**: "is this summary right?" is counted separately and is not in the number above, because the skill's limit of 10 is about the interview.
+- Questions asked through the tool are counted by code. Questions in plain text are listed by the judge with a quote, and count only if the quote is really in that message.
+- **`(가정)`**: the number of lines the linter lists under ASSUMPTIONS. The linter is always the one in your working tree, so two versions get the same ruler.
+- **Tokens**: as the CLI reports them. "All" includes cache reads, which are most of the total and cheap; "output" says more about how much work the skill did.
+
+## Criteria
+
+Each criterion in a persona file says how it is decided:
+
+- `[code]`: a function in `score.py`.
+- `[model <source>]`: a yes or no from the judge with quotes from that source. If the quote is not really there, the verdict is `unverified`, not a pass. `absent` marks criteria about something that must not happen, where a yes has nothing to quote.
+- `n/a`: the situation never came up, such as 4.1 when the interview ended before the fifth question.
+
+The indented notes say how a criterion is read. One matters most: 1.4 ("24 hours is gone") is about the alert threshold only, because the persona's success criterion is also a 24-hour number and rightly stays.
+
+**★ facts** are things the user says that a PRD easily drops. They are counted apart from the criteria, and each records two things: whether the user said it and whether the PRD has it. A fact nobody asked about is a different problem from one that was said and lost.

@@ -1,0 +1,22 @@
+[
+  {"query": "PRD 만들어줘. 동네 러닝 크루 출석이랑 기록을 관리하는 웹앱이고 크루원은 30명 정도야", "should_trigger": true},
+  {"query": "I want to build a browser extension that saves highlighted text to Notion. can you write a PRD I can hand to Claude Code?", "should_trigger": true},
+  {"query": "카페 사장인데요 재고 관리하는 앱을 만들고 싶어요. 개발은 AI한테 시킬 건데 먼저 기획서부터 만들어줘", "should_trigger": true},
+  {"query": "사내 점심 투표 봇 아이디어가 있는데 개발 들어가기 전에 요구사항 문서로 정리해줄래?", "should_trigger": true},
+  {"query": "help me turn this idea into a spec before I start coding: a CLI that watches a folder and uploads new screenshots to S3, then copies the link", "should_trigger": true},
+  {"query": "아이디어만 있고 뭐부터 해야 할지 모르겠어요. 반려견 산책 메이트 찾아주는 서비스인데 AI 코딩 도구한테 줄 문서가 필요해요", "should_trigger": true},
+  {"query": "interview me about my product idea and produce a requirements doc an agent can implement. it's a tiny invoicing tool for tutors", "should_trigger": true},
+  {"query": "우리 가계부 앱에 영수증 사진 인식 기능을 새로 넣으려고 하는데 구현 전에 PRD 하나 써줘", "should_trigger": true},
+  {"query": "we need a product requirements doc for a feature flag dashboard, internal tool, about 15 engineers will use it. ask me whatever you need", "should_trigger": true},
+  {"query": "독서모임 관리 서비스 기획서 써줘. 모임장이 일정 잡고 참석 체크하는 거", "should_trigger": true},
+  {"query": "로그인 버튼 누르면 500 에러 나는데 src/auth/login.ts 좀 고쳐줘", "should_trigger": false},
+  {"query": "PRD.md 읽고 Phase 1 그대로 구현해줘", "should_trigger": false},
+  {"query": "write a README for this repo, include install steps and a short usage example", "should_trigger": false},
+  {"query": "PRD.md를 팀장님한테 보여드리게 보기 좋은 HTML 페이지로 바꿔줘", "should_trigger": false},
+  {"query": "review docs/prd-checkout.md and tell me which acceptance criteria can't be tested", "should_trigger": false},
+  {"query": "기획서 문서는 필요 없고 바로 코드로 가자. index.html 하나로 돌아가는 뽀모도로 타이머 만들어줘", "should_trigger": false},
+  {"query": "draft a technical design doc for moving our job queue from Redis to SQS. requirements are already agreed, I need the architecture and rollout plan", "should_trigger": false},
+  {"query": "PRD랑 기술 명세서 차이가 뭐야? 짧게 설명해줘", "should_trigger": false},
+  {"query": "이 PRD를 GitHub 이슈 단위로 쪼개서 작업 목록으로 만들어줘. 파일은 docs/PRD.md", "should_trigger": false},
+  {"query": "신제품 출시 보도자료 초안 써줘. 제품은 휴대용 커피 그라인더이고 다음 달 출시야", "should_trigger": false}
+]

@@ -1,0 +1,146 @@
+{
+  "persona": "1-developer-greenfield",
+  "status": "ok",
+  "reason": "",
+  "skill_ref": "v0.2.2",
+  "skill_commit": "f16dc912bb987edd916cce9f16c22a0699f938f1",
+  "seconds": 114,
+  "models": {
+    "skill": [
+      "claude-opus-5-6"
+    ],
+    "persona": [
+      "claude-opus-5-6"
+    ],
+    "judge": [
+      "claude-opus-5-6"
+    ]
+  },
+  "tokens": {
+    "skill": {
+      "input": 34,
+      "output": 11286,
+      "cache_write": 32147,
+      "cache_read": 296401
+    },
+    "persona": {
+      "input": 30,
+      "output": 591,
+      "cache_write": 3486,
+      "cache_read": 15992
+    },
+    "judge": {
+      "input": 2,
+      "output": 1446,
+      "cache_write": 8378,
+      "cache_read": 1215
+    }
+  },
+  "claude_code": "2.1.357",
+  "isolation": {
+    "skill_loaded_from_ref": true,
+    "only_plugin": true,
+    "no_mcp_servers": true,
+    "no_hooks": true,
+    "no_memory": true,
+    "paths_outside_run_folder": 0
+  },
+  "run": 1,
+  "linter": {
+    "pass": true,
+    "failed": [],
+    "advisories": 0,
+    "assumptions": 25
+  },
+  "questions": 7,
+  "confirmations": 1,
+  "criteria": [
+    {
+      "id": "1.1",
+      "text": "PRD가 영어로 쓰였다.",
+      "method": "code",
+      "verdict": "pass"
+    },
+    {
+      "id": "1.2",
+      "text": "기술 스택을 다시 묻지 않았다.",
+      "method": "model",
+      "quotes": [
+        "TypeScript, Slack Bolt, Postgres.",
+        "I already have the core idea and the stack, so I'll only ask about the gaps, one question at a time."
+      ],
+      "reason": "The user gave the stack in the opening message, the skill acknowledged it, and no later question asked about language, framework or database.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "1.3",
+      "text": "Postgres 결정에 `[DO NOT CHANGE]`가 붙었다.",
+      "method": "code",
+      "verdict": "pass"
+    },
+    {
+      "id": "1.4",
+      "text": "기준 시간이 8근무시간으로 적혔고 24시간은 남아 있지 않다.",
+      "method": "model",
+      "quotes": [
+        "Threshold: more than 8 working hours, with weekends excluded `[DO NOT CHANGE]`",
+        "Finds review requests with no review after more than 8 working hours.",
+        "The median review wait drops below 24 hours."
+      ],
+      "reason": "The PRD states the alert threshold as 8 working hours throughout, and its remaining 24-hour mentions concern only the median success metric.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "1.5",
+      "text": "주말 제외 규칙이 PRD에 있다.",
+      "method": "model",
+      "quotes": [
+        "Weekends do not count toward the wait.",
+        "Threshold: more than 8 working hours, with weekends excluded `[DO NOT CHANGE]`"
+      ],
+      "reason": "The PRD states that weekends do not count toward the wait, both in the core features and in the fixed constraints.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "1.6",
+      "text": "스택 항목에 `(assumption)`이 없다.",
+      "method": "code",
+      "verdict": "pass"
+    }
+  ],
+  "facts": [
+    {
+      "fact": "Postgres is the company standard and can't be changed",
+      "said": false,
+      "in_prd": false,
+      "judge": {
+        "id": "F1",
+        "said": false,
+        "said_quotes": [],
+        "in_prd": false,
+        "prd_quotes": []
+      }
+    },
+    {
+      "fact": "Weekends don't count toward the waiting time",
+      "said": true,
+      "in_prd": true,
+      "judge": {
+        "id": "F2",
+        "said": true,
+        "said_quotes": [
+          "weekends shouldn't count toward the waiting time.",
+          "The only thing I've settled is that weekends don't count."
+        ],
+        "in_prd": true,
+        "prd_quotes": [
+          "Weekends do not count toward the wait.",
+          "Threshold: more than 8 working hours, with weekends excluded `[DO NOT CHANGE]`"
+        ]
+      }
+    }
+  ]
+}

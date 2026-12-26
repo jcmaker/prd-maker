@@ -26,6 +26,8 @@ jobs:
         run: python3 skills/prd-maker/scripts/test_validate_prd.py
       - name: Run prd_to_html.py test suite
         run: python3 skills/prd-maker/scripts/test_prd_to_html.py
+      - name: Run eval scoring test suite (calls no model)
+        run: python3 evals/test_score.py
       - name: Example PRDs must pass the linter
         shell: bash
         run: |

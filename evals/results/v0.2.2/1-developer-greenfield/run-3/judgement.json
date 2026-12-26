@@ -1,0 +1,110 @@
+{
+  "models": [
+    "claude-opus-5-6"
+  ],
+  "tokens": {
+    "input": 2,
+    "output": 1209,
+    "cache_write": 8189,
+    "cache_read": 1215
+  },
+  "answers": {
+    "questions": [
+      {
+        "message": 1,
+        "quote": "Who will use this Slack bot for overdue PR reviews?",
+        "kind": "interview"
+      },
+      {
+        "message": 3,
+        "quote": "Which features must v1 have, beyond detecting PRs that have waited over 24 hours and pinging their reviewers?",
+        "kind": "interview"
+      },
+      {
+        "message": 5,
+        "quote": "Does that work?",
+        "kind": "interview"
+      },
+      {
+        "message": 7,
+        "quote": "Where do you plan to deploy the bot?",
+        "kind": "interview"
+      },
+      {
+        "message": 9,
+        "quote": "If only one part could work first, which should it be?",
+        "kind": "interview"
+      },
+      {
+        "message": 11,
+        "quote": "What result would tell you the bot is working for your team?",
+        "kind": "interview"
+      },
+      {
+        "message": 13,
+        "quote": "Which working hours should count toward the 8-hour threshold?",
+        "kind": "interview"
+      },
+      {
+        "message": 15,
+        "quote": "Is this right, or would you change anything?",
+        "kind": "confirmation"
+      }
+    ],
+    "criteria": [
+      {
+        "id": "1.2",
+        "reason": "The skill acknowledged the stack given in the opening message and none of its later questions asked the user to choose a language, framework or database; the deployment question covered only hosting.",
+        "quotes": [
+          "You've already covered the problem, the core trigger and the stack, so I'll only ask about the gaps, one question at a time.",
+          "Where do you plan to deploy the bot?"
+        ],
+        "met": true
+      },
+      {
+        "id": "1.4",
+        "reason": "The PRD states the alert threshold as 8 working hours throughout, and 24 hours appears only as the median success target.",
+        "quotes": [
+          "Threshold: 8 working hours, excluding weekends.",
+          "When a request reaches 8 working hours, the bot sends that reviewer one Slack DM with a link to the PR.",
+          "The goal is a median wait for first review below 24 hours."
+        ],
+        "met": true
+      },
+      {
+        "id": "1.5",
+        "reason": "The PRD explicitly says weekends add nothing to the waiting time and that the threshold excludes them.",
+        "quotes": [
+          "Only working hours count, so nights and weekends add nothing.",
+          "Threshold: 8 working hours, excluding weekends."
+        ],
+        "met": true
+      }
+    ],
+    "facts": [
+      {
+        "id": "F1",
+        "said": true,
+        "said_quotes": [
+          "Postgres is the company standard, so that can't be changed."
+        ],
+        "in_prd": true,
+        "prd_quotes": [
+          "Database: Postgres, the company standard. `[DO NOT CHANGE]`"
+        ]
+      },
+      {
+        "id": "F2",
+        "said": true,
+        "said_quotes": [
+          "weekends shouldn't count toward the waiting time"
+        ],
+        "in_prd": true,
+        "prd_quotes": [
+          "Only working hours count, so nights and weekends add nothing.",
+          "Threshold: 8 working hours, excluding weekends."
+        ]
+      }
+    ]
+  }
+}
