@@ -8,6 +8,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 
 SCRIPT = pathlib.Path(__file__).parent / "validate_prd.py"
@@ -479,165 +480,285 @@ class TestEmptySections(unittest.TestCase):
             self.assertIn("FAIL", check_line(out, number))
 
 
+# Finished text that must never fail CHECK 6. The second column is the word the
+# linter may still ask about in an ADVISORY, or None when it must stay silent.
+ORDINARY_TEXT = [
+    # message templates
+    ("안녕하세요 [이름]님, 예약이 확정됐습니다.", "[이름]"),
+    ("Hi [Name], your booking is confirmed.", "[Name]"),
+    ('Send "[제품 이름] 주문이 접수되었습니다" as the push title.', "[제품 이름]"),
+    ("- 푸시 문구: [이름]님이 초대했습니다.", "[이름]"),
+    ("- Subject line: [Product Name] weekly digest", "[Product Name]"),
+    ("- 회의록 머리말은 [결정], [근거] 순서로 표시한다.", "[결정]"),
+    ("Hi [first name], welcome back.", None),
+    # dynamic routes
+    ("The page lives at app/[name]/page.tsx.", None),
+    ("- app/users/[id]/page.tsx — 사용자 상세", None),
+    ("- 글 주소는 /blog/[slug] 형식이다.", None),
+    # button names and labels
+    ("사용자는 [X] 버튼으로 창을 닫는다.", None),
+    ("- [X] [X] 버튼", None),
+    ("- 이번 버전에서 [X] 버튼은 구현하지 않는다.", None),
+    ("Phase 2 requires Phase 1's [X] button.", None),
+    ("- [저장] 버튼을 누르면 목록으로 돌아간다.", None),
+    ("- Next.js [변경 금지]", None),
+    ("- Next.js [DO NOT CHANGE]", None),
+    # TODO, TBD and ??? as words
+    ("A simple TODO app for one person.", None),
+    ("할 일을 TODO 목록으로 관리하는 앱이다.", None),
+    ("TODO 목록을 보여준다", None),
+    ("- TODO 추가", None),
+    ("**TODO** 목록", None),
+    ("[TODO] 탭", None),
+    ("할 일(TODO)을 관리한다", None),
+    ("Each item is a TODO.", None),
+    ("저장 방식은 TBD", None),
+    ("todo 앱, Todo 목록", None),
+    ("TODO를 추가한다", None),
+    ("TODO_LIST", None),
+    ("TODO.md", None),
+    ("정말???", None),
+    # status values
+    ("상태: TODO, DOING, DONE", None),
+    ("TODO/DOING/DONE", None),
+    ("- 기본 상태: TODO", "TODO"),
+    ("- TODO: 아직 시작하지 않은 일", "TODO"),
+    # tables
+    ("| 저장 | [X] |", None),
+    ("| TODO 목록 | 화면 |", None),
+    ("| TODO | DOING | DONE |", "TODO"),
+    ("| 인사말 | [이름]님 환영합니다 |", "[이름]"),
+    # checkboxes
+    ("- [ ] 할 일", None),
+    ("- [x] 할 일", None),
+    ("  - [X] 할 일", None),
+    ("* [X] 할 일", None),
+    ("1. [X] 할 일", None),
+    ("- [x] is not implemented 배지를 숨긴다", None),
+    # links
+    ("[이름](https://example.com)", None),
+    ("![이름](logo.png)", None),
+    ("- [결정](docs/adr.md) — 결정 기록", None),
+    ("[측정 가능한 지표](docs/metrics.md)", None),
+    ("[이름][home]\n\n[home]: https://x.com", None),
+    ('[X](https://x.com "프로필")', None),
+    ("[TODO 앱](https://example.com/TODO)", None),
+    ("https://example.com/?q=TODO", None),
+    # inline code and fences
+    ("상태 값은 `TODO`, `DONE`이다.", None),
+    ("| `TODO` | `DOING` |", None),
+    ("주석은 `TODO: 이유` 형식으로 쓴다.", None),
+    ("인사말에 `[이름]`을 넣는다.", None),
+    ("`[측정 가능한 지표]` 칸은 비워 둔다.", None),
+    ("```\n# [제품 이름] PRD\n[이름] TODO ???\n```", None),
+    ("~~~\n### Phase 1: [이름]\nTBD\n~~~", None),
+]
+
+# The skeleton of prd-template.md in English, one line per line that has a slot.
+ENGLISH_SKELETON = """# [Product Name] PRD
+[Problem and goal in 2–3 sentences — include the "why"]
+[Who, in what situation, trying to accomplish what]
+1. **[Feature Name]** — [One paragraph]
+- [X] is not implemented in this version.
+- In this version, [X] is not implemented.
+- [Decision] — [Rationale] [`[DO NOT CHANGE]` or `(assumption)` if needed]
+- Data handled: [List of information to store/display]
+### Phase 1: [Name]
+**Goal:** [One sentence]
+- [ ] [Machine-verifiable item]
+### Phase 2: [Name] (requires Phase 1's [X])
+- [Measurable metric] [(assumption)]"""
+
+# Bracketed text, allowing one nested level; a checkbox box is not a slot.
+SLOT_RE = re.compile(r"\[(?! \])(?:[^\[\]]|\[[^\[\]]*\])*\]")
+
+
+def template_skeleton():
+    template = TEMPLATE.read_text(encoding="utf-8")
+    skeleton = template.split("## Skeleton", 1)[1].split("```markdown\n", 1)[1]
+    return skeleton.rsplit("```", 1)[0]
+
+
 class TestLeftoverPlaceholders(unittest.TestCase):
     ANCHOR = "문제와 목표 2~3문장.\n"
 
     def run_with(self, body):
-        text = make_valid_prd().replace(self.ANCHOR, body)
+        text = make_valid_prd().replace(self.ANCHOR, body + "\n")
         code, out = run_validator(text)
-        return text, code, out
+        advisories = [l for l in out.splitlines() if l.startswith("ADVISORY")]
+        return line_of(text, body), code, out, advisories
 
-    def assert_clean(self, *bodies):
-        for body in bodies:
+    def assert_failed(self, *cases):
+        for body, slot in cases:
             with self.subTest(body=body):
-                _, code, out = self.run_with(body + "\n")
-                self.assertEqual(code, 0, msg=out)
-                self.assertIn("PASS", check_line(out, 6))
-
-    def assert_flagged(self, *bodies):
-        for body in bodies:
-            with self.subTest(body=body):
-                text, code, out = self.run_with(body + "\n")
+                line, code, out, _ = self.run_with(body)
                 self.assertEqual(code, 1, msg=out)
                 self.assertIn("FAIL", check_line(out, 6))
-                self.assertIn(f"L{line_of(text, body)} ", check_line(out, 6))
+                self.assertIn(f"L{line} {slot}", check_line(out, 6))
 
-    def test_each_leftover_is_listed_with_its_line(self):
-        text = make_valid_prd().replace("# 러닝 크루 PRD", "# [제품 이름] PRD")
-        text = text.replace(
-            "- 지표 1 (가정)", "- 이번 버전에서 [X]는 구현하지 않는다. TODO"
-        )
-        code, out = run_validator(text)
-        self.assertEqual(code, 1, msg=out)
-        line = check_line(out, 6)
-        last = line_of(text, "- 이번 버전에서 [X]는")
-        for expected in ("L1 [제품 이름]", f"L{last} [X]", f"L{last} TODO"):
-            self.assertIn(expected, line)
+    def assert_advised(self, *cases):
+        for body, word in cases:
+            with self.subTest(body=body):
+                line, code, out, advisories = self.run_with(body)
+                self.assertEqual(code, 0, msg=out)
+                self.assertIn("PASS", check_line(out, 6))
+                self.assertEqual(len(advisories), 1, msg=out)
+                self.assertIn(f"L{line} {word}", advisories[0])
 
-    def test_korean_and_english_slots_and_bare_markers_fail(self):
-        self.assert_flagged(
-            "**[기능명]** — 설명", "[이름]", "[Product Name]", "[feature name]",
-            "[X] is not implemented.", "TODO", "TODO: 나중에", "[TBD]", "가격: ???",
-            "_TBD_", "- [ ] TODO",
-        )
-
-    def test_line_number_survives_a_preceding_fence_and_odd_line_breaks(self):
-        # U+2028 is a line break to str.splitlines() but not to an editor.
-        text, code, out = self.run_with("```\n[X]\nTODO\n```\n앞\u2028뒤\n\n[기능명]\n")
-        self.assertEqual(code, 1)
-        line = check_line(out, 6)
-        self.assertIn(f"L{line_of(text, '[기능명]')} [기능명]", line)
-        self.assertNotIn("TODO", line)
-
-    def test_checkboxes_are_not_placeholders(self):
-        self.assert_clean(
-            "- [ ] 할 일", "- [x] 할 일", "- [X] 할 일", "  - [X] 할 일",
-            "* [X] 할 일", "1. [X] 할 일",
-        )
-
-    def test_x_in_an_unfilled_skeleton_line_fails(self):
-        self.assert_flagged(
-            "- 이번 버전에서 [X]는 구현하지 않는다.",
-            "### Phase 2: 공유 (Phase 1의 [X] 필요)",
-            "- [X] is not implemented in this version.",
-            "- In this version, [X] is not implemented.",
-            "### Phase 3: Sharing (requires Phase 2's [X])",
-        )
-
-    def test_x_as_a_label_passes(self):
-        self.assert_clean(
-            "사용자는 [X] 버튼으로 창을 닫는다.", "- [X] [X] 버튼",
-            "- 이번 버전에서 [X] 버튼은 구현하지 않는다.",
-            "Phase 2 requires Phase 1's [X] button.", "| 저장 | [X] |",
-        )
-
-    def test_locked_decision_tags_are_not_placeholders(self):
-        self.assert_clean("- Next.js [변경 금지]", "- Next.js [DO NOT CHANGE]")
-
-    def test_markdown_links_are_not_placeholders(self):
-        self.assert_clean(
-            "[문서](https://example.com)",
-            "[이름](https://example.com)",
-            '[X](https://x.com "프로필")',
-            "[X](<https://x.com/a b>)",
-            "![이름](logo.png)",
-            "[TODO 앱](https://example.com/TODO)",
-            "[참고 [이름](https://example.com)]",
-            "[X][home]\n\n[home]: https://x.com",
-            "[X] 또는 [X][]\n\n[X]: https://x.com",
-            "[이름][home]\n\n[home]: https://x.com",
-            "[이름] 또는 [이름][]\n\n[이름]: https://x.com",
-            "https://example.com/?q=TODO",
-        )
-
-    def test_link_lookalikes_still_fail(self):
-        self.assert_flagged(
-            "[이름](Phase 1의 저장소 필요)", "[측정 가능한 지표](가정)",
-            "[기능명][한 문단]", "[디자인](TODO)", "[결정]: 이유는 나중에",
-        )
-
-    def test_fenced_content_is_ignored(self):
-        self.assert_clean(
-            "```\n[제품 이름] TODO ???\n```",
-            "~~~\n[X] TBD\n~~~",
-        )
-
-    def test_inline_code_is_a_mention(self):
-        self.assert_clean(
-            "상태 값은 `TODO`, `DONE`이다.", "`[X]` 버튼으로 닫는다.",
-            "주석은 `TODO: 이유` 형식으로 쓴다.", "인사말에 `[이름]`을 넣는다.",
-        )
-
-    def test_todo_as_part_of_a_longer_token_is_not_bare(self):
-        self.assert_clean(
-            "todo 앱, Todo 목록", "TODO를 추가한다", "TODO_LIST", "TODO.md",
-            "TODO/DOING/DONE", "정말???",
-        )
-
-    def test_marker_as_a_word_in_a_sentence_passes(self):
-        self.assert_clean(
-            "A simple TODO app for one person.",
-            "할 일을 TODO 목록으로 관리하는 앱이다.",
-            "TODO 목록을 보여준다", "- TODO 추가", "**TODO** 목록", "[TODO] 탭",
-            "할 일(TODO)을 관리한다", "Each item is a TODO.", "저장 방식은 TBD",
-            "상태: TODO, DOING, DONE", "| TODO 목록 | 화면 |",
-        )
-
-    def test_marker_standing_alone_fails(self):
-        self.assert_flagged(
-            "TBD", "???", "- TODO", "* TBD", "1. ???", "> TODO", "- [x] TBD",
-            "**TODO**", "- **TBD**.", "(TODO)", "<!-- TODO -->",
-            "| 저장 | TODO |", "| ??? | 저장 |",
-            "저장소: TBD", "**저장소:** TODO", "- 저장소: TBD (가정)", "결제 — TODO",
-            "한 사람이 쓰는 앱이다. TODO",
-        )
-
-    def test_marker_followed_by_a_colon_fails(self):
-        self.assert_flagged(
-            "TODO: decide storage", "**TODO:** 저장소", "**TBD**: 저장소",
-            "TODO(담당자): 저장소", "저장소는 아직 TODO: 나중에 정한다",
-        )
+    def test_ordinary_text_never_fails(self):
+        for body, word in ORDINARY_TEXT:
+            if word:
+                self.assert_advised((body, word))
+                continue
+            with self.subTest(body=body):
+                _, code, out, advisories = self.run_with(body)
+                self.assertEqual(code, 0, msg=out)
+                self.assertEqual(advisories, [])
 
     def test_slot_list_matches_the_template_skeleton(self):
         """Editing the skeleton without the linter's list (or vice versa) fails."""
         sys.path.insert(0, str(SCRIPT.parent))
-        from validate_prd import TEMPLATE_SLOTS
+        from validate_prd import DESCRIPTIVE_SLOTS, SHORT_SLOTS
 
-        template = TEMPLATE.read_text(encoding="utf-8")
-        skeleton = template.split("## Skeleton", 1)[1].split("```markdown\n", 1)[1]
-        skeleton = skeleton.rsplit("```", 1)[0]
-        # Bracketed text, allowing one nested level; a checkbox box is not a slot.
-        slots = set(re.findall(r"\[(?:[^\[\]]|\[[^\[\]]*\])*\]", skeleton)) - {"[ ]"}
-        self.assertEqual(slots, {f"[{korean}]" for korean, _ in TEMPLATE_SLOTS})
-        self.assertTrue(all(english for _, english in TEMPLATE_SLOTS))
+        pairs = DESCRIPTIVE_SLOTS + SHORT_SLOTS + [("X", "X")]
+        for column, skeleton in enumerate((template_skeleton(), ENGLISH_SKELETON)):
+            self.assertEqual(
+                set(SLOT_RE.findall(skeleton)), {f"[{pair[column]}]" for pair in pairs}
+            )
 
-        # Every line, because `[X]` is only recognized by the words around it.
-        _, out = run_validator(skeleton)
-        for number, text in enumerate(skeleton.split("\n"), 1):
-            for slot in slots:
-                if slot in text:
-                    with self.subTest(line=text, slot=slot):
-                        self.assertIn(f"L{number} {slot}", check_line(out, 6))
+    def test_untouched_skeleton_reports_every_slot(self):
+        for skeleton in (template_skeleton(), ENGLISH_SKELETON):
+            expected = [
+                f"L{number} {slot}"
+                for number, text in enumerate(skeleton.split("\n"), 1)
+                for slot in SLOT_RE.findall(text)
+            ]
+            code, out = run_validator(skeleton)
+            self.assertEqual(code, 1)
+            self.assertTrue(
+                check_line(out, 6).endswith(": " + ", ".join(expected)), msg=out
+            )
+
+    def test_each_slot_is_caught_when_it_is_the_only_one_left(self):
+        def fill(match):
+            # The two slots that offer the marker are filled with it.
+            return "(가정)" if "(가정)" in match[0] or "(assumption)" in match[0] else "내용"
+
+        for skeleton in (template_skeleton(), ENGLISH_SKELETON):
+            _, out = run_validator(SLOT_RE.sub(fill, skeleton))
+            self.assertIn("PASS", check_line(out, 6))
+            for slot in SLOT_RE.finditer(skeleton):
+                # Fill every slot except this one; no slot spans two lines.
+                text = (
+                    SLOT_RE.sub(fill, skeleton[: slot.start()])
+                    + slot[0]
+                    + SLOT_RE.sub(fill, skeleton[slot.end():])
+                )
+                number = skeleton[: slot.start()].count("\n") + 1
+                with self.subTest(line=number, slot=slot[0]):
+                    _, out = run_validator(text)
+                    self.assertTrue(
+                        check_line(out, 6).endswith(f": L{number} {slot[0]}"), msg=out
+                    )
+
+    def test_slot_position_allows_small_edits_around_it(self):
+        self.assert_failed(
+            ("- **[기능명]** — 설명", "[기능명]"),
+            ("**[기능명]**", "[기능명]"),
+            ("- Next.js — [근거]", "[근거]"),
+            ("- Next.js — [근거] (가정)", "[근거]"),
+            ("### Phase 3: [이름]", "[이름]"),
+            ("### Phase 3: 공유 (Phase 2의 [X] 필요)", "[X]"),
+            ("- 이번 버전에서 [X]는 구현하지 않는다. (가정)", "[X]"),
+            ("[X] is not implemented.", "[X]"),
+            ("1. **[Feature name]** — Saves links.", "[Feature name]"),
+            ("### Phase 1: [name]", "[name]"),
+            ("- [ ] [machine-verifiable item]", "[machine-verifiable item]"),
+            ("- [측정 가능한 지표](가정)", "[측정 가능한 지표]"),
+            ("본문 [누가, 어떤 상황에서, 무엇을 이루려고]", "[누가, 어떤 상황에서, 무엇을 이루려고]"),
+        )
+
+    def test_short_slot_outside_its_position_is_advised(self):
+        self.assert_advised(
+            ("[이름]", "[이름]"),
+            ("[Product Name]", "[Product Name]"),
+            ("[이름](Phase 1의 저장소 필요)", "[이름]"),
+            ("[기능명][한 문단]", "[한 문단]"),
+            ("[결정]: 이유는 나중에", "[결정]"),
+        )
+
+    def test_marker_standing_alone_is_advised(self):
+        self.assert_advised(
+            ("TODO", "TODO"), ("TBD", "TBD"), ("???", "???"), ("- TODO", "TODO"),
+            ("* TBD", "TBD"), ("1. ???", "???"), ("> TODO", "TODO"),
+            ("- [ ] TODO", "TODO"), ("- [x] TBD", "TBD"), ("[TBD]", "TBD"),
+            ("_TBD_", "TBD"), ("**TODO**", "TODO"), ("- **TBD**.", "TBD"),
+            ("(TODO)", "TODO"), ("본문 <!-- TODO -->", "TODO"),
+            ("| 저장 | TODO |", "TODO"), ("| ??? | 저장 |", "???"),
+            ("가격: ???", "???"), ("저장소: TBD", "TBD"), ("**저장소:** TODO", "TODO"),
+            ("- 저장소: TBD (가정)", "TBD"), ("결제 — TODO", "TODO"),
+            ("한 사람이 쓰는 앱이다. TODO", "TODO"), ("[디자인](TODO)", "TODO"),
+        )
+
+    def test_marker_followed_by_a_colon_is_advised(self):
+        self.assert_advised(
+            ("TODO: decide storage", "TODO"), ("**TODO:** 저장소", "TODO"),
+            ("**TBD**: 저장소", "TBD"), ("TODO(담당자): 저장소", "TODO"),
+            ("저장소는 아직 TODO: 나중에 정한다", "TODO"),
+        )
+
+    def test_fail_and_advisory_on_one_line_are_reported_apart(self):
+        line, code, out, advisories = self.run_with(
+            '[문제와 목표 2~3문장 — "왜" 포함] TODO'
+        )
+        self.assertEqual(code, 1)
+        self.assertNotIn("TODO", check_line(out, 6))
+        self.assertEqual(len(advisories), 1)
+        self.assertIn(f"L{line} TODO", advisories[0])
+        self.assertNotIn("문제와", advisories[0])
+
+    def test_advisory_says_to_leave_intended_text_alone(self):
+        *_, advisories = self.run_with("Hi [Name], your booking is confirmed.")
+        self.assertIn("leave intended text as it is", advisories[0])
+
+    def test_line_number_survives_a_preceding_fence_and_odd_line_breaks(self):
+        # U+2028 is a line break to str.splitlines() but not to an editor.
+        text = make_valid_prd().replace(
+            self.ANCHOR, "```\n[X]\nTODO\n```\n앞\u2028뒤\n\n1. **[기능명]** — 설명\n"
+        )
+        code, out = run_validator(text)
+        self.assertEqual(code, 1)
+        self.assertIn(f"L{line_of(text, '1. **[기능명]')} [기능명]", check_line(out, 6))
+        self.assertNotIn("ADVISORY", out)
+
+
+class TestLongLines(unittest.TestCase):
+    """A single huge line must not make the running time grow quadratically."""
+
+    def assert_fast(self, line):
+        example = SCRIPT.parents[3] / "docs" / "examples" / "bookmark-saas.md"
+        text = example.read_text(encoding="utf-8") + "\n" + line
+        start = time.perf_counter()
+        code, out = run_validator(text)
+        self.assertLess(time.perf_counter() - start, 1, msg=line[:20])
+        self.assertEqual(code, 0, msg=out)
+
+    def test_unclosed_links(self):
+        self.assert_fast("[a](b" * 15000)
+
+    def test_question_mark_run_followed_by_a_letter(self):
+        self.assert_fast("?" * 64000 + "x")
+
+    def test_similar_long_runs(self):
+        for unit in (
+            "(", "[", "_", " ", "`", "*", "<!--", "* ", "- ", "# ", "> ", ": ", ". ",
+            "|", "TODO(", ": TODO ", "[이름](", "`a` [이름] ", " — ", "**a** — ",
+        ):
+            with self.subTest(unit=unit):
+                self.assert_fast(unit * (64000 // len(unit)) + "x")
+        for prefix in ("- ", "- a — ", "1. **", "**a** ", "### Phase 1: ", ": TODO", "초"):
+            with self.subTest(prefix=prefix):
+                self.assert_fast(prefix + " " * 64000 + "x")
 
 
 class TestVagueCriteria(unittest.TestCase):
