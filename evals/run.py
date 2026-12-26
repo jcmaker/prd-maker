@@ -2,12 +2,18 @@
 """Interview one scripted persona with one version of the prd-maker skill, then score it.
 
 Usage:
-    python3 evals/run.py <persona> <git-ref> [--run N] [--out DIR]
+    python3 evals/run.py <persona> <git-ref> [--run N] [--model ID] [--out DIR]
+    python3 evals/run.py <persona> no-skill [--run N] [--model ID] [--out DIR]
 
     python3 evals/run.py 4-terse-fatigued v0.2.2 --run 1
 
+`no-skill` runs the same interview without the plugin and asks for a PRD.md in
+plain words. --model changes the skill session only, never the stand-in user or
+the judge.
+
 Writes PRD.md, transcript.json, judgement.json and result.json to
-<out>/<persona>/run-<N>/ (default out: evals/results/<git-ref>).
+<out>/<persona>/run-<N>/ (default out: evals/results/<git-ref>, with
+--<model> added when --model is given).
 A run that already has result.json is skipped. Otherwise it picks up where it
 stopped: a saved interview is not repeated, a saved judgement is not asked again.
 Needs a logged-in `claude` CLI.
@@ -40,6 +46,12 @@ MAX_REPLIES = 25
 INTERVIEW_SECONDS = 30 * 60
 JUDGE_SECONDS = 10 * 60
 SKILL_TOOLS = "Read,Write,Edit,Glob,Grep,Bash,Skill,AskUserQuestion"
+
+# What the user adds to the opening when there is no skill to call.
+PLAIN_REQUEST = {
+    True: "Turn this into a PRD.md that an AI coding agent can implement.",
+    False: "이걸 AI 코딩 에이전트가 구현할 수 있는 PRD.md로 만들어 주세요",
+}
 
 PERSONA_PROMPT = """\
 You play a user who is being interviewed about something they want to build. You \
@@ -116,7 +128,7 @@ class Session:
     or MCP servers; auto-memory is off. The login is the CLI's own.
     """
 
-    def __init__(self, cwd, log, seconds, *args):
+    def __init__(self, cwd, log, seconds, *args, model=MODEL):
         env = {k: os.environ[k] for k in ("HOME", "PATH", "USER", "LOGNAME", "TMPDIR", "LANG", "SHELL")
                if k in os.environ}
         env["CLAUDE_CODE_DISABLE_AUTO_MEMORY"] = "1"
@@ -127,7 +139,7 @@ class Session:
         self.tokens, self.models, self.init, self.stopping = {}, [], {}, False
         self.process = subprocess.Popen(
             ["claude", "-p", "--input-format", "stream-json", "--output-format", "stream-json",
-             "--verbose", "--model", MODEL, "--setting-sources", "", "--strict-mcp-config",
+             "--verbose", "--model", model, "--setting-sources", "", "--strict-mcp-config",
              "--no-session-persistence", "--no-chrome", "--include-hook-events", *args],
             cwd=cwd, env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
             stderr=subprocess.DEVNULL, text=True, encoding="utf-8")
@@ -232,21 +244,28 @@ def outside_command(command, root):
                     if not re.match(r"\.\./(?:plugin|work)(?:/(?!\S*\.\.)|$)", p)]
 
 
-def isolation(events, root):
+def isolation(events, root, with_skill=True):
     """What the skill session's own log says about where it ran."""
     plugin = (root / "plugin").resolve()
     skill = str(plugin / "skills/prd-maker")
     init = next(e for e in events if e["type"] == "system" and e.get("subtype") == "init")
     calls = [b for e in events if e["type"] == "assistant"
              for b in e["message"]["content"] if b["type"] == "tool_use"]
-    read = [str(Path(c["input"].get("file_path", "")).resolve()) for c in calls if c["name"] == "Read"]
+    read = [str((root / "work" / p).resolve()) for c in calls
+            for p in ([c["input"].get("file_path", "")] if c["name"] == "Read"
+                      else re.findall(r"[^\s'\"]+/SKILL\.md", c["input"].get("command", "")))]
     loaded = [str(Path(d).resolve()) for e in events if e["type"] == "user"
               for d in re.findall(r'Base directory for this skill: ([^\s"\\]+)', json.dumps(e))]
     plugins = [p["path"] for p in init["plugins"] if p["path"] != "builtin"]
-    return {
+    where = {
         # Through the Skill tool, or by reading the file, as commands/prd-maker.md allows.
         "skill_loaded_from_ref": skill in loaded or skill + "/SKILL.md" in read,
         "only_plugin": [Path(p).resolve() for p in plugins] == [plugin],
+    } if with_skill else {
+        "no_plugin": not plugins,
+        "no_prd_maker": not any("prd-maker" in s for k in ("skills", "slash_commands") for s in init.get(k, [])),
+    }
+    return where | {
         "no_mcp_servers": init["mcp_servers"] == [],
         "no_hooks": not any(str(e.get("subtype")).startswith("hook_") for e in events),
         "no_memory": not init.get("memory_paths"),
@@ -267,15 +286,23 @@ def extract(ref, folder):
         tar.extractall(folder, filter="data")
 
 
-def interview(persona, ref, logs):
-    """Run the two sessions against each other. Returns (record, prd or None)."""
+def interview(persona, ref, logs, model=MODEL):
+    """Run the two sessions against each other. Returns (record, prd or None).
+
+    Without a ref the skill session gets no plugin.
+    """
     root = Path(tempfile.mkdtemp(prefix="w-"))
     work, plugin, elsewhere = root / "work", root / "plugin", Path(tempfile.mkdtemp(prefix="u-"))
     if persona["fixture"]:
         shutil.copytree(EVALS / "fixtures" / persona["fixture"], work)
     else:
         work.mkdir()
-    extract(ref, plugin)
+    given_files = {p.relative_to(work) for p in work.rglob("*")}
+    if ref:
+        extract(ref, plugin)
+        first, start = persona["opening"], f"/prd-maker:prd-maker {persona['opening']}"
+    else:
+        first = start = f"{persona['opening']} {PLAIN_REQUEST[persona['opening'].isascii()]}"
 
     messages, said = [], []
     record = {"persona": persona["name"], "status": "ok", "reason": "", "messages": messages, "delivery": ""}
@@ -295,11 +322,11 @@ def interview(persona, ref, logs):
     try:
         user = Session(elsewhere, logs / "persona.jsonl", INTERVIEW_SECONDS, "--tools", "",
                        "--disable-slash-commands", "--system-prompt", PERSONA_PROMPT + persona["sheet"])
-        skill = Session(work, logs / "skill.jsonl", INTERVIEW_SECONDS, "--plugin-dir", str(plugin),
+        skill = Session(work, logs / "skill.jsonl", INTERVIEW_SECONDS, *(["--plugin-dir", str(plugin)] if ref else []),
                         "--tools", SKILL_TOOLS, "--permission-mode", "acceptEdits",
-                        "--permission-prompt-tool", "stdio")
-        messages.append({"role": "user", "via": "opening", "text": persona["opening"]})
-        skill.say(f"/prd-maker:prd-maker {persona['opening']}")
+                        "--permission-prompt-tool", "stdio", model=model)
+        messages.append({"role": "user", "via": "opening", "text": first})
+        skill.say(start)
         while prd is None:
             for event in skill.events():
                 if event["type"] == "assistant":
@@ -341,8 +368,11 @@ def interview(persona, ref, logs):
             if session:
                 session.close()
 
-    commit = subprocess.run(["git", "rev-parse", f"{ref}^{{commit}}"], cwd=REPO, check=True,
-                            capture_output=True, text=True).stdout.strip()
+    if prd is None:  # perhaps it wrote the document under another name
+        record["files_written"] = sorted(str(p.relative_to(work)) for p in work.rglob("*")
+                                         if p.is_file() and p.relative_to(work) not in given_files)
+    commit = ref and subprocess.run(["git", "rev-parse", f"{ref}^{{commit}}"], cwd=REPO, check=True,
+                                    capture_output=True, text=True).stdout.strip()
     record |= {
         "skill_ref": ref, "skill_commit": commit, "seconds": round(time.time() - started),
         "models": {"skill": skill.models, "persona": user.models} if skill else {},
@@ -351,7 +381,7 @@ def interview(persona, ref, logs):
     }
     if skill and skill.init:
         with open(logs / "skill.jsonl", encoding="utf-8") as log:
-            record["isolation"] = isolation([json.loads(line) for line in log if line.endswith("\n")], root)
+            record["isolation"] = isolation([json.loads(line) for line in log if line.endswith("\n")], root, bool(ref))
         broken = [k for k, v in record["isolation"].items() if v is False]
         if broken and record["status"] == "ok":
             record |= {"status": "failed", "reason": f"not isolated: {', '.join(broken)}"}
@@ -416,12 +446,14 @@ def main():
     names = sorted(p.stem for p in (EVALS / "personas").glob("*.md"))
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("persona", choices=names)
-    parser.add_argument("ref", help="git tag, branch or commit of the skill to test")
+    parser.add_argument("ref", help="git tag, branch or commit of the skill to test, or no-skill")
     parser.add_argument("--run", type=int, default=1, help="run number (default 1)")
+    parser.add_argument("--model", help=f"model of the skill session (default {MODEL})")
     parser.add_argument("--out", type=Path, help="results folder")
     args = parser.parse_args()
 
-    out = (args.out or EVALS / "results" / args.ref.replace("/", "-")) / args.persona / f"run-{args.run}"
+    folder = args.ref.replace("/", "-") + (f"--{args.model}" if args.model else "")
+    out = (args.out or EVALS / "results" / folder) / args.persona / f"run-{args.run}"
     if (out / "result.json").exists():
         print(f"{out}: already recorded")
         return 0
@@ -434,7 +466,7 @@ def main():
             run = json.loads((out / "transcript.json").read_text(encoding="utf-8"))
             prd = (out / "PRD.md").read_text(encoding="utf-8")
         else:
-            run, prd = interview(persona, args.ref, logs)
+            run, prd = interview(persona, None if args.ref == "no-skill" else args.ref, logs, args.model or MODEL)
             if prd is not None:
                 (out / "PRD.md").write_text(prd, encoding="utf-8")
             (out / "transcript.json").write_text(dump(run), encoding="utf-8")

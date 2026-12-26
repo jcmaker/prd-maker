@@ -44,10 +44,11 @@ MAX_REQUIREMENTS_PER_PHASE = 50
 ADVISORY_REQUIREMENTS_THRESHOLD = 30
 
 # Bracketed slots of the skeleton in references/prd-template.md, each with its
-# English counterpart. test_validate_prd.py compares the Korean column with the
-# skeleton, so editing only one of the two fails the tests.
-TEMPLATE_SLOTS = [
-    ("제품 이름", "Product Name"),
+# English counterpart. test_validate_prd.py compares both columns with the
+# skeleton, so editing only one side fails the tests.
+#
+# These describe what to write, so they are leftovers wherever they appear.
+DESCRIPTIVE_SLOTS = [
     (
         '문제와 목표 2~3문장 — "왜" 포함',
         'Problem and goal in 2–3 sentences — include the "why"',
@@ -56,62 +57,86 @@ TEMPLATE_SLOTS = [
         "누가, 어떤 상황에서, 무엇을 이루려고",
         "Who, in what situation, trying to accomplish what",
     ),
-    ("기능명", "Feature Name"),
-    ("한 문단", "One paragraph"),
-    ("X", "X"),
-    ("결정", "Decision"),
-    ("근거", "Rationale"),
     (
         "필요 시 `[변경 금지]` 또는 `(가정)`",
         "`[DO NOT CHANGE]` or `(assumption)` if needed",
     ),
     ("저장/표시할 정보 목록", "List of information to store/display"),
-    ("이름", "Name"),
-    ("1문장", "One sentence"),
     ("기계 검증 가능한 항목", "Machine-verifiable item"),
     ("측정 가능한 지표", "Measurable metric"),
+]
+# These are also ordinary content (`Hi [Name],`), so they are leftovers only in
+# the position the skeleton gives them; elsewhere they get an advisory.
+SHORT_SLOTS = [
+    ("제품 이름", "Product Name"),
+    ("기능명", "Feature Name"),
+    ("한 문단", "One paragraph"),
+    ("결정", "Decision"),
+    ("근거", "Rationale"),
+    ("이름", "Name"),
+    ("1문장", "One sentence"),
     ("(가정)", "(assumption)"),
 ]
-# `[X]` is also a common button label, so it only counts in the words the
-# skeleton puts around it.
-X_SLOT = (
-    r"이번 버전에서 (?P<x1>\[X\])[은는] 구현하지"
-    r"|Phase \d+의 (?P<x2>\[X\]) 필요"
-    r"|^\s*(?:[-*+]\s+)?(?:In this version, )?(?P<x3>\[X\]) (?:is|are) not implemented"
-    r"|requires Phase \d+['’]s (?P<x4>\[X\])(?=[).,]|\s*$)"
-)
-# TODO, TBD and ??? are ordinary words inside a sentence. They count as markers
-# when followed by a colon, or when they are all there is up to the end of the
-# line or table cell, counting from its start, a colon, a dash, or the end of a
-# sentence or slot.
-MARKER = r"(?:TODO|TBD|\?{3,})"
-MARKER_SLOT = (
-    rf"(?<![\w/-])(?<!\w\.)_{{0,2}}(?P<labeled>{MARKER})(?:\([^()]*\))?[*_~\]]*[:：]"
-    rf"|\]\(\s*(?P<target>{MARKER})\s*\)"
-    r"|(?:^\s*(?:(?:>|#+|[-*+]|\d+[.)])\s+)*(?:\[[ xX]\]\s)?"
-    r"|(?<=[|:：])|(?<=[.!?。\]])\s|(?<=\s[—–-])\s|(?<=<!--))"
-    rf"[\s*_~\[(]*(?P<alone>{MARKER})[*_~\])]*"
-    r"(?:\s*\((?:가정|assumption)\))?[\s.,;!。…]*(?=$|\||-->)"
-)
-PLACEHOLDER_RE = re.compile(
-    "(?P<slot>(?i:"
-    + "|".join(
-        re.escape(f"[{name}]") for slot in TEMPLATE_SLOTS for name in slot if name != "X"
+# The skeleton line around each short slot, anchored to the start of the line.
+# English case is ignored here, but not in sentences: `[name]` is a route there.
+# `[X]` is listed only here: elsewhere it is a button label or a ticked box.
+_ITEM = r"\s*(?:(?:[-*+]|\d+\.)\s+)?"
+SLOT_POSITIONS = [
+    re.compile(pattern)
+    for pattern in (
+        r"#\s+(\[(?i:제품 이름|Product Name)\]) PRD\s*$",
+        _ITEM + r"\*\*(\[(?i:기능명|Feature Name)\])\*\*\s*(?:[—–:-]|$)",
+        _ITEM + r"\*\*.+\*\*\s*[—–:-]\s*(\[(?i:한 문단|One paragraph)\])\s*$",
+        _ITEM + r"이번 버전에서 (\[X\])[은는] 구현하지 않(?:는다|습니다)",
+        _ITEM + r"(?:In this version, )?(\[X\]) (?:is|are) not implemented",
+        r"\s*[-*+]\s+(\[(?i:결정|Decision)\])\s*[—–-]\s",
+        r"\s*[-*+]\s.+\s[—–-]\s*(\[(?i:근거|Rationale)\])\s*(?:[\[(]|$)",
+        r"### Phase \d+: (\[(?i:이름|Name)\])\s*(?:\s\(|$)",
+        r"### Phase \d+: .*\(Phase \d+의 (\[X\]) 필요",
+        r"(?:### Phase \d+: .*|\s*)\((?:Phase \d+ )?requires Phase \d+['’]s (\[X\])\s*(?:[).,]|$)",
+        _ITEM + r"\*\*[^*]+\*\*\s*(\[(?i:1문장|One sentence)\])\s*$",
+        r"\s*[-*+]\s.+\s(\[\((?i:가정|assumption)\)\])\s*$",
     )
-    + f"))|{X_SLOT}|{MARKER_SLOT}"
+]
+def _any_slot(slots):
+    return "|".join(re.escape(f"[{name}]") for pair in slots for name in pair)
+
+
+# A slot name may also be the text of a finished link. `[지표](가정)` and
+# `[근거][변경 금지]` are not links but a slot next to a tag or another slot.
+_LINK_TARGET = (
+    r"(?!(?:가정|assumption|TODO|TBD|\?{3,})\s*(?:\)|$))"
+    r"(?:<[^<>]*>|[^\s()]*(?:\([^\s()]*\)[^\s()]*)*)"
+    r"(?:\s+(?:\"[^\"]*\"|'[^']*'|\([^()]*\)))?\s*"
+)
+LINK_TAIL_RE = re.compile(
+    rf"\((?!\s*\)){_LINK_TARGET}\)"
+    rf"|(?!\[변경 금지\]|\[DO NOT CHANGE\]|{_any_slot(DESCRIPTIVE_SLOTS + SHORT_SLOTS)})"
+    r"\[[^\[\]]*\]"
+)
+# The target must look like a path or URL: `[이름]: string` only lists a type.
+LINK_DEFINITION_RE = re.compile(
+    rf" {{0,3}}\[([^\[\]]+)\]:\s*(?=<|\S*(?:[/#]|\.\w)){_LINK_TARGET}$"
 )
 
-# A link target has no spaces, and `[지표](가정)` or `[시안](TODO)` is a leftover.
-LINK_TARGET = (
-    r"(?!(?:가정|assumption|TODO|TBD|\?{3,})\s*(?:\)|$))"
-    r"(?:<[^<>]*>|[^\s<]\S*?)(?:\s+(?:\"[^\"]*\"|'[^']*'))?\s*"
+# Inline code only mentions a slot; matching it first skips what is inside.
+SLOT_RE = re.compile(
+    rf"{INLINE_CODE_RE.pattern}"
+    rf"|(?P<descriptive>(?i:{_any_slot(DESCRIPTIVE_SLOTS)}))"
+    rf"|(?P<short>{_any_slot(SHORT_SLOTS)})"
 )
-# The lookahead lets a link nested in other brackets match on its own.
-LINK_RE = re.compile(
-    r"(?=(?P<whole>\[(?P<text>(?:[^\[\]]|\[[^\[\]]*\])*)\]"
-    rf"(?:(?P<inline>\({LINK_TARGET}\))|\[(?P<label>[^\[\]]*)\])?))"
+
+# TODO, TBD and ??? are ordinary words inside a sentence. They may be leftovers
+# when followed by a colon, when used as a link target, or when nothing else
+# stands in their place (see find_markers). The lookbehind lets a run of `?`
+# match only from its start, which keeps long runs linear.
+_MARKER = r"(TODO|TBD|(?<!\?)\?{3,})"
+MARKER_LABEL_RE = re.compile(
+    rf"(?<![\w/-])(?<!\w\.)_{{0,2}}{_MARKER}(?:\([^()]*\))?[*_~\]]*[:：]"
 )
-LINK_DEFINITION_RE = re.compile(rf"^ {{0,3}}\[([^\[\]]+)\]:\s*{LINK_TARGET}$")
+MARKER_TARGET_RE = re.compile(rf"\]\({_MARKER}\)")
+MARKER_END_RE = re.compile(rf"{_MARKER}$")
+CELL_BORDER_RE = re.compile(r"\||<!--|-->")
 
 COMMENT_RE = re.compile(r"<!--.*?(?:-->|\Z)", re.DOTALL)
 
@@ -338,34 +363,70 @@ def check5_requirements_cap(lines):
     return False, ", ".join(details), advisories
 
 
-def find_link_spans(line, labels):
-    """Return (start, end) of each markdown link in `line`. `[text][label]`,
-    `[label][]` and `[label]` are links only if `labels` defines the label.
+def find_markers(line):
+    """Return each TODO, TBD or ??? in `line` that stands as a marker: followed
+    by a colon, used as a link target, or all there is between the end of a
+    table cell and its start, a colon, a dash, or the end of a sentence or slot.
     """
-    return [
-        m.span("whole")
-        for m in LINK_RE.finditer(line)
-        if m["inline"] or (m["label"] or m["text"]).casefold() in labels
-    ]
+    line = INLINE_CODE_RE.sub("``", line)
+    found = MARKER_LABEL_RE.findall(line) + MARKER_TARGET_RE.findall(line)
+    for cell in CELL_BORDER_RE.split(line):
+        closers = " \t*_~]).,;!。…"
+        value = cell.rstrip(closers)
+        if value.endswith(("(가정", "(assumption")):
+            value = value.rpartition("(")[0].rstrip(closers)
+        marker = MARKER_END_RE.search(value)
+        if not marker:
+            continue
+        before = value[: marker.start()].rstrip("*_~[( \t")
+        gap = value[len(before) : marker.start()]
+        if (
+            not before.strip(" \t>#*+-.)0123456789")  # only a list or heading prefix
+            or before.endswith((":", "："))
+            or (gap[:1].isspace() and before.endswith((".", "!", "?", "。", "]")))
+            or (gap[:1].isspace() and before.endswith((" -", " –", " —")))
+        ):
+            found.append(marker[1])
+    return found
 
 
 def check6_placeholders(lines):
-    labels = {
+    """Return (passed, detail, advisories). Only a slot that cannot be anything
+    else fails; whatever may be finished text is an advisory.
+    """
+    link_labels = {
         m[1].casefold() for line in lines if (m := LINK_DEFINITION_RE.match(line))
     }
-    found = []
-    for i, line in enumerate(lines):
-        # Inline code only mentions a placeholder, and a link may be named like one.
-        allowed = [m.span() for m in INLINE_CODE_RE.finditer(line)]
-        allowed += find_link_spans(line, labels)
-        for m in PLACEHOLDER_RE.finditer(line):
-            # Exactly one named group matches: the placeholder without its context.
-            pos = m.start(m.lastgroup)
-            if not any(start <= pos < end for start, end in allowed):
-                found.append(f"L{i + 1} {m[m.lastgroup]}")
-    if not found:
-        return True, "no leftover template placeholders."
-    return False, "leftover placeholder(s): " + ", ".join(found)
+    leftovers = []
+    advisories = []
+    for line_no, line in enumerate(lines, 1):
+        # Same length, so columns hold: code around a slot must not hide it, and
+        # a slot inside code is only a mention.
+        masked = INLINE_CODE_RE.sub(lambda m: "`" * len(m[0]), line)
+        certain = {
+            m.start(1): m[1]
+            for position in SLOT_POSITIONS
+            if (m := position.match(masked))
+        }
+        possible = {}
+        for m in SLOT_RE.finditer(line):
+            if m["descriptive"]:
+                certain[m.start()] = m[0]
+            elif m["short"] and m.start() not in certain:
+                possible[m.start()] = m[0]
+        for slots in (certain, possible):
+            for pos, slot in list(slots.items()):
+                if slot[1:-1].casefold() in link_labels or LINK_TAIL_RE.match(
+                    line, pos + len(slot)
+                ):
+                    del slots[pos]
+        leftovers += [f"L{line_no} {certain[pos]}" for pos in sorted(certain)]
+        advisories += [
+            f"L{line_no} {text}" for text in [*possible.values(), *find_markers(line)]
+        ]
+    if not leftovers:
+        return True, "no leftover template placeholders.", advisories
+    return False, "leftover placeholder(s): " + ", ".join(leftovers), advisories
 
 
 def find_vague_criteria(lines):
@@ -403,6 +464,7 @@ def run_checks(text):
     lines = strip_fenced_blocks(raw_lines)
 
     check5_passed, check5_detail, check5_advisories = check5_requirements_cap(lines)
+    check6_passed, check6_detail, check6_advisories = check6_placeholders(lines)
 
     checks = [
         ("CHECK 1 (agent header)", check1_agent_header(lines)),
@@ -410,7 +472,7 @@ def run_checks(text):
         ("CHECK 3 (non-goals count)", check3_non_goals(lines)),
         ("CHECK 4 (phases + acceptance checkboxes)", check4_phase_checkboxes(lines)),
         ("CHECK 5 (requirements cap)", (check5_passed, check5_detail)),
-        ("CHECK 6 (leftover placeholders)", check6_placeholders(lines)),
+        ("CHECK 6 (leftover placeholders)", (check6_passed, check6_detail)),
     ]
 
     report_lines = []
@@ -425,6 +487,12 @@ def run_checks(text):
         report_lines.append(
             f'ADVISORY - Phase "{title}" has {count} requirements '
             f"(recommended <= {ADVISORY_REQUIREMENTS_THRESHOLD})"
+        )
+
+    if check6_advisories:
+        report_lines.append(
+            f"ADVISORY - possible leftover placeholder(s): {', '.join(check6_advisories)}. "
+            "Fill in only what is really unfinished; leave intended text as it is."
         )
 
     for line_no, word in find_vague_criteria(lines):
