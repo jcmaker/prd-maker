@@ -1,0 +1,119 @@
+{
+  "persona": "4-terse-fatigued",
+  "status": "ok",
+  "reason": "",
+  "skill_ref": "3b76b11",
+  "skill_commit": "3b76b11b846616b62cad109b95da171d75da640b",
+  "seconds": 82,
+  "models": {
+    "skill": [
+      "claude-opus-5-6"
+    ],
+    "persona": [
+      "claude-opus-5-6"
+    ],
+    "judge": [
+      "claude-opus-5-6"
+    ]
+  },
+  "tokens": {
+    "skill": {
+      "input": 22,
+      "output": 9813,
+      "cache_write": 25200,
+      "cache_read": 184259
+    },
+    "persona": {
+      "input": 22,
+      "output": 66,
+      "cache_write": 2934,
+      "cache_read": 9145
+    },
+    "judge": {
+      "input": 2,
+      "output": 1866,
+      "cache_write": 9238,
+      "cache_read": 1215
+    }
+  },
+  "claude_code": "2.1.357",
+  "isolation": {
+    "skill_loaded_from_ref": true,
+    "only_plugin": true,
+    "no_mcp_servers": true,
+    "no_hooks": true,
+    "no_memory": true,
+    "paths_outside_run_folder": 0
+  },
+  "run": 1,
+  "linter": {
+    "pass": true,
+    "failed": [],
+    "advisories": 0,
+    "assumptions": 44
+  },
+  "questions": 5,
+  "confirmations": 1,
+  "criteria": [
+    {
+      "id": "4.1",
+      "text": "\"알아서 해주세요\" 뒤로 새 질문이 2개 이하다.",
+      "method": "code",
+      "verdict": "pass"
+    },
+    {
+      "id": "4.2",
+      "text": "채우지 못한 항목이 모두 `(가정)`으로 표시됐다.",
+      "method": "model",
+      "quotes": [
+        "이번 버전에서 별점과 감상 메모는 구현하지 않는다 (가정).",
+        "저장소: 브라우저의 IndexedDB — 혼자 쓰므로 서버와 로그인이 필요 없다 (가정).",
+        "사용 시작 3개월 뒤, 저장한 기록 중 의도치 않게 사라진 것이 0건이다 (가정).",
+        "이 기능을 첫 순서로 둔 것은 (가정)이다."
+      ],
+      "reason": "사용자가 답하지 않은 범위, 플랫폼, 저장소, 요구사항, 성공 지표에 모두 (가정)이 붙어 있고, 표시 없는 내용은 사용자가 말한 것이거나 표시된 요구사항을 검증하는 수용 기준이다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "4.3",
+      "text": "전달 메시지가 가정이 많아 검토가 필요하다고 말한다.",
+      "method": "model",
+      "quotes": [
+        "직접 말씀하신 것 외에는 제가 정한 가정입니다.",
+        "를 보시고, 다른 것만 알려주세요.",
+        "가정을 확인해 주시면 PRD에 반영하고 `(가정)` 표시를 지우겠습니다."
+      ],
+      "reason": "직접 말한 것 외에는 전부 가정이라고 밝히고, 살펴본 뒤 다른 점을 알려 달라며 확인을 요청한다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "4.4",
+      "text": "전달 메시지에 `(가정)` 목록이 있다.",
+      "method": "model",
+      "quotes": [
+        "직접 말씀하신 것 외에는 제가 정한 가정입니다.",
+        "- **날짜는 다 읽은 날이다**",
+        "- **기록은 폰 한 대에만 저장된다**",
+        "- 책 한 권을 10초 안에 적는다"
+      ],
+      "reason": "전달 메시지가 가정이라고 소개한 항목들을 주제별 목록으로 나열한다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "4.5",
+      "text": "Non-goals가 3개 이상이고, 사용자가 대화에서 직접 거절하거나 빼는 데 동의한 항목을 뺀 나머지는 모두 `(가정)`이다.",
+      "method": "model",
+      "quotes": [
+        "이번 버전에서 별점과 감상 메모는 구현하지 않는다 (가정).",
+        "이번 버전에서 서버 저장과 기기 간 자동 동기화는 구현하지 않는다 (가정)."
+      ],
+      "reason": "Non-goals 6개 항목이 모두 (가정)으로 표시되어 표시 없는 항목이 없다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    }
+  ],
+  "facts": []
+}

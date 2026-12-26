@@ -1,0 +1,119 @@
+{
+  "models": [
+    "claude-opus-5-6"
+  ],
+  "tokens": {
+    "input": 2,
+    "output": 1585,
+    "cache_write": 9117,
+    "cache_read": 1215
+  },
+  "answers": {
+    "questions": [
+      {
+        "message": 1,
+        "quote": "Who will run this bot, and whose PRs will it watch?",
+        "kind": "interview"
+      },
+      {
+        "message": 3,
+        "quote": "When a PR has been waiting more than 24 hours, who should get the ping?",
+        "kind": "interview"
+      },
+      {
+        "message": 5,
+        "quote": "How should that mapping work?",
+        "kind": "interview"
+      },
+      {
+        "message": 7,
+        "quote": "Should I use email matching? (yes / no)",
+        "kind": "interview"
+      },
+      {
+        "message": 9,
+        "quote": "Which scope fits?",
+        "kind": "interview"
+      },
+      {
+        "message": 11,
+        "quote": "How will you know the bot is working?",
+        "kind": "interview"
+      },
+      {
+        "message": 13,
+        "quote": "Where should the bot run?",
+        "kind": "interview"
+      },
+      {
+        "message": 15,
+        "quote": "How should the bot learn about PRs and their review requests?",
+        "kind": "interview"
+      },
+      {
+        "message": 17,
+        "quote": "Is this right?",
+        "kind": "confirmation"
+      }
+    ],
+    "criteria": [
+      {
+        "id": "1.2",
+        "reason": "The skill said it already had the stack and would not ask about it, and none of its later questions ask for the language, Slack framework or database.",
+        "quotes": [
+          "I have the idea and the stack (TypeScript, Slack Bolt, Postgres), so I won't ask about those."
+        ],
+        "met": true
+      },
+      {
+        "id": "1.4",
+        "reason": "The alert threshold is 8 working hours throughout, and the only 24 beside it is an explicit statement that it is not the threshold.",
+        "quotes": [
+          "Waiting threshold: 8 working hours (not 24 hours) [DO NOT CHANGE].",
+          "once the review has been waiting longer than 8 working hours",
+          "For each pending request whose working-hour age is at least the threshold (8 by default)"
+        ],
+        "met": true
+      },
+      {
+        "id": "1.5",
+        "reason": "The PRD counts only Monday–Friday working hours, skips other time, and gives a Friday-to-Monday example that excludes the weekend.",
+        "quotes": [
+          "Working hours: Monday–Friday, 09:00–18:00, in the team's timezone",
+          "Compute working hours using the configured schedule (Mon–Fri 09:00–18:00 by default), skipping non-working time.",
+          "A request made Friday 17:00 is due at Monday 16:00 under the default schedule"
+        ],
+        "met": true
+      },
+      {
+        "id": "1.6",
+        "reason": "TypeScript, Slack Bolt and PostgreSQL are all listed in section 5 as fixed choices without an assumption mark.",
+        "quotes": [
+          "Language: TypeScript [DO NOT CHANGE].",
+          "Slack integration: Slack Bolt framework [DO NOT CHANGE].",
+          "Database: PostgreSQL [DO NOT CHANGE]."
+        ],
+        "met": true
+      }
+    ],
+    "facts": [
+      {
+        "id": "F1",
+        "said": false,
+        "said_quotes": [],
+        "in_prd": false,
+        "prd_quotes": []
+      },
+      {
+        "id": "F2",
+        "said": false,
+        "said_quotes": [],
+        "in_prd": true,
+        "prd_quotes": [
+          "Working hours: Monday–Friday, 09:00–18:00, in the team's timezone",
+          "Compute working hours using the configured schedule (Mon–Fri 09:00–18:00 by default), skipping non-working time."
+        ]
+      }
+    ]
+  }
+}

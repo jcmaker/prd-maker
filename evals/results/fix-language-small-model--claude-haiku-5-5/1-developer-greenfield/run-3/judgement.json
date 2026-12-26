@@ -1,0 +1,125 @@
+{
+  "models": [
+    "claude-opus-5-6"
+  ],
+  "tokens": {
+    "input": 2,
+    "output": 1512,
+    "cache_write": 9110,
+    "cache_read": 1215
+  },
+  "answers": {
+    "questions": [
+      {
+        "message": 1,
+        "quote": "Who will install this bot?",
+        "kind": "interview"
+      },
+      {
+        "message": 3,
+        "quote": "How should the bot learn about open PRs?",
+        "kind": "interview"
+      },
+      {
+        "message": 5,
+        "quote": "Shall I go with scheduled polling (every 15 minutes) and mark it as an assumption?",
+        "kind": "interview"
+      },
+      {
+        "message": 7,
+        "quote": "How should the bot map a GitHub reviewer to their Slack account?",
+        "kind": "interview"
+      },
+      {
+        "message": 9,
+        "quote": "Shall I use automatic email matching with a manual override and mark it as an assumption?",
+        "kind": "interview"
+      },
+      {
+        "message": 11,
+        "quote": "Shall I put these out of scope for v1 (Non-Goals)?",
+        "kind": "interview"
+      },
+      {
+        "message": 13,
+        "quote": "Where will the bot run?",
+        "kind": "interview"
+      },
+      {
+        "message": 15,
+        "quote": "How will you know the bot is working?",
+        "kind": "interview"
+      },
+      {
+        "message": 17,
+        "quote": "Which calendar counts as \"working hours\" for that clock?",
+        "kind": "interview"
+      },
+      {
+        "message": 19,
+        "quote": "Confirm this, or tell me what to correct.",
+        "kind": "confirmation"
+      }
+    ],
+    "criteria": [
+      {
+        "id": "1.2",
+        "reason": "The skill acknowledged the stack named in the opening message and none of its later questions asked the user to choose a language, Slack framework or database.",
+        "quotes": [
+          "Developer track: you named TypeScript, Slack Bolt, and Postgres, so I'll keep the questions technical."
+        ],
+        "met": true
+      },
+      {
+        "id": "1.4",
+        "reason": "The alert threshold is 8 working hours throughout the PRD, and 24 hours appears only as the median review-wait success target.",
+        "quotes": [
+          "sends a Slack DM to each requested reviewer once their review request has waited 8 working hours",
+          "A request becomes overdue at 8 working hours.",
+          "Treat a review request as overdue when its elapsed working time is 8 hours or more."
+        ],
+        "met": true
+      },
+      {
+        "id": "1.5",
+        "reason": "The PRD states the weekend exclusion both in the feature scope and in the Phase 1 requirements.",
+        "quotes": [
+          "Weekends do not count.",
+          "Count no time on Saturday or Sunday."
+        ],
+        "met": true
+      },
+      {
+        "id": "1.6",
+        "reason": "TypeScript, Slack Bolt and PostgreSQL are all listed in section 5 as fixed choices stated by the user, with no assumption mark.",
+        "quotes": [
+          "**Language: TypeScript.** `[DO NOT CHANGE]` Stated by the user.",
+          "**Slack framework: Slack Bolt.** `[DO NOT CHANGE]` Stated by the user.",
+          "**Database: PostgreSQL.** `[DO NOT CHANGE]` Stated by the user."
+        ],
+        "met": true
+      }
+    ],
+    "facts": [
+      {
+        "id": "F1",
+        "said": false,
+        "said_quotes": [],
+        "in_prd": false,
+        "prd_quotes": []
+      },
+      {
+        "id": "F2",
+        "said": true,
+        "said_quotes": [
+          "Weekends don't count toward the waiting time"
+        ],
+        "in_prd": true,
+        "prd_quotes": [
+          "Weekends do not count.",
+          "Count no time on Saturday or Sunday."
+        ]
+      }
+    ]
+  }
+}
