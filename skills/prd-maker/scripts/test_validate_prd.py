@@ -500,6 +500,8 @@ ORDINARY_TEXT = [
     ("- [X] [X] 버튼", None),
     ("- 이번 버전에서 [X] 버튼은 구현하지 않는다.", None),
     ("Phase 2 requires Phase 1's [X] button.", None),
+    ("### Phase 2: 공유 (requires Phase 1's [X] button)", None),
+    ("골격에는 `(Phase 1의 [X] 필요)`라고 적혀 있다.", None),
     ("- [저장] 버튼을 누르면 목록으로 돌아간다.", None),
     ("- Next.js [변경 금지]", None),
     ("- Next.js [DO NOT CHANGE]", None),
@@ -543,6 +545,33 @@ ORDINARY_TEXT = [
     ("[이름][home]\n\n[home]: https://x.com", None),
     ('[X](https://x.com "프로필")', None),
     ("[TODO 앱](https://example.com/TODO)", None),
+    # links whose text is a slot name, in the position of that slot
+    ("- Supabase 사용 — [근거](docs/adr/0001-supabase.md)", None),
+    ("- Next.js 14 App Router — [근거](https://example.com/adr/1) [변경 금지]", None),
+    ("- Manifest V3 — [Rationale](docs/adr/0001-mv3.md)", None),
+    ("- PostgreSQL — [Rationale][adr-1]\n\n[adr-1]: docs/a.md", None),
+    ("- PostgreSQL — [근거][]\n\n[근거]: docs/a.md", None),
+    ("- PostgreSQL — [근거]\n\n[근거]: <docs/a b.md> \"ADR 1\"", None),
+    ('- PostgreSQL — [근거](docs/a.md "ADR 1")', None),
+    ("- PostgreSQL — [근거](docs/a.md 'ADR 1') (가정)", None),
+    ("- PostgreSQL — [근거](<docs/adr 1.md>)", None),
+    ("- PostgreSQL — [근거](https://example.com/wiki/Postgres_(DB))", None),
+    ("- [결정][adr-1] — 이유\n\n[adr-1]: docs/a.md", None),
+    ("- [결정] — 이유\n\n[결정]: docs/a.md", None),
+    ("# [제품 이름](https://example.com) PRD", None),
+    ("# [Product Name] PRD\n\n[product name]: https://example.com", None),
+    ("### Phase 1: [이름](docs/phase-1.md)", None),
+    ("### Phase 1: [Name][p1] (MVP)\n\n[p1]: docs/phase-1.md", None),
+    ("### Phase 1: [이름]\n\n[이름]: docs/phase-1.md", None),
+    ("### Phase 2: Sharing (requires Phase 1's [X](https://x.com))", None),
+    ("1. **[기능명](docs/f.md)** — [한 문단](docs/f.md)", None),
+    ('1. **Saver** — [One paragraph](docs/f.md "Saver (v1)")', None),
+    ("**목표:** [1문장](docs/goal.md)", None),
+    ("**Goal:** [One sentence][goal]\n\n[goal]: docs/goal.md", None),
+    ("- [측정 가능한 지표](docs/metrics_(v1).md) (가정)", None),
+    ('- [Measurable metric](<docs/my metrics.md> "Metrics")', None),
+    ("- [ ] [기계 검증 가능한 항목][checks]\n\n[checks]: docs/checks.md", None),
+    ("- 다루는 데이터: [저장/표시할 정보 목록](docs/data.md 'Data')", None),
     ("https://example.com/?q=TODO", None),
     # inline code and fences
     ("상태 값은 `TODO`, `DONE`이다.", None),
@@ -675,6 +704,14 @@ class TestLeftoverPlaceholders(unittest.TestCase):
             ("### Phase 1: [name]", "[name]"),
             ("- [ ] [machine-verifiable item]", "[machine-verifiable item]"),
             ("- [측정 가능한 지표](가정)", "[측정 가능한 지표]"),
+            ("- [Measurable metric](assumption)", "[Measurable metric]"),
+            ("- Next.js — [근거](가정)", "[근거]"),
+            ("- Next.js — [근거](TODO)", "[근거]"),
+            ("- Next.js — [근거][변경 금지]", "[근거]"),
+            ("- Next.js — [근거][필요 시 `[변경 금지]` 또는 `(가정)`]", "[근거]"),
+            ("- 이번 버전에서 [X]는 구현하지 않습니다.", "[X]"),
+            ("(Phase 2 requires Phase 1's [X])", "[X]"),
+            ("### Phase 2: Sharing (Phase 2 requires Phase 1's [X])", "[X]"),
             ("본문 [누가, 어떤 상황에서, 무엇을 이루려고]", "[누가, 어떤 상황에서, 무엇을 이루려고]"),
         )
 
@@ -752,10 +789,17 @@ class TestLongLines(unittest.TestCase):
     def test_similar_long_runs(self):
         for unit in (
             "(", "[", "_", " ", "`", "*", "<!--", "* ", "- ", "# ", "> ", ": ", ". ",
-            "|", "TODO(", ": TODO ", "[이름](", "`a` [이름] ", " — ", "**a** — ",
+            "|", "TODO(", ": TODO ", "[이름](", "[이름](a", "[이름](<a", "[이름](a(b)",
+            '[이름](a "b', "[이름](a 'b", "[이름](a (b", "[이름][a", "[이름](a) ", "`a` [이름] ", " — ", "**a** — ",
         ):
             with self.subTest(unit=unit):
                 self.assert_fast(unit * (64000 // len(unit)) + "x")
+        for prefix in (
+            "[이름](a", "[이름](a ", "[이름](<a", '[이름](a "', "[이름]: a", "[이름][",
+        ):
+            for run in ("x", " ", "(b)", "()", "\\("):
+                with self.subTest(prefix=prefix, run=run):
+                    self.assert_fast(prefix + run * (64000 // len(run)) + "x")
         for prefix in ("- ", "- a — ", "1. **", "**a** ", "### Phase 1: ", ": TODO", "초"):
             with self.subTest(prefix=prefix):
                 self.assert_fast(prefix + " " * 64000 + "x")

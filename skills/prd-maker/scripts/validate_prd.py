@@ -87,29 +87,40 @@ SLOT_POSITIONS = [
         r"#\s+(\[(?i:제품 이름|Product Name)\]) PRD\s*$",
         _ITEM + r"\*\*(\[(?i:기능명|Feature Name)\])\*\*\s*(?:[—–:-]|$)",
         _ITEM + r"\*\*.+\*\*\s*[—–:-]\s*(\[(?i:한 문단|One paragraph)\])\s*$",
-        _ITEM + r"이번 버전에서 (\[X\])[은는] 구현하지 않는다",
+        _ITEM + r"이번 버전에서 (\[X\])[은는] 구현하지 않",
         _ITEM + r"(?:In this version, )?(\[X\]) (?:is|are) not implemented",
         r"\s*[-*+]\s+(\[(?i:결정|Decision)\])\s*[—–-]\s",
         r"\s*[-*+]\s.+\s[—–-]\s*(\[(?i:근거|Rationale)\])\s*(?:[\[(]|$)",
         r"### Phase \d+: (\[(?i:이름|Name)\])\s*(?:\s\(|$)",
-        r"### Phase \d+: .*\((?:Phase \d+의 (?=\[X\] 필요)|requires Phase \d+['’]s )(\[X\])",
+        r"### Phase \d+: [^`]*\(Phase \d+의 (\[X\]) 필요",
+        r"(?:### Phase \d+: [^`]*|\s*)\((?:Phase \d+ )?requires Phase \d+['’]s (\[X\])\s*(?:[).,]|$)",
         _ITEM + r"\*\*[^*]+\*\*\s*(\[(?i:1문장|One sentence)\])\s*$",
         r"\s*[-*+]\s.+\s(\[\((?i:가정|assumption)\)\])\s*$",
     )
 ]
-# Bracketed text followed by a target is a link, but `[지표](가정)` is not.
-NOT_A_LINK = r"(?!\[|\((?!(?:가정|assumption)\))[^\s()\[]*\))"
-
-
 def _any_slot(slots):
     return "|".join(re.escape(f"[{name}]") for pair in slots for name in pair)
 
 
+# A slot name may also be the text of a finished link. `[지표](가정)` and
+# `[근거][변경 금지]` are not links but a slot next to a tag or another slot.
+_LINK_TARGET = (
+    r"(?!(?:가정|assumption|TODO|TBD|\?{3,})\s*(?:\)|$))"
+    r"(?:<[^<>]*>|[^\s()]*(?:\([^\s()]*\)[^\s()]*)*)"
+    r"(?:\s+(?:\"[^\"]*\"|'[^']*'|\([^()]*\)))?\s*"
+)
+LINK_TAIL_RE = re.compile(
+    rf"\({_LINK_TARGET}\)"
+    rf"|(?!\[변경 금지\]|\[DO NOT CHANGE\]|{_any_slot(DESCRIPTIVE_SLOTS + SHORT_SLOTS)})"
+    r"\[[^\[\]]*\]"
+)
+LINK_DEFINITION_RE = re.compile(rf" {{0,3}}\[([^\[\]]+)\]:\s*(?=\S){_LINK_TARGET}$")
+
 # Inline code only mentions a slot; matching it first skips what is inside.
 SLOT_RE = re.compile(
     rf"{INLINE_CODE_RE.pattern}"
-    rf"|(?P<descriptive>(?i:{_any_slot(DESCRIPTIVE_SLOTS)}){NOT_A_LINK})"
-    rf"|(?P<short>(?:{_any_slot(SHORT_SLOTS)}){NOT_A_LINK})"
+    rf"|(?P<descriptive>(?i:{_any_slot(DESCRIPTIVE_SLOTS)}))"
+    rf"|(?P<short>{_any_slot(SHORT_SLOTS)})"
 )
 
 # TODO, TBD and ??? are ordinary words inside a sentence. They may be leftovers
@@ -380,6 +391,9 @@ def check6_placeholders(lines):
     """Return (passed, detail, advisories). Only a slot that cannot be anything
     else fails; whatever may be finished text is an advisory.
     """
+    link_labels = {
+        m[1].casefold() for line in lines if (m := LINK_DEFINITION_RE.match(line))
+    }
     leftovers = []
     advisories = []
     for line_no, line in enumerate(lines, 1):
@@ -394,6 +408,12 @@ def check6_placeholders(lines):
                 certain[m.start()] = m[0]
             elif m["short"] and m.start() not in certain:
                 possible[m.start()] = m[0]
+        for slots in (certain, possible):
+            for pos, slot in list(slots.items()):
+                if slot[1:-1].casefold() in link_labels or LINK_TAIL_RE.match(
+                    line, pos + len(slot)
+                ):
+                    del slots[pos]
         leftovers += [f"L{line_no} {certain[pos]}" for pos in sorted(certain)]
         advisories += [
             f"L{line_no} {text}" for text in [*possible.values(), *find_markers(line)]
