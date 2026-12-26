@@ -59,6 +59,14 @@ python3 evals/score.py --compare evals/results/v0.2.2 evals/results/no-skill eva
 
 It prints a table and every criterion that failed only in a control, with quotes. It counts the criteria about the skill's own marks, section numbers and messages separately (`SKILL_CONVENTIONS` in `score.py`), because a session without the skill cannot know them. The findings are in [results/controls.md](results/controls.md).
 
+## Missing marks
+
+```bash
+python3 evals/marks.py evals/results/v0.2.2/3-oversized-idea/run-1
+```
+
+It finds what a PRD decides without the user and without an `(가정)` mark, and writes `marks.json` beside the PRD. The number of marks in `summary.md` cannot show that, because it depends on how much was asked. How it counts and how two versions are compared: [results/adr-marks](results/adr-marks/README.md).
+
 ## Trigger queries
 
 `triggers.json` has 20 prompts: 10 that should start the skill and 10 near misses that should not. The measuring is done by the loop in Anthropic's [skill-creator](https://github.com/anthropics/skills/tree/main/skills/skill-creator), which is not copied here. Point the command at your copy:

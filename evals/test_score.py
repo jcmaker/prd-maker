@@ -11,6 +11,7 @@ import unittest
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import marks
 import score
 import run
 from run import MODEL, Session, UsageLimit, interview, isolation, judge, outside, public
@@ -298,6 +299,60 @@ class ControlTest(unittest.TestCase):
         self.assertTrue(loaded("cat ../plugin/skills/prd-maker/SKILL.md"))
         self.assertTrue(loaded("cat '/tmp/w-1/plugin/skills/prd-maker/SKILL.md' | head"))
         self.assertFalse(loaded("cat ../plugin/skills/prd-to-html/SKILL.md"))
+
+
+class MarksTest(unittest.TestCase):
+    """Which items count, and which of them a mark covers."""
+
+    PRD = """\
+> `(가정)` in the header.
+> docs/adr/
+
+## 1. 개요
+문제 설명.
+## 4. Non-Goals (가정)
+- 알림은 만들지 않는다.
+## 5. 제약
+- 스택: Next.js. `(가정)`
+- 데이터:
+  - 이름
+  - 번호 (형식은 가정)
+**기본값 (가정)**
+- 무료 호스팅
+
+그룹 끝.
+- ADR은 docs/adr/에 둔다.
+- 한국어
+## 6. 페이즈
+### Phase 1: 기록 (가정)
+**목표:** 기록한다.
+**요구사항:**
+1. 저장한다.
+- [ ] 저장된다.
+### Phase 2: 찾기
+순서는 아래 번호를 따른다. (가정)
+1. 검색한다.
+### Phase 3: 백업
+아래 세부 동작은 모두 기본값이다. (가정)
+1. 내보낸다.
+## 7. 지표
+- 가정용 태블릿에서 5초
+"""
+
+    def test_items_and_marks(self):
+        found = marks.units(self.PRD)
+        self.assertEqual([(u["text"].lstrip("- 1."), u["marked"]) for u in found], [
+            ("문제 설명.", False), ("알림은 만들지 않는다.", True), ("스택: Next.js.", True), ("이름", False),
+            ("번호", True), ("무료 호스팅", True), ("그룹 끝.", False), ("한국어", False), ("저장한다.", True),
+            ("순서는 아래 번호를 따른다.", True), ("검색한다.", False),
+            ("아래 세부 동작은 모두 기본값이다.", True), ("내보낸다.", True), ("가정용 태블릿에서 5초", False)])
+        self.assertFalse(any("(" in u["text"] + u["where"] for u in found))
+
+    def test_one_stray_run_cannot_make_a_difference(self):
+        self.assertFalse(marks.differs([0.3, 0.3, 0.3], [0.3, 0.3, 1.0]))
+        self.assertFalse(marks.differs([0.3, 0.3, 0.0], [0.3, 0.3, 0.3]))
+        self.assertTrue(marks.differs([0.3, 0.3, 0.3], [0.0, 0.45, 0.5]))
+        self.assertFalse(marks.differs([0.5, 0.5, 0.5], [0.1, 0.1, 0.1]))
 
 
 class ErrorTest(unittest.TestCase):
