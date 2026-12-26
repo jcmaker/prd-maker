@@ -72,27 +72,35 @@ TEMPLATE_SLOTS = [
     ("측정 가능한 지표", "Measurable metric"),
     ("(가정)", "(assumption)"),
 ]
-# Bare means standing alone: not part of a word, path, or file name
-# (TODO_LIST, TODO/DOING/DONE, TODO.md).
-BARE_MARKER = (
-    r"(?<![\w/-])(?<!\w\.)_{0,2}(?P<marker>TODO|TBD|\?{3,})_{0,2}(?![\w/-]|\.\w)"
+# `[X]` is also a common button label, so it only counts in the words the
+# skeleton puts around it.
+X_SLOT = (
+    r"이번 버전에서 (?P<x1>\[X\])[은는] 구현하지"
+    r"|Phase \d+의 (?P<x2>\[X\]) 필요"
+    r"|^\s*(?:[-*+]\s+)?(?:In this version, )?(?P<x3>\[X\]) (?:is|are) not implemented"
+    r"|requires Phase \d+['’]s (?P<x4>\[X\])(?=[).,]|\s*$)"
+)
+# TODO, TBD and ??? are ordinary words inside a sentence. They count as markers
+# when followed by a colon, or when they are all there is up to the end of the
+# line or table cell, counting from its start, a colon, a dash, or the end of a
+# sentence or slot.
+MARKER = r"(?:TODO|TBD|\?{3,})"
+MARKER_SLOT = (
+    rf"(?<![\w/-])(?<!\w\.)_{{0,2}}(?P<labeled>{MARKER})(?:\([^()]*\))?[*_~\]]*[:：]"
+    rf"|\]\(\s*(?P<target>{MARKER})\s*\)"
+    r"|(?:^\s*(?:(?:>|#+|[-*+]|\d+[.)])\s+)*(?:\[[ xX]\]\s)?"
+    r"|(?<=[|:：])|(?<=[.!?。\]])\s|(?<=\s[—–-])\s|(?<=<!--))"
+    rf"[\s*_~\[(]*(?P<alone>{MARKER})[*_~\])]*"
+    r"(?:\s*\((?:가정|assumption)\))?[\s.,;!。…]*(?=$|\||-->)"
 )
 PLACEHOLDER_RE = re.compile(
-    # `[X]` stays case-sensitive: a lowercase `[x]` is a ticked box.
-    r"(?P<slot>\[X\]|(?i:"
+    "(?P<slot>(?i:"
     + "|".join(
         re.escape(f"[{name}]") for slot in TEMPLATE_SLOTS for name in slot if name != "X"
     )
-    + r"))|"
-    + BARE_MARKER
+    + f"))|{X_SLOT}|{MARKER_SLOT}"
 )
 
-# Places where placeholder text is legitimate: inline code, a task-list box,
-# and bare URLs. Links need the reference definitions, see find_link_spans.
-NOT_PLACEHOLDER_RE = re.compile(
-    INLINE_CODE_RE.pattern
-    + r"|^\s*(?:[-*+]|\d+[.)])\s+\[[ xX]\](?=\s|$)|https?://\S+"
-)
 # A link target has no spaces, and `[지표](가정)` or `[시안](TODO)` is a leftover.
 LINK_TARGET = (
     r"(?!(?:가정|assumption|TODO|TBD|\?{3,})\s*(?:\)|$))"
@@ -347,11 +355,14 @@ def check6_placeholders(lines):
     }
     found = []
     for i, line in enumerate(lines):
-        allowed = [m.span() for m in NOT_PLACEHOLDER_RE.finditer(line)]
+        # Inline code only mentions a placeholder, and a link may be named like one.
+        allowed = [m.span() for m in INLINE_CODE_RE.finditer(line)]
         allowed += find_link_spans(line, labels)
         for m in PLACEHOLDER_RE.finditer(line):
-            if not any(start <= m.start() < end for start, end in allowed):
-                found.append(f"L{i + 1} {m['slot'] or m['marker']}")
+            # Exactly one named group matches: the placeholder without its context.
+            pos = m.start(m.lastgroup)
+            if not any(start <= pos < end for start, end in allowed):
+                found.append(f"L{i + 1} {m[m.lastgroup]}")
     if not found:
         return True, "no leftover template placeholders."
     return False, "leftover placeholder(s): " + ", ".join(found)
