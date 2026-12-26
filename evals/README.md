@@ -69,6 +69,8 @@ It finds what a PRD decides without the user and without an `(가정)` mark, and
 
 Not everything it finds needs a mark. `evals/sentences.py` counts, sentence by sentence, only what the user would notice or what is hard to reverse: [results/mark-criteria](results/mark-criteria/README.md).
 
+`evals/decisions.py` asks the question [#72](https://github.com/jcmaker/prd-maker/issues/72) is about: which decisions need a mark once each, which have none, and which marks nobody needs. How: [results/mark-once](results/mark-once/README.md).
+
 ## Trigger queries
 
 `triggers.json` has 20 prompts: 10 that should start the skill and 10 near misses that should not. The measuring is done by the loop in Anthropic's [skill-creator](https://github.com/anthropics/skills/tree/main/skills/skill-creator), which is not copied here. Point the command at your copy:

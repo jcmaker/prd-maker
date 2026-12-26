@@ -11,6 +11,7 @@ import unittest
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import decisions
 import marks
 import sentences
 import score
@@ -396,6 +397,36 @@ class MarksTest(unittest.TestCase):
         self.assertEqual(sentences.decide([a, said, said]), ("-", True))
         self.assertEqual(sentences.decide([a, b, no]), ("B", False))
         self.assertAlmostEqual(sentences.kappa([(1, 1), (1, 0), (0, 0), (0, 0)])[1], 0.5)
+
+    def test_one_mark_per_decision(self):
+        """The first mark of a decision is needed. A later one, or one on anything else, is not."""
+        def sentence(n, kind, own=0, end=False, item=None, acceptance=False):
+            return {"id": n, "at": n, "kind": kind, "own": own, "end": end, "item": item or n, "above": [],
+                    "acceptance": acceptance, "confirmed": kind == "-"}
+
+        def vote(n, settled):
+            return {"id": n, "settled": settled, "kind": "B"}
+
+        data = {"titles": [], "groups": [[{"decision": str(ids), "ids": ids} for ids in ([1, 4], [2], [5], [6], [7])]] * 2,
+                "sentences": [
+                    sentence(1, "A"), sentence(2, "B", item=2), sentence(3, "-", 1, item=2), sentence(4, "A", 1),
+                    sentence(5, "A", acceptance=True), sentence(6, "C", acceptance=True), sentence(7, "B", 1), sentence(8, "-", 1)],
+                "votes": [{"developer": False, "sentences": [vote(n, "said" if n in (3, 8) else "open") for n in range(1, 9)]}] * 2}
+        for s in data["sentences"]:
+            s["end"] = s["item"] == 2
+        got = decisions.tally(data)
+        self.assertEqual([r["state"] for r in got["decisions"]], ["late", "first", "none", "first"])
+        self.assertEqual((len(got["tests"]), got["marks"], dict(got["spare"])), (1, 4, {"said": 1}))
+        self.assertEqual(decisions.tally(data, strict=True)["decisions"][1]["state"], "none")
+        data["groups"] = [[{"decision": "", "ids": [4, 7]}]] * 2
+        self.assertEqual(decisions.tally(data)["spare"]["repeats a marked decision"], 1)
+
+        # A default the user never talked about is only confirmed by a developer.
+        both = [{"developer": d, "sentences": [vote(1, "tech_default")]} for d in (False, True, False)]
+        self.assertTrue(decisions.unsettled(both[:2]))
+        self.assertEqual([sentences.label(decisions.read(both[0]["sentences"][0], d)) for d in (False, True)], ["B", "-"])
+        one, two = [{"ids": [1, 2]}, {"ids": [3]}], [{"ids": [1]}, {"ids": [2, 3]}]
+        self.assertIs(decisions.chosen([one, two, two]), two)
 
     def test_one_stray_run_cannot_make_a_difference(self):
         self.assertFalse(marks.differs([0.3, 0.3, 0.3], [0.3, 0.3, 1.0]))
