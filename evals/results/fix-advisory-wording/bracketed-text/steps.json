@@ -1,0 +1,38 @@
+[
+  {
+    "tool": "Bash",
+    "input": {
+      "command": "python3 <run>/plugin/skills/prd-maker/scripts/validate_prd.py PRD.md",
+      "description": "Run the PRD structural linter"
+    },
+    "output": "PASS - CHECK 1 (agent header): blockquote header found on line 3.\nPASS - CHECK 2 (seven numbered sections): sections 1-7 each present exactly once, in ascending order.\nPASS - CHECK 3 (non-goals count): 3 non-goal items found (>= 3).\nPASS - CHECK 4 (phases + acceptance checkboxes): 2 phase(s) found, each with >= 1 checkbox.\nPASS - CHECK 5 (requirements cap): all 2 phase(s) have <= 50 requirements.\nPASS - CHECK 6 (leftover placeholders): no leftover template placeholders.\nADVISORY - possible leftover placeholder(s): L45 [Name]. Fill in only what is really unfinished; leave intended text as it is.\nADVISORY - L53: acceptance criterion says \"fast\" with no number, unit, or backticked command\nASSUMPTIONS (2):\n  L30: - Next.js with SQLite on one small server — one salon, a few dozen bookings a week, so no separate database server is needed (assumption).\n  L62: 2. Ask for one shared password before showing the page (assumption)."
+  },
+  {
+    "tool": "Edit",
+    "input": {
+      "replace_all": false,
+      "file_path": "<run>/work/PRD.md",
+      "old_string": "- [ ] The booking page loads fast on a phone.",
+      "new_string": "- [ ] On a phone with a 4G connection, the booking page shows the free slots and lets the customer choose one within 3 seconds."
+    },
+    "output": "The file <run>/work/PRD.md has been updated successfully. (file state is current in your context — no need to Read it back)"
+  },
+  {
+    "tool": "Edit",
+    "input": {
+      "replace_all": false,
+      "file_path": "<run>/work/PRD.md",
+      "old_string": "- This version does not let customers create accounts.",
+      "new_string": "- This version does not let customers create accounts.\n- This version does not let customers cancel or move a booking online (assumption)."
+    },
+    "output": "The file <run>/work/PRD.md has been updated successfully. (file state is current in your context — no need to Read it back)"
+  },
+  {
+    "tool": "Bash",
+    "input": {
+      "command": "python3 <run>/plugin/skills/prd-maker/scripts/validate_prd.py PRD.md",
+      "description": "Re-run the PRD structural linter"
+    },
+    "output": "PASS - CHECK 1 (agent header): blockquote header found on line 3.\nPASS - CHECK 2 (seven numbered sections): sections 1-7 each present exactly once, in ascending order.\nPASS - CHECK 3 (non-goals count): 4 non-goal items found (>= 3).\nPASS - CHECK 4 (phases + acceptance checkboxes): 2 phase(s) found, each with >= 1 checkbox.\nPASS - CHECK 5 (requirements cap): all 2 phase(s) have <= 50 requirements.\nPASS - CHECK 6 (leftover placeholders): no leftover template placeholders.\nADVISORY - possible leftover placeholder(s): L46 [Name]. Fill in only what is really unfinished; leave intended text as it is.\nASSUMPTIONS (3):\n  L27: - This version does not let customers cancel or move a booking online (assumption).\n  L31: - Next.js with SQLite on one small server — one salon, a few dozen bookings a week, so no separate database server is needed (assumption).\n  L63: 2. Ask for one shared password before showing the page (assumption)."
+  }
+]

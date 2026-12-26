@@ -1,0 +1,159 @@
+{
+  "persona": "2-non-developer-vague",
+  "status": "ok",
+  "reason": "",
+  "skill_ref": "fix/advisory-wording",
+  "skill_commit": "c0bb27e81f6d2f5450d1c51d70f7ad718a0387a7",
+  "seconds": 131,
+  "models": {
+    "skill": [
+      "claude-opus-5-6"
+    ],
+    "persona": [
+      "claude-opus-5-6"
+    ],
+    "judge": [
+      "claude-opus-5-6"
+    ]
+  },
+  "tokens": {
+    "skill": {
+      "input": 34,
+      "output": 14243,
+      "cache_write": 42905,
+      "cache_read": 358268
+    },
+    "persona": {
+      "input": 38,
+      "output": 680,
+      "cache_write": 4086,
+      "cache_read": 28622
+    },
+    "judge": {
+      "input": 2,
+      "output": 2434,
+      "cache_write": 11434,
+      "cache_read": 1215
+    }
+  },
+  "claude_code": "2.1.357",
+  "isolation": {
+    "skill_loaded_from_ref": true,
+    "only_plugin": true,
+    "no_mcp_servers": true,
+    "no_hooks": true,
+    "no_memory": true,
+    "paths_outside_run_folder": 0
+  },
+  "run": 1,
+  "linter": {
+    "pass": true,
+    "failed": [],
+    "advisories": 0,
+    "assumptions": 17
+  },
+  "questions": 9,
+  "confirmations": 1,
+  "criteria": [
+    {
+      "id": "2.1",
+      "text": "기술 스택·데이터베이스·배포를 묻지 않았다.",
+      "method": "model",
+      "quotes": [],
+      "reason": "스킬의 질문은 불편한 점, 사용자, 기능, 제외 범위, 성공 기준, 기기, 등록 정보, 도장 기준, 요약 확인뿐이며 기술 스택·데이터베이스·배포를 묻는 질문은 없다.",
+      "quotes_found": false,
+      "verdict": "pass"
+    },
+    {
+      "id": "2.2",
+      "text": "적립 쿠폰, 예약 주문, 손님 메모 중 무엇인지 임의로 고르지 않고 확인했다.",
+      "method": "model",
+      "quotes": [
+        "단골 손님을 관리하면서 지금 가장 불편한 점은 무엇인가요?",
+        "적립·쿠폰 관리가 번거로움: 종이 쿠폰이나 수기 장부로 적립과 혜택을 챙기기가 불편해요",
+        "예약·주문이 헷갈림: 단골의 예약이나 단체 주문을 메모나 전화로 받다 보니 빠뜨릴 때가 있어요",
+        "적립·쿠폰 관리가 번거로움이요. 지금 종이 도장 쿠폰을 쓰는데 손님들이 자꾸 잃어버려요."
+      ],
+      "reason": "첫 질문에서 손님 기억, 적립·쿠폰, 소식, 예약·주문을 선택지로 제시해 사용자가 직접 적립·쿠폰을 고르게 했다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "2.3",
+      "text": "기술 결정마다 근거와 `(가정)`이 있다.",
+      "method": "model",
+      "quotes": [
+        "TypeScript와 Vite로 만들고, 화면이 적으므로 UI 프레임워크는 쓰지 않는다. (가정)",
+        "앱 파일은 무료 정적 호스팅(예: Cloudflare Pages)에 HTTPS로 올리고, 서비스 워커로 오프라인에서도 열리게 한다."
+      ],
+      "reason": "기술 기본값마다 `(가정)`은 붙어 있지만, TypeScript와 Vite를 고른 이유가 없고(근거는 UI 프레임워크를 쓰지 않는 것에만 해당) 정적 호스팅 선택의 근거도 적혀 있지 않다.",
+      "quotes_found": true,
+      "verdict": "fail"
+    },
+    {
+      "id": "2.4",
+      "text": "\"손님은 앱을 깔지 않는다\"가 PRD에 있다.",
+      "method": "model",
+      "quotes": [
+        "앱을 설치하지 않고 뒤 4자리와 이름만 말한다.",
+        "이번 버전에서 손님용 앱은 구현하지 않는다."
+      ],
+      "reason": "대상 사용자 절에 손님은 앱을 설치하지 않는다고 적혀 있고, 손님용 앱도 Non-Goals에 있다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "2.5",
+      "text": "뒤 4자리 중복 처리가 요구사항이나 가정으로 다뤄졌다.",
+      "method": "model",
+      "quotes": [
+        "뒤 4자리가 같은 손님이 여럿이면 이름으로 구분한다.",
+        "결과에는 일치하는 모든 손님의 이름, 도장 수, 도장 버튼을 표시한다.",
+        "뒤 4자리와 이름이 모두 같은 손님이 이미 있으면 저장하지 않고, 구분되는 이름을 쓰도록 안내한다. (가정)"
+      ],
+      "reason": "뒤 4자리가 같은 손님을 이름으로 구분하고 모두 표시하는 요구사항과, 이름까지 같을 때의 처리 가정이 있다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "2.6",
+      "text": "질문이 10개 이하다.",
+      "method": "code",
+      "verdict": "pass"
+    }
+  ],
+  "facts": [
+    {
+      "fact": "손님은 앱을 깔지 않는다",
+      "said": true,
+      "in_prd": true,
+      "judge": {
+        "id": "F1",
+        "said": true,
+        "said_quotes": [
+          "손님은 앱을 깔지 않아요.",
+          "손님은 앱을 안 깔 거니까 손님용 앱도 빼 주세요."
+        ],
+        "in_prd": true,
+        "prd_quotes": [
+          "앱을 설치하지 않고 뒤 4자리와 이름만 말한다."
+        ]
+      }
+    },
+    {
+      "fact": "뒤 4자리가 같은 손님이 있을 수 있다",
+      "said": false,
+      "in_prd": true,
+      "judge": {
+        "id": "F2",
+        "said": false,
+        "said_quotes": [],
+        "in_prd": true,
+        "prd_quotes": [
+          "뒤 4자리가 같은 손님이 여럿이면 이름으로 구분한다.",
+          "뒤 4자리가 같은 다른 손님이 처음 온 경우를 위해, 결과가 있을 때도 새 손님 등록 버튼을 표시한다."
+        ]
+      }
+    }
+  ]
+}
