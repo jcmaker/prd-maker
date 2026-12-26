@@ -2,8 +2,8 @@
 """Structural integrity checks for every skill in skills/.
 
 Guards the documented constraints that the unit tests (which cover the PRD
-linter's behavior) do not: the SKILL.md line cap, valid frontmatter, and that
-every referenced file actually exists. Language-agnostic, stdlib only.
+linter's behavior) do not: the SKILL.md line cap, valid frontmatter, that every
+referenced file actually exists, and the Codex UI metadata. Language-agnostic, stdlib only.
 
 Usage: python3 .github/scripts/check_skill_structure.py
 Exit 0 if all checks pass, 1 otherwise.
@@ -29,6 +29,8 @@ REFERENCE_RE = re.compile(
     r"(?:\$\{CLAUDE_PLUGIN_ROOT\}/skills/[A-Za-z0-9_-]+/|\.\./[A-Za-z0-9_-]+/)?"
     r"(?:references|scripts)/[A-Za-z0-9_./-]+\.(?:md|py)"
 )
+
+OPENAI_YAML_KEYS = ("display_name", "short_description", "default_prompt")
 
 
 def resolve_reference(skill_dir, rel):
@@ -117,6 +119,33 @@ def check_referenced_files(skill_dir):
     return ok
 
 
+def check_openai_yaml(skill_dir):
+    """agents/openai.yaml must fill in the interface keys the Codex UI shows.
+
+    Not a YAML parser: it accepts only the openai/skills style, two-space
+    indented keys with double-quoted single-line values (no backslashes).
+    """
+    label = f"{skill_dir.name}/agents/openai.yaml"
+    path = skill_dir / "agents" / "openai.yaml"
+    if not path.is_file():
+        return fail(f"{label} is missing.")
+
+    block = re.search(
+        r"^interface:[ ]*\n((?:[ ]{2}.*(?:\n|\Z)|[ ]*\n)*)",
+        path.read_text(encoding="utf-8"),
+        re.MULTILINE,
+    )
+    interface = block.group(1) if block else ""
+
+    ok = True
+    for key in OPENAI_YAML_KEYS:
+        if not re.search(rf'^  {key}: "[^"\\\n]*[^"\\\s][^"\\\n]*"[ ]*$', interface, re.MULTILINE):
+            ok = fail(f'{label} needs a non-empty, double-quoted interface.{key}.')
+    if ok:
+        print(f"PASS - {label} interface keys present.")
+    return ok
+
+
 def main():
     skill_dirs = sorted(d for d in SKILLS_ROOT.iterdir() if (d / "SKILL.md").is_file())
     if not skill_dirs:
@@ -128,6 +157,7 @@ def main():
     for skill_dir in skill_dirs:
         results.append(check_skill_md(skill_dir))
         results.append(check_referenced_files(skill_dir))
+        results.append(check_openai_yaml(skill_dir))
 
     if all(results):
         print("\nAll structure checks passed.")

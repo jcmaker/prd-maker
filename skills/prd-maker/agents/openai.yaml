@@ -1,0 +1,4 @@
+interface:
+  display_name: "PRD Maker"
+  short_description: "Interview an idea into an agent-executable PRD.md"
+  default_prompt: "Use $prd-maker to interview me about my product idea and write a PRD.md an AI coding agent can execute."
