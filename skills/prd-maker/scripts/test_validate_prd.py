@@ -4,12 +4,14 @@ Run with: cd skills/prd-maker/scripts && python3 test_validate_prd.py
 """
 
 import pathlib
+import re
 import subprocess
 import sys
 import tempfile
 import unittest
 
 SCRIPT = pathlib.Path(__file__).parent / "validate_prd.py"
+TEMPLATE = SCRIPT.parent.parent / "references" / "prd-template.md"
 
 
 def run_validator(text):
@@ -394,6 +396,260 @@ class TestAssumptions(unittest.TestCase):
         code, out = run_validator(text)
         self.assertEqual(code, 0, msg=out)
         self.assertIn("ASSUMPTIONS (2):", out)
+
+
+def check_line(out, number):
+    return next(l for l in out.splitlines() if f"CHECK {number} " in l)
+
+
+def line_of(text, needle):
+    return text.split(needle, 1)[0].count("\n") + 1
+
+
+class TestEmptyPhase(unittest.TestCase):
+    def test_phase_without_requirements_fails_and_is_named(self):
+        text = make_valid_prd().replace(
+            "**요구사항:**\n1. 요구사항 1\n**수용 기준:**", "**요구사항:**\n**수용 기준:**"
+        )
+        code, out = run_validator(text)
+        self.assertEqual(code, 1, msg=out)
+        self.assertIn("FAIL", check_line(out, 5))
+        self.assertIn("Phase 2: 확장", check_line(out, 5))
+        self.assertNotIn("Phase 1: 기본", check_line(out, 5))
+
+    def test_one_requirement_phase_passes(self):
+        # Phase 2 of the fixture has exactly one requirement.
+        code, out = run_validator(make_valid_prd())
+        self.assertEqual(code, 0, msg=out)
+        self.assertIn("PASS", check_line(out, 5))
+
+    def test_empty_and_over_cap_phases_are_both_reported(self):
+        many = "\n".join(f"{i}. 요구사항 {i}" for i in range(1, 52))
+        text = make_valid_prd().replace("1. 요구사항 1\n2. 요구사항 2", many)
+        text = text.replace("**요구사항:**\n1. 요구사항 1\n**수용", "**요구사항:**\n**수용")
+        _, out = run_validator(text)
+        self.assertIn("51", check_line(out, 5))
+        self.assertIn("Phase 2: 확장", check_line(out, 5))
+
+
+class TestEmptySections(unittest.TestCase):
+    BODY = "문제와 목표 2~3문장.\n"
+
+    def with_overview(self, body):
+        return run_validator(make_valid_prd().replace(self.BODY, body))
+
+    def assert_overview_empty(self, body):
+        code, out = self.with_overview(body)
+        self.assertEqual(code, 1, msg=out)
+        self.assertIn("FAIL", check_line(out, 2))
+        self.assertIn("## 1. 개요", check_line(out, 2))
+
+    def test_empty_sections_fail_and_are_named(self):
+        self.assert_overview_empty("")
+        text = make_valid_prd().replace("- 지표 1 (가정)\n", "  \n")
+        code, out = run_validator(text)
+        self.assertEqual(code, 1, msg=out)
+        self.assertIn("## 7. 성공 지표", check_line(out, 2))
+
+    def test_comment_only_section_fails(self):
+        self.assert_overview_empty("<!-- 나중에 -->\n")
+        self.assert_overview_empty("<!--\n나중에\n\n채우기\n-->\n<!-- a --> <!-- b -->\n")
+        self.assert_overview_empty("<!--\n닫지 않은 주석\n")
+        self.assert_overview_empty("<!--\n```\n예시\n```\n-->\n")
+
+    def test_one_line_section_passes(self):
+        for body in (
+            "한 줄.\n",
+            "<!-- 메모 --> 한 줄.\n",
+            "<!--\n메모\n--> 한 줄.\n",
+            "```\n<!-- 펜스 안 내용 -->\n```\n",
+        ):
+            with self.subTest(body=body):
+                code, out = self.with_overview(body)
+                self.assertEqual(code, 0, msg=out)
+
+    def test_sections_4_and_6_are_left_to_their_own_checks(self):
+        text = re.sub(
+            r"(?ms)^(## [46]\.[^\n]*\n).*?(?=^## )", r"\1\n", make_valid_prd()
+        )
+        code, out = run_validator(text)
+        self.assertEqual(code, 1)
+        self.assertIn("PASS", check_line(out, 2))
+        for number in (3, 4, 5):
+            self.assertIn("FAIL", check_line(out, number))
+
+
+class TestLeftoverPlaceholders(unittest.TestCase):
+    ANCHOR = "문제와 목표 2~3문장.\n"
+
+    def run_with(self, body):
+        text = make_valid_prd().replace(self.ANCHOR, body)
+        code, out = run_validator(text)
+        return text, code, out
+
+    def assert_clean(self, *bodies):
+        for body in bodies:
+            with self.subTest(body=body):
+                _, code, out = self.run_with(body + "\n")
+                self.assertEqual(code, 0, msg=out)
+                self.assertIn("PASS", check_line(out, 6))
+
+    def assert_flagged(self, *bodies):
+        for body in bodies:
+            with self.subTest(body=body):
+                text, code, out = self.run_with(body + "\n")
+                self.assertEqual(code, 1, msg=out)
+                self.assertIn("FAIL", check_line(out, 6))
+                self.assertIn(f"L{line_of(text, body)} ", check_line(out, 6))
+
+    def test_each_leftover_is_listed_with_its_line(self):
+        text = make_valid_prd().replace("# 러닝 크루 PRD", "# [제품 이름] PRD")
+        text = text.replace("- 지표 1 (가정)", "- [X]는 TODO")
+        code, out = run_validator(text)
+        self.assertEqual(code, 1, msg=out)
+        line = check_line(out, 6)
+        last = line_of(text, "- [X]는")
+        for expected in ("L1 [제품 이름]", f"L{last} [X]", f"L{last} TODO"):
+            self.assertIn(expected, line)
+
+    def test_korean_and_english_slots_and_bare_markers_fail(self):
+        self.assert_flagged(
+            "**[기능명]** — 설명", "[이름]", "[Product Name]", "[feature name]",
+            "[X] is not implemented.", "TODO", "TODO: 나중에", "[TBD]", "가격: ???",
+            "_TBD_", "- [ ] TODO",
+        )
+
+    def test_line_number_survives_a_preceding_fence_and_odd_line_breaks(self):
+        # U+2028 is a line break to str.splitlines() but not to an editor.
+        text, code, out = self.run_with("```\n[X]\nTODO\n```\n앞\u2028뒤\n\n[기능명]\n")
+        self.assertEqual(code, 1)
+        line = check_line(out, 6)
+        self.assertIn(f"L{line_of(text, '[기능명]')} [기능명]", line)
+        self.assertNotIn("TODO", line)
+
+    def test_checkboxes_are_not_placeholders(self):
+        self.assert_clean(
+            "- [ ] 할 일", "- [x] 할 일", "- [X] 할 일", "  - [X] 할 일",
+            "* [X] 할 일", "1. [X] 할 일",
+        )
+
+    def test_slot_after_a_checkbox_still_fails(self):
+        self.assert_flagged("- [X] [X] 버튼")
+
+    def test_locked_decision_tags_are_not_placeholders(self):
+        self.assert_clean("- Next.js [변경 금지]", "- Next.js [DO NOT CHANGE]")
+
+    def test_markdown_links_are_not_placeholders(self):
+        self.assert_clean(
+            "[문서](https://example.com)",
+            "[이름](https://example.com)",
+            '[X](https://x.com "프로필")',
+            "[X](<https://x.com/a b>)",
+            "![이름](logo.png)",
+            "[TODO 앱](https://example.com/TODO)",
+            "[참고 [이름](https://example.com)]",
+            "[X][home]\n\n[home]: https://x.com",
+            "[X] 또는 [X][]\n\n[X]: https://x.com",
+            "https://example.com/?q=TODO",
+        )
+
+    def test_link_lookalikes_still_fail(self):
+        self.assert_flagged(
+            "[이름](Phase 1의 저장소 필요)", "[측정 가능한 지표](가정)",
+            "[기능명][한 문단]", "[디자인](TODO)", "[결정]: 이유는 나중에",
+        )
+
+    def test_fenced_content_is_ignored(self):
+        self.assert_clean(
+            "```\n[제품 이름] TODO ???\n```",
+            "~~~\n[X] TBD\n~~~",
+        )
+
+    def test_inline_code_is_a_mention(self):
+        self.assert_clean("상태 값은 `TODO`, `DONE`이다.", "`[X]` 버튼으로 닫는다.")
+
+    def test_todo_as_part_of_a_longer_token_is_not_bare(self):
+        self.assert_clean(
+            "todo 앱, Todo 목록", "TODO를 추가한다", "TODO_LIST", "TODO.md",
+            "TODO/DOING/DONE", "정말???",
+        )
+
+    def test_bare_todo_as_a_product_noun_is_a_known_false_positive(self):
+        # Issue #39 asks for bare TODO to fail; backticks are the way out.
+        self.assert_flagged("TODO 목록을 보여준다")
+
+    def test_slot_list_matches_the_template_skeleton(self):
+        """Editing the skeleton without the linter's list (or vice versa) fails."""
+        sys.path.insert(0, str(SCRIPT.parent))
+        from validate_prd import TEMPLATE_SLOTS
+
+        template = TEMPLATE.read_text(encoding="utf-8")
+        skeleton = template.split("## Skeleton", 1)[1].split("```markdown\n", 1)[1]
+        skeleton = skeleton.rsplit("```", 1)[0]
+        # Bracketed text, allowing one nested level; a checkbox box is not a slot.
+        slots = set(re.findall(r"\[(?:[^\[\]]|\[[^\[\]]*\])*\]", skeleton)) - {"[ ]"}
+        self.assertEqual(slots, {f"[{korean}]" for korean, _ in TEMPLATE_SLOTS})
+        self.assertTrue(all(english for _, english in TEMPLATE_SLOTS))
+
+        _, out = run_validator(skeleton)
+        for slot in slots:
+            line = line_of(skeleton, slot)
+            self.assertIn(f"L{line} {slot}", check_line(out, 6))
+
+
+class TestVagueCriteria(unittest.TestCase):
+    def run_with(self, criterion):
+        text = make_valid_prd().replace("- [x] 기준 1", criterion)
+        code, out = run_validator(text)
+        self.assertEqual(code, 0, msg=out)
+        advisories = [l for l in out.splitlines() if l.startswith("ADVISORY")]
+        return line_of(text, criterion), advisories
+
+    def test_vague_criterion_is_advised_with_its_line(self):
+        for criterion, word in (
+            ("- [ ] The UI is Intuitive.", "intuitive"),
+            ("- [x] Search is fast.", "fast"),
+            ("- [ ] 화면이 빠르게 열린다.", "빠르게"),
+            ("- [ ] 직관적인 화면", "직관적"),
+            ("- [ ] The second screen is fast.", "fast"),
+        ):
+            with self.subTest(criterion=criterion):
+                line, advisories = self.run_with(criterion)
+                self.assertEqual(len(advisories), 1)
+                self.assertIn(f"L{line}:", advisories[0])
+                self.assertIn(word, advisories[0].lower())
+
+    def test_number_unit_or_command_silences_the_advisory(self):
+        for criterion in (
+            "- [ ] fast: first screen within 3s",
+            "- [ ] fast: first screen within one second",
+            "- [ ] 첫 화면이 몇 초 이내에 빠르게 열린다",
+            "- [ ] fast: `npm run bench` passes",
+            "- [ ] Breakfast entries are listed.",
+        ):
+            with self.subTest(criterion=criterion):
+                self.assertEqual(self.run_with(criterion)[1], [])
+
+    def test_only_acceptance_checkboxes_are_inspected(self):
+        for old, new in (
+            ("**목표:** 확장 기능 제공", "**목표:** 빠르게 확장"),
+            ("- 지표 1 (가정)", "- [ ] 빠르게 (가정)"),
+        ):
+            with self.subTest(new=new):
+                code, out = run_validator(make_valid_prd().replace(old, new))
+                self.assertEqual(code, 0, msg=out)
+                self.assertNotIn("ADVISORY", out)
+
+
+class TestExamples(unittest.TestCase):
+    def test_examples_pass_without_advisories(self):
+        examples = sorted((SCRIPT.parents[3] / "docs" / "examples").glob("*.md"))
+        self.assertTrue(examples)
+        for path in examples:
+            with self.subTest(path=path.name):
+                code, out = run_validator(path.read_text(encoding="utf-8"))
+                self.assertEqual(code, 0, msg=out)
+                self.assertNotIn("ADVISORY", out)
 
 
 class TestCliUsage(unittest.TestCase):
