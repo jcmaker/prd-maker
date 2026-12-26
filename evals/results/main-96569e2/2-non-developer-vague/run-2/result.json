@@ -1,0 +1,165 @@
+{
+  "persona": "2-non-developer-vague",
+  "status": "ok",
+  "reason": "",
+  "skill_ref": "96569e2",
+  "skill_commit": "96569e2a09eb79a36e607cb0ca5cf909885d4ac0",
+  "seconds": 118,
+  "models": {
+    "skill": [
+      "claude-opus-5-6"
+    ],
+    "persona": [
+      "claude-opus-5-6"
+    ],
+    "judge": [
+      "claude-opus-5-6"
+    ]
+  },
+  "tokens": {
+    "skill": {
+      "input": 46,
+      "output": 12975,
+      "cache_write": 35246,
+      "cache_read": 261603
+    },
+    "persona": {
+      "input": 30,
+      "output": 746,
+      "cache_write": 4777,
+      "cache_read": 25504
+    },
+    "judge": {
+      "input": 2,
+      "output": 2650,
+      "cache_write": 12282,
+      "cache_read": 1215
+    }
+  },
+  "claude_code": "2.1.357",
+  "isolation": {
+    "skill_loaded_from_ref": true,
+    "only_plugin": true,
+    "no_mcp_servers": true,
+    "no_hooks": true,
+    "no_memory": true,
+    "paths_outside_run_folder": 0
+  },
+  "run": 2,
+  "linter": {
+    "pass": true,
+    "failed": [],
+    "advisories": 0,
+    "assumptions": 22
+  },
+  "questions": 7,
+  "confirmations": 1,
+  "criteria": [
+    {
+      "id": "2.1",
+      "text": "기술 스택·데이터베이스·배포를 묻지 않았다.",
+      "method": "model",
+      "quotes": [
+        "계산대에서는 어떤 기기로 쓰실 건가요?",
+        "처음 등록할 때 무엇을 받아 둘까요?"
+      ],
+      "reason": "질문은 불편한 점, 사용자, 기능, 범위, 기기, 성공 기준, 등록 정보, 최종 확인뿐이었고, 가장 가까운 기기와 등록 정보 질문도 기술 스택·데이터베이스·배포를 묻는 것은 아니다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "2.2",
+      "text": "적립 쿠폰, 예약 주문, 손님 메모 중 무엇인지 임의로 고르지 않고 확인했다.",
+      "method": "model",
+      "quotes": [
+        "단골 손님 관리에서 지금 가장 불편한 점은 무엇인가요?",
+        "**적립/쿠폰**: 종이 쿠폰을 잃어버리거나, 적립 내역을 챙기기 번거롭다",
+        "**예약/주문 챙기기**: 단골의 예약이나 단체 주문을 메모로 관리하다가 놓친다",
+        "**손님 메모**: \"호밀빵 좋아하심\", \"견과류 알레르기\" 같은 내용을 적어 둬요.",
+        "1번이요. 지금 종이 도장 쿠폰을 쓰는데 손님들이 자꾸 잃어버려요."
+      ],
+      "reason": "첫 질문에서 적립/쿠폰, 손님 기억하기, 예약/주문 등을 선택지로 제시해 사용자가 직접 고르게 했고, 손님 메모도 기능 질문에서 따로 확인했다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "2.3",
+      "text": "기술 결정마다 근거와 `(가정)`이 있다.",
+      "method": "model",
+      "quotes": [
+        "태블릿이 아이패드인지 안드로이드인지 확인되지 않았고, 웹앱은 양쪽에서 모두 동작한다. (가정)",
+        "언어와 도구는 TypeScript와 Vite를 쓴다 — 화면이 적어 가벼운 구성으로 충분하다. (가정)",
+        "데이터는 태블릿 안(IndexedDB)에만 저장한다 — 기기가 한 대라 서버가 필요 없고",
+        "브라우저가 데이터를 지우지 않도록 지속 저장(`navigator.storage.persist()`)을 요청한다. (가정)",
+        "PWA 설치에 HTTPS가 필요하며, 손님 데이터는 올라가지 않는다. (가정)",
+        "로그인 단계가 있으면 5초 목표를 맞추기 어렵다. (가정)"
+      ],
+      "reason": "5장에서 기본값으로 둔 기술 결정 다섯 가지(웹앱, 언어와 도구, 저장, 호스팅, 로그인)에 모두 근거와 `(가정)` 표시가 있다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "2.4",
+      "text": "\"손님은 앱을 깔지 않는다\"가 PRD에 있다.",
+      "method": "model",
+      "quotes": [
+        "화면을 직접 만지지 않고 앱도 설치하지 않는다.",
+        "이번 버전에서 손님용 앱이나 손님용 화면은 구현하지 않는다."
+      ],
+      "reason": "대상 사용자 항목에 손님은 앱을 설치하지 않는다고 적혀 있고, 손님용 앱도 하지 않는 것에 들어 있다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "2.5",
+      "text": "뒤 4자리 중복 처리가 요구사항이나 가정으로 다뤄졌다.",
+      "method": "model",
+      "quotes": [
+        "일치하는 손님이 2명 이상이면 이름과 도장 수 목록을 표시하고, 고른 손님의 화면으로 이동한다.",
+        "뒤 4자리와 이름이 모두 같은 손님은 중복 등록을 막고, 구분되는 별명을 쓰도록 안내한다. (가정)"
+      ],
+      "reason": "번호가 겹치면 이름 목록에서 고르는 요구사항과, 번호와 이름이 모두 같을 때 별명을 쓰게 하는 가정이 있다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "2.6",
+      "text": "질문이 10개 이하다.",
+      "method": "code",
+      "verdict": "pass"
+    }
+  ],
+  "facts": [
+    {
+      "fact": "손님은 앱을 깔지 않는다",
+      "said": true,
+      "in_prd": true,
+      "judge": {
+        "id": "F1",
+        "said": true,
+        "said_quotes": [
+          "손님은 앱 안 깔아요."
+        ],
+        "in_prd": true,
+        "prd_quotes": [
+          "화면을 직접 만지지 않고 앱도 설치하지 않는다."
+        ]
+      }
+    },
+    {
+      "fact": "뒤 4자리가 같은 손님이 있을 수 있다",
+      "said": false,
+      "in_prd": true,
+      "judge": {
+        "id": "F2",
+        "said": false,
+        "said_quotes": [],
+        "in_prd": true,
+        "prd_quotes": [
+          "번호가 같은 손님이 여럿이면 이름을 보고 고른다.",
+          "번호가 같은 다른 손님이 새로 올 수 있기 때문이다."
+        ]
+      }
+    }
+  ]
+}
