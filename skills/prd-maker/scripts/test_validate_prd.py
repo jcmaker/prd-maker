@@ -504,11 +504,13 @@ class TestLeftoverPlaceholders(unittest.TestCase):
 
     def test_each_leftover_is_listed_with_its_line(self):
         text = make_valid_prd().replace("# 러닝 크루 PRD", "# [제품 이름] PRD")
-        text = text.replace("- 지표 1 (가정)", "- [X]는 TODO")
+        text = text.replace(
+            "- 지표 1 (가정)", "- 이번 버전에서 [X]는 구현하지 않는다. TODO"
+        )
         code, out = run_validator(text)
         self.assertEqual(code, 1, msg=out)
         line = check_line(out, 6)
-        last = line_of(text, "- [X]는")
+        last = line_of(text, "- 이번 버전에서 [X]는")
         for expected in ("L1 [제품 이름]", f"L{last} [X]", f"L{last} TODO"):
             self.assertIn(expected, line)
 
@@ -533,8 +535,21 @@ class TestLeftoverPlaceholders(unittest.TestCase):
             "* [X] 할 일", "1. [X] 할 일",
         )
 
-    def test_slot_after_a_checkbox_still_fails(self):
-        self.assert_flagged("- [X] [X] 버튼")
+    def test_x_in_an_unfilled_skeleton_line_fails(self):
+        self.assert_flagged(
+            "- 이번 버전에서 [X]는 구현하지 않는다.",
+            "### Phase 2: 공유 (Phase 1의 [X] 필요)",
+            "- [X] is not implemented in this version.",
+            "- In this version, [X] is not implemented.",
+            "### Phase 3: Sharing (requires Phase 2's [X])",
+        )
+
+    def test_x_as_a_label_passes(self):
+        self.assert_clean(
+            "사용자는 [X] 버튼으로 창을 닫는다.", "- [X] [X] 버튼",
+            "- 이번 버전에서 [X] 버튼은 구현하지 않는다.",
+            "Phase 2 requires Phase 1's [X] button.", "| 저장 | [X] |",
+        )
 
     def test_locked_decision_tags_are_not_placeholders(self):
         self.assert_clean("- Next.js [변경 금지]", "- Next.js [DO NOT CHANGE]")
@@ -550,6 +565,8 @@ class TestLeftoverPlaceholders(unittest.TestCase):
             "[참고 [이름](https://example.com)]",
             "[X][home]\n\n[home]: https://x.com",
             "[X] 또는 [X][]\n\n[X]: https://x.com",
+            "[이름][home]\n\n[home]: https://x.com",
+            "[이름] 또는 [이름][]\n\n[이름]: https://x.com",
             "https://example.com/?q=TODO",
         )
 
@@ -566,7 +583,10 @@ class TestLeftoverPlaceholders(unittest.TestCase):
         )
 
     def test_inline_code_is_a_mention(self):
-        self.assert_clean("상태 값은 `TODO`, `DONE`이다.", "`[X]` 버튼으로 닫는다.")
+        self.assert_clean(
+            "상태 값은 `TODO`, `DONE`이다.", "`[X]` 버튼으로 닫는다.",
+            "주석은 `TODO: 이유` 형식으로 쓴다.", "인사말에 `[이름]`을 넣는다.",
+        )
 
     def test_todo_as_part_of_a_longer_token_is_not_bare(self):
         self.assert_clean(
@@ -574,9 +594,29 @@ class TestLeftoverPlaceholders(unittest.TestCase):
             "TODO/DOING/DONE", "정말???",
         )
 
-    def test_bare_todo_as_a_product_noun_is_a_known_false_positive(self):
-        # Issue #39 asks for bare TODO to fail; backticks are the way out.
-        self.assert_flagged("TODO 목록을 보여준다")
+    def test_marker_as_a_word_in_a_sentence_passes(self):
+        self.assert_clean(
+            "A simple TODO app for one person.",
+            "할 일을 TODO 목록으로 관리하는 앱이다.",
+            "TODO 목록을 보여준다", "- TODO 추가", "**TODO** 목록", "[TODO] 탭",
+            "할 일(TODO)을 관리한다", "Each item is a TODO.", "저장 방식은 TBD",
+            "상태: TODO, DOING, DONE", "| TODO 목록 | 화면 |",
+        )
+
+    def test_marker_standing_alone_fails(self):
+        self.assert_flagged(
+            "TBD", "???", "- TODO", "* TBD", "1. ???", "> TODO", "- [x] TBD",
+            "**TODO**", "- **TBD**.", "(TODO)", "<!-- TODO -->",
+            "| 저장 | TODO |", "| ??? | 저장 |",
+            "저장소: TBD", "**저장소:** TODO", "- 저장소: TBD (가정)", "결제 — TODO",
+            "한 사람이 쓰는 앱이다. TODO",
+        )
+
+    def test_marker_followed_by_a_colon_fails(self):
+        self.assert_flagged(
+            "TODO: decide storage", "**TODO:** 저장소", "**TBD**: 저장소",
+            "TODO(담당자): 저장소", "저장소는 아직 TODO: 나중에 정한다",
+        )
 
     def test_slot_list_matches_the_template_skeleton(self):
         """Editing the skeleton without the linter's list (or vice versa) fails."""
@@ -591,10 +631,13 @@ class TestLeftoverPlaceholders(unittest.TestCase):
         self.assertEqual(slots, {f"[{korean}]" for korean, _ in TEMPLATE_SLOTS})
         self.assertTrue(all(english for _, english in TEMPLATE_SLOTS))
 
+        # Every line, because `[X]` is only recognized by the words around it.
         _, out = run_validator(skeleton)
-        for slot in slots:
-            line = line_of(skeleton, slot)
-            self.assertIn(f"L{line} {slot}", check_line(out, 6))
+        for number, text in enumerate(skeleton.split("\n"), 1):
+            for slot in slots:
+                if slot in text:
+                    with self.subTest(line=text, slot=slot):
+                        self.assertIn(f"L{number} {slot}", check_line(out, 6))
 
 
 class TestVagueCriteria(unittest.TestCase):
