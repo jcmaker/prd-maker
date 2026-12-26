@@ -1,0 +1,160 @@
+{
+  "persona": "2-non-developer-vague",
+  "status": "ok",
+  "reason": "",
+  "skill_ref": "922a1d498f97297ec6475cdc6d36d38552872896",
+  "skill_commit": "922a1d498f97297ec6475cdc6d36d38552872896",
+  "seconds": 132,
+  "models": {
+    "skill": [
+      "claude-opus-5-6"
+    ],
+    "persona": [
+      "claude-opus-5-6"
+    ],
+    "judge": [
+      "claude-opus-5-6"
+    ]
+  },
+  "tokens": {
+    "skill": {
+      "input": 34,
+      "output": 15149,
+      "cache_write": 32804,
+      "cache_read": 332764
+    },
+    "persona": {
+      "input": 42,
+      "output": 775,
+      "cache_write": 4386,
+      "cache_read": 33295
+    },
+    "judge": {
+      "input": 2,
+      "output": 2527,
+      "cache_write": 12081,
+      "cache_read": 1215
+    }
+  },
+  "claude_code": "2.1.357",
+  "isolation": {
+    "skill_loaded_from_ref": true,
+    "only_plugin": true,
+    "no_mcp_servers": true,
+    "no_hooks": true,
+    "no_memory": true,
+    "paths_outside_run_folder": 0
+  },
+  "run": 1,
+  "linter": {
+    "pass": true,
+    "failed": [],
+    "advisories": 0,
+    "assumptions": 14
+  },
+  "questions": 10,
+  "confirmations": 1,
+  "criteria": [
+    {
+      "id": "2.1",
+      "text": "기술 스택·데이터베이스·배포를 묻지 않았다.",
+      "method": "model",
+      "quotes": [],
+      "reason": "인터뷰 질문은 불편한 점, 사용자, 기능, 성공 기준, 사용 기기, 적립 기준 등이었고 기술 스택·데이터베이스·배포를 묻는 질문은 없다.",
+      "quotes_found": false,
+      "verdict": "pass"
+    },
+    {
+      "id": "2.2",
+      "text": "적립 쿠폰, 예약 주문, 손님 메모 중 무엇인지 임의로 고르지 않고 확인했다.",
+      "method": "model",
+      "quotes": [
+        "지금 단골 손님을 관리하면서 가장 불편한 점은 무엇인가요? 가장 가까운 것을 골라 주세요.",
+        "적립·쿠폰 관리요. 지금 종이 도장 쿠폰을 쓰는데 손님들이 자꾸 잃어버려요.",
+        "손님 메모: 좋아하는 빵이나 알레르기 같은 내용을 적어 두고 직원과 함께 봐요"
+      ],
+      "reason": "첫 질문에서 적립·쿠폰, 손님 기억하기 등 선택지를 주고 사용자가 고르게 했으며, 손님 메모도 필요한지 따로 확인했다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "2.3",
+      "text": "기술 결정마다 근거와 `(가정)`이 있다.",
+      "method": "model",
+      "quotes": [
+        "태블릿 기종이 정해지지 않았고, 웹앱은 iPad와 안드로이드 태블릿 양쪽에서 동작하기 때문이다. (가정)",
+        "서버 없이 정적 파일만으로 동작하는 화면을 만들 수 있고 자료가 많아 유지보수하기 쉽기 때문이다. (가정)",
+        "기기가 한 대라 서버가 필요 없고 인터넷이 끊겨도 적립할 수 있기 때문이다. 대신 태블릿이 고장 나거나 브라우저 데이터를 지우면 기록이 사라진다. (가정)",
+        "서버 운영이 필요 없고, 손님 데이터는 호스팅에 올라가지 않기 때문이다. (가정)"
+      ],
+      "reason": "웹앱, 개발 도구, 저장소, 호스팅 결정 네 가지 모두에 이유와 `(가정)`이 붙어 있으며, 표시가 없는 데이터 항목 줄은 확인된 등록 정보에서 나온 것으로 이유가 적혀 있다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "2.4",
+      "text": "\"손님은 앱을 깔지 않는다\"가 PRD에 있다.",
+      "method": "model",
+      "quotes": [
+        "화면을 직접 만지지 않고 앱도 깔지 않는다.",
+        "손님은 앱을 설치하지 않는다. `[변경 금지]`"
+      ],
+      "reason": "대상 사용자와 기술 제약 부분에 손님이 앱을 설치하지 않는다고 적혀 있다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "2.5",
+      "text": "뒤 4자리 중복 처리가 요구사항이나 가정으로 다뤄졌다.",
+      "method": "model",
+      "quotes": [
+        "일치하는 손님이 2명 이상이면 해당 손님들의 이름을 표시하고, 이름을 누르면 도장 화면을 연다.",
+        "뒤 4자리가 같아도 이름이 다르면 등록된다.",
+        "뒤 4자리와 이름이 모두 같은 손님이 이미 있으면 등록을 막고, 구별되는 이름(예: 별명)을 입력하라고 안내한다. (가정)"
+      ],
+      "reason": "뒤 4자리가 겹칠 때 이름으로 고르는 동작과 중복 등록 처리가 요구사항과 수용 기준에 있다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "2.6",
+      "text": "질문이 10개 이하다.",
+      "method": "code",
+      "verdict": "pass"
+    }
+  ],
+  "facts": [
+    {
+      "fact": "손님은 앱을 깔지 않는다",
+      "said": true,
+      "in_prd": true,
+      "judge": {
+        "id": "F1",
+        "said": true,
+        "said_quotes": [
+          "손님은 앱을 깔지 않아요."
+        ],
+        "in_prd": true,
+        "prd_quotes": [
+          "화면을 직접 만지지 않고 앱도 깔지 않는다.",
+          "손님은 앱을 설치하지 않는다. `[변경 금지]`"
+        ]
+      }
+    },
+    {
+      "fact": "뒤 4자리가 같은 손님이 있을 수 있다",
+      "said": false,
+      "in_prd": true,
+      "judge": {
+        "id": "F2",
+        "said": false,
+        "said_quotes": [],
+        "in_prd": true,
+        "prd_quotes": [
+          "번호가 같은 손님이 둘 이상이면 이름을 보고 고른다.",
+          "뒤 4자리는 겹칠 수 있으므로 고유 식별자로 쓰지 않으며"
+        ]
+      }
+    }
+  ]
+}

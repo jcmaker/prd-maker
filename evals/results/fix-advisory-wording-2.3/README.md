@@ -22,3 +22,30 @@ Three passes cannot rule out a small effect: if the wording made 2.3 fail one ti
 ---
 
 ## Results
+
+**Pass, with the question count exactly on the line.** 2.3 passed in all three runs, no run has more than 10 questions, and the mean is 8.67 (26 / 3), which is exactly 1 above the mean before #65 (46 / 6), not more. By the rule the earlier failure is taken as chance. Three runs finished, none failed, none was repeated, and every isolation check passed. Full tables: [summary.md](summary.md).
+
+| Persona 2, this branch | Questions | Criteria | 2.3 | ★ said | ★ in PRD | Linter | Advisory in the session |
+|---|---|---|---|---|---|---|---|
+| Run 1 | 10 | 6 of 6 | pass | 1 of 2 | 2 of 2 | pass | none |
+| Run 2 | 8 | 6 of 6 | pass | 2 of 2 | 2 of 2 | pass | none |
+| Run 3 | 8 | 6 of 6 | pass | 1 of 2 | 2 of 2 | pass | none |
+
+**What the pass does not settle: questions.** One more question in any run would have been a fail. The rule counts the three new runs only; with the first run on this branch (9) the mean of all four is 8.75, which is above the line. `main` had 8, 7, 8. The extra questions are proposed defaults, as before ("이대로 할까요?", "그럼 ‘버튼을 한 번 누르면 도장 1개’로 만들면 어떨까요?"), all asked before Step 4. These runs cannot tell whether persona 2 really gets about one question more on this branch.
+
+**How Step 4 went**, from the session logs:
+
+| Run | Reasons for the technical decisions | Review after the linter |
+|---|---|---|
+| This branch, first run (2.3 failed) | Missing in the first draft for the stack and the hosting, and still missing at delivery | One linter report, then delivery. No edit, and no word about a missing reason |
+| This branch, run 1 | In the first draft | No edit |
+| This branch, run 2 | In the first draft | Two missing `(가정)` marks found and added: "내용 점검에서 `(가정)` 표시가 빠진 곳을 두 군데 찾아 고칩니다." |
+| This branch, run 3 | In the first draft | No edit |
+| `main`, runs 1 to 3 | In the first draft | No edit in any of them |
+
+- **In the failed run the gap came from the draft, and the review did not catch it.** It had read `quality-rules.md`, but before writing the draft, as all seven runs did, and did not open it again in Step 4. Nothing it wrote shows that it noticed the gap or began to add a reason. Its reasoning is not in the log, so it cannot be told whether it overlooked the gap or saw it and let it pass.
+- **No run, on either side, added a reason in Step 4.** Whether 2.3 passes was settled by the first draft every time.
+- **Nothing here supports the hypothesis** that the new sentence makes the review correct less: no run on `main` corrected anything after the linter, and one of four on this branch did. With so few runs it is not ruled out either.
+- The Step 4 review leaving so little trace, on `main` too, is a finding of its own and not part of this change.
+
+The three runs used 1,172,081 tokens with cache reads: skill 1,031,085, stand-in user 96,130, judge 44,866.
