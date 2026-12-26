@@ -5,7 +5,7 @@ Structure and per-section rules for the output `PRD.md`. Loaded at Step 3 of SKI
 Global rules:
 - Write the document in the user's language (the language the interview was conducted in).
 - Pure markdown only — no tool-specific syntax (no CLAUDE.md / .cursorrules / AGENTS.md conventions). Any AI coding agent must be able to consume it.
-- `(가정)` (or `(assumption)` in English documents) marks a decision the user has not confirmed and should check. Confirmed means they said it or agreed to it, also by a yes to the summary (one exception in section 5).
+- `(가정)` (or `(assumption)` in English documents) marks a decision the user has not confirmed and should check. Confirmed means they said it or answered a question about it, also by agreeing to what the question proposed. A yes to the summary confirms only what was asked and answered; what you filled in yourself keeps its mark.
   - **Mark:** what the user would notice if it were wrong (features, rules, limits, defaults, loss of data), what is costly to undo (stack, stored data, login, hosting, outside services), and numbers you promise.
   - **Do not mark:** details the user cannot see and that are cheap to change, the usual controls of a confirmed feature (but rules, limits, defaults and loss of data always count, however usual), and what follows directly from the user's words.
   - **Once per decision:** right behind it where it first appears. Repeats carry no mark. Exception: mark the stack, storage, hosting, login and the data list in section 5 only, even if an earlier section already mentions them. What is left out, login included, is stated and marked in section 4 and not listed again in section 5.
@@ -34,7 +34,7 @@ Positive statements only: "이번 버전에서 사용자 인증은 구현하지 
 
 ### 5. Technical Constraints & Prior Decisions
 - Developer-track answers: record as stated.
-- Non-developer-track defaults: record WITH the rationale — e.g. "혼자 쓰는 도구이므로 로그인 없이 로컬 저장 — 필요 시 에이전트가 변경 가능 (가정)". If you chose the stack, storage or hosting without asking about it, a yes to the summary does not confirm it: keep the mark.
+- Non-developer-track defaults: record WITH the rationale — e.g. "혼자 쓰는 도구이므로 로그인 없이 로컬 저장 — 필요 시 에이전트가 변경 가능 (가정)".
 - Data/content (interview checklist element B8): list the kinds of information the product stores or displays, as constraints on the data model — e.g. "기록 항목: 날짜, 거리, 참여자 목록, 비상 연락처 (가정)". The list is one decision: one mark for all of it, next to what is new, and only if it holds a kind of information the user did not mention. IDs, order and creation time are not new kinds.
 - Decisions the agent must not reopen: tag with `[변경 금지]` / `[DO NOT CHANGE]`.
 
