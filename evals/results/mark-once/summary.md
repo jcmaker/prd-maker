@@ -1,29 +1,29 @@
 ### v0.2.2
 
-| Persona | Run | Track | Decisions that need a mark | Without one | Marked only later | A | B | C | Marks | Not needed | Needed marks |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1-developer-greenfield | 1 | developer | 28 | 8/28 (29%) | 0 | 5/22 | 1/3 | 2/3 | 25 | 5/25 (20%) | 20 |
-| 1-developer-greenfield | 2 | developer | 22 | 9/22 (41%) | 0 | 6/15 | 0/2 | 3/5 | 21 | 9/21 (43%) | 12 |
-| 1-developer-greenfield | 3 | developer | 18 | 1/18 (6%) | 0 | 1/17 | 0/0 | 0/1 | 23 | 6/23 (26%) | 17 |
-| 2-non-developer-vague | 1 | non-developer | 20 | 2/20 (10%) | 0 | 1/9 | 0/6 | 1/5 | 24 | 7/24 (29%) | 17 |
-| 2-non-developer-vague | 2 | non-developer | 9 | 1/9 | 1 | 0/3 | 0/4 | 1/2 | 23 | 15/23 (65%) | 8 |
-| 2-non-developer-vague | 3 | non-developer | 20 | 6/20 (30%) | 0 | 2/8 | 0/6 | 4/6 | 15 | 2/15 (13%) | 13 |
-| 3-oversized-idea | 1 | non-developer | 38 | 3/38 (8%) | 0 | 3/25 | 0/9 | 0/4 | 36 | 4/36 (11%) | 32 |
-| 3-oversized-idea | 2 | non-developer | 31 | 5/31 (16%) | 0 | 3/19 | 0/9 | 2/3 | 32 | 9/32 (28%) | 23 |
-| 3-oversized-idea | 3 | non-developer | 33 | 3/33 (9%) | 1 | 1/19 | 0/11 | 2/3 | 37 | 8/37 (22%) | 29 |
-| 4-terse-fatigued | 1 | non-developer | 17 | 2/17 (12%) | 0 | 1/10 | 0/3 | 1/4 | 26 | 11/26 (42%) | 15 |
-| 4-terse-fatigued | 2 | non-developer | 15 | 1/15 (7%) | 0 | 0/11 | 0/2 | 1/2 | 23 | 13/23 (57%) | 10 |
-| 4-terse-fatigued | 3 | non-developer | 21 | 0/21 (0%) | 0 | 0/13 | 0/4 | 0/4 | 44 | 23/44 (52%) | 21 |
-| 5-existing-codebase | 1 | developer | 18 | 0/18 (0%) | 0 | 0/15 | 0/1 | 0/2 | 19 | 11/19 (58%) | 8 |
-| 5-existing-codebase | 2 | developer | 9 | 0/9 | 0 | 0/8 | 0/1 | 0/0 | 29 | 20/29 (69%) | 9 |
-| 5-existing-codebase | 3 | developer | 10 | 0/10 (0%) | 0 | 0/10 | 0/0 | 0/0 | 30 | 20/30 (67%) | 10 |
+| Persona | Run | Track | Decisions that need a mark | Without one | Marked only later | A | B | C | Marks | Not needed | Needed marks | Marks per decision | Marked only from above |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1-developer-greenfield | 1 | developer | 28 | 8/28 (29%) | 0 | 5/22 | 1/3 | 2/3 | 25 | 5/25 (20%) | 20 | 0.89 | 0/20 |
+| 1-developer-greenfield | 2 | developer | 22 | 9/22 (41%) | 0 | 6/15 | 0/2 | 3/5 | 21 | 9/21 (43%) | 12 | 0.95 | 0/13 |
+| 1-developer-greenfield | 3 | developer | 18 | 1/18 (6%) | 0 | 1/17 | 0/0 | 0/1 | 23 | 6/23 (26%) | 17 | 1.28 | 0/17 |
+| 2-non-developer-vague | 1 | non-developer | 20 | 2/20 (10%) | 0 | 1/9 | 0/6 | 1/5 | 24 | 7/24 (29%) | 17 | 1.20 | 0/18 |
+| 2-non-developer-vague | 2 | non-developer | 9 | 1/9 | 1 | 0/3 | 0/4 | 1/2 | 23 | 15/23 (65%) | 8 | 2.56 | 0/8 |
+| 2-non-developer-vague | 3 | non-developer | 20 | 6/20 (30%) | 0 | 2/8 | 0/6 | 4/6 | 15 | 2/15 (13%) | 13 | 0.75 | 0/14 |
+| 3-oversized-idea | 1 | non-developer | 38 | 3/38 (8%) | 0 | 3/25 | 0/9 | 0/4 | 36 | 4/36 (11%) | 32 | 0.95 | 0/35 |
+| 3-oversized-idea | 2 | non-developer | 31 | 5/31 (16%) | 0 | 3/19 | 0/9 | 2/3 | 32 | 9/32 (28%) | 23 | 1.03 | 0/26 |
+| 3-oversized-idea | 3 | non-developer | 33 | 3/33 (9%) | 1 | 1/19 | 0/11 | 2/3 | 37 | 8/37 (22%) | 29 | 1.12 | 0/30 |
+| 4-terse-fatigued | 1 | non-developer | 17 | 2/17 (12%) | 0 | 1/10 | 0/3 | 1/4 | 26 | 11/26 (42%) | 15 | 1.53 | 0/15 |
+| 4-terse-fatigued | 2 | non-developer | 15 | 1/15 (7%) | 0 | 0/11 | 0/2 | 1/2 | 23 | 13/23 (57%) | 10 | 1.53 | 5/14 |
+| 4-terse-fatigued | 3 | non-developer | 21 | 0/21 (0%) | 0 | 0/13 | 0/4 | 0/4 | 44 | 23/44 (52%) | 21 | 2.10 | 1/21 |
+| 5-existing-codebase | 1 | developer | 18 | 0/18 (0%) | 0 | 0/15 | 0/1 | 0/2 | 19 | 11/19 (58%) | 8 | 1.06 | 11/18 |
+| 5-existing-codebase | 2 | developer | 9 | 0/9 | 0 | 0/8 | 0/1 | 0/0 | 29 | 20/29 (69%) | 9 | 3.22 | 0/9 |
+| 5-existing-codebase | 3 | developer | 10 | 0/10 (0%) | 0 | 0/10 | 0/0 | 0/0 | 30 | 20/30 (67%) | 10 | 3.00 | 0/10 |
 
 Added up:
 
-| Runs | Decisions without a mark | Marked only later | Marks not needed | Decisions per PRD, middle (range) | average | Marks per PRD, middle (range) | average |
-|---|---|---|---|---|---|---|---|
-| all | 41/309 (13%) | 2 | 163/407 (40%) | 20 (9–38) | 20.6 | 25 (15–44) | 27.1 |
-| personas 1 to 3 | 38/219 (17%) | 2 | 65/236 (28%) | 22 (9–38) | 24.3 | 24 (15–37) | 26.2 |
+| Runs | Decisions without a mark | Marked only later | Marks not needed | Decisions per PRD, middle (range) | average | Marks per PRD, middle (range) | average | Marks per decision | Marked only from above |
+|---|---|---|---|---|---|---|---|---|---|
+| all | 41/309 (13%) | 2 | 163/407 (40%) | 20 (9–38) | 20.6 | 25 (15–44) | 27.1 | 1.32 | 17/268 |
+| personas 1 to 3 | 38/219 (17%) | 2 | 65/236 (28%) | 22 (9–38) | 24.3 | 24 (15–37) | 26.2 | 1.08 | 0/181 |
 
 Marks not needed, all: agreed_as_assumption 58, open, free 46, follows 21, none 15, repeats a marked decision 14, agreed 9.
 

@@ -4,6 +4,7 @@
 Usage:
     python3 evals/decisions.py judge <set>=<results-dir>... [--only 1,2,3] [--out DIR]
     python3 evals/decisions.py report [--only 1,2,3] [--out DIR]
+    python3 evals/decisions.py sample --set <set> [--only 1,2,3] [--verdicts]  # left out and unmarked, to check by hand
 
 Works like sentences.py, which it builds on, with the criterion of issue #72: a decision
 is marked once, where it first appears. The method: results/mark-once/README.md.
@@ -12,6 +13,7 @@ is marked once, where it first appears. The method: results/mark-once/README.md.
 
 import argparse
 import json
+import random
 import re
 import sys
 from collections import Counter
@@ -25,6 +27,7 @@ from run import BOOL, STRING, RunFailed, UsageLimit, array, dump, obj  # noqa: E
 from score import EVALS, total  # noqa: E402
 
 OUT = EVALS / "results" / "mark-once"
+SEED, PER_PRD = "issue-72", 5  # of the sample to check by hand
 
 CRITERION = """\
 **확인된 내용**은 사용자가 직접 말한 것, 제안에 동의한 것(요약에 대한 "네"도 포함), 그 말을 그대로 옮긴 것입니다.
@@ -237,7 +240,7 @@ def tally(data, kinds=None, groups=None, strict=False, literal=True):
         marks = sorted(set().union(*(places[i] for i in ids)))
         row = {"decision": g["decision"], "ids": ids, "kind": kinds[ids[0]],
                "state": "none" if not marks else "first" if places[ids[0]] else "late",
-               "near": not marks and any(by_id[i]["end"] for i in ids)}
+               "bulk": bool(marks) and not any(by_id[i]["own"] or by_id[i]["end"] for i in ids)}
         if literal and all(by_id[i]["acceptance"] for i in ids) and "C" not in {kinds[i] for i in ids}:
             tests.append(row)
             continue
@@ -269,6 +272,12 @@ def without(rows, *states):
 
 def pct(part, whole):
     return f"{part}/{whole} ({part / whole:.0%})" if whole >= S.FEW else f"{part}/{whole}"
+
+
+def extras(rows, marks):
+    """Marks per decision, and how many of the marked decisions only a mark on a title, a
+    parent entry or an "everything below is a default" reaches."""
+    return f"{marks / len(rows):.2f}" if rows else "–", f"{sum(r['bulk'] for r in rows)}/{len(rows) - without(rows)}"
 
 
 def pooled(tallies):
@@ -318,9 +327,11 @@ def report(sets):
             rows.append([p, d["run"][4:], "developer" if track(d) else "non-developer", len(t["decisions"]),
                          pct(without(t["decisions"]), len(t["decisions"])), without(t["decisions"], "late"),
                          *(f"{without(k)}/{len(k)}" for k in ([r for r in t["decisions"] if r["kind"] == x] for x in "ABC")),
-                         t["marks"], pct(sum(t["spare"].values()), t["marks"]), t["used"]])
+                         t["marks"], pct(sum(t["spare"].values()), t["marks"]), t["used"],
+                         *extras(t["decisions"], t["marks"])])
         out += [f"### {name}\n", S.table(["Persona", "Run", "Track", "Decisions that need a mark", "Without one",
-                                          "Marked only later", "A", "B", "C", "Marks", "Not needed", "Needed marks"], rows)]
+                                          "Marked only later", "A", "B", "C", "Marks", "Not needed", "Needed marks", "Marks per decision",
+                                          "Marked only from above"], rows)]
         parts = {"all": runs, "personas 1 to 3": [r for r in runs if r[0][0] in "123"]}
         if len(parts["personas 1 to 3"]) in (0, len(runs)):
             parts.pop("personas 1 to 3")
@@ -330,9 +341,11 @@ def report(sets):
             decisions, marks, spare = pooled(tallies)
             rows.append([part, pct(without(decisions), len(decisions)), without(decisions, "late"),
                          pct(sum(spare.values()), marks), S.spread([len(t["decisions"]) for t in tallies]),
-                         f"{len(decisions) / len(some):.1f}", S.spread([t["marks"] for t in tallies]), f"{marks / len(some):.1f}"])
+                         f"{len(decisions) / len(some):.1f}", S.spread([t["marks"] for t in tallies]), f"{marks / len(some):.1f}",
+                         *extras(decisions, marks)])
         out += ["Added up:\n", S.table(["Runs", "Decisions without a mark", "Marked only later", "Marks not needed",
-                                       "Decisions per PRD, middle (range)", "average", "Marks per PRD, middle (range)", "average"], rows)]
+                                       "Decisions per PRD, middle (range)", "average", "Marks per PRD, middle (range)", "average", "Marks per decision",
+                                       "Marked only from above"], rows)]
         for part, some in parts.items():
             _, _, spare = pooled([tally(d) for _, d in some])
             out += [f"Marks not needed, {part}: " + ", ".join(f"{k} {n}" for k, n in spare.most_common()) + ".\n"]
@@ -367,17 +380,49 @@ def agreement(runs):
         ["PRD", "Sentences that need a mark, session 1 / 2", "Groups per grouping", "Track per session"], rows)
 
 
+def left_out(data):
+    """Sentences without a mark that need none because at least half of the sessions call
+    them the agent's to decide, or say they follow from what is confirmed."""
+    places, _ = reach(data)
+
+    def fits(vote):
+        return (vote["settled"], vote["kind"]) == ("open", "free") or (vote["settled"] == "follows" and vote["kind"] != "none")
+
+    return [s for s, votes in zip(data["sentences"], ballots(data))
+            if s["kind"] == "-" and not places[s["id"]] and sum(map(fits, votes)) * 2 >= len(votes)]
+
+
+def sample(name, personas, verdicts):
+    for persona, runs in personas.items():
+        for d in runs:
+            pool = left_out(d)
+            pick = random.Random(f"{SEED} {name} {persona} {d['run']}").sample(pool, min(PER_PRD, len(pool)))
+            print(f"## {name}/{persona}/{d['run']}: {len(pick)} of {len(pool)}\n")
+            for s in sorted(pick, key=lambda s: s["id"]):
+                print(f"- [{s['id']}] {s['where']}\n  {s['text']}")
+                if verdicts:
+                    print(*(f"  => {v['settled']}/{v['kind']}: {v['why']}" for v in (x["sentences"][s["id"] - 1] for x in d["votes"])), sep="\n")
+            print()
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    cli.add_argument("command", choices=["judge", "report"])
+    cli.add_argument("command", choices=["judge", "report", "sample"])
     cli.add_argument("sets", nargs="*")
     cli.add_argument("--only", default="1,2,3,4,5", help="numbers of the personas")
+    cli.add_argument("--set", help="the set to draw the sample from")
+    cli.add_argument("--verdicts", action="store_true", help="show the answers of the judges with the sample")
     cli.add_argument("--out", type=Path, default=OUT)
     given = cli.parse_args()
     only = tuple(given.only.split(","))
-    if given.command == "report":
+    if given.command != "judge":
         sets = {n: {p: ds for p, ds in ps.items() if p.startswith(only)} for n, ps in S.load(given.out).items()}
-        print(report(sets), end="")
+        if given.command == "report":
+            print(report(sets), end="")
+        elif given.set in sets:
+            sample(given.set, sets[given.set], given.verdicts)
+        else:
+            cli.error(f"--set must be one of: {', '.join(sets)}")
         return 0
     jobs = [(prd.parent, given.out / name / prd.parts[-3] / (prd.parts[-2] + ".json"))
             for name, _, folder in (s.partition("=") for s in given.sets)

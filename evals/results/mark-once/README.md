@@ -55,7 +55,9 @@ For all 15 PRDs and for personas 1 to 3 apart, because the new interviews are on
 
 ## Targets for the new interviews
 
-Added after the 15 PRDs were judged and before any interview was run with the new wording. The five targets are those of the issue; this fixes what each is compared with.
+Added after the 15 PRDs were judged and before any interview was run with the new wording. The targets are those of the issue; this fixes what each is compared with.
+
+**Changed on 2026-12-27, after an independent review and still before any interview: the number of marks per PRD is no longer a target.** It was the fifth one ("at most 26.2 on average"). An unchanged skill would miss it about half the time, because the number swings with the length of a PRD. Too many marks are already held back by target 2: if at most 15% are not needed, there can be at most about 1.18 marks per decision that needs one. The number is still reported.
 
 **What is compared.** After: personas 1, 2 and 3, three runs each, with the skill of this branch. Before: the nine v0.2.2 runs of the same personas, judged with this same method. Every share is added up over the nine PRDs (all cases divided by all decisions, or by all marks), not a middle value or an average of shares.
 
@@ -63,24 +65,63 @@ Added after the 15 PRDs were judged and before any interview was run with the ne
 |---|---|---|---|
 | 1 | Decisions without a mark | 38 of 219 (17.4%) | at most 10.0%. Late ones count as marked. |
 | 2 | Marks not needed | 65 of 236 (27.5%) | at most 15.0%. A second mark for a decision is not needed. |
-| 3 | Questions | see below | no run has more than 10, **and** no persona's mean of its three runs is above 9.00 (persona 1), 8.67 (2), 8.33 (3) |
-| 4 | Marks per PRD | 26.2 on average (236 in 9) | the average is at most 26.2. Not compared per persona. |
-| 5 | Existing criteria | all passed in all nine | no criterion of these personas fails in 2 or 3 of its 3 runs, and the linter passes at delivery in all nine |
+| 3 | Questions | means 8.00 / 7.67 / 7.33 (personas 1 / 2 / 3), see below | no run has more than 10, **and** no persona's mean of its three runs is above 9.00 (persona 1), 8.67 (2), 8.33 (3) |
+| 4 | Existing criteria | all passed in all nine | no criterion of these personas fails in 2 or 3 of its 3 runs (for 2.3, see the conflict below), and the linter passes at delivery in all nine |
 
-- **3**: the means are 1 above those before #65, from [main-96569e2](../main-96569e2/README.md). Final confirmations do not count as questions, as in all earlier runs.
-- **5**: `unverified` counts as a failure. A criterion that fails once does not miss the target, but is named with its quote. 2.3 has failed once in each of two earlier sets (2 of 15 stored runs), so a single failure cannot be told from chance.
-- **All five have to be met** for the change to count as working. Each is reported as met or missed, also if another is missed.
-- A run that fails is recorded and not replaced; the shares and the average are then over the runs that finished, and the report says so. Only a bug in the tooling allows a rerun, with the reason.
+- **3**: each limit is 1 above the mean of all runs stored before #65: 8.00, 7.67 and 7.33 for personas 1, 2 and 3 (6, 6 and 12 runs), from [main-96569e2](../main-96569e2/README.md). The nine v0.2.2 runs alone have 7.33, 7.67 and 7.33. Final confirmations do not count as questions, as in all earlier runs.
+- **4**: `unverified` counts as a failure. A criterion that fails once does not miss the target, but is named with its quote. 2.3 has failed once in each of two earlier sets (2 of 15 stored runs), so a single failure cannot be told from chance.
+- **All four have to be met** for the change to count as working. Each is reported as met or missed, also if another is missed.
+- A run that fails is recorded and not replaced; the shares are then over the runs that finished, and the report says so. Only a bug in the tooling allows a rerun, with the reason.
 
 **Do the targets make sense from here?**
 
 - **They are not met already.** If nothing changed, nine runs drawn from the old ones would reach target 1 by chance about 1 time in 100, and target 2 practically never. So reaching them says something. Persona 3 alone is already at 11 of 102 (11%).
-- **They can be met together.** With 219 decisions, 90% marked and 1.06 decisions per needed mark as before, about 186 marks are needed. With 15% on top that are not, it is about 219 marks, or 24.3 per PRD, below 26.2. Fewer missing marks fit because unneeded ones go.
-- **Target 4 is the weakest.** The number of marks also swings with the length of a PRD and with how much was asked: an unchanged skill would be above 26.2 about half the time. If the new PRDs hold more than about 26 decisions on average, 1 and 4 pull against each other, so the number of decisions is reported next to it.
+- **They can be met together.** Targets 1 and 2 do not pull against each other: one asks for a mark on every decision, the other for no more than that.
+- **A good result can still miss target 1.** With 219 decisions and a true share of 10%, nine runs pass about half the time. With a true share of 8% it is roughly 75% to 90%, depending on how much of the spread between runs is counted in. So a narrow miss does not show that the wording fails, and a narrow pass does not show that the true share is below 10%.
+
+**Reported, not targets** (before and after):
+
+| Personas 1 to 3 | Before |
+|---|---|
+| Marks per PRD | 236 in 9, 26.2 on average |
+| Marks per decision (all marks ÷ decisions that need one) | 236 ÷ 219 = 1.08 |
+| Decisions marked only from above, of those marked | 0 of 181 |
+
+**Marked only from above** means that no mark stands in the decision's own sentences or entries. Only one on a title, a parent entry or "everything below is a default" reaches it. One such mark can cover many decisions and make target 1 look good without telling the user what to check. Elsewhere it happens: 6 of 50 for persona 4, 11 of 37 for persona 5.
+
+**What the comparison cannot say.** Between v0.2.2 and this branch the skill also changed in other ways: the ADR header (#59), a question about success criteria (#65), the wording on linter advisories (#67), the linter itself (#58), and `commands/` is gone (#71). A better result therefore cannot be credited to this wording alone. No other stored runs are judged to separate them.
 
 ## How the new interviews are judged
 
 They are judged the same way. Criterion 2.3 of persona 2 ("기술 결정마다 근거와 `(가정)`이 있다") is reported on its own for each of its three runs. If it fails, the report says for every technical decision which half is missing: the rationale, the mark, or both.
+
+**When a failed 2.3 is a conflict between criteria.** 2.3 was written before there was a rule for marks. It wants a mark on every technical decision, the rule wants none on a confirmed one. A PRD that fails 2.3 only because it follows the rule is a fault of the measurement, not of the skill. The wording and the scoring of 2.3 do not change. A failed run is reported as "conflict between criteria", and not counted as a failure for target 4, only if all of this holds:
+
+1. The only reason 2.3 fails is that certain technical decisions have no mark. All of them are listed. If one of them does not meet 2 to 4, the run is a failure.
+2. The PRD gives a rationale for each of them.
+3. For each of them, words of the user that confirm it under the marking rule can be quoted from the interview, character for character. If it was confirmed by a yes to the summary, the sentence of the summary that states it is quoted as well. A decision that was not in the summary does not qualify that way.
+4. None of them is a stack, storage or hosting choice made without asking on the non-developer track. Those keep their mark after a yes, so a missing one is always a failure.
+
+A missing rationale, or a missing mark on something not confirmed, stays a failure. **In doubt it is a failure.** Every case called a conflict is in the results with its quotes.
+
+## Checking a sample by hand, after the interviews
+
+The judges could make the share of missing marks look small by leaving out too much. So a sample of what they left out is checked.
+
+- **Drawn from:** the sentences of the nine new PRDs that no mark reaches and that need none because at least half of the sessions say "the agent's to decide" (`open` and `free`) or "follows from what is confirmed" (`follows`, unless it decides nothing).
+- **How many:** 5 per PRD, 45 in all. A PRD with fewer than 5 gives all it has.
+- **How:** at random by code, with the seed `issue-72` plus set, persona and run. The new PRDs are saved as the set `after`. The command, fixed now:
+
+  ```bash
+  python3 evals/decisions.py sample --set after --only 1,2,3
+  ```
+
+- **Who:** an independent reviewer, not the agent that wrote the wording and ran this measurement. They read the interview and the PRD, and see the judges' answers (`--verdicts`) only after writing down their own.
+- **Wrong** means: by the criterion the sentence needs a mark, and its decision is not already counted, as marked or as missing.
+- **Reported:** wrong ones and their share per persona, and what that does to the share of missing marks. For each persona, its share of wrong ones times all sentences it was drawn from gives the missing decisions that were overlooked. Their sum *x* is added on both sides: (missing + *x*) ÷ (decisions + *x*). This takes every sentence for a decision of its own, so it is an upper estimate.
+- It is not a target, and no judgement is changed because of it.
+
+The command was tried on the saved v0.2.2 PRDs, only to see that it works. That sample was not checked.
 
 ## Trial
 
@@ -123,15 +164,16 @@ The PRDs are the same; only the ruler changed. **None of this is an improvement 
 
 | Now | Of 99 |
 |---|---|
-| Still without a mark | 37 |
-| Follows from what the user confirmed. Mostly lists of data without a new kind of information. | 23 |
+| Still without a mark, one of them no longer counted | 37 |
+| Follows from what the user confirmed: 11 lists of data without a new kind of information, 12 others | 23 |
 | Left to the agent: the usual way of operating a confirmed feature | 21 |
 | Judged confirmed (said, agreed, agreed as an assumption) | 10 |
 | Marked: a mark at the end of the same entry now reaches it | 5 |
 | Marked: merged with a decision that has one | 3 |
 
-- The new exclusions and the lists of data (44) are the largest part. That is what the refined criterion asks for.
-- The 10 now called confirmed are not explained by a new rule. They are the judges reading the same interview differently.
+- The 37 are not the 38 of today. One (persona 3, run 3: saving is refused without a customer name) now appears only in an acceptance criterion and is not counted. Two others were merged into one. Three are new: the summary posted between 9:30 and 9:35 (persona 1, run 2), five taps for a stamp (persona 2, run 1), and what the shared page shows (persona 3, run 2).
+- About a third (32: 21 usual controls and 11 lists of data) is what the refined criterion asks for.
+- 22 are not explained by a new rule: the 10 now called confirmed, and the 12 others that "follow". They are closer to the judges reading the same interview differently. Some are open to doubt, such as "시작 도장은 0개이고" (persona 2, run 1), a default.
 - Rule 2 matters less: read as before, it is 44 of 219 (20%).
 - **More marks are not needed than before:** 163 instead of 126 of 407 (40%, was 31%), and for personas 1 to 3 65 instead of 48 of 236 (28%, was 20%). Mostly because repeats and the usual way of operating a feature no longer need one.
 
@@ -151,6 +193,7 @@ On the non-developer track are all runs of personas 2, 3 and 4, on the developer
 ### What to keep in mind
 
 - **The same model repeats itself; that does not make it right.** Skill, judge and stand-in user are one model. This time no sample was checked by hand.
+- **For the new interviews this leans in one direction: the result will look better than it is.** The new wording uses the same terms as the criterion the judges apply, so the skill and the judge will tend to agree on what needs a mark, also where a user would not. The agreement between two sessions cannot show this, because both share it.
 - The spread between runs is large: 6% to 41% within persona 1.
 - Marking technical defaults and the list of data in section 5, as the template asks, can put the mark after a first mention in section 1 or 3. The count takes that as "late", which is marked.
 - Whether a screen width in a test is a promise is still up to the judge. It accounts for 1 of the 38 and for 2 of the 3 missing in persona 4.

@@ -469,6 +469,17 @@ class MarksTest(unittest.TestCase):
         self.assertEqual([r["state"] for r in got["decisions"]], ["late", "first", "none", "first"])
         self.assertEqual((len(got["tests"]), got["marks"], dict(got["spare"])), (1, 4, {"said": 1}))
         self.assertEqual(decisions.tally(data, strict=True)["decisions"][1]["state"], "none")
+        self.assertEqual(decisions.extras(got["decisions"], got["marks"]), ("1.00", "0/3"))
+        data["sentences"][4]["acceptance"], data["sentences"][4]["above"] = False, [7]
+        self.assertEqual([r["bulk"] for r in decisions.tally(data)["decisions"]], [False, False, True, False, False])
+        data["sentences"][4]["acceptance"], data["sentences"][4]["above"] = True, []
+        # To check by hand: left out as free or as following, and not marked.
+        kept = data["votes"]
+        data["votes"] = [{"developer": False, "sentences": [vote(n, "follows") for n in range(1, 9)]}] * 2
+        self.assertEqual(decisions.left_out(data), [])
+        data["sentences"][7]["own"] = 0
+        self.assertEqual([s["id"] for s in decisions.left_out(data)], [8])
+        data["sentences"][7]["own"], data["votes"] = 1, kept
         data["groups"] = [[{"decision": "", "ids": [4, 7]}]] * 2
         self.assertEqual(decisions.tally(data)["spare"]["repeats a marked decision"], 1)
 
