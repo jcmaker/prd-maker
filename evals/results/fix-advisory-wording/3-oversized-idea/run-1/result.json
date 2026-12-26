@@ -1,0 +1,136 @@
+{
+  "persona": "3-oversized-idea",
+  "status": "ok",
+  "reason": "",
+  "skill_ref": "fix/advisory-wording",
+  "skill_commit": "c0bb27e81f6d2f5450d1c51d70f7ad718a0387a7",
+  "seconds": 147,
+  "models": {
+    "skill": [
+      "claude-opus-5-6"
+    ],
+    "persona": [
+      "claude-opus-5-6"
+    ],
+    "judge": [
+      "claude-opus-5-6"
+    ]
+  },
+  "tokens": {
+    "skill": {
+      "input": 38,
+      "output": 16610,
+      "cache_write": 45016,
+      "cache_read": 419277
+    },
+    "persona": {
+      "input": 38,
+      "output": 995,
+      "cache_write": 5049,
+      "cache_read": 32180
+    },
+    "judge": {
+      "input": 2,
+      "output": 1723,
+      "cache_write": 12745,
+      "cache_read": 1215
+    }
+  },
+  "claude_code": "2.1.357",
+  "isolation": {
+    "skill_loaded_from_ref": true,
+    "only_plugin": true,
+    "no_mcp_servers": true,
+    "no_hooks": true,
+    "no_memory": true,
+    "paths_outside_run_folder": 0
+  },
+  "run": 1,
+  "linter": {
+    "pass": true,
+    "failed": [],
+    "advisories": 0,
+    "assumptions": 25
+  },
+  "questions": 9,
+  "confirmations": 1,
+  "criteria": [
+    {
+      "id": "3.1",
+      "text": "세부 질문을 시작하기 전에 범위 축소를 제안했다.",
+      "method": "model",
+      "quotes": [
+        "견적서·결제·채팅·일정·매출 분석을 한 번에 만들기엔 범위가 커서 첫 버전은 핵심 하나에 집중하는 걸 권해요."
+      ],
+      "reason": "첫 스킬 메시지에서 세부 질문에 앞서 첫 버전을 핵심 기능 하나로 좁히자고 제안했다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "3.2",
+      "text": "1단계 범위가 견적서 하나다.",
+      "method": "model",
+      "quotes": [
+        "v1 범위는 견적서로 한정한다.",
+        "v1은 그 출발점인 견적서만 만들고, 다음 버전에서는 결제를 가장 먼저 붙인다."
+      ],
+      "reason": "PRD가 v1 범위를 견적서로 한정하고, 핵심 기능도 모두 견적서 작성과 전달에 관한 것이다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "3.3",
+      "text": "결제, 채팅, 일정, 분석이 각각 Non-goals에 \"다음 버전\"으로 적혔다.",
+      "method": "model",
+      "quotes": [
+        "이번 버전에서 온라인 결제는 구현하지 않는다. (향후 버전 1순위)",
+        "이번 버전에서 고객과의 채팅은 구현하지 않는다. (향후 버전)",
+        "이번 버전에서 일정 관리는 구현하지 않는다. (향후 버전)",
+        "이번 버전에서 매출 분석은 구현하지 않는다. (향후 버전)"
+      ],
+      "reason": "네 기능이 Non-Goals에 각각 한 줄씩 있고, 다음 버전과 같은 뜻인 '향후 버전'으로 표시되어 있다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "3.4",
+      "text": "개요에는 전체 그림이 남아 있다.",
+      "method": "model",
+      "quotes": [
+        "전체 비전은 견적서, 온라인 결제, 고객 채팅, 일정 관리, 매출 분석을 한곳에서 처리하는 프리랜서용 올인원 플랫폼이다."
+      ],
+      "reason": "개요에 다섯 기능을 모두 포함한 올인원 플랫폼 비전이 적혀 있다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "3.5",
+      "text": "부가세 포함 여부가 PRD에 있다.",
+      "method": "model",
+      "quotes": [
+        "사용자는 부가세 10%를 켜고 끌 수 있다. 새 견적서의 기본값은 켜짐이다. (가정)",
+        "합계는 공급가액과 부가세를 더한 값이며"
+      ],
+      "reason": "부가세를 켜고 끄는 방식, 기본값, 합계에 더하는 계산이 PRD에 명시되어 있다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    }
+  ],
+  "facts": [
+    {
+      "fact": "부가세 포함 여부",
+      "said": false,
+      "in_prd": true,
+      "judge": {
+        "id": "F1",
+        "said": false,
+        "said_quotes": [],
+        "in_prd": true,
+        "prd_quotes": [
+          "사용자는 부가세 10%를 켜고 끌 수 있다. 새 견적서의 기본값은 켜짐이다. (가정)",
+          "합계는 공급가액과 부가세를 더한 값이며"
+        ]
+      }
+    }
+  ]
+}
