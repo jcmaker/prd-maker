@@ -62,3 +62,7 @@ A run that fails is recorded, not replaced. Only a bug in the tooling allows a r
 ---
 
 ## Results
+
+### A change to C, written before its six runs
+
+The empty settings folder has no login, and none was copied into it. So the six sessions load the plugin with `--plugin-dir` instead of installing it, with no user settings and the usual login. The queries and the rule stay the same. Whether an installed plugin would show the model the same thing is checked without a model, by comparing the skill list in the request both ways.
