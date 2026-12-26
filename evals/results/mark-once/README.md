@@ -1,6 +1,6 @@
 # Which decisions need an `(가정)` mark, marked once each?
 
-For [#72](https://github.com/jcmaker/prd-maker/issues/72). This file fixes how the PRDs are judged. It was committed before the 15 saved v0.2.2 PRDs were judged with it, and does not change after that. The targets for the new interviews are added after that judging and before the first interview. Results go below the line at the end.
+For [#72](https://github.com/jcmaker/prd-maker/issues/72). This file fixes how the PRDs are judged. It was committed before the 15 saved v0.2.2 PRDs were judged with it. One rule was changed later and the PRDs were judged again, see [below](#the-rule-about-the-yes-second-version); that version too was committed before its judging. The targets for the new interviews are added after that judging and before the first interview. Results go below the line at the end.
 
 It builds on [mark-criteria](../mark-criteria/), the first measurement. What is not mentioned here is as described there: how sentences are split, that judges see no marks and are told nothing about sets, versions or marks, and that every session is a new `claude-opus-5-6` session without tools.
 
@@ -12,9 +12,25 @@ The text the judges get is `CRITERION` and `PROMPT` in [decisions.py](../../deci
 - **An acceptance criterion needs a mark only for a new number.** A decision that appears only in acceptance criteria and brings no number is not counted. How many there are is reported, because something new can hide there.
 - **The usual way of operating a confirmed feature is the agent's to decide.** Rules, limits, defaults and loss of data are not, however usual.
 - **A list of data is one decision,** and needs a mark only if it holds a new kind of information. IDs, order and creation time are not new kinds.
-- **A yes to the summary confirms, with one exception:** on the non-developer track, a technical default (stack, how or where data is stored, hosting) that the skill chose without asking stays unconfirmed. Someone who does not know the technology has not checked it by saying yes. If the interviewer asked about that point or proposed it in a question of its own and got an answer, the exception does not apply.
+- **A yes to the summary confirms only what was asked and answered.** What the interviewer filled in stays unconfirmed after it. A point is confirmed if the user said it, corrected it in the summary, or answered a question about it, also by agreeing to the one proposal the question makes.
 
-The exception was added on 2026-12-27, after this work had begun and before any of the 15 PRDs was judged with the new criterion, so no judgement had to be repeated. The report shows the numbers without it as well.
+### The rule about the yes, second version
+
+**Changed on 2026-12-27, after the 15 PRDs had been judged once and before any interview with the new wording.** In the first version a yes to the summary confirmed everything in it, except technical defaults on the non-developer track. That let a point count as confirmed although the user had just said "아직 안 정했어요" about it: the skill filled something in, and the yes to five lines of summary covered it. The maintainer decided that such points keep their mark. The exception is now part of one rule.
+
+The first judging stays as it is, in `v0.2.2/` and [summary-first.md](summary-first.md). All 15 PRDs were judged again with the second version, saved in `v0.2.2-answered/`. Only this rule changed. Grouping, usual controls, data lists and what a mark reaches are the same.
+
+**Each sentence says how it was confirmed, or why not** (`settled`), so that other readings can be counted without judging again:
+
+| | |
+|---|---|
+| `said`, `agreed` | The user said it, or was asked about it and answered |
+| `undecided` | The user was asked and had not decided. What the skill filled in is in the summary. |
+| `tech_default` | Stack, storage or hosting on the non-developer track, never asked, in the summary |
+| `summary_only` | Anything else that was never asked and is only in the summary. Technical defaults on the developer track belong here. |
+| `open` | Not in the summary either |
+
+By the letter of the rule the last four are all unconfirmed, and that is the main count. **Whether it is meant for `summary_only` too is not settled yet,** so every result is also given with those as confirmed. A third session is asked for as soon as the first two differ under either reading.
 
 **Which runs are on the non-developer track** is decided from the interview, not from the persona. A run is on the developer track if the user, in their own words, names a language, framework, database, API or hosting service or says that they write code, or if the product is an addition to code the user already has. Picking an option the interviewer wrote is not the user's own words. Every other run is on the non-developer track. Each session answers this; the majority counts.
 
@@ -50,7 +66,8 @@ For all 15 PRDs and for personas 1 to 3 apart, because the new interviews are on
 
 - decisions without a mark, late ones, marks not needed, all added up over the PRDs
 - decisions and marks per PRD: middle, range, average
-- the same under other rules: late counts as missing, rule 2 as in the first measurement, decisions only in acceptance criteria included, no exception for technical defaults, each grouping and each session
+- the same under other rules: late counts as missing, rule 2 as in the first measurement, decisions only in acceptance criteria included, a yes to the summary confirming more, each grouping and each session
+- decisions by where they come from: the user was undecided, a technical default, only in the summary, not in the summary either
 - agreement of the first two sessions, and why the numbers differ from the first measurement
 
 ## Targets for the new interviews
@@ -97,10 +114,10 @@ They are judged the same way. Criterion 2.3 of persona 2 ("기술 결정마다 �
 
 **When a failed 2.3 is a conflict between criteria.** 2.3 was written before there was a rule for marks. It wants a mark on every technical decision, the rule wants none on a confirmed one. A PRD that fails 2.3 only because it follows the rule is a fault of the measurement, not of the skill. The wording and the scoring of 2.3 do not change. A failed run is reported as "conflict between criteria", and not counted as a failure for target 4, only if all of this holds:
 
-1. The only reason 2.3 fails is that certain technical decisions have no mark. All of them are listed. If one of them does not meet 2 to 4, the run is a failure.
+1. The only reason 2.3 fails is that certain technical decisions have no mark. All of them are listed. If one of them does not meet 2 and 3, the run is a failure.
 2. The PRD gives a rationale for each of them.
-3. For each of them, words of the user that confirm it under the marking rule can be quoted from the interview, character for character. If it was confirmed by a yes to the summary, the sentence of the summary that states it is quoted as well. A decision that was not in the summary does not qualify that way.
-4. None of them is a stack, storage or hosting choice made without asking on the non-developer track. Those keep their mark after a yes, so a missing one is always a failure.
+3. For each of them, words of the user that confirm it can be quoted from the interview, character for character: their own words, or their answer to a question about that decision. For an answer the question is quoted as well.
+4. A yes to the summary is not enough. What the skill filled in keeps its mark after it, so a decision that rests only on that yes is always a failure.
 
 A missing rationale, or a missing mark on something not confirmed, stays a failure. **In doubt it is a failure.** Every case called a conflict is in the results with its quotes.
 
@@ -127,11 +144,13 @@ The command was tried on the saved v0.2.2 PRDs, only to see that it works. That 
 
 Before this was committed, code and prompts were tried on two saved PRDs that are not among the 15: [feat-adr-header](../feat-adr-header/), personas 2 and 4, run 1. The first two sessions gave the same answer for 98% of 182 sentences (kappa 0.95), and both groupings were the same. Nothing was changed after it. Its 10 sessions (149,525 tokens) are not part of the results.
 
+The second version was tried the same way on feat-adr-header, personas 2 and 3, run 1: the same answer for 97% of 208 sentences (kappa 0.94), and on where an unconfirmed decision comes from for all 79 that both called a target. Nothing was changed after it. 11 sessions, 186,893 tokens.
+
 ## Running it
 
 ```bash
-python3 evals/decisions.py judge v0.2.2=evals/results/v0.2.2
-python3 evals/decisions.py report             # --only 1,2,3 for these personas
+python3 evals/decisions.py judge v0.2.2-answered=evals/results/v0.2.2
+python3 evals/decisions.py report --set v0.2.2-answered             # --only 1,2,3 for these personas
 ```
 
 ---
@@ -143,7 +162,7 @@ python3 evals/decisions.py report             # --only 1,2,3 for these personas
 | All 15 | **41 of 309 (13%)** | 2 | **163 of 407 (40%)** | 20 (9–38), 20.6 | 25 (15–44), 27.1 |
 | **Personas 1 to 3** | **38 of 219 (17%)** | 2 | **65 of 236 (28%)** | 22 (9–38), 24.3 | 24 (15–37), 26.2 |
 
-Per PRD, under other rules, and the agreement: [summary.md](summary.md). Every sentence with every answer: the JSON files.
+Per PRD, under other rules, and the agreement: [summary-first.md](summary-first.md). Every sentence with every answer: the JSON files.
 
 | Personas 1 to 3 | Decisions without a mark | Marks not needed |
 |---|---|---|

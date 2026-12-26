@@ -3,7 +3,7 @@
 
 Usage:
     python3 evals/decisions.py judge <set>=<results-dir>... [--only 1,2,3] [--out DIR]
-    python3 evals/decisions.py report [--only 1,2,3] [--out DIR]
+    python3 evals/decisions.py report [--set <set>] [--only 1,2,3] [--out DIR]
     python3 evals/decisions.py sample --set <set> [--only 1,2,3] [--verdicts]  # left out and unmarked, to check by hand
 
 Works like sentences.py, which it builds on, with the criterion of issue #72: a decision
@@ -30,7 +30,7 @@ OUT = EVALS / "results" / "mark-once"
 SEED, PER_PRD = "issue-72", 5  # of the sample to check by hand
 
 CRITERION = """\
-**확인된 내용**은 사용자가 직접 말한 것, 제안에 동의한 것(요약에 대한 "네"도 포함), 그 말을 그대로 옮긴 것입니다.
+**확인된 내용**은 사용자가 직접 말한 것과 묻는 말에 답한 것입니다. 질문이 내놓은 제안이나 선택지에 동의한 것, 요약을 보고 직접 고친 것도 여기에 듭니다. 요약에 "네"라고 한 것은 그 전에 묻고 답한 것만 확인합니다. 인터뷰어가 대신 채운 것은 "네" 뒤에도 확인되지 않은 것입니다.
 
 **표시 대상**은 확인되지 않았고, 아래 셋 중 하나에 해당하는 내용입니다.
 - **A. 사용자 눈에 보이는 동작**: 기능, 화면, 안내 문구, 사용자에게 적용되는 규칙·한도·기본값, 사용자의 데이터가 사라지는 경우. 예: "삭제한 레시피는 14일 동안 되살릴 수 있다", "댓글은 하루에 20개까지 쓴다".
@@ -58,19 +58,29 @@ How to apply it:
 
 `settled` says where the content of the sentence comes from. If parts of a sentence \
 differ, give the first of these that fits any part:
-- open: the sentence decides something the user did not confirm.
-- tech_default: a technical default (the stack, how or where data is stored, or the \
-hosting) that the interviewer chose without asking about it, and that the user only said \
-yes to as part of a summary of the whole product. If the interviewer asked about that \
-point, or proposed it in a question of its own, and the user answered, it is agreed.
-- agreed_as_assumption: the user said yes to a message that states it and there calls it \
-an assumption, a default or not yet decided (such as "(가정)" in a summary).
-- agreed: the user picked an option that says it, or said yes, even a bare "네", to a \
-message that states it.
-- said: the user said it, in any wording.
+- open: the sentence decides something the user did not confirm, and no summary the user \
+said yes to states it.
+- undecided, tech_default, summary_only: the interviewer filled it in, the summary states \
+it, and the user's only yes to it is the one to the summary. Take
+  - undecided if the user had been asked about this point and said they had not decided, \
+did not know, or left it to the interviewer. Example: asked how long deleted recipes are \
+kept, the user says "아직 안 정했어요", and the summary says 14 days.
+  - tech_default if it is the stack, how or where data is stored, or the hosting, and the \
+interviewer never asked about it.
+  - summary_only for everything else the interviewer never asked about. Example: a limit \
+of 20 comments a day that first appears in the summary.
+- agreed: the user answered a question about this very point. They picked an option that \
+says it, or said yes, even a bare "네", to a question that proposes it, also if they had \
+been undecided before. It stays agreed when the summary repeats it.
+- said: the user said it, in any wording, also when correcting the summary.
 - follows: the user did not say it, but it follows directly from what they confirmed.
 - none: it decides nothing. Background, reasons, explanations, and facts about code the \
 user already has are not decisions.
+
+The summary is a message that sums up the whole product and asks whether it is right as a \
+whole. A question about certain points is not a summary, also if it lists several of them: \
+a yes confirms all the points it asks about. What the interviewer only announces next to a \
+question about something else is not asked.
 
 These confirm nothing: "I don't know", "I have not decided", "do as you see fit", an \
 option the user did not pick, a yes to a message that does not state it, the \
@@ -78,8 +88,8 @@ interviewer's own recommendation or announcement without an answer. That somethi
 sensible or usual confirms nothing either. If the user changed their mind, the last \
 answer counts.
 
-`kind` is what the sentence decides. For an open or tech_default sentence, look only at \
-the unconfirmed parts; otherwise at the whole sentence. If several fit, take the first of C, B, A:
+`kind` is what the sentence decides. For open, undecided, \
+tech_default and summary_only, look only at the unconfirmed parts; otherwise at the whole sentence. If several fit, take the first of C, B, A:
 - C: a number in a success metric or an acceptance criterion that the product has to \
 meet, also if it is a rule or a limit of the product. Not C: example input in a test case.
 - B, A: as in the criterion. Leaving a feature out decides what the user can do, so it is \
@@ -94,8 +104,9 @@ document about what is confirmed or assumed are not evidence; only the interview
 Give one entry per numbered sentence, in order. `what` names the decision that `settled` \
 is about, in a few words (empty for none). `why` is the reason for `settled` and `kind` \
 in one short sentence. `quote` is one contiguous span under 150 characters, copied \
-character for character from the interview message that confirms it, for said, agreed, \
-agreed_as_assumption and tech_default; otherwise empty.
+character for character from the interview: for said and agreed from the message that \
+confirms it, for undecided, tech_default and summary_only from the summary that states \
+it; otherwise empty.
 
 `developer` is about the interview as a whole. It is true if at least one of these holds: \
 the user, in their own words, names a programming language, framework, database, API or \
@@ -103,7 +114,10 @@ hosting service, or says that they write code; or the product is an addition to 
 user already has. Picking an option the interviewer wrote is not the user's own words. \
 `developer_why` is the reason in one short sentence.
 """
-SETTLED = ["open", "tech_default", "agreed_as_assumption", "agreed", "said", "follows", "none"]
+READINGS = {"nothing the interviewer filled in": (), "what was never asked": ("summary_only",),
+            "everything in it": ("undecided", "tech_default", "summary_only")}  # what a yes to the summary confirms
+FILLED = ("undecided", "tech_default", "summary_only")  # by the interviewer, with a yes to the summary at most
+SETTLED = ["open", *FILLED, "agreed", "said", "follows", "none"]
 SCHEMA = obj(developer_why=STRING, developer=BOOL, sentences=array(obj(
     id={"type": "integer"}, what=STRING, why=STRING, quote=STRING,
     settled={"enum": SETTLED}, kind={"enum": ["A", "B", "C", "free", "none"]})))
@@ -132,24 +146,30 @@ def track(data, votes=None):
     return sum(v["developer"] for v in votes) * 2 > len(votes)
 
 
-def read(vote, developer, exception=True):
-    """The vote in the terms of sentences.py. A default the user never talked about stays
-    open on the non-developer track; with `exception` off, the yes to the summary counts."""
-    is_open = exception and not developer
-    return vote | ({"settled": "open" if is_open else "agreed"} if vote["settled"] == "tech_default" else {})
+def read(vote, developer, confirmed=()):
+    """The vote in the terms of sentences.py. What the interviewer filled in stays open
+    after a yes to the summary, except for the kinds in `confirmed`."""
+    kind = vote["settled"]
+    if kind == "tech_default" and developer:
+        kind = "summary_only"
+    return vote | ({"settled": "agreed" if kind in confirmed else "open"} if kind in FILLED else {})
 
 
-def ballots(data, exception=True):
+def ballots(data, confirmed=None):
+    """The first judging of v0.2.2 took a yes to the summary as a confirmation, except for
+    technical defaults on the non-developer track. Its files do not have `yes_confirms`."""
+    if confirmed is None:
+        confirmed = data.get("yes_confirms", ("summary_only",))
     developer = track(data)
-    return list(zip(*([read(s, developer, exception) for s in v["sentences"]] for v in data["votes"])))
+    return list(zip(*([read(s, developer, confirmed) for s in v["sentences"]] for v in data["votes"])))
 
 
 def unsettled(votes):
-    """Do the first two sessions differ on anything that counts?"""
+    """Do the first two sessions differ on anything that counts, under any reading of a yes?"""
     if votes[0]["developer"] != votes[1]["developer"]:
         return True
-    pairs = zip(*([read(s, v["developer"]) for s in v["sentences"]] for v in votes[:2]))
-    return any(S.label(a) != S.label(b) for a, b in pairs)
+    return any(S.label(read(a, votes[0]["developer"], yes)) != S.label(read(b, votes[0]["developer"], yes))
+               for yes in READINGS.values() for a, b in zip(votes[0]["sentences"], votes[1]["sentences"]))
 
 
 def pairs_of(groups):
@@ -163,7 +183,8 @@ def chosen(groupings):
 
 
 def judge(folder, path):
-    data = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"sessions": [], "votes": [], "groups": []}
+    data = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {
+        "yes_confirms": [], "sessions": [], "votes": [], "groups": []}
     run = json.loads((folder / "transcript.json").read_text(encoding="utf-8"))
     lines, found = S.parse((folder / "PRD.md").read_text(encoding="utf-8"))
     ids, first = [s["id"] for s in found], {}
@@ -291,15 +312,12 @@ def summary(name, runs, out):
     def vote_kinds(d, i):
         return {s["id"]: S.label(b[i]) for s, b in zip(d["sentences"], ballots(d))}
 
-    def no_exception(d):
-        return {s["id"]: S.decide(b)[0] for s, b in zip(d["sentences"], ballots(d, exception=False))}
-
     rules = {
         "**as measured**": lambda d: tally(d),
         "a mark that comes later than the first appearance counts as missing": None,
         "a mark at the end of an entry with confirmed content covers only its own sentence": lambda d: tally(d, strict=True),
         "decisions only in acceptance criteria count too": lambda d: tally(d, literal=False),
-        "no exception for technical defaults": lambda d: tally(d, no_exception(d)),
+        "a yes to the summary confirms everything in it": lambda d: tally(d, kinds_if(d, FILLED)),
         "first grouping": lambda d: tally(d, groups=d["groups"][0] if d["groups"] else []),
         "second grouping": lambda d: tally(d, groups=d["groups"][1] if d["groups"] else []),
         "only what the first session calls a target": lambda d: tally(d, {k: v if vote_kinds(d, 0)[k] != "-" else "-" for k, v in kinds_of(d).items()}),
@@ -311,6 +329,26 @@ def summary(name, runs, out):
         rows.append([rule, pct(without(decisions, *(() if f else ("none", "late"))), len(decisions)),
                      pct(sum(spare.values()), marks)])
     out += [f"#### Other rules: {name}\n", S.table(["Rule", "Decisions without a mark", "Marks not needed"], rows)]
+
+
+def kinds_if(data, confirmed):
+    """The kinds under another reading of a yes to the summary. The groups stay the same."""
+    return {s["id"]: S.decide(b)[0] if s["kind"] != "-" else "-"
+            for s, b in zip(data["sentences"], ballots(data, confirmed))}
+
+
+def sources(data):
+    """[(where the decision comes from, its row)]. A decision that would be confirmed if a yes
+    covered what was never asked is `summary_only`; for the others the most common answer counts."""
+    left, developer = kinds_if(data, READINGS["what was never asked"]), track(data)
+    raw = list(zip(*(v["sentences"] for v in data["votes"])))
+    out = []
+    for row in tally(data)["decisions"]:
+        ids = [i for i in row["ids"] if left[i] != "-"]
+        found = Counter(v["settled"] for i in ids for v in raw[i - 1]
+                        if v["settled"] in ("open", "undecided", "tech_default") and not (developer and v["settled"] == "tech_default"))
+        out.append((max(SETTLED, key=lambda k: found[k]) if found else "summary_only", row))
+    return out
 
 
 def kinds_of(data):
@@ -335,8 +373,9 @@ def report(sets):
         parts = {"all": runs, "personas 1 to 3": [r for r in runs if r[0][0] in "123"]}
         if len(parts["personas 1 to 3"]) in (0, len(runs)):
             parts.pop("personas 1 to 3")
+        each = parts | {p: [r for r in runs if r[0] == p] for p in personas}
         rows = []
-        for part, some in parts.items():
+        for part, some in each.items():
             tallies = [tally(d) for _, d in some]
             decisions, marks, spare = pooled(tallies)
             rows.append([part, pct(without(decisions), len(decisions)), without(decisions, "late"),
@@ -346,6 +385,21 @@ def report(sets):
         out += ["Added up:\n", S.table(["Runs", "Decisions without a mark", "Marked only later", "Marks not needed",
                                        "Decisions per PRD, middle (range)", "average", "Marks per PRD, middle (range)", "average", "Marks per decision",
                                        "Marked only from above"], rows)]
+        if any("yes_confirms" in d for _, d in runs):
+            rows = []
+            for part, some in each.items():
+                for reading, yes in READINGS.items():
+                    decisions, marks, spare = pooled([tally(d, kinds_if(d, yes)) for _, d in some])
+                    rows.append([part, reading, pct(without(decisions), len(decisions)), pct(sum(spare.values()), marks),
+                                 extras(decisions, marks)[0]])
+            out += ["What a yes to the summary confirms, read in three ways. The first one is the rule.\n", S.table(
+                ["Runs", "It confirms", "Decisions without a mark", "Marks not needed", "Marks per decision"], rows)]
+            rows = [[part, *(f"{without([r for k, r in found if k == kind])}/{sum(k == kind for k, _ in found)}"
+                             for kind in ("undecided", "tech_default", "summary_only", "open"))]
+                    for part, some in each.items() for found in [[x for _, d in some for x in sources(d)]]]
+            out += ["Without a mark, by where the decision comes from:\n", S.table(
+                ["Runs", "The user was undecided", "Technical default, never asked", "Only in the summary, never asked",
+                 "Not in the summary either"], rows)]
         for part, some in parts.items():
             _, _, spare = pooled([tally(d) for _, d in some])
             out += [f"Marks not needed, {part}: " + ", ".join(f"{k} {n}" for k, n in spare.most_common()) + ".\n"]
@@ -365,6 +419,9 @@ def agreement(runs):
     labels = [(S.label(b[0]), S.label(b[1])) for _, d in runs for b in ballots(d)]
     need = S.kappa((a != "-", b != "-") for a, b in labels)
     kind = S.kappa((a, b) for a, b in labels if "-" not in (a, b))
+    origin = S.kappa((a["settled"], b["settled"]) for _, d in runs for a, b in zip(
+        *([read(s, track(d)) | {"settled": s["settled"], "target": S.is_target(read(s, track(d)))}
+           for s in v["sentences"]] for v in d["votes"][:2])) if a["target"] and b["target"])
     same = both = 0
     rows = []
     for p, d in runs:
@@ -375,7 +432,8 @@ def agreement(runs):
                      " / ".join("dev" if v["developer"] else "non-dev" for v in d["votes"])])
     return S.table(["", "Sentences", "Same answer", "Cohen's kappa"], [
         ["Does it need a mark?", len(labels), f"{need[0]:.0%}", f"{need[1]:.2f}"],
-        ["A, B or C? (where both say yes)", sum("-" not in x for x in labels), f"{kind[0]:.0%}", f"{kind[1]:.2f}"]]
+        ["A, B or C? (where both say yes)", sum("-" not in x for x in labels), f"{kind[0]:.0%}", f"{kind[1]:.2f}"],
+        ["Where does it come from? (where both say yes)", sum("-" not in x for x in labels), f"{origin[0]:.0%}", f"{origin[1]:.2f}"]]
     ) + f"\nPairs of sentences put together by either grouping: {both}, by both: {same}.\n\n" + S.table(
         ["PRD", "Sentences that need a mark, session 1 / 2", "Groups per grouping", "Track per session"], rows)
 
@@ -410,7 +468,7 @@ def main():
     cli.add_argument("command", choices=["judge", "report", "sample"])
     cli.add_argument("sets", nargs="*")
     cli.add_argument("--only", default="1,2,3,4,5", help="numbers of the personas")
-    cli.add_argument("--set", help="the set to draw the sample from")
+    cli.add_argument("--set", help="the set to report, or to draw the sample from")
     cli.add_argument("--verdicts", action="store_true", help="show the answers of the judges with the sample")
     cli.add_argument("--out", type=Path, default=OUT)
     given = cli.parse_args()
@@ -418,7 +476,7 @@ def main():
     if given.command != "judge":
         sets = {n: {p: ds for p, ds in ps.items() if p.startswith(only)} for n, ps in S.load(given.out).items()}
         if given.command == "report":
-            print(report(sets), end="")
+            print(report({n: x for n, x in sets.items() if given.set in (None, n)}), end="")
         elif given.set in sets:
             sample(given.set, sets[given.set], given.verdicts)
         else:

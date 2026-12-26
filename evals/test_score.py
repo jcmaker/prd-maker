@@ -462,6 +462,7 @@ class MarksTest(unittest.TestCase):
                 "sentences": [
                     sentence(1, "A"), sentence(2, "B", item=2), sentence(3, "-", 1, item=2), sentence(4, "A", 1),
                     sentence(5, "A", acceptance=True), sentence(6, "C", acceptance=True), sentence(7, "B", 1), sentence(8, "-", 1)],
+                "yes_confirms": [],
                 "votes": [{"developer": False, "sentences": [vote(n, "said" if n in (3, 8) else "open") for n in range(1, 9)]}] * 2}
         for s in data["sentences"]:
             s["end"] = s["item"] == 2
@@ -483,10 +484,20 @@ class MarksTest(unittest.TestCase):
         data["groups"] = [[{"decision": "", "ids": [4, 7]}]] * 2
         self.assertEqual(decisions.tally(data)["spare"]["repeats a marked decision"], 1)
 
-        # A default the user never talked about is only confirmed by a developer.
-        both = [{"developer": d, "sentences": [vote(1, "tech_default")]} for d in (False, True, False)]
-        self.assertTrue(decisions.unsettled(both[:2]))
-        self.assertEqual([sentences.label(decisions.read(both[0]["sentences"][0], d)) for d in (False, True)], ["B", "-"])
+        # A yes to the summary confirms nothing the interviewer filled in, unless read otherwise.
+        def labels(developer, confirmed):
+            return "".join(sentences.label(decisions.read(vote(1, k), developer, confirmed)) for k in decisions.SETTLED[:5])
+
+        yes = decisions.READINGS["what was never asked"]
+        self.assertEqual([labels(False, ()), labels(False, yes), labels(True, yes)], ["BBBB-", "BBB--", "BB---"])
+        one, two = ({"developer": False, "sentences": [vote(1, k)]} for k in ("open", "summary_only"))
+        self.assertTrue(decisions.unsettled([one, two]))  # the same under the rule, but not under the other reading
+        data["groups"], data["votes"] = [[{"decision": "", "ids": [i]} for i in (1, 2, 4, 7)]] * 2, [
+            {"developer": False, "sentences": [vote(n, k) for n, k in enumerate(
+                ["summary_only", "undecided", "said", "open", "said", "said", "tech_default", "said"], 1)]}] * 2
+        data["sentences"][4]["kind"] = data["sentences"][5]["kind"] = "-"
+        self.assertEqual([k for k, _ in decisions.sources(data)], ["summary_only", "undecided", "open", "tech_default"])
+        self.assertEqual(len(decisions.tally(data, decisions.kinds_if(data, yes))["decisions"]), 3)
         one, two = [{"ids": [1, 2]}, {"ids": [3]}], [{"ids": [1]}, {"ids": [2, 3]}]
         self.assertIs(decisions.chosen([one, two, two]), two)
 
