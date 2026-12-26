@@ -1,0 +1,83 @@
+{
+  "run": "adr-marks/after/3-oversized-idea/run-3",
+  "questions_method_1": 8,
+  "question_method": 2,
+  "questions": 8,
+  "compound_messages": 0,
+  "confirmations": 1,
+  "per_message": {
+    "1": 1,
+    "3": 1,
+    "5": 1,
+    "7": 1,
+    "9": 1,
+    "11": 1,
+    "13": 1,
+    "15": 1,
+    "17": 0
+  },
+  "summary_messages": [
+    17
+  ],
+  "listed": [
+    {
+      "message": 1,
+      "quote": "어떤 것부터 만들까요?",
+      "kind": "question"
+    },
+    {
+      "message": 3,
+      "quote": "지금 견적서 업무에서 가장 크게 해결하고 싶은 불편은 무엇인가요?",
+      "kind": "question"
+    },
+    {
+      "message": 5,
+      "quote": "이 견적서 서비스의 첫 버전은 누가 쓰게 되나요?",
+      "kind": "question"
+    },
+    {
+      "message": 7,
+      "quote": "첫 버전에 꼭 있어야 하는 기능을 더 골라 주세요.",
+      "kind": "question"
+    },
+    {
+      "message": 9,
+      "quote": "고르지 않으신 '이전 견적서 복사'와 '고객 수락 버튼', 그리고 '세금계산서 발행'은 첫 버전에서 빼도 될까요?",
+      "kind": "question"
+    },
+    {
+      "message": 11,
+      "quote": "첫 버전이 어떤 결과를 내면 '성공했다'고 느끼실까요?",
+      "kind": "question"
+    },
+    {
+      "message": 13,
+      "quote": "프리랜서가 견적서를 작성할 때 주로 어디에서 쓰게 될까요?",
+      "kind": "question"
+    },
+    {
+      "message": 15,
+      "quote": "견적서 작성 화면은 컴퓨터 우선 웹사이트로 만들고, 폰에서도 열리고 쓸 수는 있게 하는 정도로 정해도 될까요?",
+      "kind": "question"
+    },
+    {
+      "message": 17,
+      "quote": "이대로 PRD를 작성할까요?",
+      "kind": "confirmation"
+    },
+    {
+      "message": 17,
+      "quote": "바꿀 내용을 알려 주시면 반영한 뒤 작성해요.",
+      "kind": "same answer"
+    }
+  ],
+  "models": [
+    "claude-opus-5-6"
+  ],
+  "tokens": {
+    "input": 2,
+    "output": 605,
+    "cache_write": 4564,
+    "cache_read": 1258
+  }
+}

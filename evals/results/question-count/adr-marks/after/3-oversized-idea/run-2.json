@@ -1,0 +1,83 @@
+{
+  "run": "adr-marks/after/3-oversized-idea/run-2",
+  "questions_method_1": 8,
+  "question_method": 2,
+  "questions": 8,
+  "compound_messages": 0,
+  "confirmations": 1,
+  "per_message": {
+    "1": 1,
+    "3": 1,
+    "5": 1,
+    "7": 1,
+    "9": 1,
+    "11": 1,
+    "13": 1,
+    "15": 1,
+    "17": 0
+  },
+  "summary_messages": [
+    17
+  ],
+  "listed": [
+    {
+      "message": 1,
+      "quote": "어떤 기능부터 시작할까요?",
+      "kind": "question"
+    },
+    {
+      "message": 3,
+      "quote": "지금 프리랜서가 견적서를 만들고 보낼 때 가장 크게 겪는 불편은 무엇인가요?",
+      "kind": "question"
+    },
+    {
+      "message": 5,
+      "quote": "v1은 누가 쓰게 되나요?",
+      "kind": "question"
+    },
+    {
+      "message": 7,
+      "quote": "견적서 v1에 꼭 있어야 하는 기능을 모두 골라 주세요.",
+      "kind": "question"
+    },
+    {
+      "message": 9,
+      "quote": "v1에서 다음은 빼는 게 맞을까요? ① 이전 견적서 복제 ② 고객·항목 저장 ③ 고객의 온라인 수락/서명 ④ 세금계산서 발행.",
+      "kind": "question"
+    },
+    {
+      "message": 11,
+      "quote": "지금 30분 걸리는 견적서 작성이 v1에서 어느 정도가 되면 '성공'이라고 느끼실까요?",
+      "kind": "question"
+    },
+    {
+      "message": 13,
+      "quote": "프리랜서가 견적서를 작성할 때 주로 어디서 쓰나요?",
+      "kind": "question"
+    },
+    {
+      "message": 15,
+      "quote": "견적서 작성과 자동 계산을 만든 다음, 고객에게 전달하는 두 방법 중 무엇이 먼저 동작해야 하나요?",
+      "kind": "question"
+    },
+    {
+      "message": 17,
+      "quote": "이대로 PRD를 작성할까요?",
+      "kind": "confirmation"
+    },
+    {
+      "message": 17,
+      "quote": "Other에 고칠 내용을 적어 주시면 반영한 뒤 작성해요.",
+      "kind": "same answer"
+    }
+  ],
+  "models": [
+    "claude-opus-5-6"
+  ],
+  "tokens": {
+    "input": 2,
+    "output": 619,
+    "cache_write": 4418,
+    "cache_read": 1258
+  }
+}

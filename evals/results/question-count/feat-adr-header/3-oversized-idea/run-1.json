@@ -1,0 +1,88 @@
+{
+  "run": "feat-adr-header/3-oversized-idea/run-1",
+  "questions_method_1": 8,
+  "question_method": 2,
+  "questions": 8,
+  "compound_messages": 0,
+  "confirmations": 1,
+  "per_message": {
+    "1": 1,
+    "3": 1,
+    "5": 1,
+    "7": 1,
+    "9": 1,
+    "11": 1,
+    "13": 1,
+    "15": 1,
+    "17": 0
+  },
+  "summary_messages": [
+    17
+  ],
+  "listed": [
+    {
+      "message": 1,
+      "quote": "어떤 기능부터 시작할까요?",
+      "kind": "question"
+    },
+    {
+      "message": 3,
+      "quote": "지금 프리랜서가 견적서를 쓸 때 가장 크게 해결하고 싶은 불편은 무엇인가요?",
+      "kind": "question"
+    },
+    {
+      "message": 5,
+      "quote": "이 견적서 서비스는 누가 쓰게 되나요?",
+      "kind": "question"
+    },
+    {
+      "message": 7,
+      "quote": "여기에 꼭 있어야 하는 기능을 모두 골라 주세요.",
+      "kind": "question"
+    },
+    {
+      "message": 7,
+      "quote": "어떤 것들인가요?",
+      "kind": "same answer"
+    },
+    {
+      "message": 9,
+      "quote": "지금 30분 걸리는 견적서 작성과 전송이 어느 정도로 줄면 성공이라고 느끼실까요?",
+      "kind": "question"
+    },
+    {
+      "message": 11,
+      "quote": "프리랜서가 견적서를 작성할 때 주로 어떤 기기를 쓰나요?",
+      "kind": "question"
+    },
+    {
+      "message": 13,
+      "quote": "작성 기기가 아직 미정이라면, 컴퓨터 화면을 우선으로 한 웹사이트로 정해도 될까요?",
+      "kind": "question"
+    },
+    {
+      "message": 15,
+      "quote": "견적서 합계에서 세금은 어떻게 계산되어야 하나요?",
+      "kind": "question"
+    },
+    {
+      "message": 17,
+      "quote": "이대로 PRD를 작성할까요?",
+      "kind": "confirmation"
+    },
+    {
+      "message": 17,
+      "quote": "고칠 부분이 있으면 말씀해 주세요.",
+      "kind": "same answer"
+    }
+  ],
+  "models": [
+    "claude-opus-5-6"
+  ],
+  "tokens": {
+    "input": 2,
+    "output": 589,
+    "cache_write": 4670,
+    "cache_read": 1258
+  }
+}

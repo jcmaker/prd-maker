@@ -191,7 +191,8 @@ def tally(run, labelled, method=QUESTION_METHOD):
         "question_method": method,
         "questions": asked.total(),
         "compound_messages": sum(n > 1 for n in asked.values()),
-        "confirmations": sum(q["kind"] == "confirmation" for q in questions),
+        # "Is this right? Once you confirm, I write it." is one confirmation.
+        "confirmations": len({q["message"] for q in questions if q["kind"] == "confirmation"}),
     }
 
 

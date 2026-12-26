@@ -48,7 +48,7 @@ def recount(folder, out):
         "run": name(folder), "questions_method_1": old["questions"], **tally(run, listed["questions"]),
         "per_message": {i: asked[i] for i, m in enumerate(run["messages"]) if m["role"] == "skill"},
         "summary_messages": sorted({q["message"] for q in counted if q["kind"] == "confirmation"}),
-        **listed}), encoding="utf-8")
+        "listed": listed["questions"], "models": listed["models"], "tokens": listed["tokens"]}), encoding="utf-8")
 
 
 def errors(counted, by_hand):

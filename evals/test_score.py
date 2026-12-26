@@ -116,7 +116,7 @@ class ScoreTest(unittest.TestCase):
             (0, "Who?", "question"), (0, "Also tell me when.", "question"), (0, "never asked", "question"),
             (1, "Where?", "question"), (1, "If abroad, which country?", "condition not met"),
             (1, "By number, please.", "same answer"), (2, "Paid?", "question"), (2, "If so, how much?", "condition met"),
-            (3, "Shall I write it?", "confirmation"))]
+            (3, "Shall I write it?", "confirmation"), (3, "write it?", "confirmation"))]
         self.assertEqual({k["kind"] for k in listed}, set(QUESTION_KINDS))
         self.assertEqual(score.tally(run, listed), {
             "question_method": 2, "questions": 5, "compound_messages": 2, "confirmations": 1})

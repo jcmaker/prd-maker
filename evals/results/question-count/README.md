@@ -41,3 +41,94 @@ If both hold, this change is merged first, whatever the marks show. By hand, 5 o
 ---
 
 ## Results
+
+Method and hand counts were fixed in bb48b4c, and everything was counted once after that push, by `claude-opus-5-6`.
+
+| What | Messages | Right | Missed | Added |
+|---|---|---|---|---|
+| Two made-up interviews | 18 | 18 | 0 | 0 |
+| key.json, 32 runs | – | 250 questions | 0 | 1 |
+| key-other.json, 4 runs | – | 28 questions | 0 | 0 |
+
+All eight messages with a second request were found. **The one added question** is in feat-mark-once, persona 2, run 1, message 13. The skill asked what success looks like after a month and then: "떠오르는 숫자가 있으면 함께 적어주세요" (if a number comes to mind, add it). The user picked an option and gave a number, so the session called it a condition that was met. By hand it is the amount that completes the answer. The definition can be read both ways here, so such a request may be counted now and then. The prompt was not changed for it.
+
+### Every run
+
+Message numbers are positions in `transcript.json`, from 0. The last column is by hand.
+
+| Version | Persona | Run | Old | New | By hand | Second request in a message |
+|---|---|---|---|---|---|---|
+| v0.2.2 | 1 | 1 | 7 | 7 | 7 | no |
+| v0.2.2 | 1 | 2 | 8 | 8 | 8 | no |
+| v0.2.2 | 1 | 3 | 7 | 7 | 7 | no |
+| v0.2.2 | 2 | 1 | 7 | 7 | 7 | no |
+| v0.2.2 | 2 | 2 | 8 | 9 | 9 | yes, message 5 |
+| v0.2.2 | 2 | 3 | 8 | 8 | 8 | no |
+| v0.2.2 | 3 | 1 | 7 | 7 | 7 | no |
+| v0.2.2 | 3 | 2 | 8 | 8 | 8 | no |
+| v0.2.2 | 3 | 3 | 7 | 7 | 7 | no |
+| feat-adr-header | 1 | 1 | 10 | 10 | 10 | no |
+| feat-adr-header | 1 | 2 | 8 | 8 | 8 | no |
+| feat-adr-header | 1 | 3 | 8 | 8 | 8 | no |
+| feat-adr-header | 2 | 1 | 8 | 8 | 8 | no |
+| feat-adr-header | 2 | 2 | 8 | 8 | 8 | no |
+| feat-adr-header | 2 | 3 | 7 | 7 | 7 | no |
+| feat-adr-header | 3 | 1 | 8 | 8 | 8 | no |
+| feat-adr-header | 3 | 2 | 7 | 7 | 7 | no |
+| feat-adr-header | 3 | 3 | 5 | 5 | 5 | no |
+| adr-marks/before | 3 | 1 | 7 | 7 | 7 | no |
+| adr-marks/before | 3 | 2 | 9 | 9 | 9 | yes, message 5 |
+| adr-marks/before | 3 | 3 | 7 | 7 | 7 | no |
+| adr-marks/after | 3 | 1 | 7 | 7 | 7 | no |
+| adr-marks/after | 3 | 2 | 8 | 8 | 8 | no |
+| adr-marks/after | 3 | 3 | 8 | 8 | 8 | no |
+| fix-commands-shadow-skills | 2 | 1 | 7 | 7 | 7 | no |
+| fix-commands-shadow-skills | 3 | 1 | 8 | 9 | 9 | yes, message 5 |
+| feat-mark-once | 2 | 1 | 9 | 10 | 9 | yes, message 5 |
+| feat-mark-once | 2 | 2 | 7 | 7 | 7 | no |
+| feat-mark-once | 2 | 3 | 11 | 11 | 11 | yes, messages 3 and 5 |
+| feat-mark-once | 3 | 1 | 8 | 8 | 8 | yes, message 5 |
+| feat-mark-once | 3 | 2 | 8 | 8 | 8 | no |
+| feat-mark-once | 3 | 3 | 8 | 8 | 8 | yes, message 5 |
+
+The four other runs:
+
+| Version | Persona | Run | Old | New | By hand | Second request in a message |
+|---|---|---|---|---|---|---|
+| v0.2.2--claude-haiku-5-5 | 3 | 1 | 8 | 8 | 8 | no |
+| v0.2.2--claude-haiku-5-5 | 5 | 1 | 6 | 6 | 6 | no |
+| v0.2.2 | 5 | 1 | 6 | 6 | 6 | no |
+| feat-mark-once | 1 | 3 | 8 | 8 | 8 | no |
+
+The old count was one too low in two runs (v0.2.2 persona 2 run 2, fix-commands-shadow-skills persona 3 run 1). In the other five runs with a second request its total was already right.
+
+### After #71
+
+5 of the 8 runs have a second request, by hand and by method 2 alike, so the figure above the line stands. One run is over 10 questions: feat-mark-once, persona 2, run 3, with 11 by every count.
+
+### What the limits would be
+
+The mean plus 1, by the same rule and from the same runs. **No limit is changed.**
+
+| Persona | Runs | Old mean + 1 | New mean + 1 | By hand |
+|---|---|---|---|---|
+| 1 | 6 | 9.00 | 9.00 | 9.00 |
+| 2 | 6 | 8.67 | 8.83 | 8.83 |
+| 3 | 12 | 8.33 | 8.33 | 8.33 |
+
+### Changed after the method was fixed
+
+Two mistakes in the code around the count, neither in the prompt, the definition or the hand counts, and no model was called again:
+
+- `recount.py` wrote the list of requests over the number of questions, because both were called `questions`. The list is now `listed`, and the files were rewritten from the lists they held.
+- `confirmations` counted two sentences of one closing message as two. It now counts messages. The number of questions does not include confirmations and did not move.
+
+### Tokens
+
+240,358 with cache reads: 210,215 for the 32 runs, 22,342 for the four others, 7,801 for the made-up interviews.
+
+### What this does not show
+
+- Whether the new line in `interview-guide.md` works. No interview was run.
+- How the count does against a person's. The hand counts and the made-up interviews are by the Claude session that also wrote the prompt, not by a person, and the 32 runs were read before the prompt was written. An independent reading may differ, mostly on what is a detail of the answer.
+- How steady the count is. Each run was counted once.
