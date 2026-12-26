@@ -398,6 +398,37 @@ class TestAssumptions(unittest.TestCase):
         self.assertEqual(code, 0, msg=out)
         self.assertIn("ASSUMPTIONS (2):", out)
 
+    def test_header_backticked_marker_produces_no_advisory_ko_and_en(self):
+        for marker in ("(가정)", "(assumption)"):
+            with self.subTest(marker=marker):
+                text = make_valid_prd().replace(
+                    "> **AI 에이전트에게:** 이 문서는 구현 지침입니다. 불명확한 부분은 추측하지 마세요.",
+                    f"> **AI 에이전트에게:** `{marker}` 표시는 미확인 항목입니다.\n"
+                    ">\n"
+                    f"> **결정 기록(ADR):** `{marker}` 항목을 뒤집으면 기록합니다.",
+                )
+                code, out = run_validator(text)
+                self.assertEqual(code, 0, msg=out)
+                self.assertNotIn("in backticks and is not counted", out)
+
+    def test_backticked_marker_outside_header_advises_with_line_number(self):
+        for marker in ("(가정)", "(assumption)"):
+            with self.subTest(marker=marker):
+                target = f"- 지표 2 `{marker}`"
+                text = make_valid_prd().replace(
+                    "- 지표 1 (가정)", f"- 지표 1 (가정)\n{target}"
+                )
+                expected_line = text.split("\n").index(target) + 1
+                code, out = run_validator(text)
+                self.assertEqual(code, 0, msg=out)
+                advisories = [
+                    l
+                    for l in out.splitlines()
+                    if "in backticks and is not counted" in l
+                ]
+                self.assertEqual(len(advisories), 1, msg=out)
+                self.assertIn(f"L{expected_line}", advisories[0])
+
 
 def check_line(out, number):
     return next(l for l in out.splitlines() if f"CHECK {number} " in l)

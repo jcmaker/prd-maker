@@ -36,6 +36,9 @@ PHASE_RE = re.compile(r"^### ")
 CHECKBOX_RE = re.compile(r"^\s*- \[[ xX]\]")
 NUMBERED_ITEM_RE = re.compile(r"^\d+\.")
 ASSUMPTION_RE = re.compile(r"\(가정\)|\(assumption\)", re.IGNORECASE)
+BACKTICKED_ASSUMPTION_RE = re.compile(
+    r"`\s*(?:\(가정\)|\(assumption\))\s*`", re.IGNORECASE
+)
 INLINE_CODE_RE = re.compile(r"`[^`]*`")
 
 REQUIRED_SECTIONS = list(range(1, 8))
@@ -442,6 +445,40 @@ def find_vague_criteria(lines):
     ]
 
 
+def find_header_blockquote_lines(lines):
+    """Return 1-indexed line numbers of the leading blockquote header
+    (starting within the first 5 non-empty lines and continuing through
+    consecutive `>` lines).
+    """
+    non_empty = [(i + 1, l) for i, l in enumerate(lines) if l.strip() != ""]
+    start = None
+    for line_no, text in non_empty[:5]:
+        if text.strip().startswith("> "):
+            start = line_no
+            break
+    if start is None:
+        return set()
+    header_lines = set()
+    for line_no in range(start, len(lines) + 1):
+        if lines[line_no - 1].lstrip().startswith(">"):
+            header_lines.add(line_no)
+        else:
+            break
+    return header_lines
+
+
+def find_backticked_assumptions(lines):
+    """Return 1-indexed line numbers outside the header blockquote where an
+    assumption marker appears inside inline code backticks.
+    """
+    header_lines = find_header_blockquote_lines(lines)
+    return [
+        line_no
+        for line_no, line in enumerate(lines, 1)
+        if line_no not in header_lines and BACKTICKED_ASSUMPTION_RE.search(line)
+    ]
+
+
 def find_assumptions(lines):
     """List every line that *applies* the assumption marker.
 
@@ -499,6 +536,14 @@ def run_checks(text):
         report_lines.append(
             f'ADVISORY - L{line_no}: acceptance criterion says "{word}" '
             "with no number, unit, or backticked command"
+        )
+
+    backticked_assumptions = find_backticked_assumptions(lines)
+    if backticked_assumptions:
+        line_refs = ", ".join(f"L{n}" for n in backticked_assumptions)
+        report_lines.append(
+            f"ADVISORY - {line_refs}: assumption marker is in backticks and is not counted; "
+            "write it bare if it applies to this line"
         )
 
     assumptions = find_assumptions(lines)

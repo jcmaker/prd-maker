@@ -5,7 +5,7 @@ Structure and per-section rules for the output `PRD.md`. Loaded at Step 3 of SKI
 Global rules:
 - Write the document in the user's language (the language the interview was conducted in).
 - Pure markdown only — no tool-specific syntax (no CLAUDE.md / .cursorrules / AGENTS.md conventions). Any AI coding agent must be able to consume it.
-- Every unconfirmed item carries `(가정)` (or `(assumption)` in English documents).
+- Every unconfirmed item carries `(가정)` (or `(assumption)` in English documents). Write marks bare, never in backticks — backticked marks are treated as mentions and are not counted by the linter.
 
 ## Document header
 
