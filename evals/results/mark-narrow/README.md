@@ -150,9 +150,11 @@ Kinds 3 and 4 make up 21 of the 37.
 | | Decisions, per PRD | Without a mark | In section 6 | Marks not needed |
 |---|---|---|---|---|
 | **As measured** | 213, 23.7 | 37 (17%) | 33 of 91 | 50 of 219 (23%) |
-| Without kind 8 | 192, 21.3 | 36 (19%) | 31 of 85 | 67 of 219 (31%) |
+| Without kind 8 | 192, 21.3 | 36 (19%); corrected²: 35 of 190 (18%) | 31 of 85 | 67 of 219 (31%) |
 | Without what only teammates get | 194, 21.6 | 29 (15%) | 26 of 75 | 61 of 219 (28%) |
-| Without both | 173, 19.2 | 28 (16%) | | 78 of 219 (36%) |
+| Without both | 173, 19.2 | 28 (16%); corrected²: 27 of 171 (16%) | | 78 of 219 (36%) |
+
+² Kind 8 was left out sentence by sentence. That turned one decision that has a mark into a missing one (persona 1, run 2, [84] and [97]: the mark is on 84, and only 97 stayed in). The corrected values leave out whole decisions. The review found this.
 
 - **Without kind 8 is not without the exclusions of section 4.** Those about login, payment and the like are kind 6 and stay in.
 - **Teammates** matter only for persona 1: 19 decisions, 8 of them without a mark. That is half of the 16 missing ones of kind 3. The other 8 go to customers (persona 3).
@@ -187,9 +189,48 @@ One mark per decision would be **23.7 per PRD** (persona 1: 30.7, persona 2: 13.
 
 **What nine PRDs can say:** the gap is in section 6 (36%; 95% range 28% to 50% when the runs are drawn again), and the total is above 10% (14% to 21%). They cannot say which of the two changes would close it, or anything firm about single kinds or about persona 2, which has only 6 decisions in section 6. The ranges do not cover errors that all judges share.
 
-### Not checked yet
+### Independent review
 
-An independent reviewer still has to read the 37 decisions in [missing.md](missing.md) and the 18 sentences in [samples.md](samples.md). Some of the 37 are open to doubt, such as a polling interval counted as hard to reverse (persona 1, run 2).
+Done after the result, by a reviewer who did not run this measurement. **No judgement, no saved result and no rule was changed because of it.** The reviewer is a separate session of Opus 5.6, a model of the same family as the judges, and may be wrong in the same direction.
+
+**The 37 decisions without a mark, all read:** 20 right, 6 wrong, 11 open to debate. The 6 wrong ones need no mark:
+
+| Persona, run | Sentence | |
+|---|---|---|
+| 1, run 2 | [44] | polling every 5 minutes |
+| 2, run 2 | [45] | saving at once |
+| 2, run 3 | [53] | saving at once: left to the agent |
+| 2, run 3 | [56] | installing and working offline |
+| 3, run 2 | [45] | only one's own quotes: already marked in section 5 |
+| 3, run 2 | [63] | amounts in an example, not a decision |
+
+| Without a mark | In all | First appears in section 6 | Elsewhere |
+|---|---|---|---|
+| As measured | 37 of 213 (17.4%) | 33 of 91 (36.3%) | 4 of 122 |
+| Without the 6 | 31 of 207 (15.0%) | 27 of 85 (31.8%) | 4 of 122 |
+| Without the 6 and the 11 | 20 of 196 (10.2%) | | |
+
+**This does not mean that the target of 10% is reached.** Only decisions counted as missing were taken out. Errors in the other direction were not, so these values come out too low.
+
+**The 18 sentences without a mark:** 0 wrong, 1 open to debate (persona 1, run 1, [69]). They are 18 of 266, so up to about 15% of the 266 could still be wrong (95%, one-sided).
+
+**Marks not needed:** 12 of the 50, drawn at random: 8 right, 1 wrong, 3 open to debate. The method had not asked for this check.
+
+**Another opinion on the wording.** The reviewer does not fully share "probably not enough" [above](#opinion-is-a-change-of-structure-needed):
+
+- The 31% and 39% are values of the wide rule, and the difference cannot be told from chance.
+- The wording of #74 never named kinds 3 and 4. Without the 6 wrong ones, these two kinds miss 20 of 44 marks in section 6, all others 7 of 41. This can be read as room to improve by wording.
+- But this comparison was made after seeing the result, and the numbers are small.
+
+**What to test next is not decided yet.**
+
+**To make clear before the next measurement:**
+
+- trying again after an error: which kind is it, or is it left to the agent?
+- keeping a page out of search engines
+- how a success metric is measured
+- what teammates see
+- how to group a sentence in section 6 that spells out a decision marked in section 5
 
 ### Run and tokens
 
