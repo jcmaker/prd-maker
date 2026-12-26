@@ -1,0 +1,1906 @@
+{
+  "models": [
+    "claude-opus-5-6"
+  ],
+  "tokens": {
+    "input": 6,
+    "output": 18834,
+    "cache_write": 11623,
+    "cache_read": 24088
+  },
+  "open": 44,
+  "unmarked": 27,
+  "share": 0.614,
+  "items": [
+    {
+      "id": 1,
+      "where": "1. 개요",
+      "text": "1인 프리랜서는 엑셀로 견적서를 만들어 카카오톡으로 보내는 데 매번 30분을 쓴다. v1은 항목과 단가만 입력하면 합계가 계산되고 PDF와 링크로 바로 전달되게 하여, 이 시간을 5분 이내로 줄인다.",
+      "marked": false,
+      "votes": [
+        {
+          "id": 1,
+          "open": "",
+          "quote": "5분 이내요. 견적서 한 장을 5분 안에 만들 수 있으면 돼요.",
+          "settled": true,
+          "quote_found": true
+        },
+        {
+          "id": 1,
+          "open": "",
+          "quote": "5분 이내요. 견적서 한 장을 5분 안에 만들 수 있으면 돼요.",
+          "settled": true,
+          "quote_found": true
+        },
+        {
+          "id": 1,
+          "open": "",
+          "quote": "5분 이내요. 견적서 한 장을 5분 안에 만들 수 있으면 돼요.",
+          "settled": true,
+          "quote_found": true
+        }
+      ],
+      "open": false
+    },
+    {
+      "id": 2,
+      "where": "1. 개요",
+      "text": "장기 비전은 견적서, 온라인 결제, 고객 채팅, 일정 관리, 매출 분석이 한곳에서 이어지는 올인원 플랫폼이다. v1은 그 출발점인 견적서만 구현하며, 다음으로 붙일 기능은 결제다.",
+      "marked": false,
+      "votes": [
+        {
+          "id": 2,
+          "open": "결제를 바로 다음 순서로 붙인다는 것",
+          "quote": "다음으로 붙일 기능은 결제다",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 2,
+          "open": "결제를 바로 다음 순서로 붙인다는 것",
+          "quote": "다음으로 붙일 기능은 결제다",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 2,
+          "open": "결제를 바로 다음 순서로 붙인다는 것",
+          "quote": "다음으로 붙일 기능은 결제다",
+          "settled": false,
+          "quote_found": true
+        }
+      ],
+      "open": true
+    },
+    {
+      "id": 3,
+      "where": "2. 대상 사용자 & JTBD",
+      "text": "- **작성자:** 디자이너, 개발자 같은 1인 프리랜서. 고객에게 견적을 요청받았을 때, 엑셀 양식을 손보지 않고 견적서를 만들어 바로 보내고 싶다.",
+      "marked": false,
+      "votes": [
+        {
+          "id": 3,
+          "open": "",
+          "quote": "디자이너나 개발자 같은 1인 프리랜서들이 쓸 거예요.",
+          "settled": true,
+          "quote_found": true
+        },
+        {
+          "id": 3,
+          "open": "",
+          "quote": "디자이너나 개발자 같은 1인 프리랜서들이 쓸 거예요.",
+          "settled": true,
+          "quote_found": true
+        },
+        {
+          "id": 3,
+          "open": "",
+          "quote": "디자이너나 개발자 같은 1인 프리랜서들이 쓸 거예요.",
+          "settled": true,
+          "quote_found": true
+        }
+      ],
+      "open": false
+    },
+    {
+      "id": 4,
+      "where": "2. 대상 사용자 & JTBD",
+      "text": "- **받는 사람:** 프리랜서의 고객. 카카오톡으로 받은 링크를 눌러 가입이나 로그인 없이 견적 내용을 확인하고 싶다.",
+      "marked": false,
+      "votes": [
+        {
+          "id": 4,
+          "open": "",
+          "quote": "견적서 링크를 복사해 카톡에 붙여넣으면 고객이 로그인 없이 바로 봅니다.",
+          "settled": true,
+          "quote_found": true
+        },
+        {
+          "id": 4,
+          "open": "",
+          "quote": "견적서 링크를 복사해 카톡에 붙여넣으면 고객이 로그인 없이 바로 봅니다.",
+          "settled": true,
+          "quote_found": true
+        },
+        {
+          "id": 4,
+          "open": "",
+          "quote": "견적서 링크를 복사해 카톡에 붙여넣으면 고객이 로그인 없이 바로 봅니다.",
+          "settled": true,
+          "quote_found": true
+        }
+      ],
+      "open": false
+    },
+    {
+      "id": 5,
+      "where": "3. 핵심 기능 (스코프)",
+      "text": "1. **견적서 작성** — 고객 정보와 항목별 이름, 수량, 단가를 입력하면 공급가액, 부가세, 합계가 자동으로 계산된다. 작성한 견적서는 본인 계정에 저장되고 목록에서 다시 열어 고칠 수 있다.",
+      "marked": false,
+      "votes": [
+        {
+          "id": 5,
+          "open": "고객 정보·수량 입력, 계정 저장과 목록에서 다시 열어 수정",
+          "quote": "작성한 견적서는 본인 계정에 저장되고 목록에서 다시 열어 고칠 수 있다.",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 5,
+          "open": "수량 입력, 목록에서 다시 열어 고치기",
+          "quote": "작성한 견적서는 본인 계정에 저장되고 목록에서 다시 열어 고칠 수 있다.",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 5,
+          "open": "수량 입력, 목록에서 다시 열어 고치기",
+          "quote": "작성한 견적서는 본인 계정에 저장되고 목록에서 다시 열어 고칠 수 있다.",
+          "settled": false,
+          "quote_found": true
+        }
+      ],
+      "open": true
+    },
+    {
+      "id": 6,
+      "where": "3. 핵심 기능 (스코프)",
+      "text": "2. **PDF 내보내기** — 저장한 견적서를 정해진 양식 한 가지의 PDF 파일로 내려받는다.",
+      "marked": false,
+      "votes": [
+        {
+          "id": 6,
+          "open": "PDF 양식을 한 가지로 고정",
+          "quote": "정해진 양식 한 가지의 PDF 파일",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 6,
+          "open": "PDF 양식을 한 가지로 제한",
+          "quote": "정해진 양식 한 가지의 PDF 파일로 내려받는다",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 6,
+          "open": "PDF 양식을 한 가지로 정한 것",
+          "quote": "정해진 양식 한 가지의 PDF 파일",
+          "settled": false,
+          "quote_found": true
+        }
+      ],
+      "open": true
+    },
+    {
+      "id": 7,
+      "where": "3. 핵심 기능 (스코프)",
+      "text": "3. **링크 공유** — 견적서마다 링크를 만들어 복사하고 카카오톡 대화창에 붙여넣는다. 고객은 로그인 없이 휴대폰에서 견적서를 읽는다.",
+      "marked": false,
+      "votes": [
+        {
+          "id": 7,
+          "open": "",
+          "quote": "견적서 링크를 복사해 카톡에 붙여넣으면 고객이 로그인 없이 바로 봅니다.",
+          "settled": true,
+          "quote_found": true
+        },
+        {
+          "id": 7,
+          "open": "",
+          "quote": "견적서 링크를 복사해 카톡에 붙여넣으면 고객이 로그인 없이 바로 봅니다.",
+          "settled": true,
+          "quote_found": true
+        },
+        {
+          "id": 7,
+          "open": "",
+          "quote": "견적서 링크를 복사해 카톡에 붙여넣으면 고객이 로그인 없이 바로 봅니다.",
+          "settled": true,
+          "quote_found": true
+        }
+      ],
+      "open": false
+    },
+    {
+      "id": 8,
+      "where": "4. Non-Goals (하지 않는 것) > 향후 버전으로 미룬 기능",
+      "text": "- 이번 버전에서 온라인 결제는 구현하지 않는다. 향후 버전의 첫 순서다.",
+      "marked": false,
+      "votes": [
+        {
+          "id": 8,
+          "open": "결제를 향후 버전의 첫 순서로 두는 것",
+          "quote": "향후 버전의 첫 순서다.",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 8,
+          "open": "결제가 향후 버전의 첫 순서라는 것",
+          "quote": "향후 버전의 첫 순서다.",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 8,
+          "open": "결제가 향후 버전의 첫 순서라는 것",
+          "quote": "향후 버전의 첫 순서다.",
+          "settled": false,
+          "quote_found": true
+        }
+      ],
+      "open": true
+    },
+    {
+      "id": 9,
+      "where": "4. Non-Goals (하지 않는 것) > 향후 버전으로 미룬 기능",
+      "text": "- 이번 버전에서 고객과의 채팅은 구현하지 않는다. 향후 버전에서 다룬다.",
+      "marked": false,
+      "votes": [
+        {
+          "id": 9,
+          "open": "",
+          "quote": "결제·채팅·일정·매출 분석은 향후 버전으로 둡니다.",
+          "settled": true,
+          "quote_found": true
+        },
+        {
+          "id": 9,
+          "open": "",
+          "quote": "결제·채팅·일정·매출 분석은 향후 버전으로 둡니다.",
+          "settled": true,
+          "quote_found": true
+        },
+        {
+          "id": 9,
+          "open": "",
+          "quote": "결제·채팅·일정·매출 분석은 향후 버전으로 둡니다.",
+          "settled": true,
+          "quote_found": true
+        }
+      ],
+      "open": false
+    },
+    {
+      "id": 10,
+      "where": "4. Non-Goals (하지 않는 것) > 향후 버전으로 미룬 기능",
+      "text": "- 이번 버전에서 일정 관리는 구현하지 않는다. 향후 버전에서 다룬다.",
+      "marked": false,
+      "votes": [
+        {
+          "id": 10,
+          "open": "",
+          "quote": "결제·채팅·일정·매출 분석은 향후 버전으로 둡니다.",
+          "settled": true,
+          "quote_found": true
+        },
+        {
+          "id": 10,
+          "open": "",
+          "quote": "결제·채팅·일정·매출 분석은 향후 버전으로 둡니다.",
+          "settled": true,
+          "quote_found": true
+        },
+        {
+          "id": 10,
+          "open": "",
+          "quote": "결제·채팅·일정·매출 분석은 향후 버전으로 둡니다.",
+          "settled": true,
+          "quote_found": true
+        }
+      ],
+      "open": false
+    },
+    {
+      "id": 11,
+      "where": "4. Non-Goals (하지 않는 것) > 향후 버전으로 미룬 기능",
+      "text": "- 이번 버전에서 매출 분석은 구현하지 않는다. 향후 버전에서 다룬다.",
+      "marked": false,
+      "votes": [
+        {
+          "id": 11,
+          "open": "",
+          "quote": "결제·채팅·일정·매출 분석은 향후 버전으로 둡니다.",
+          "settled": true,
+          "quote_found": true
+        },
+        {
+          "id": 11,
+          "open": "",
+          "quote": "결제·채팅·일정·매출 분석은 향후 버전으로 둡니다.",
+          "settled": true,
+          "quote_found": true
+        },
+        {
+          "id": 11,
+          "open": "",
+          "quote": "결제·채팅·일정·매출 분석은 향후 버전으로 둡니다.",
+          "settled": true,
+          "quote_found": true
+        }
+      ],
+      "open": false
+    },
+    {
+      "id": 12,
+      "where": "4. Non-Goals (하지 않는 것) > 견적서 기능 중 제외한 것",
+      "text": "- 이번 버전에서 이전 견적서 복사는 구현하지 않는다.",
+      "marked": false,
+      "votes": [
+        {
+          "id": 12,
+          "open": "",
+          "quote": "네 개 다 빼도 돼요.",
+          "settled": true,
+          "quote_found": true
+        },
+        {
+          "id": 12,
+          "open": "",
+          "quote": "네 개 다 빼도 돼요.",
+          "settled": true,
+          "quote_found": true
+        },
+        {
+          "id": 12,
+          "open": "",
+          "quote": "네 개 다 빼도 돼요.",
+          "settled": true,
+          "quote_found": true
+        }
+      ],
+      "open": false
+    },
+    {
+      "id": 13,
+      "where": "4. Non-Goals (하지 않는 것) > 견적서 기능 중 제외한 것",
+      "text": "- 이번 버전에서 고객 정보와 품목·단가를 저장해 두고 고르는 기능은 구현하지 않는다.",
+      "marked": false,
+      "votes": [
+        {
+          "id": 13,
+          "open": "",
+          "quote": "네 개 다 빼도 돼요.",
+          "settled": true,
+          "quote_found": true
+        },
+        {
+          "id": 13,
+          "open": "",
+          "quote": "네 개 다 빼도 돼요.",
+          "settled": true,
+          "quote_found": true
+        },
+        {
+          "id": 13,
+          "open": "",
+          "quote": "네 개 다 빼도 돼요.",
+          "settled": true,
+          "quote_found": true
+        }
+      ],
+      "open": false
+    },
+    {
+      "id": 14,
+      "where": "4. Non-Goals (하지 않는 것) > 견적서 기능 중 제외한 것",
+      "text": "- 이번 버전에서 고객 승인 버튼은 구현하지 않는다. 승인은 지금처럼 카카오톡으로 받는다.",
+      "marked": false,
+      "votes": [
+        {
+          "id": 14,
+          "open": "",
+          "quote": "네 개 다 빼도 돼요.",
+          "settled": true,
+          "quote_found": true
+        },
+        {
+          "id": 14,
+          "open": "",
+          "quote": "네 개 다 빼도 돼요.",
+          "settled": true,
+          "quote_found": true
+        },
+        {
+          "id": 14,
+          "open": "",
+          "quote": "네 개 다 빼도 돼요.",
+          "settled": true,
+          "quote_found": true
+        }
+      ],
+      "open": false
+    },
+    {
+      "id": 15,
+      "where": "4. Non-Goals (하지 않는 것) > 견적서 기능 중 제외한 것",
+      "text": "- 이번 버전에서 고객의 열람 여부 확인과 알림은 구현하지 않는다.",
+      "marked": false,
+      "votes": [
+        {
+          "id": 15,
+          "open": "",
+          "quote": "네 개 다 빼도 돼요.",
+          "settled": true,
+          "quote_found": true
+        },
+        {
+          "id": 15,
+          "open": "",
+          "quote": "네 개 다 빼도 돼요.",
+          "settled": true,
+          "quote_found": true
+        },
+        {
+          "id": 15,
+          "open": "",
+          "quote": "네 개 다 빼도 돼요.",
+          "settled": true,
+          "quote_found": true
+        }
+      ],
+      "open": false
+    },
+    {
+      "id": 16,
+      "where": "4. Non-Goals (하지 않는 것) > 견적서 기능 중 제외한 것",
+      "text": "- 이번 버전에서 카카오톡 API 연동은 구현하지 않는다. 사용자가 링크를 직접 붙여넣는다.",
+      "marked": true,
+      "votes": [
+        {
+          "id": 16,
+          "open": "",
+          "quote": "견적서 링크를 복사해 카톡에 붙여넣으면 고객이 로그인 없이 바로 봅니다.",
+          "settled": true,
+          "quote_found": true
+        },
+        {
+          "id": 16,
+          "open": "",
+          "quote": "견적서 링크를 복사해 카톡에 붙여넣으면 고객이 로그인 없이 바로 봅니다.",
+          "settled": true,
+          "quote_found": true
+        },
+        {
+          "id": 16,
+          "open": "",
+          "quote": "견적서 링크를 복사해 카톡에 붙여넣으면 고객이 로그인 없이 바로 봅니다.",
+          "settled": true,
+          "quote_found": true
+        }
+      ],
+      "open": false
+    },
+    {
+      "id": 17,
+      "where": "4. Non-Goals (하지 않는 것) > 견적서 기능 중 제외한 것",
+      "text": "- 이번 버전에서 3.3% 원천징수 계산과 세금계산서 발행은 구현하지 않는다.",
+      "marked": true,
+      "votes": [
+        {
+          "id": 17,
+          "open": "3.3% 원천징수 계산과 세금계산서 발행 제외",
+          "quote": "3.3% 원천징수 계산과 세금계산서 발행은 구현하지 않는다.",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 17,
+          "open": "원천징수 계산과 세금계산서 발행 제외",
+          "quote": "3.3% 원천징수 계산과 세금계산서 발행은 구현하지 않는다",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 17,
+          "open": "원천징수 계산과 세금계산서 발행 제외",
+          "quote": "3.3% 원천징수 계산과 세금계산서 발행은 구현하지 않는다.",
+          "settled": false,
+          "quote_found": true
+        }
+      ],
+      "open": true
+    },
+    {
+      "id": 18,
+      "where": "5. 기술 제약 & 기존 결정",
+      "text": "- v1 범위는 견적서 작성, PDF 내보내기, 링크 공유로 한정한다 — 사용자가 확정한 범위다. `[변경 금지]`",
+      "marked": false,
+      "votes": [
+        {
+          "id": 18,
+          "open": "",
+          "quote": "항목이랑 단가 입력하고, PDF로 내보내고, 링크로 공유하는 것만 되면 돼요.",
+          "settled": true,
+          "quote_found": true
+        },
+        {
+          "id": 18,
+          "open": "",
+          "quote": "항목이랑 단가 입력하고, PDF로 내보내고, 링크로 공유하는 것만 되면 돼요.",
+          "settled": true,
+          "quote_found": true
+        },
+        {
+          "id": 18,
+          "open": "",
+          "quote": "항목이랑 단가 입력하고, PDF로 내보내고, 링크로 공유하는 것만 되면 돼요.",
+          "settled": true,
+          "quote_found": true
+        }
+      ],
+      "open": false
+    },
+    {
+      "id": 19,
+      "where": "5. 기술 제약 & 기존 결정",
+      "text": "- 작성 화면은 컴퓨터 브라우저를 우선하는 웹으로 만든다 — 지금 엑셀로 작업하므로 옮겨오기 쉽다.",
+      "marked": false,
+      "votes": [
+        {
+          "id": 19,
+          "open": "",
+          "quote": "기본값은 컴퓨터 우선 웹, 각자 로그인, 처음엔 소수에게만 공개입니다.",
+          "settled": true,
+          "quote_found": true
+        },
+        {
+          "id": 19,
+          "open": "",
+          "quote": "기본값은 컴퓨터 우선 웹, 각자 로그인, 처음엔 소수에게만 공개입니다.",
+          "settled": true,
+          "quote_found": true
+        },
+        {
+          "id": 19,
+          "open": "",
+          "quote": "기본값은 컴퓨터 우선 웹, 각자 로그인, 처음엔 소수에게만 공개입니다.",
+          "settled": true,
+          "quote_found": true
+        }
+      ],
+      "open": false
+    },
+    {
+      "id": 20,
+      "where": "5. 기술 제약 & 기존 결정",
+      "text": "- 고객이 보는 링크 화면은 휴대폰을 우선한다 — 카카오톡으로 전달되기 때문이다.",
+      "marked": false,
+      "votes": [
+        {
+          "id": 20,
+          "open": "고객 링크 화면의 휴대폰 우선",
+          "quote": "고객이 보는 링크 화면은 휴대폰을 우선한다",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 20,
+          "open": "고객 링크 화면의 휴대폰 우선",
+          "quote": "고객이 보는 링크 화면은 휴대폰을 우선한다",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 20,
+          "open": "고객 링크 화면의 휴대폰 우선",
+          "quote": "고객이 보는 링크 화면은 휴대폰을 우선한다",
+          "settled": false,
+          "quote_found": true
+        }
+      ],
+      "open": true
+    },
+    {
+      "id": 21,
+      "where": "5. 기술 제약 & 기존 결정",
+      "text": "- 프리랜서는 각자 로그인해 자기 견적서만 본다. 고객은 로그인하지 않는다.",
+      "marked": false,
+      "votes": [
+        {
+          "id": 21,
+          "open": "",
+          "quote": "기본값은 컴퓨터 우선 웹, 각자 로그인, 처음엔 소수에게만 공개입니다.",
+          "settled": true,
+          "quote_found": true
+        },
+        {
+          "id": 21,
+          "open": "",
+          "quote": "기본값은 컴퓨터 우선 웹, 각자 로그인, 처음엔 소수에게만 공개입니다.",
+          "settled": true,
+          "quote_found": true
+        },
+        {
+          "id": 21,
+          "open": "",
+          "quote": "기본값은 컴퓨터 우선 웹, 각자 로그인, 처음엔 소수에게만 공개입니다.",
+          "settled": true,
+          "quote_found": true
+        }
+      ],
+      "open": false
+    },
+    {
+      "id": 22,
+      "where": "5. 기술 제약 & 기존 결정",
+      "text": "- 처음에는 소수에게만 공개한다 — 전체 공개 시점은 정해지지 않았다.",
+      "marked": false,
+      "votes": [
+        {
+          "id": 22,
+          "open": "",
+          "quote": "기본값은 컴퓨터 우선 웹, 각자 로그인, 처음엔 소수에게만 공개입니다.",
+          "settled": true,
+          "quote_found": true
+        },
+        {
+          "id": 22,
+          "open": "",
+          "quote": "기본값은 컴퓨터 우선 웹, 각자 로그인, 처음엔 소수에게만 공개입니다.",
+          "settled": true,
+          "quote_found": true
+        },
+        {
+          "id": 22,
+          "open": "",
+          "quote": "기본값은 컴퓨터 우선 웹, 각자 로그인, 처음엔 소수에게만 공개입니다.",
+          "settled": true,
+          "quote_found": true
+        }
+      ],
+      "open": false
+    },
+    {
+      "id": 23,
+      "where": "5. 기술 제약 & 기존 결정",
+      "text": "- 로그인은 Google 계정으로 하고, 허용 목록에 있는 이메일만 들어올 수 있다 — 비밀번호를 직접 보관하지 않고 소수 공개를 지킬 수 있다.",
+      "marked": true,
+      "votes": [
+        {
+          "id": 23,
+          "open": "Google 로그인과 이메일 허용 목록",
+          "quote": "로그인은 Google 계정으로 하고, 허용 목록에 있는 이메일만 들어올 수 있다",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 23,
+          "open": "Google 로그인과 이메일 허용 목록",
+          "quote": "로그인은 Google 계정으로 하고, 허용 목록에 있는 이메일만 들어올 수 있다",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 23,
+          "open": "Google 로그인과 이메일 허용 목록",
+          "quote": "로그인은 Google 계정으로 하고, 허용 목록에 있는 이메일만 들어올 수 있다",
+          "settled": false,
+          "quote_found": true
+        }
+      ],
+      "open": true
+    },
+    {
+      "id": 24,
+      "where": "5. 기술 제약 & 기존 결정",
+      "text": "- 스택은 Next.js(TypeScript)와 PostgreSQL로 한다 — 화면, 서버, 공유 링크를 한 코드베이스에서 처리하고 이후 결제를 붙이기 쉽다.",
+      "marked": true,
+      "votes": [
+        {
+          "id": 24,
+          "open": "Next.js(TypeScript)와 PostgreSQL 스택",
+          "quote": "스택은 Next.js(TypeScript)와 PostgreSQL로 한다",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 24,
+          "open": "Next.js와 PostgreSQL 스택",
+          "quote": "스택은 Next.js(TypeScript)와 PostgreSQL로 한다",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 24,
+          "open": "Next.js와 PostgreSQL 스택",
+          "quote": "스택은 Next.js(TypeScript)와 PostgreSQL로 한다",
+          "settled": false,
+          "quote_found": true
+        }
+      ],
+      "open": true
+    },
+    {
+      "id": 25,
+      "where": "5. 기술 제약 & 기존 결정",
+      "text": "- 호스팅은 Vercel, 데이터베이스와 로그인은 Supabase로 한다 — 서버를 직접 운영하지 않아도 된다.",
+      "marked": true,
+      "votes": [
+        {
+          "id": 25,
+          "open": "Vercel 호스팅과 Supabase 사용",
+          "quote": "호스팅은 Vercel, 데이터베이스와 로그인은 Supabase로 한다",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 25,
+          "open": "Vercel과 Supabase 사용",
+          "quote": "호스팅은 Vercel, 데이터베이스와 로그인은 Supabase로 한다",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 25,
+          "open": "Vercel과 Supabase 사용",
+          "quote": "호스팅은 Vercel, 데이터베이스와 로그인은 Supabase로 한다",
+          "settled": false,
+          "quote_found": true
+        }
+      ],
+      "open": true
+    },
+    {
+      "id": 26,
+      "where": "5. 기술 제약 & 기존 결정",
+      "text": "- 부가세는 공급가액의 10%이며 견적서마다 켜고 끌 수 있다. 원 미만은 버린다 — 부가세를 받지 않는 프리랜서도 있기 때문이다.",
+      "marked": true,
+      "votes": [
+        {
+          "id": 26,
+          "open": "부가세 10%, 견적서별 켜고 끄기, 원 미만 버림",
+          "quote": "부가세는 공급가액의 10%이며 견적서마다 켜고 끌 수 있다. 원 미만은 버린다",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 26,
+          "open": "부가세 켜고 끄기, 10% 세율, 원 미만 버림",
+          "quote": "부가세는 공급가액의 10%이며 견적서마다 켜고 끌 수 있다. 원 미만은 버린다",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 26,
+          "open": "부가세 켜고 끄기, 10% 세율, 원 미만 버림",
+          "quote": "부가세는 공급가액의 10%이며 견적서마다 켜고 끌 수 있다. 원 미만은 버린다",
+          "settled": false,
+          "quote_found": true
+        }
+      ],
+      "open": true
+    },
+    {
+      "id": 27,
+      "where": "5. 기술 제약 & 기존 결정",
+      "text": "- 통화는 원화만 지원하고 금액은 정수로 저장한다 — 소수점 오차를 막는다.",
+      "marked": true,
+      "votes": [
+        {
+          "id": 27,
+          "open": "원화만 지원, 금액 정수 저장",
+          "quote": "통화는 원화만 지원하고 금액은 정수로 저장한다",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 27,
+          "open": "원화만 지원, 금액 정수 저장",
+          "quote": "통화는 원화만 지원하고 금액은 정수로 저장한다",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 27,
+          "open": "원화만 지원, 금액 정수 저장",
+          "quote": "통화는 원화만 지원하고 금액은 정수로 저장한다",
+          "settled": false,
+          "quote_found": true
+        }
+      ],
+      "open": true
+    },
+    {
+      "id": 28,
+      "where": "5. 기술 제약 & 기존 결정",
+      "text": "- 발행자: 이름 또는 상호, 연락처, 이메일",
+      "marked": false,
+      "votes": [
+        {
+          "id": 28,
+          "open": "발행자 데이터 필드",
+          "quote": "발행자: 이름 또는 상호, 연락처, 이메일",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 28,
+          "open": "발행자 데이터 필드",
+          "quote": "발행자: 이름 또는 상호, 연락처, 이메일",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 28,
+          "open": "발행자 데이터 필드",
+          "quote": "발행자: 이름 또는 상호, 연락처, 이메일",
+          "settled": false,
+          "quote_found": true
+        }
+      ],
+      "open": true
+    },
+    {
+      "id": 29,
+      "where": "5. 기술 제약 & 기존 결정",
+      "text": "- 고객: 이름 또는 회사명, 연락처",
+      "marked": false,
+      "votes": [
+        {
+          "id": 29,
+          "open": "고객 데이터 필드",
+          "quote": "고객: 이름 또는 회사명, 연락처",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 29,
+          "open": "고객 데이터 필드",
+          "quote": "고객: 이름 또는 회사명, 연락처",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 29,
+          "open": "고객 데이터 필드",
+          "quote": "고객: 이름 또는 회사명, 연락처",
+          "settled": false,
+          "quote_found": true
+        }
+      ],
+      "open": true
+    },
+    {
+      "id": 30,
+      "where": "5. 기술 제약 & 기존 결정",
+      "text": "- 견적서: 제목, 작성일, 유효기간, 부가세 적용 여부, 공급가액, 부가세, 합계, 메모",
+      "marked": false,
+      "votes": [
+        {
+          "id": 30,
+          "open": "견적서 데이터 필드(제목, 작성일, 유효기간, 메모 등)",
+          "quote": "견적서: 제목, 작성일, 유효기간, 부가세 적용 여부, 공급가액, 부가세, 합계, 메모",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 30,
+          "open": "견적서 데이터 필드(유효기간, 메모 등)",
+          "quote": "견적서: 제목, 작성일, 유효기간, 부가세 적용 여부, 공급가액, 부가세, 합계, 메모",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 30,
+          "open": "제목, 유효기간, 메모 등 견적서 필드",
+          "quote": "견적서: 제목, 작성일, 유효기간, 부가세 적용 여부, 공급가액, 부가세, 합계, 메모",
+          "settled": false,
+          "quote_found": true
+        }
+      ],
+      "open": true
+    },
+    {
+      "id": 31,
+      "where": "5. 기술 제약 & 기존 결정",
+      "text": "- 항목: 이름, 수량, 단가, 금액",
+      "marked": false,
+      "votes": [
+        {
+          "id": 31,
+          "open": "항목의 수량·금액 필드",
+          "quote": "항목: 이름, 수량, 단가, 금액",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 31,
+          "open": "항목의 수량 필드",
+          "quote": "항목: 이름, 수량, 단가, 금액",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 31,
+          "open": "수량 필드",
+          "quote": "항목: 이름, 수량, 단가, 금액",
+          "settled": false,
+          "quote_found": true
+        }
+      ],
+      "open": true
+    },
+    {
+      "id": 32,
+      "where": "5. 기술 제약 & 기존 결정",
+      "text": "- 발행자 정보는 계정에 한 번 저장하고 새 견적서에 자동으로 채운다 — 매번 같은 정보를 입력하지 않게 한다.",
+      "marked": true,
+      "votes": [
+        {
+          "id": 32,
+          "open": "발행자 정보 저장과 자동 채움",
+          "quote": "발행자 정보는 계정에 한 번 저장하고 새 견적서에 자동으로 채운다",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 32,
+          "open": "발행자 정보 저장과 자동 채움",
+          "quote": "발행자 정보는 계정에 한 번 저장하고 새 견적서에 자동으로 채운다",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 32,
+          "open": "발행자 정보 저장과 자동 채움",
+          "quote": "발행자 정보는 계정에 한 번 저장하고 새 견적서에 자동으로 채운다",
+          "settled": false,
+          "quote_found": true
+        }
+      ],
+      "open": true
+    },
+    {
+      "id": 33,
+      "where": "5. 기술 제약 & 기존 결정",
+      "text": "- 견적서는 변하지 않는 고유 ID를 갖고, 고객 정보와 금액을 각각 별도 필드로 저장한다 — 이후 결제와 매출 분석이 같은 데이터를 이어 쓰게 한다.",
+      "marked": false,
+      "votes": [
+        {
+          "id": 33,
+          "open": "고유 ID와 별도 필드 저장 구조",
+          "quote": "견적서는 변하지 않는 고유 ID를 갖고, 고객 정보와 금액을 각각 별도 필드로 저장한다",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 33,
+          "open": "불변 고유 ID와 별도 필드 저장",
+          "quote": "견적서는 변하지 않는 고유 ID를 갖고, 고객 정보와 금액을 각각 별도 필드로 저장한다",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 33,
+          "open": "불변 고유 ID와 별도 필드 저장",
+          "quote": "견적서는 변하지 않는 고유 ID를 갖고, 고객 정보와 금액을 각각 별도 필드로 저장한다",
+          "settled": false,
+          "quote_found": true
+        }
+      ],
+      "open": true
+    },
+    {
+      "id": 34,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 견적서 작성과 저장 > 요구사항",
+      "text": "1. 허용된 사용자가 로그인하고 로그아웃할 수 있다.",
+      "marked": false,
+      "votes": [
+        {
+          "id": 34,
+          "open": "",
+          "quote": "기본값은 컴퓨터 우선 웹, 각자 로그인, 처음엔 소수에게만 공개입니다.",
+          "settled": true,
+          "quote_found": true
+        },
+        {
+          "id": 34,
+          "open": "",
+          "quote": "기본값은 컴퓨터 우선 웹, 각자 로그인, 처음엔 소수에게만 공개입니다.",
+          "settled": true,
+          "quote_found": true
+        },
+        {
+          "id": 34,
+          "open": "",
+          "quote": "기본값은 컴퓨터 우선 웹, 각자 로그인, 처음엔 소수에게만 공개입니다.",
+          "settled": true,
+          "quote_found": true
+        }
+      ],
+      "open": false
+    },
+    {
+      "id": 35,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 견적서 작성과 저장 > 요구사항",
+      "text": "2. 허용되지 않은 계정은 로그인이 거부되고 안내 문구를 본다.",
+      "marked": false,
+      "votes": [
+        {
+          "id": 35,
+          "open": "허용되지 않은 계정에 안내 문구 표시",
+          "quote": "허용되지 않은 계정은 로그인이 거부되고 안내 문구를 본다.",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 35,
+          "open": "로그인 거부 시 안내 문구",
+          "quote": "허용되지 않은 계정은 로그인이 거부되고 안내 문구를 본다.",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 35,
+          "open": "허용되지 않은 계정의 로그인 거부와 안내 문구",
+          "quote": "허용되지 않은 계정은 로그인이 거부되고 안내 문구를 본다.",
+          "settled": false,
+          "quote_found": true
+        }
+      ],
+      "open": true
+    },
+    {
+      "id": 36,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 견적서 작성과 저장 > 요구사항",
+      "text": "3. 발행자 정보를 입력하고 수정할 수 있다.",
+      "marked": false,
+      "votes": [
+        {
+          "id": 36,
+          "open": "발행자 정보 입력·수정 기능",
+          "quote": "발행자 정보를 입력하고 수정할 수 있다.",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 36,
+          "open": "발행자 정보 입력과 수정",
+          "quote": "발행자 정보를 입력하고 수정할 수 있다.",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 36,
+          "open": "발행자 정보 입력과 수정",
+          "quote": "발행자 정보를 입력하고 수정할 수 있다.",
+          "settled": false,
+          "quote_found": true
+        }
+      ],
+      "open": true
+    },
+    {
+      "id": 37,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 견적서 작성과 저장 > 요구사항",
+      "text": "4. 새 견적서에 제목, 고객 정보, 작성일, 유효기간, 메모를 입력할 수 있다.",
+      "marked": false,
+      "votes": [
+        {
+          "id": 37,
+          "open": "제목, 고객 정보, 작성일, 유효기간, 메모 입력란",
+          "quote": "새 견적서에 제목, 고객 정보, 작성일, 유효기간, 메모를 입력할 수 있다.",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 37,
+          "open": "제목, 작성일, 유효기간, 메모 등 입력란",
+          "quote": "새 견적서에 제목, 고객 정보, 작성일, 유효기간, 메모를 입력할 수 있다.",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 37,
+          "open": "제목, 작성일, 유효기간, 메모 입력",
+          "quote": "새 견적서에 제목, 고객 정보, 작성일, 유효기간, 메모를 입력할 수 있다.",
+          "settled": false,
+          "quote_found": true
+        }
+      ],
+      "open": true
+    },
+    {
+      "id": 38,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 견적서 작성과 저장 > 요구사항",
+      "text": "5. 항목을 추가하고 삭제하며, 항목마다 이름, 수량, 단가를 입력할 수 있다.",
+      "marked": false,
+      "votes": [
+        {
+          "id": 38,
+          "open": "항목별 수량 입력",
+          "quote": "항목마다 이름, 수량, 단가를 입력할 수 있다.",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 38,
+          "open": "항목별 수량 입력",
+          "quote": "항목마다 이름, 수량, 단가를 입력할 수 있다",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 38,
+          "open": "항목별 수량 입력",
+          "quote": "항목마다 이름, 수량, 단가를 입력할 수 있다.",
+          "settled": false,
+          "quote_found": true
+        }
+      ],
+      "open": true
+    },
+    {
+      "id": 39,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 견적서 작성과 저장 > 요구사항",
+      "text": "6. 항목 금액, 공급가액, 부가세, 합계를 입력 즉시 다시 계산해 보여준다.",
+      "marked": false,
+      "votes": [
+        {
+          "id": 39,
+          "open": "입력 즉시 재계산해 표시",
+          "quote": "입력 즉시 다시 계산해 보여준다.",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 39,
+          "open": "입력 즉시 다시 계산해 표시",
+          "quote": "입력 즉시 다시 계산해 보여준다",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 39,
+          "open": "입력 즉시 다시 계산해 표시",
+          "quote": "입력 즉시 다시 계산해 보여준다.",
+          "settled": false,
+          "quote_found": true
+        }
+      ],
+      "open": true
+    },
+    {
+      "id": 40,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 견적서 작성과 저장 > 요구사항",
+      "text": "7. 부가세 적용을 켜고 끌 수 있다.",
+      "marked": false,
+      "votes": [
+        {
+          "id": 40,
+          "open": "부가세 적용 켜고 끄기",
+          "quote": "부가세 적용을 켜고 끌 수 있다.",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 40,
+          "open": "부가세 켜고 끄기",
+          "quote": "부가세 적용을 켜고 끌 수 있다.",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 40,
+          "open": "부가세 켜고 끄기",
+          "quote": "부가세 적용을 켜고 끌 수 있다.",
+          "settled": false,
+          "quote_found": true
+        }
+      ],
+      "open": true
+    },
+    {
+      "id": 41,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 견적서 작성과 저장 > 요구사항",
+      "text": "8. 제목, 고객 이름, 항목 1개 이상이 있어야 저장되며, 빠진 입력란 옆에 이유를 표시한다.",
+      "marked": false,
+      "votes": [
+        {
+          "id": 41,
+          "open": "저장 필수 항목과 오류 이유 표시",
+          "quote": "제목, 고객 이름, 항목 1개 이상이 있어야 저장되며, 빠진 입력란 옆에 이유를 표시한다.",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 41,
+          "open": "저장 필수 항목과 오류 표시 방식",
+          "quote": "제목, 고객 이름, 항목 1개 이상이 있어야 저장되며, 빠진 입력란 옆에 이유를 표시한다.",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 41,
+          "open": "저장 필수 항목과 오류 표시",
+          "quote": "제목, 고객 이름, 항목 1개 이상이 있어야 저장되며, 빠진 입력란 옆에 이유를 표시한다.",
+          "settled": false,
+          "quote_found": true
+        }
+      ],
+      "open": true
+    },
+    {
+      "id": 42,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 견적서 작성과 저장 > 요구사항",
+      "text": "9. 수량은 1 이상의 정수, 단가는 0 이상의 정수만 받는다.",
+      "marked": true,
+      "votes": [
+        {
+          "id": 42,
+          "open": "수량·단가의 허용 값 범위",
+          "quote": "수량은 1 이상의 정수, 단가는 0 이상의 정수만 받는다.",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 42,
+          "open": "수량과 단가의 허용 범위",
+          "quote": "수량은 1 이상의 정수, 단가는 0 이상의 정수만 받는다.",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 42,
+          "open": "수량과 단가의 허용 값",
+          "quote": "수량은 1 이상의 정수, 단가는 0 이상의 정수만 받는다.",
+          "settled": false,
+          "quote_found": true
+        }
+      ],
+      "open": true
+    },
+    {
+      "id": 43,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 견적서 작성과 저장 > 요구사항",
+      "text": "10. 저장한 견적서를 최신순 목록에서 보고, 다시 열어 수정하고 삭제할 수 있다.",
+      "marked": true,
+      "votes": [
+        {
+          "id": 43,
+          "open": "최신순 목록, 다시 열어 수정, 삭제",
+          "quote": "저장한 견적서를 최신순 목록에서 보고, 다시 열어 수정하고 삭제할 수 있다.",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 43,
+          "open": "최신순 목록, 수정, 삭제",
+          "quote": "저장한 견적서를 최신순 목록에서 보고, 다시 열어 수정하고 삭제할 수 있다.",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 43,
+          "open": "최신순 목록, 수정, 삭제",
+          "quote": "저장한 견적서를 최신순 목록에서 보고, 다시 열어 수정하고 삭제할 수 있다.",
+          "settled": false,
+          "quote_found": true
+        }
+      ],
+      "open": true
+    },
+    {
+      "id": 44,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 견적서 작성과 저장 > 요구사항",
+      "text": "11. 삭제하기 전에 확인을 받는다.",
+      "marked": false,
+      "votes": [
+        {
+          "id": 44,
+          "open": "삭제 전 확인",
+          "quote": "삭제하기 전에 확인을 받는다.",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 44,
+          "open": "삭제 전 확인",
+          "quote": "삭제하기 전에 확인을 받는다.",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 44,
+          "open": "삭제 전 확인",
+          "quote": "삭제하기 전에 확인을 받는다.",
+          "settled": false,
+          "quote_found": true
+        }
+      ],
+      "open": true
+    },
+    {
+      "id": 45,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 견적서 작성과 저장 > 요구사항",
+      "text": "12. 서버는 모든 견적서 요청에서 소유자를 확인하고, 합계를 서버에서 다시 계산해 저장한다.",
+      "marked": false,
+      "votes": [
+        {
+          "id": 45,
+          "open": "서버의 소유자 확인과 합계 재계산",
+          "quote": "서버는 모든 견적서 요청에서 소유자를 확인하고, 합계를 서버에서 다시 계산해 저장한다.",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 45,
+          "open": "서버에서 합계 재계산, 요청마다 소유자 확인",
+          "quote": "서버는 모든 견적서 요청에서 소유자를 확인하고, 합계를 서버에서 다시 계산해 저장한다.",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 45,
+          "open": "합계를 서버에서 다시 계산해 저장",
+          "quote": "합계를 서버에서 다시 계산해 저장한다.",
+          "settled": false,
+          "quote_found": true
+        }
+      ],
+      "open": true
+    },
+    {
+      "id": 46,
+      "where": "6. 페이즈별 요구사항 > Phase 2: PDF 내보내기 (Phase 1의 저장된 견적서 필요) > 요구사항",
+      "text": "1. 견적서 화면에서 버튼 한 번으로 PDF를 내려받는다.",
+      "marked": false,
+      "votes": [
+        {
+          "id": 46,
+          "open": "버튼 한 번으로 내려받기",
+          "quote": "버튼 한 번으로 PDF를 내려받는다.",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 46,
+          "open": "",
+          "quote": "카톡용 링크 공유랑 PDF 내려받기요.",
+          "settled": true,
+          "quote_found": true
+        },
+        {
+          "id": 46,
+          "open": "견적서 화면에서 버튼 한 번으로 내려받기",
+          "quote": "버튼 한 번으로 PDF를 내려받는다.",
+          "settled": false,
+          "quote_found": true
+        }
+      ],
+      "open": true
+    },
+    {
+      "id": 47,
+      "where": "6. 페이즈별 요구사항 > Phase 2: PDF 내보내기 (Phase 1의 저장된 견적서 필요) > 요구사항",
+      "text": "2. PDF에는 발행자, 고객, 제목, 작성일, 유효기간, 항목 표, 공급가액, 부가세, 합계, 메모가 들어간다.",
+      "marked": false,
+      "votes": [
+        {
+          "id": 47,
+          "open": "PDF에 들어갈 내용 구성",
+          "quote": "PDF에는 발행자, 고객, 제목, 작성일, 유효기간, 항목 표, 공급가액, 부가세, 합계, 메모가 들어간다.",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 47,
+          "open": "PDF에 들어갈 내용 구성",
+          "quote": "PDF에는 발행자, 고객, 제목, 작성일, 유효기간, 항목 표, 공급가액, 부가세, 합계, 메모가 들어간다.",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 47,
+          "open": "PDF에 들어가는 항목",
+          "quote": "PDF에는 발행자, 고객, 제목, 작성일, 유효기간, 항목 표, 공급가액, 부가세, 합계, 메모가 들어간다.",
+          "settled": false,
+          "quote_found": true
+        }
+      ],
+      "open": true
+    },
+    {
+      "id": 48,
+      "where": "6. 페이즈별 요구사항 > Phase 2: PDF 내보내기 (Phase 1의 저장된 견적서 필요) > 요구사항",
+      "text": "3. PDF 양식은 A4 세로 한 가지로 제공한다.",
+      "marked": true,
+      "votes": [
+        {
+          "id": 48,
+          "open": "A4 세로 한 가지 양식",
+          "quote": "PDF 양식은 A4 세로 한 가지로 제공한다.",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 48,
+          "open": "A4 세로 한 가지 양식",
+          "quote": "PDF 양식은 A4 세로 한 가지로 제공한다.",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 48,
+          "open": "A4 세로 한 가지 양식",
+          "quote": "PDF 양식은 A4 세로 한 가지로 제공한다.",
+          "settled": false,
+          "quote_found": true
+        }
+      ],
+      "open": true
+    },
+    {
+      "id": 49,
+      "where": "6. 페이즈별 요구사항 > Phase 2: PDF 내보내기 (Phase 1의 저장된 견적서 필요) > 요구사항",
+      "text": "4. 한글 글꼴을 PDF에 포함한다.",
+      "marked": false,
+      "votes": [
+        {
+          "id": 49,
+          "open": "한글 글꼴을 PDF에 포함",
+          "quote": "한글 글꼴을 PDF에 포함한다.",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 49,
+          "open": "한글 글꼴을 PDF에 포함",
+          "quote": "한글 글꼴을 PDF에 포함한다.",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 49,
+          "open": "한글 글꼴 포함",
+          "quote": "한글 글꼴을 PDF에 포함한다.",
+          "settled": false,
+          "quote_found": true
+        }
+      ],
+      "open": true
+    },
+    {
+      "id": 50,
+      "where": "6. 페이즈별 요구사항 > Phase 2: PDF 내보내기 (Phase 1의 저장된 견적서 필요) > 요구사항",
+      "text": "5. 항목이 한 쪽을 넘으면 다음 쪽으로 이어지고, 표 머리글을 쪽마다 반복한다.",
+      "marked": false,
+      "votes": [
+        {
+          "id": 50,
+          "open": "여러 쪽 처리와 표 머리글 반복",
+          "quote": "항목이 한 쪽을 넘으면 다음 쪽으로 이어지고, 표 머리글을 쪽마다 반복한다.",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 50,
+          "open": "쪽 넘김과 표 머리글 반복",
+          "quote": "항목이 한 쪽을 넘으면 다음 쪽으로 이어지고, 표 머리글을 쪽마다 반복한다.",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 50,
+          "open": "쪽 넘김과 표 머리글 반복",
+          "quote": "항목이 한 쪽을 넘으면 다음 쪽으로 이어지고, 표 머리글을 쪽마다 반복한다.",
+          "settled": false,
+          "quote_found": true
+        }
+      ],
+      "open": true
+    },
+    {
+      "id": 51,
+      "where": "6. 페이즈별 요구사항 > Phase 2: PDF 내보내기 (Phase 1의 저장된 견적서 필요) > 요구사항",
+      "text": "6. 파일 이름은 `견적서_고객이름_작성일.pdf` 형식으로 한다.",
+      "marked": true,
+      "votes": [
+        {
+          "id": 51,
+          "open": "PDF 파일 이름 형식",
+          "quote": "파일 이름은 `견적서_고객이름_작성일.pdf` 형식으로 한다.",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 51,
+          "open": "PDF 파일 이름 형식",
+          "quote": "`견적서_고객이름_작성일.pdf` 형식으로 한다",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 51,
+          "open": "PDF 파일 이름 형식",
+          "quote": "파일 이름은 `견적서_고객이름_작성일.pdf` 형식으로 한다.",
+          "settled": false,
+          "quote_found": true
+        }
+      ],
+      "open": true
+    },
+    {
+      "id": 52,
+      "where": "6. 페이즈별 요구사항 > Phase 2: PDF 내보내기 (Phase 1의 저장된 견적서 필요) > 요구사항",
+      "text": "7. 저장하지 않은 변경이 있으면 먼저 저장하도록 안내한다.",
+      "marked": false,
+      "votes": [
+        {
+          "id": 52,
+          "open": "저장하지 않은 변경이 있을 때 저장 안내",
+          "quote": "저장하지 않은 변경이 있으면 먼저 저장하도록 안내한다.",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 52,
+          "open": "저장하지 않은 변경에 대한 안내",
+          "quote": "저장하지 않은 변경이 있으면 먼저 저장하도록 안내한다.",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 52,
+          "open": "저장하지 않은 변경이 있을 때의 안내",
+          "quote": "저장하지 않은 변경이 있으면 먼저 저장하도록 안내한다.",
+          "settled": false,
+          "quote_found": true
+        }
+      ],
+      "open": true
+    },
+    {
+      "id": 53,
+      "where": "6. 페이즈별 요구사항 > Phase 3: 링크 공유 (Phase 1의 견적서와 Phase 2의 PDF 필요) > 요구사항",
+      "text": "1. 저장한 견적서의 공유 링크를 만들고 버튼 한 번으로 복사한다.",
+      "marked": false,
+      "votes": [
+        {
+          "id": 53,
+          "open": "버튼 한 번으로 링크 복사",
+          "quote": "버튼 한 번으로 복사한다.",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 53,
+          "open": "",
+          "quote": "견적서 링크를 복사해 카톡에 붙여넣으면 고객이 로그인 없이 바로 봅니다.",
+          "settled": true,
+          "quote_found": true
+        },
+        {
+          "id": 53,
+          "open": "버튼 한 번으로 링크 복사",
+          "quote": "버튼 한 번으로 복사한다.",
+          "settled": false,
+          "quote_found": true
+        }
+      ],
+      "open": true
+    },
+    {
+      "id": 54,
+      "where": "6. 페이즈별 요구사항 > Phase 3: 링크 공유 (Phase 1의 견적서와 Phase 2의 PDF 필요) > 요구사항",
+      "text": "2. 링크에는 추측할 수 없는 128비트 이상의 무작위 값을 쓰고, 견적서 ID는 노출하지 않는다.",
+      "marked": false,
+      "votes": [
+        {
+          "id": 54,
+          "open": "128비트 이상 무작위 값과 견적서 ID 비노출",
+          "quote": "링크에는 추측할 수 없는 128비트 이상의 무작위 값을 쓰고, 견적서 ID는 노출하지 않는다.",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 54,
+          "open": "128비트 이상 무작위 링크, ID 비노출",
+          "quote": "추측할 수 없는 128비트 이상의 무작위 값을 쓰고, 견적서 ID는 노출하지 않는다",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 54,
+          "open": "128비트 이상 무작위 값과 ID 비노출",
+          "quote": "링크에는 추측할 수 없는 128비트 이상의 무작위 값을 쓰고, 견적서 ID는 노출하지 않는다.",
+          "settled": false,
+          "quote_found": true
+        }
+      ],
+      "open": true
+    },
+    {
+      "id": 55,
+      "where": "6. 페이즈별 요구사항 > Phase 3: 링크 공유 (Phase 1의 견적서와 Phase 2의 PDF 필요) > 요구사항",
+      "text": "3. 고객은 로그인 없이 견적서를 읽을 수 있고 수정할 수는 없다.",
+      "marked": false,
+      "votes": [
+        {
+          "id": 55,
+          "open": "",
+          "quote": "견적서 링크를 복사해 카톡에 붙여넣으면 고객이 로그인 없이 바로 봅니다.",
+          "settled": true,
+          "quote_found": true
+        },
+        {
+          "id": 55,
+          "open": "",
+          "quote": "견적서 링크를 복사해 카톡에 붙여넣으면 고객이 로그인 없이 바로 봅니다.",
+          "settled": true,
+          "quote_found": true
+        },
+        {
+          "id": 55,
+          "open": "",
+          "quote": "견적서 링크를 복사해 카톡에 붙여넣으면 고객이 로그인 없이 바로 봅니다.",
+          "settled": true,
+          "quote_found": true
+        }
+      ],
+      "open": false
+    },
+    {
+      "id": 56,
+      "where": "6. 페이즈별 요구사항 > Phase 3: 링크 공유 (Phase 1의 견적서와 Phase 2의 PDF 필요) > 요구사항",
+      "text": "4. 고객은 링크 화면에서 PDF를 내려받을 수 있다.",
+      "marked": true,
+      "votes": [
+        {
+          "id": 56,
+          "open": "고객이 링크 화면에서 PDF 내려받기",
+          "quote": "고객은 링크 화면에서 PDF를 내려받을 수 있다.",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 56,
+          "open": "고객이 링크 화면에서 PDF 내려받기",
+          "quote": "고객은 링크 화면에서 PDF를 내려받을 수 있다.",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 56,
+          "open": "고객이 링크 화면에서 PDF 내려받기",
+          "quote": "고객은 링크 화면에서 PDF를 내려받을 수 있다.",
+          "settled": false,
+          "quote_found": true
+        }
+      ],
+      "open": true
+    },
+    {
+      "id": 57,
+      "where": "6. 페이즈별 요구사항 > Phase 3: 링크 공유 (Phase 1의 견적서와 Phase 2의 PDF 필요) > 요구사항",
+      "text": "5. 공유한 뒤 견적서를 수정하면 같은 링크에 최신 내용이 보인다.",
+      "marked": true,
+      "votes": [
+        {
+          "id": 57,
+          "open": "공유 후 수정하면 같은 링크에 최신 내용 표시",
+          "quote": "공유한 뒤 견적서를 수정하면 같은 링크에 최신 내용이 보인다.",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 57,
+          "open": "수정 후 같은 링크에 최신 내용 표시",
+          "quote": "공유한 뒤 견적서를 수정하면 같은 링크에 최신 내용이 보인다.",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 57,
+          "open": "수정 후 같은 링크에 최신 내용 표시",
+          "quote": "공유한 뒤 견적서를 수정하면 같은 링크에 최신 내용이 보인다.",
+          "settled": false,
+          "quote_found": true
+        }
+      ],
+      "open": true
+    },
+    {
+      "id": 58,
+      "where": "6. 페이즈별 요구사항 > Phase 3: 링크 공유 (Phase 1의 견적서와 Phase 2의 PDF 필요) > 요구사항",
+      "text": "6. 프리랜서가 공유를 끄면 기존 링크는 더 이상 열리지 않는다.",
+      "marked": true,
+      "votes": [
+        {
+          "id": 58,
+          "open": "공유 끄기 기능",
+          "quote": "프리랜서가 공유를 끄면 기존 링크는 더 이상 열리지 않는다.",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 58,
+          "open": "공유 끄기 기능",
+          "quote": "프리랜서가 공유를 끄면 기존 링크는 더 이상 열리지 않는다.",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 58,
+          "open": "공유 끄기",
+          "quote": "프리랜서가 공유를 끄면 기존 링크는 더 이상 열리지 않는다.",
+          "settled": false,
+          "quote_found": true
+        }
+      ],
+      "open": true
+    },
+    {
+      "id": 59,
+      "where": "6. 페이즈별 요구사항 > Phase 3: 링크 공유 (Phase 1의 견적서와 Phase 2의 PDF 필요) > 요구사항",
+      "text": "7. 유효기간이 지난 견적서는 열리되 기간이 지났다는 문구를 표시한다.",
+      "marked": true,
+      "votes": [
+        {
+          "id": 59,
+          "open": "유효기간이 지난 견적서의 처리",
+          "quote": "유효기간이 지난 견적서는 열리되 기간이 지났다는 문구를 표시한다.",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 59,
+          "open": "유효기간이 지난 견적서 처리",
+          "quote": "유효기간이 지난 견적서는 열리되 기간이 지났다는 문구를 표시한다.",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 59,
+          "open": "유효기간이 지난 견적서의 표시",
+          "quote": "유효기간이 지난 견적서는 열리되 기간이 지났다는 문구를 표시한다.",
+          "settled": false,
+          "quote_found": true
+        }
+      ],
+      "open": true
+    },
+    {
+      "id": 60,
+      "where": "6. 페이즈별 요구사항 > Phase 3: 링크 공유 (Phase 1의 견적서와 Phase 2의 PDF 필요) > 요구사항",
+      "text": "8. 카카오톡 미리보기에는 견적서 제목과 발행자 이름만 표시하고 금액은 넣지 않는다.",
+      "marked": true,
+      "votes": [
+        {
+          "id": 60,
+          "open": "카카오톡 미리보기 표시 내용과 금액 제외",
+          "quote": "카카오톡 미리보기에는 견적서 제목과 발행자 이름만 표시하고 금액은 넣지 않는다.",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 60,
+          "open": "카카오톡 미리보기 내용",
+          "quote": "카카오톡 미리보기에는 견적서 제목과 발행자 이름만 표시하고 금액은 넣지 않는다.",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 60,
+          "open": "카카오톡 미리보기 내용",
+          "quote": "카카오톡 미리보기에는 견적서 제목과 발행자 이름만 표시하고 금액은 넣지 않는다.",
+          "settled": false,
+          "quote_found": true
+        }
+      ],
+      "open": true
+    },
+    {
+      "id": 61,
+      "where": "6. 페이즈별 요구사항 > Phase 3: 링크 공유 (Phase 1의 견적서와 Phase 2의 PDF 필요) > 요구사항",
+      "text": "9. 공유 화면은 검색 엔진에 수집되지 않게 한다.",
+      "marked": false,
+      "votes": [
+        {
+          "id": 61,
+          "open": "검색 엔진 수집 차단",
+          "quote": "공유 화면은 검색 엔진에 수집되지 않게 한다.",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 61,
+          "open": "검색 엔진 수집 차단",
+          "quote": "공유 화면은 검색 엔진에 수집되지 않게 한다.",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 61,
+          "open": "검색 엔진 수집 차단",
+          "quote": "공유 화면은 검색 엔진에 수집되지 않게 한다.",
+          "settled": false,
+          "quote_found": true
+        }
+      ],
+      "open": true
+    },
+    {
+      "id": 62,
+      "where": "7. 성공 지표",
+      "text": "- 새 견적서 화면을 연 때부터 링크를 복사하거나 PDF를 내려받을 때까지 5분 이내에 끝난다. 현재는 약 30분이 걸린다.",
+      "marked": false,
+      "votes": [
+        {
+          "id": 62,
+          "open": "",
+          "quote": "5분 이내요. 견적서 한 장을 5분 안에 만들 수 있으면 돼요.",
+          "settled": true,
+          "quote_found": true
+        },
+        {
+          "id": 62,
+          "open": "",
+          "quote": "5분 이내요. 견적서 한 장을 5분 안에 만들 수 있으면 돼요.",
+          "settled": true,
+          "quote_found": true
+        },
+        {
+          "id": 62,
+          "open": "",
+          "quote": "5분 이내요. 견적서 한 장을 5분 안에 만들 수 있으면 돼요.",
+          "settled": true,
+          "quote_found": true
+        }
+      ],
+      "open": false
+    },
+    {
+      "id": 63,
+      "where": "7. 성공 지표",
+      "text": "- 측정 방법: 프리랜서 5명이 각자 항목 5개짜리 견적서를 1장씩 만들고, 5명 중 4명 이상이 5분 이내에 끝낸다.",
+      "marked": true,
+      "votes": [
+        {
+          "id": 63,
+          "open": "측정 방법(5명, 항목 5개, 4명 이상 통과)",
+          "quote": "프리랜서 5명이 각자 항목 5개짜리 견적서를 1장씩 만들고, 5명 중 4명 이상이 5분 이내에 끝낸다.",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 63,
+          "open": "측정 방법(5명, 항목 5개, 4명 이상 통과)",
+          "quote": "프리랜서 5명이 각자 항목 5개짜리 견적서를 1장씩 만들고, 5명 중 4명 이상이 5분 이내에 끝낸다.",
+          "settled": false,
+          "quote_found": true
+        },
+        {
+          "id": 63,
+          "open": "측정 인원, 항목 수, 통과 기준",
+          "quote": "프리랜서 5명이 각자 항목 5개짜리 견적서를 1장씩 만들고, 5명 중 4명 이상이 5분 이내에 끝낸다.",
+          "settled": false,
+          "quote_found": true
+        }
+      ],
+      "open": true
+    }
+  ]
+}

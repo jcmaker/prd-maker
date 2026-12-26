@@ -69,4 +69,21 @@ It was tried on the six existing PRDs for persona 3 before being fixed.
 
 ## Results
 
-Not run yet.
+**No difference by the rule: 41% before, 29% after.** The wording stays, and no second round was run.
+
+| | Items the user did not settle | Of those, without a mark | Share | Link token marked | `noindex` marked |
+|---|---|---|---|---|---|
+| before, run 1 | 38 | 16 | 42% | no | no |
+| before, run 2 | 29 | 8 | 28% | no | no |
+| before, run 3 | 44 | 18 | 41% | no | yes |
+| after, run 1 | 44 | 27 | 61% | no | no |
+| after, run 2 | 37 | 6 | 16% | yes | yes |
+| after, run 3 | 34 | 10 | 29% | no | yes |
+
+The last two columns are about the requirement in section 6 that states them.
+
+- **The gap that started this also appears without the ADR header.** That skill left the token unmarked in all three runs and `noindex` in two.
+- **After, run 1 is the highest share of all twelve PRDs measured.** The other two are at or below the middle of the before side. Under the rule one run does not decide, but it is a reminder of how wide the spread is.
+- All six interviews finished, with every isolation check passed and all five criteria of persona 3 met. None was repeated, and no judge session had to be asked again. Any single session of the three would have given the same verdict.
+- In run 3 of both sides, one command that wrote a helper script to `/tmp` was refused. It was adding marks. The skill made the same edits another way before handing over, so the PRD that was counted has them.
+- What this cannot show: a rise smaller than the spread (see above), or an effect on other personas.
