@@ -110,8 +110,6 @@ prd-maker/
 │       └── test_prd_to_html.py    # unit tests for the converter
 ├── skills/prd-to-html/
 │   └── SKILL.md                  # thin entry point: runs the converter above
-├── commands/prd-maker.md          # /prd-maker slash command (Claude Code)
-├── commands/prd-to-html.md        # /prd-to-html slash command (Claude Code)
 ├── .claude-plugin/                # Claude Code plugin + self-marketplace
 ├── .codex-plugin/                 # Codex plugin manifest
 └── .agents/plugins/               # Codex marketplace
