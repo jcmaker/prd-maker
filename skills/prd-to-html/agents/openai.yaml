@@ -1,0 +1,4 @@
+interface:
+  display_name: "PRD to HTML"
+  short_description: "Turn a PRD into a readable, self-contained HTML page"
+  default_prompt: "Use $prd-to-html to convert my PRD.md into a single HTML page I can read and share."
