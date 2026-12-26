@@ -210,20 +210,30 @@ Two of the low values come from marks far from the sentence. Persona 5, run 1 ha
 
 **A, visible behavior**
 - "저장한 견적서는 목록에서 다시 열어 고칠 수 있다." (v0.2.2, persona 3, run 2; the criterion itself has this example)
-- "켜면 공급가액의 10%를 더하고 원 미만은 버린다." (v0.2.2, persona 3, run 2)
+- "저장에 실패하면 입력한 내용을 화면에 유지하고 오류 메시지를 표시한다." (v0.2.2, persona 3, run 2)
 - "If a reviewer has no Slack mapping, log a warning with their GitHub login and continue with the other requests." (v0.2.2, persona 1, run 1)
-- "이번 버전에서 카톡이나 이메일 자동 발송은 구현하지 않는다." (adr-marks after, run 3)
+- "작성일 기본값은 오늘이다." (adr-marks after, run 3)
 
 **B, hard to reverse**
 - "Review requests: PR, reviewer, requested time, reviewed time, removed time" (v0.2.2, persona 1, run 1)
-- "GitHub Pages 같은 HTTPS 정적 호스팅에 배포한다 — 서버 없이 폰에서 주소로 열 수 있다." (v0.2.2, persona 4, run 2; the mark in this entry stands behind its last sentence, and the entry also has confirmed content)
-- "저장: 브라우저의 localStorage — 혼자 쓰고 데이터가 작아 서버가 필요 없다." (v0.2.2, persona 4, run 1)
+- "Do not store source code, diffs or review text." (v0.2.2, persona 1, run 1)
+- "손님 정보와 도장 수는 변경 즉시 태블릿에 저장한다." (v0.2.2, persona 2, run 2)
 - "발행자: 이름 또는 상호, 연락처, 이메일" (adr-marks after, run 1)
 
 **C, numbers**
 - "항목 10개인 견적서의 PDF가 버튼을 누른 뒤 10초 이내에 내려받아진다." (v0.2.2, persona 3, run 2)
 - "손님 500명이 저장된 상태에서 네 번째 숫자를 누른 뒤 1초 이내에 찾기 결과가 표시된다." (v0.2.2, persona 2, run 3)
 - "공유 화면이 Lighthouse 모바일 설정에서 LCP 3초 이내로 표시된다." (adr-marks before, run 2)
+
+**Corrected afterwards:** four examples that stood here have a mark at the end of the same entry, so "without any mark" was wrong for them. They count as missing because the entry also has confirmed content, and then its last mark covers only its own sentence (rule 2). So many of the missing ones are only a matter of where the mark stands:
+
+| | Sentences | Decisions |
+|---|---|---|
+| v0.2.2 | 9 of 254 | 8 of 109 |
+| adr-marks before | 2 of 85 | 2 of 36 |
+| adr-marks after | 4 of 90 | 4 of 36 |
+
+Counted as marked, v0.2.2 would be at 101 of 416 decisions (24%) instead of 26%. The numbers and the judgements above are unchanged.
 
 ### How steady is the judging?
 
