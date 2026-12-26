@@ -168,9 +168,95 @@ The second version was tried the same way on feat-adr-header, personas 2 and 3, 
 ```bash
 python3 evals/decisions.py judge v0.2.2-answered=evals/results/v0.2.2
 python3 evals/decisions.py report --set v0.2.2-answered             # --only 1,2,3 for these personas
+python3 evals/decisions.py judge after=evals/results/feat-mark-once
+python3 evals/decisions.py report --set after --only 1,2,3
 ```
 
 ---
+
+## Result: nine interviews with the new wording
+
+**The change does not reach its goal.** Two of the four targets are missed, and all four had to be met. The share of decisions without a mark is about where it was.
+
+Personas 1, 2 and 3, three runs each, with the skill at `5a900a7`. That commit was pushed and had passed CI before the first interview. Same model (`claude-opus-5-6`), stand-in user, scoring and CLI version (2.1.357) as for v0.2.2. Exactly nine interviews were run: all nine finished, none was repeated, and nothing was changed on the way. The runs are in [feat-mark-once](../feat-mark-once/), the judgements in `after/`.
+
+| | Target | Before | After | |
+|---|---|---|---|---|
+| 1 | At most 10.0% of decisions without a mark | 64 of 274 (23.4%) | **58 of 264 (22.0%)** | **missed** by 12.0 points; 26 would have been allowed, 32 fewer |
+| 2 | At most 15.0% of marks not needed | 43 of 236 (18.2%) | 23 of 219 (10.5%) | met |
+| 3 | No run above 10 questions; means at most 9.00 / 8.67 / 8.33 | 7.33 / 7.67 / 7.33 in the nine v0.2.2 runs | 7.33 / **9.00** / 8.00, one run with **11** | **missed** by persona 2: one question too many in run 3, and 0.33 above the limit for the mean |
+| 4 | No criterion fails in 2 or 3 of 3 runs; the linter passes in all nine | 51 of 51 criteria, linter 9 of 9 | 50 of 51, linter 9 of 9 | met |
+
+- **Target 1: no improvement can be shown.** Drawing the runs again and again gives a difference between −5.5 and +3.0 points (95%).
+- **Target 2: marks not needed did not increase.** That is all it is there to show: the skill did not put marks everywhere. It is not counted as an improvement.
+- **Target 4:** the one failure is 2.6 ("질문이 10개 이하다"), persona 2 run 3, the same 11 questions as in target 3.
+
+| | Without a mark, before | after | Not needed, before | after |
+|---|---|---|---|---|
+| Persona 1 | 27 of 87 (31%) | 23 of 104 (22%) | 11 of 69 (16%) | 7 of 85 (8%) |
+| Persona 2 | 16 of 70 (23%) | 16 of 60 (27%) | 12 of 62 (19%) | 4 of 47 (9%) |
+| Persona 3 | 21 of 117 (18%) | 19 of 100 (19%) | 20 of 105 (19%) | 12 of 87 (14%) |
+| Runs, lowest to highest | 5% to 35% | 17% to 32% | 0% to 30% | 3% to 16% |
+
+### Where the missing marks are
+
+Without a mark, of all such decisions:
+
+| Personas 1 to 3 | Before | After |
+|---|---|---|
+| **In the summary** | 20 of 42 | **2 of 26** |
+| **Not in the summary** | 44 of 232 (19%) | **56 of 238 (24%)** |
+| In the summary, if one of its sentences is | 23 of 50 | 3 of 31 |
+| Not in the summary, counted that way | 41 of 224 (18%) | 55 of 233 (24%) |
+| First appears in sections 1 to 5 or 7 | 25 of 150 (17%) | 6 of 131 (5%) |
+| **First appears in section 6** | 39 of 124 (31%) | **52 of 133 (39%)** |
+
+The last two rows were not planned; they were added after seeing the result.
+
+- **What the wording says about the yes to the summary was followed:** what the skill had filled in there is now almost always marked.
+- **The gap is in the phased requirements.** 52 of the 58 first appear there: what happens when saving fails, what a list shows and in which order, what a link that no longer works says, the name of a PDF file. The template asks for a mark on them, in section 6 too. The skill writes them without one.
+- Both numbers together leave the total where it was. Whether section 6 really got worse, or this is chance, nine runs cannot tell.
+
+### Marks
+
+| Personas 1 to 3 | Before | After |
+|---|---|---|
+| Marks per PRD, average | 26.2 | 24.3 |
+| Marks per decision | 0.86 | 0.83 |
+| Marked only from above | 3 of 210 | 2 of 206 |
+| Marked only later | 3 | 2 |
+
+Of the 23 marks not needed, 9 stand on what follows from the user's words, 8 on sentences that decide nothing, 3 on confirmed points, 2 on repeats, 1 on a detail left to the agent.
+
+For the record: if a yes confirmed what was only in the summary, it would be 57 of 251 (23%) and 34 of 219 (16%). This reading decides nothing.
+
+### Questions
+
+| | Run 1 | Run 2 | Run 3 | Mean | Limit |
+|---|---|---|---|---|---|
+| Persona 1 | 7 | 7 | 8 | 7.33 | 9.00 |
+| **Persona 2** | 9 | 7 | **11** | **9.00** | 8.67 |
+| Persona 3 | 8 | 8 | 8 | 8.00 | 8.33 |
+
+- **Persona 2, run 3:** the skill numbered its questions and stopped after "아홉 번째이자 마지막 질문". Two of its messages asked for a second thing as well: whether staff use it too, and how many stamps earn what. By the counting rules those are questions of their own, so it is 11. Run 1 has one such message.
+- Every run also has one final confirmation, which does not count.
+- This branch changes nothing about how the skill asks. v0.2.2 lacks a question about success criteria (#65), but a persona's limits come from runs before it. Three runs do not show a cause.
+
+### Criteria and linter
+
+- **2.3** ("기술 결정마다 근거와 `(가정)`이 있다") **passed in all three runs** of persona 2: stack, storage and hosting have a rationale and a mark. No rationale and no mark was missing by that judge, so there is no case of a conflict between criteria to review.
+- The decision judges are stricter and miss a mark on two technical points in run 3: that iPad and Android tablets both have to work, and that changes are saved at once. They count in target 1.
+- The linter passed in all nine at delivery, without advisories. 10 of the 15 ★ facts were said, and all 10 are in the PRDs.
+
+### How sure is this?
+
+- The first two sessions agree on 95% of 854 sentences, kappa 0.89. That is less than for v0.2.2 (98%, 0.95), so all nine PRDs needed a third session. A, B or C: 99%, kappa 0.97. Where it comes from: 99%, kappa 0.98. Of 195 pairs of sentences put together by either grouping, 192 by both.
+- Under every other rule in [summary-after.md](summary-after.md) target 1 is missed too: 20% to 24%.
+- All 730 quotes are in the interviews word for word.
+- **Not checked yet:** the two samples, 45 and 18 sentences, are drawn and listed in [samples-after.md](samples-after.md). An independent reviewer checks them. They can only show overlooked decisions, so they can make target 1 worse, not better.
+- **Not known:** whether the wording did more for some personas than for others, and what the other changes since v0.2.2 did.
+
+Tokens: 2,884,471 for the nine interviews (skill 2,517,718, stand-in user 238,199, scoring 128,554), 754,925 for judging the marks (46 sessions, none asked again). No session was repeated or hit a limit.
 
 ## Before: v0.2.2 by the rule as it stands
 
