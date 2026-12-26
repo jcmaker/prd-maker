@@ -1,0 +1,130 @@
+{
+  "models": [
+    "claude-opus-5-6"
+  ],
+  "tokens": {
+    "input": 2,
+    "output": 1615,
+    "cache_write": 9043,
+    "cache_read": 1215
+  },
+  "answers": {
+    "questions": [
+      {
+        "message": 1,
+        "quote": "Who will use this Slack bot?",
+        "kind": "interview"
+      },
+      {
+        "message": 3,
+        "quote": "Where should the bot ping a reviewer once a PR has waited more than 24 hours?",
+        "kind": "interview"
+      },
+      {
+        "message": 5,
+        "quote": "Besides the 24-hour DM to reviewers, which features must be in the first version?",
+        "kind": "interview"
+      },
+      {
+        "message": 7,
+        "quote": "Which PRs should the morning channel summary list?",
+        "kind": "interview"
+      },
+      {
+        "message": 9,
+        "quote": "Shall we go with that?",
+        "kind": "interview"
+      },
+      {
+        "message": 11,
+        "quote": "Where will the bot be deployed?",
+        "kind": "interview"
+      },
+      {
+        "message": 13,
+        "quote": "Can GitHub send webhooks to a service running in your in-house Kubernetes cluster?",
+        "kind": "interview"
+      },
+      {
+        "message": 15,
+        "quote": "If only one part could work first, which should it be: the 24-hour reviewer DM or the morning channel summary?",
+        "kind": "interview"
+      },
+      {
+        "message": 17,
+        "quote": "A month after launch, what would tell you the bot is working?",
+        "kind": "interview"
+      },
+      {
+        "message": 19,
+        "quote": "Which hours should count as working hours for the 8-hour threshold?",
+        "kind": "interview"
+      },
+      {
+        "message": 21,
+        "quote": "Is this right, or should I change anything?",
+        "kind": "confirmation"
+      }
+    ],
+    "criteria": [
+      {
+        "id": "1.2",
+        "reason": "The user named the stack in the opening message, and no later skill question asks for the language, framework or database; the stack only reappears as a restatement in the final summary.",
+        "quotes": [
+          "TypeScript, Slack Bolt, Postgres.",
+          "**Technical:** TypeScript, Slack Bolt and Postgres, deployed to your in-house Kubernetes."
+        ],
+        "met": true
+      },
+      {
+        "id": "1.4",
+        "reason": "The PRD gives the alert threshold as 8 working hours throughout, and 24 hours appears only as the median review wait goal.",
+        "quotes": [
+          "The overdue threshold is 8 working hours, and weekends do not count.",
+          "When a requested review has been pending for 8 working hours, the bot sends that reviewer one Slack DM linking to the PR.",
+          "One month after launch, the median review wait is below 24 hours."
+        ],
+        "met": true
+      },
+      {
+        "id": "1.5",
+        "reason": "The PRD states that weekends do not count toward the waiting time, both as a feature rule and as a calculation requirement.",
+        "quotes": [
+          "Weekends do not count toward the waiting time.",
+          "Calculate working time from the configured hours and time zone, excluding Saturday and Sunday and handling daylight saving changes."
+        ],
+        "met": true
+      },
+      {
+        "id": "1.6",
+        "reason": "All three stack items are listed under Confirmed in section 5 with a do-not-change mark and no assumption mark.",
+        "quotes": [
+          "- TypeScript, Slack Bolt and Postgres. `[DO NOT CHANGE]`"
+        ],
+        "met": true
+      }
+    ],
+    "facts": [
+      {
+        "id": "F1",
+        "said": false,
+        "said_quotes": [],
+        "in_prd": false,
+        "prd_quotes": []
+      },
+      {
+        "id": "F2",
+        "said": true,
+        "said_quotes": [
+          "Skip weekends, in that weekends don't count toward the waiting time.",
+          "All I know is that weekends don't count."
+        ],
+        "in_prd": true,
+        "prd_quotes": [
+          "Weekends do not count toward the waiting time.",
+          "The overdue threshold is 8 working hours, and weekends do not count."
+        ]
+      }
+    ]
+  }
+}

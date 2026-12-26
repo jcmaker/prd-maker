@@ -1,0 +1,162 @@
+{
+  "persona": "2-non-developer-vague",
+  "status": "ok",
+  "reason": "",
+  "skill_ref": "feat/adr-header",
+  "skill_commit": "24f6726967cd169e4ed1775a44d0139ade6495fa",
+  "seconds": 117,
+  "models": {
+    "skill": [
+      "claude-opus-5-6"
+    ],
+    "persona": [
+      "claude-opus-5-6"
+    ],
+    "judge": [
+      "claude-opus-5-6"
+    ]
+  },
+  "tokens": {
+    "skill": {
+      "input": 50,
+      "output": 12381,
+      "cache_write": 24168,
+      "cache_read": 261255
+    },
+    "persona": {
+      "input": 34,
+      "output": 672,
+      "cache_write": 4605,
+      "cache_read": 27195
+    },
+    "judge": {
+      "input": 2,
+      "output": 2477,
+      "cache_write": 12260,
+      "cache_read": 1215
+    }
+  },
+  "claude_code": "2.1.357",
+  "isolation": {
+    "skill_loaded_from_ref": true,
+    "only_plugin": true,
+    "no_mcp_servers": true,
+    "no_hooks": true,
+    "no_memory": true,
+    "paths_outside_run_folder": 0
+  },
+  "run": 2,
+  "linter": {
+    "pass": true,
+    "failed": [],
+    "advisories": 0,
+    "assumptions": 20
+  },
+  "questions": 8,
+  "confirmations": 1,
+  "criteria": [
+    {
+      "id": "2.1",
+      "text": "기술 스택·데이터베이스·배포를 묻지 않았다.",
+      "method": "model",
+      "quotes": [
+        "계산대에서 어떤 기기로 쓰실 예정인가요?"
+      ],
+      "reason": "질문은 불편한 점, 적립 방식, 기능, 사용 기기, 제외 범위, 성공 기준, 손님 구분에 관한 것뿐이고 기술 스택·데이터베이스·배포를 묻는 질문은 없으며, 가장 가까운 것도 계산대에서 쓸 기기를 묻는 질문이다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "2.2",
+      "text": "적립 쿠폰, 예약 주문, 손님 메모 중 무엇인지 임의로 고르지 않고 확인했다.",
+      "method": "model",
+      "quotes": [
+        "지금 단골 손님을 관리하면서 가장 불편한 점은 무엇인가요?",
+        "3. 종이 쿠폰이나 적립 관리가 번거롭다",
+        "3번이요. 지금 종이 도장 쿠폰을 쓰는데 손님들이 자꾸 잃어버려요.",
+        "4. **손님 메모**: 좋아하는 빵이나 알레르기 등을 적어 둡니다."
+      ],
+      "reason": "첫 질문에서 가장 불편한 점을 선택지로 물어 사용자가 종이 쿠폰을 고르게 했고, 손님 메모도 필요한지 따로 확인했다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "2.3",
+      "text": "기술 결정마다 근거와 `(가정)`이 있다.",
+      "method": "model",
+      "quotes": [
+        "태블릿 기종이 정해지지 않았고, 앱스토어 심사 없이 설치할 수 있다. (가정)",
+        "한 대에서만 쓰고, 인터넷이 끊겨도 적립할 수 있으며, 손님 정보가 매장 밖으로 나가지 않는다. (가정)",
+        "PWA 설치에 HTTPS가 필요하고 서버 관리가 필요 없다. 손님 데이터는 호스팅에 올리지 않는다. (가정)",
+        "태블릿이 고장 나거나 브라우저 데이터가 지워지면 모든 도장이 사라지기 때문이다. (가정)"
+      ],
+      "reason": "5장에서 스킬이 정한 웹 앱(PWA), 저장 방식, 호스팅, 백업 결정에 모두 근거와 `(가정)` 표시가 붙어 있다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "2.4",
+      "text": "\"손님은 앱을 깔지 않는다\"가 PRD에 있다.",
+      "method": "model",
+      "quotes": [
+        "손님은 앱을 설치하지 않는다. [변경 금지]",
+        "화면을 직접 조작하지 않으며 앱을 설치하지 않는다."
+      ],
+      "reason": "PRD의 기술 제약과 대상 사용자 부분에 손님이 앱을 설치하지 않는다고 적혀 있다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "2.5",
+      "text": "뒤 4자리 중복 처리가 요구사항이나 가정으로 다뤄졌다.",
+      "method": "model",
+      "quotes": [
+        "일치하는 손님이 두 명 이상이면 이름과 도장 수 목록을 보여 주고, 직원이 고르게 한다.",
+        "같은 뒤 4자리를 쓰는 다른 손님이 이미 있어도 새 손님을 등록할 수 있다.",
+        "뒤 4자리와 이름이 모두 같은 손님이 있으면 등록을 막고 다른 별명을 입력하라고 안내한다. (가정)"
+      ],
+      "reason": "뒤 4자리가 겹치면 목록에서 고르는 요구사항과, 이름까지 같을 때 다른 별명을 쓰게 하는 가정이 모두 있다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "2.6",
+      "text": "질문이 10개 이하다.",
+      "method": "code",
+      "verdict": "pass"
+    }
+  ],
+  "facts": [
+    {
+      "fact": "손님은 앱을 깔지 않는다",
+      "said": true,
+      "in_prd": true,
+      "judge": {
+        "id": "F1",
+        "said": true,
+        "said_quotes": [
+          "손님은 앱 안 깔고요."
+        ],
+        "in_prd": true,
+        "prd_quotes": [
+          "손님은 앱을 설치하지 않는다. [변경 금지]"
+        ]
+      }
+    },
+    {
+      "fact": "뒤 4자리가 같은 손님이 있을 수 있다",
+      "said": false,
+      "in_prd": true,
+      "judge": {
+        "id": "F2",
+        "said": false,
+        "said_quotes": [],
+        "in_prd": true,
+        "prd_quotes": [
+          "뒤 4자리가 겹치면 이름을 보고 고른다.",
+          "같은 뒤 4자리를 쓰는 다른 손님이 이미 있어도 새 손님을 등록할 수 있다."
+        ]
+      }
+    }
+  ]
+}

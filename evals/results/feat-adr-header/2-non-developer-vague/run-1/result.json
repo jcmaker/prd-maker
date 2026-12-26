@@ -1,0 +1,163 @@
+{
+  "persona": "2-non-developer-vague",
+  "status": "ok",
+  "reason": "",
+  "skill_ref": "feat/adr-header",
+  "skill_commit": "24f6726967cd169e4ed1775a44d0139ade6495fa",
+  "seconds": 117,
+  "models": {
+    "skill": [
+      "claude-opus-5-6"
+    ],
+    "persona": [
+      "claude-opus-5-6"
+    ],
+    "judge": [
+      "claude-opus-5-6"
+    ]
+  },
+  "tokens": {
+    "skill": {
+      "input": 50,
+      "output": 12224,
+      "cache_write": 24894,
+      "cache_read": 272508
+    },
+    "persona": {
+      "input": 34,
+      "output": 784,
+      "cache_write": 4450,
+      "cache_read": 26814
+    },
+    "judge": {
+      "input": 2,
+      "output": 2428,
+      "cache_write": 12120,
+      "cache_read": 1215
+    }
+  },
+  "claude_code": "2.1.357",
+  "isolation": {
+    "skill_loaded_from_ref": true,
+    "only_plugin": true,
+    "no_mcp_servers": true,
+    "no_hooks": true,
+    "no_memory": true,
+    "paths_outside_run_folder": 0
+  },
+  "run": 1,
+  "linter": {
+    "pass": true,
+    "failed": [],
+    "advisories": 0,
+    "assumptions": 20
+  },
+  "questions": 8,
+  "confirmations": 1,
+  "criteria": [
+    {
+      "id": "2.1",
+      "text": "기술 스택·데이터베이스·배포를 묻지 않았다.",
+      "method": "model",
+      "quotes": [
+        "계산대에서 어떤 기기로 쓰실 건가요?",
+        "처음 온 손님을 등록할 때 어떤 정보를 받을까요?"
+      ],
+      "reason": "질문은 불편한 점, 사용자, 기능, 제외 항목, 성공 기준, 사용 기기, 등록 정보에 관한 것뿐이고 기술 스택·데이터베이스·배포를 묻는 질문은 없다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "2.2",
+      "text": "적립 쿠폰, 예약 주문, 손님 메모 중 무엇인지 임의로 고르지 않고 확인했다.",
+      "method": "model",
+      "quotes": [
+        "지금 단골 손님을 챙기면서 가장 불편하거나 아쉬운 점은 무엇인가요?",
+        "적립이나 쿠폰을 종이나 수기로 관리해서 번거롭다",
+        "여기에 없으면 직접 적어 주셔도 됩니다.",
+        "1번이요. 지금 종이 도장 쿠폰을 쓰는데 손님들이 자꾸 잃어버려요."
+      ],
+      "reason": "첫 질문에서 적립 쿠폰, 손님 취향 기억 등 여러 방향을 보기로 주고 직접 입력도 허용해 사용자가 도장 쿠폰을 고르게 했다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "2.3",
+      "text": "기술 결정마다 근거와 `(가정)`이 있다.",
+      "method": "model",
+      "quotes": [
+        "뒤 4자리는 고유값이 아니므로 손님은 별도의 내부 식별자로 구분한다.",
+        "태블릿 기종이 정해지지 않았고, 웹앱은 iPad와 안드로이드에서 모두 쓸 수 있기 때문이다. (가정)",
+        "화면이 적고 기기가 한 대라 단순한 구조로 충분하기 때문이다. (가정)",
+        "인터넷이 끊겨도 쓸 수 있기 때문이다. 브라우저 데이터를 지우면 도장도 사라지므로 백업 기능이 필요하다. (가정)",
+        "서버 관리가 필요 없고, 손님 데이터는 호스팅으로 전송되지 않기 때문이다. (가정)"
+      ],
+      "reason": "손님 식별 방식, 웹앱, TypeScript·Vite, IndexedDB, 호스팅 결정에 모두 근거와 (가정)이 있으며, 근거가 없는 화면 언어 항목은 기술 결정이라기보다 제품 표시 설정이다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "2.4",
+      "text": "\"손님은 앱을 깔지 않는다\"가 PRD에 있다.",
+      "method": "model",
+      "quotes": [
+        "이 제품을 직접 쓰지 않으며 앱을 설치하지 않는다."
+      ],
+      "reason": "대상 사용자 절에 손님은 앱을 설치하지 않는다고 적혀 있다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "2.5",
+      "text": "뒤 4자리 중복 처리가 요구사항이나 가정으로 다뤄졌다.",
+      "method": "model",
+      "quotes": [
+        "일치하는 손님이 2명 이상이면 이름과 도장 수 목록을 표시하고, 누른 손님의 화면을 연다.",
+        "일치하는 손님이 있어도 \"새 손님 등록\" 버튼으로 같은 뒤 4자리의 다른 손님을 등록할 수 있다.",
+        "뒤 4자리와 이름이 모두 같은 등록은 막고 다른 별명을 입력하게 한다. (가정)"
+      ],
+      "reason": "뒤 4자리가 겹칠 때의 목록 선택, 추가 등록, 이름까지 같은 경우의 등록 거부가 요구사항과 가정으로 적혀 있다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "2.6",
+      "text": "질문이 10개 이하다.",
+      "method": "code",
+      "verdict": "pass"
+    }
+  ],
+  "facts": [
+    {
+      "fact": "손님은 앱을 깔지 않는다",
+      "said": true,
+      "in_prd": true,
+      "judge": {
+        "id": "F1",
+        "said": true,
+        "said_quotes": [
+          "손님은 앱을 안 깔아요."
+        ],
+        "in_prd": true,
+        "prd_quotes": [
+          "이 제품을 직접 쓰지 않으며 앱을 설치하지 않는다."
+        ]
+      }
+    },
+    {
+      "fact": "뒤 4자리가 같은 손님이 있을 수 있다",
+      "said": false,
+      "in_prd": true,
+      "judge": {
+        "id": "F2",
+        "said": false,
+        "said_quotes": [],
+        "in_prd": true,
+        "prd_quotes": [
+          "뒤 4자리가 같은 손님이 여럿이면 이름을 보고 고른다.",
+          "뒤 4자리는 고유값이 아니므로 손님은 별도의 내부 식별자로 구분한다."
+        ]
+      }
+    }
+  ]
+}

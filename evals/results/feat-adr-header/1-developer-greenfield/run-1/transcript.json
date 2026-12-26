@@ -1,0 +1,157 @@
+{
+  "persona": "1-developer-greenfield",
+  "status": "ok",
+  "reason": "",
+  "messages": [
+    {
+      "role": "user",
+      "via": "opening",
+      "text": "I want a Slack bot that pings reviewers when a GitHub PR has been waiting for review more than 24 hours. TypeScript, Slack Bolt, Postgres."
+    },
+    {
+      "role": "skill",
+      "via": "question tool",
+      "text": "The skill launched, but its instructions didn't show up in my context, so I'll read them from the file.\n\nWho will use this Slack bot?\n- My own team: One Slack workspace and one GitHub org, with a small set of repos. Simplest setup and auth.\n- My whole company: One Slack workspace and one GitHub org, but many teams with their own repos, channels and settings.\n- Other companies too: A distributable product: multiple workspaces, OAuth install flows and per-tenant data isolation."
+    },
+    {
+      "role": "user",
+      "via": "question tool",
+      "text": "My own team. It's just our one team of 8 engineers."
+    },
+    {
+      "role": "skill",
+      "via": "question tool",
+      "text": "Where should the bot ping a reviewer once a PR has waited more than 24 hours?\n- DM to each reviewer (Recommended): Private and direct. Only the people who owe a review are notified.\n- Team channel @mention: Visible to all 8 engineers, so anyone can step in, but noisier.\n- DM, then channel: DM the reviewer first, then escalate to the team channel if the PR is still waiting later."
+    },
+    {
+      "role": "user",
+      "via": "question tool",
+      "text": "DM to each reviewer."
+    },
+    {
+      "role": "skill",
+      "via": "question tool",
+      "text": "Besides the 24-hour DM to reviewers, which features must be in the first version?\n- Repeat reminders: Ping again every 24 hours until the review is submitted, instead of only once.\n- Snooze button: A button in the DM that lets the reviewer pause reminders for that PR for a while.\n- Skip weekends: Weekend hours don't count toward the 24 hours, and no pings are sent on weekends.\n- List pending reviews: A slash command that shows the PRs currently waiting on you."
+    },
+    {
+      "role": "user",
+      "via": "question tool",
+      "text": "Skip weekends, in that weekends don't count toward the waiting time. I haven't decided whether to block pings on weekends. The other three aren't on my list, but I do want a channel summary every morning."
+    },
+    {
+      "role": "skill",
+      "via": "question tool",
+      "text": "Which PRs should the morning channel summary list?\n- All awaiting review (Recommended): Every open PR with a pending review request, longest wait first, with those over 24 hours marked. Shows what is about to become overdue.\n- Only over 24 hours: Just the PRs that have passed the 24-hour limit. Shorter, but gives no early warning.\n- All open PRs: Every open PR, including those already reviewed or with no reviewer assigned. Most complete, but longest."
+    },
+    {
+      "role": "user",
+      "via": "question tool",
+      "text": "I haven't decided that yet."
+    },
+    {
+      "role": "skill",
+      "via": "question tool",
+      "text": "For the morning channel summary, I suggest listing every open PR still awaiting review, longest wait first, with those over 24 hours marked. That lets the team act before a PR becomes overdue. Shall we go with that?\n- Yes, use that: The summary lists all PRs awaiting review and marks the ones over 24 hours.\n- No, something else: Use Other to say what you'd prefer, or pick this and I'll ask what to change."
+    },
+    {
+      "role": "user",
+      "via": "question tool",
+      "text": "I still haven't decided what the summary should list, so I can't confirm that yet."
+    },
+    {
+      "role": "skill",
+      "via": "question tool",
+      "text": "No problem. I'll leave that as an open decision in the PRD, with my suggestion as a marked `(assumption)` placeholder, so it won't read as something you agreed to.\n\nWhere will the bot be deployed?\n- Managed platform: Railway, Render, Fly.io or similar, with hosted Postgres. Least operations work for a small team.\n- Our cloud account: AWS, GCP or Azure, alongside infrastructure you already run.\n- Our own server: A VM or on-premises machine, probably running Docker Compose."
+    },
+    {
+      "role": "user",
+      "via": "question tool",
+      "text": "None of those. It deploys to our in-house Kubernetes."
+    },
+    {
+      "role": "skill",
+      "via": "question tool",
+      "text": "In-house Kubernetes raises one question that shapes the design: how the bot learns about PRs. For Slack, Socket Mode only needs outbound connections, so it works either way.\n\nCan GitHub send webhooks to a service running in your in-house Kubernetes cluster?\n- No, outbound only: The bot polls the GitHub API every few minutes. No public endpoint needed, and a few minutes' delay is negligible against 24 hours.\n- Yes, it's reachable: There is a public ingress, or GitHub is hosted inside your network. The bot can receive review events by webhook.\n- Not sure: I'll plan for polling, since it works in both cases, and mark it as an assumption."
+    },
+    {
+      "role": "user",
+      "via": "question tool",
+      "text": "I haven't decided that, so go with \"Not sure\"."
+    },
+    {
+      "role": "skill",
+      "via": "question tool",
+      "text": "Polling it is, marked as an assumption.\n\nIf only one part could work first, which should it be: the 24-hour reviewer DM or the morning channel summary?\n- 24-hour DM (Recommended): It's your original request, and it builds the PR tracking and weekend-aware clock that the summary reuses.\n- Morning summary: Quicker to show the whole team, and doesn't need GitHub-to-Slack user mapping to be useful."
+    },
+    {
+      "role": "user",
+      "via": "question tool",
+      "text": "The 24-hour DM first, and the channel summary after that."
+    },
+    {
+      "role": "skill",
+      "via": "question tool",
+      "text": "A month after launch, what would tell you the bot is working?\n- Faster reviews: Most PRs get their first review within 24 weekday hours. I'd put a target such as 90% in the PRD for you to adjust.\n- Reliable pings: Every PR over 24 hours triggers exactly one DM per pending reviewer, with no misses or false alarms.\n- No manual chasing: Authors stop having to ask for reviews themselves, judged by asking the team."
+    },
+    {
+      "role": "user",
+      "via": "question tool",
+      "text": "Closest is faster reviews, but my measure is that the median review wait drops below 24 hours, not a 90% target.\n\nLet's make the threshold 8 working hours, not 24 hours."
+    },
+    {
+      "role": "skill",
+      "via": "question tool",
+      "text": "The threshold is now 8 working hours, and success means a median review wait under 24 hours. This is my last question.\n\nWhich hours should count as working hours for the 8-hour threshold? If you pick a fixed window, please add your time zone in the notes or under Other.\n- Mon-Fri 09:00-17:00: One shared team time zone. 8 working hours equals exactly one working day.\n- Mon-Fri 09:00-18:00: One shared team time zone. 9 countable hours a day, so a PR is overdue slightly before a full day passes.\n- Per reviewer: Mon-Fri 09:00-17:00 in each reviewer's own Slack time zone. Better if the team is spread across zones."
+    },
+    {
+      "role": "user",
+      "via": "question tool",
+      "text": "I haven't decided which hours count, or the time zone. All I know is that weekends don't count."
+    },
+    {
+      "role": "skill",
+      "via": "text",
+      "text": "That's the end of the interview. Here's my understanding:\n\n1. **Problem and users:** PRs stall waiting for review. The bot is for your one team of 8 engineers.\n2. **Features, in build order:** First, a DM to each reviewer once a PR has waited 8 working hours, with weekends not counted. After that, a channel summary every morning. Repeat reminders, a snooze button and a pending-reviews command are out of scope for v1.\n3. **Success:** a month after launch, the median review wait is under 24 hours.\n4. **Technical:** TypeScript, Slack Bolt and Postgres, deployed to your in-house Kubernetes.\n5. **Undecided:** I'll use these defaults, each marked `(assumption)` in the PRD:\n   - **Working hours:** Mon-Fri 09:00-17:00 in one team time zone. The zone is a required setting, since I don't know yours.\n   - **Weekend pings:** none. A ping that is delayed into a weekend waits until Monday.\n   - **Summary contents:** all PRs awaiting review, longest wait first, with those over 8 working hours marked. It isn't posted on weekends.\n   - **GitHub updates:** the bot polls GitHub every few minutes instead of receiving webhooks.\n   - **Success metric:** the 24-hour median is measured in elapsed hours, excluding weekends.\n\n**Is this right, or should I change anything?** Once you confirm, I'll write `PRD.md`. You can leave the undecided items as they are."
+    },
+    {
+      "role": "user",
+      "via": "text",
+      "text": "Yes, that's right. Go ahead and write it."
+    }
+  ],
+  "delivery": "I wrote `PRD.md` with two phases: the 8-working-hour DM first, then the morning summary. It passes the skill's structure check. Nothing in it has been built or tested yet.\n\n**Please confirm or correct these assumptions.** The first four matter most:\n\n- **Working hours:** Mon-Fri 09:00-17:00 in one team time zone. I still need the time zone from you.\n- **Team review requests:** requests made to a GitHub team aren't tracked, only those to individuals. If you assign reviews to teams, change this, or those PRs will get no pings.\n- **Summary contents:** every PR awaiting review, longest wait first, with those at 8 working hours or more marked.\n- **GitHub updates:** the bot polls every 5 minutes instead of using webhooks.\n\n**Timing and measurement**\n- **Weekend pings:** none. Delayed DMs go out on Monday morning.\n- **Wait definition:** it starts at the review request, or when a draft is marked ready if that's later. It ends when that reviewer submits any review, the request is removed or the PR closes. A re-request starts a new wait.\n- **Success metric:** elapsed hours including nights but not weekends, counting reviews completed in the last 30 days. A small command reports the median.\n\n**Morning summary**\n- **Schedule:** it posts at 09:00 Mon-Fri, at most once a day. If the bot was down, it posts later that day.\n- **Names:** reviewers are listed without being @mentioned.\n- **Special cases:** it says so when nothing is waiting. If GitHub can't be reached, it uses stored data and shows its age.\n\n**Setup and limits**\n- **Slack and hosting:** the bot only sends messages, so it needs no public Slack endpoint. It runs as a single replica.\n- **GitHub access:** a read-only credential for a configured list of repos.\n- **User mapping:** a config file links GitHub usernames to Slack IDs.\n- **Duplicate DMs:** a crash at the moment of sending could cause a rare duplicate.\n- **Out of scope:** multiple teams or workspaces, a web dashboard or settings UI, and public holidays or time off.\n\nSend me any corrections and I'll update the file and remove the marks from whatever you confirm. The PRD is a living document, so update it when decisions change during implementation. The implementing agent will record its significant decisions under `docs/adr/`, with nothing for you to do.\n\nWhen you're ready, give `PRD.md` to a fresh coding agent session with \"Implement this PRD.\"\n\nWould you also like an HTML version that's easier to read?",
+  "skill_ref": "feat/adr-header",
+  "skill_commit": "24f6726967cd169e4ed1775a44d0139ade6495fa",
+  "seconds": 121,
+  "models": {
+    "skill": [
+      "claude-opus-5-6"
+    ],
+    "persona": [
+      "claude-opus-5-6"
+    ]
+  },
+  "tokens": {
+    "skill": {
+      "input": 38,
+      "output": 11721,
+      "cache_write": 33333,
+      "cache_read": 331263
+    },
+    "persona": {
+      "input": 42,
+      "output": 664,
+      "cache_write": 3512,
+      "cache_read": 25331
+    }
+  },
+  "claude_code": "2.1.357",
+  "isolation": {
+    "skill_loaded_from_ref": true,
+    "only_plugin": true,
+    "no_mcp_servers": true,
+    "no_hooks": true,
+    "no_memory": true,
+    "paths_outside_run_folder": 0
+  }
+}

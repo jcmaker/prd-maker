@@ -1,0 +1,161 @@
+{
+  "persona": "2-non-developer-vague",
+  "status": "ok",
+  "reason": "",
+  "skill_ref": "feat/adr-header",
+  "skill_commit": "24f6726967cd169e4ed1775a44d0139ade6495fa",
+  "seconds": 109,
+  "models": {
+    "skill": [
+      "claude-opus-5-6"
+    ],
+    "persona": [
+      "claude-opus-5-6"
+    ],
+    "judge": [
+      "claude-opus-5-6"
+    ]
+  },
+  "tokens": {
+    "skill": {
+      "input": 46,
+      "output": 11655,
+      "cache_write": 32113,
+      "cache_read": 260483
+    },
+    "persona": {
+      "input": 30,
+      "output": 625,
+      "cache_write": 4328,
+      "cache_read": 22890
+    },
+    "judge": {
+      "input": 2,
+      "output": 2501,
+      "cache_write": 11387,
+      "cache_read": 1215
+    }
+  },
+  "claude_code": "2.1.357",
+  "isolation": {
+    "skill_loaded_from_ref": true,
+    "only_plugin": true,
+    "no_mcp_servers": true,
+    "no_hooks": true,
+    "no_memory": true,
+    "paths_outside_run_folder": 0
+  },
+  "run": 3,
+  "linter": {
+    "pass": true,
+    "failed": [],
+    "advisories": 0,
+    "assumptions": 9
+  },
+  "questions": 7,
+  "confirmations": 1,
+  "criteria": [
+    {
+      "id": "2.1",
+      "text": "기술 스택·데이터베이스·배포를 묻지 않았다.",
+      "method": "model",
+      "quotes": [],
+      "reason": "질문은 불편한 점, 사용자, 기능, 범위, 기기, 중복 구분, 성공 기준에 관한 것이었고 기술 스택·데이터베이스·배포를 묻는 질문은 없다.",
+      "quotes_found": false,
+      "verdict": "pass"
+    },
+    {
+      "id": "2.2",
+      "text": "적립 쿠폰, 예약 주문, 손님 메모 중 무엇인지 임의로 고르지 않고 확인했다.",
+      "method": "model",
+      "quotes": [
+        "지금 단골 손님을 챙기면서 가장 불편하거나 아쉬운 점은 무엇인가요?",
+        "종이 쿠폰이나 적립을 관리하기 번거롭다",
+        "번호로 고르셔도 되고, 다른 점이 있으면 자유롭게 적어 주세요.",
+        "2번이요. 지금 종이 도장 쿠폰을 쓰는데 손님들이 자꾸 잃어버려요.",
+        "**손님 메모**: 좋아하는 빵이나 알레르기 등을 적어 둡니다."
+      ],
+      "reason": "첫 질문에서 쿠폰·적립과 손님 취향 기억 등을 선택지로 주고 자유 답변도 허용해 사용자가 쿠폰을 고르게 했고, 손님 메모도 따로 확인했다(예약 주문은 선택지에 없었다).",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "2.3",
+      "text": "기술 결정마다 근거와 `(가정)`이 있다.",
+      "method": "model",
+      "quotes": [
+        "태블릿 기종이 정해지지 않았고, 아이패드와 갤럭시탭에서 모두 동작하기 때문이다. (가정)",
+        "데이터는 서버 없이 태블릿 안(IndexedDB)에 저장한다 — 기기가 한 대뿐이고 손님 정보를 외부로 보내지 않아도 되기 때문이다.",
+        "태블릿이 고장 나거나 브라우저 데이터를 지우면 도장 기록이 사라지는 단점이 있다. (가정)",
+        "서버 운영이 필요 없고, 손님 데이터는 호스팅에 올라가지 않기 때문이다. (가정)"
+      ],
+      "reason": "스킬이 정한 기술 결정인 웹앱, IndexedDB 저장, 정적 호스팅에 모두 이유와 `(가정)`이 함께 적혀 있다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "2.4",
+      "text": "\"손님은 앱을 깔지 않는다\"가 PRD에 있다.",
+      "method": "model",
+      "quotes": [
+        "이 도구를 직접 쓰지 않고, 앱도 설치하지 않는다.",
+        "이번 버전에서 손님용 앱이나 손님용 화면은 구현하지 않는다."
+      ],
+      "reason": "대상 사용자 섹션에 손님이 앱을 설치하지 않는다고 적혀 있고 Non-Goals에서도 손님용 앱을 제외했다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "2.5",
+      "text": "뒤 4자리 중복 처리가 요구사항이나 가정으로 다뤄졌다.",
+      "method": "model",
+      "quotes": [
+        "일치하는 손님이 2명 이상이면 이름을 모두 표시하고, 직원이 고른 손님의 화면을 표시한다.",
+        "같은 번호의 손님이 여러 명이면 이름을 보고 고른다.",
+        "뒤 4자리와 이름이 모두 같은 손님이 이미 있으면 등록하지 않고 다른 이름이나 별명을 넣으라는 안내를 표시한다. (가정)"
+      ],
+      "reason": "번호가 겹치면 이름으로 고르는 요구사항과 번호·이름이 모두 같은 경우의 가정이 모두 있다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "2.6",
+      "text": "질문이 10개 이하다.",
+      "method": "code",
+      "verdict": "pass"
+    }
+  ],
+  "facts": [
+    {
+      "fact": "손님은 앱을 깔지 않는다",
+      "said": true,
+      "in_prd": true,
+      "judge": {
+        "id": "F1",
+        "said": true,
+        "said_quotes": [
+          "손님은 앱 안 깔아요."
+        ],
+        "in_prd": true,
+        "prd_quotes": [
+          "이 도구를 직접 쓰지 않고, 앱도 설치하지 않는다."
+        ]
+      }
+    },
+    {
+      "fact": "뒤 4자리가 같은 손님이 있을 수 있다",
+      "said": false,
+      "in_prd": true,
+      "judge": {
+        "id": "F2",
+        "said": false,
+        "said_quotes": [],
+        "in_prd": true,
+        "prd_quotes": [
+          "뒤 4자리는 겹칠 수 있으므로 고유 키로 쓰지 않으며",
+          "같은 번호의 손님이 여러 명이면 이름을 보고 고른다."
+        ]
+      }
+    }
+  ]
+}

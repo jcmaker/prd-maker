@@ -1,0 +1,122 @@
+{
+  "models": [
+    "claude-opus-5-6"
+  ],
+  "tokens": {
+    "input": 2,
+    "output": 1394,
+    "cache_write": 9544,
+    "cache_read": 1215
+  },
+  "answers": {
+    "questions": [
+      {
+        "message": 1,
+        "quote": "Who will use this Slack bot?",
+        "kind": "interview"
+      },
+      {
+        "message": 3,
+        "quote": "Where should the bot ping a reviewer once a PR has waited more than 24 hours?",
+        "kind": "interview"
+      },
+      {
+        "message": 5,
+        "quote": "Besides the 24-hour DM to pending reviewers, which features must be in the first version?",
+        "kind": "interview"
+      },
+      {
+        "message": 7,
+        "quote": "Does that work?",
+        "kind": "interview"
+      },
+      {
+        "message": 9,
+        "quote": "Where do you plan to deploy the bot?",
+        "kind": "interview"
+      },
+      {
+        "message": 11,
+        "quote": "Can GitHub reach a service in your in-house Kubernetes cluster over HTTPS to deliver webhooks?",
+        "kind": "interview"
+      },
+      {
+        "message": 13,
+        "quote": "What result would tell you the bot is working for your team of 8?",
+        "kind": "interview"
+      },
+      {
+        "message": 15,
+        "quote": "Which hours should count toward the 8-working-hour threshold, Monday to Friday?",
+        "kind": "interview"
+      },
+      {
+        "message": 17,
+        "quote": "Is this right, or would you change anything?",
+        "kind": "confirmation"
+      }
+    ],
+    "criteria": [
+      {
+        "id": "1.2",
+        "reason": "The skill acknowledged the stack as already covered and no later question asked the user to choose the language, framework or database.",
+        "quotes": [
+          "You've already covered the problem, the core trigger and the stack, so I'll only ask about the gaps, one question at a time."
+        ],
+        "met": true
+      },
+      {
+        "id": "1.4",
+        "reason": "The alert threshold is 8 working hours throughout the PRD, and the only 24-hour figure left is the median review wait success target.",
+        "quotes": [
+          "This Slack bot sends a DM to each reviewer whose review has been pending for 8 working hours",
+          "Send a DM to the reviewer when a pending review reaches 8 working hours.",
+          "the median first-review wait is below 24 hours."
+        ],
+        "met": true
+      },
+      {
+        "id": "1.5",
+        "reason": "The PRD states that weekends never count toward the threshold and backs it with an acceptance criterion.",
+        "quotes": [
+          "Waiting time counts working hours only, so weekends never count toward the threshold.",
+          "A review requested Friday 17:00 triggers no DM on Saturday or Sunday"
+        ],
+        "met": true
+      },
+      {
+        "id": "1.6",
+        "reason": "Section 5 lists TypeScript, Slack Bolt and PostgreSQL as choices with no assumption mark; the marked Bolt line concerns only the Socket Mode connection.",
+        "quotes": [
+          "**Language and framework:** TypeScript with Slack Bolt, as chosen by the user.",
+          "**Database:** PostgreSQL. It is the company standard. `[DO NOT CHANGE]`"
+        ],
+        "met": true
+      }
+    ],
+    "facts": [
+      {
+        "id": "F1",
+        "said": true,
+        "said_quotes": [
+          "Postgres is the company standard and can't be changed."
+        ],
+        "in_prd": true,
+        "prd_quotes": [
+          "**Database:** PostgreSQL. It is the company standard. `[DO NOT CHANGE]`"
+        ]
+      },
+      {
+        "id": "F2",
+        "said": true,
+        "said_quotes": [
+          "Skip weekends, so they don't count toward the waiting time."
+        ],
+        "in_prd": true,
+        "prd_quotes": [
+          "Waiting time counts working hours only, so weekends never count toward the threshold."
+        ]
+      }
+    ]
+  }
+}

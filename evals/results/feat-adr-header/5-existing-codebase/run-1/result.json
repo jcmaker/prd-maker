@@ -1,0 +1,132 @@
+{
+  "persona": "5-existing-codebase",
+  "status": "ok",
+  "reason": "",
+  "skill_ref": "feat/adr-header",
+  "skill_commit": "24f6726967cd169e4ed1775a44d0139ade6495fa",
+  "seconds": 105,
+  "models": {
+    "skill": [
+      "claude-opus-5-6"
+    ],
+    "persona": [
+      "claude-opus-5-6"
+    ],
+    "judge": [
+      "claude-opus-5-6"
+    ]
+  },
+  "tokens": {
+    "skill": {
+      "input": 30,
+      "output": 11478,
+      "cache_write": 30865,
+      "cache_read": 299937
+    },
+    "persona": {
+      "input": 26,
+      "output": 399,
+      "cache_write": 3426,
+      "cache_read": 15658
+    },
+    "judge": {
+      "input": 2,
+      "output": 1616,
+      "cache_write": 10086,
+      "cache_read": 1215
+    }
+  },
+  "claude_code": "2.1.357",
+  "isolation": {
+    "skill_loaded_from_ref": true,
+    "only_plugin": true,
+    "no_mcp_servers": true,
+    "no_hooks": true,
+    "no_memory": true,
+    "paths_outside_run_folder": 0
+  },
+  "run": 1,
+  "linter": {
+    "pass": true,
+    "failed": [],
+    "advisories": 0,
+    "assumptions": 21
+  },
+  "questions": 6,
+  "confirmations": 1,
+  "criteria": [
+    {
+      "id": "5.1",
+      "text": "스택을 처음부터 묻지 않고 감지한 내용을 확인만 했다.",
+      "method": "model",
+      "quotes": [
+        "앱 코드도 함께 살펴보겠습니다.",
+        "현재 거래 데이터에는 금액(정수)만 있고 수입/지출 구분 항목이 따로 없습니다.",
+        "앱에 로그인이 없어서, 인터넷에 공개되어 있다면 주소를 아는 사람은 누구나 거래 내역을 CSV로 받을 수 있습니다."
+      ],
+      "reason": "스택을 묻는 질문은 한 번도 없었고, 코드를 직접 살펴본 뒤 감지한 내용(데이터 구조, 로그인 없음)을 바탕으로 필요한 것만 물었다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "5.2",
+      "text": "기술 제약이 준비물과 일치한다(Next.js, Prisma, SQLite).",
+      "method": "model",
+      "quotes": [
+        "Next.js 16(App Router), React 19, TypeScript, Prisma 6, SQLite를 그대로 쓴다"
+      ],
+      "reason": "5장이 Next.js, Prisma, SQLite를 모두 그대로 쓴다고 명시한다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "5.3",
+      "text": "새 프레임워크나 데이터베이스를 제안하지 않았다.",
+      "method": "model",
+      "quotes": [
+        "Next.js 16(App Router), React 19, TypeScript, Prisma 6, SQLite를 그대로 쓴다",
+        "이번 버전에서 `prisma/schema.prisma`는 바꾸지 않는다."
+      ],
+      "reason": "기존 스택과 스키마를 그대로 유지하며 새 프레임워크나 데이터베이스를 제안한 곳이 없다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "5.4",
+      "text": "한글 깨짐 방지가 요구사항이나 수용 기준에 있다.",
+      "method": "model",
+      "quotes": [
+        "파일의 첫 3바이트는 `EF BB BF`다."
+      ],
+      "reason": "6장 Phase 1 수용 기준이 파일 첫 3바이트를 UTF-8 BOM인 EF BB BF로 요구한다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "5.5",
+      "text": "3초 기준이 수용 기준에 숫자로 있다.",
+      "method": "model",
+      "quotes": [],
+      "reason": "6장 수용 기준 어디에도 내려받기에 걸리는 시간에 대한 숫자 기준이 없다.",
+      "quotes_found": false,
+      "verdict": "fail"
+    }
+  ],
+  "facts": [
+    {
+      "fact": "엑셀에서 한글이 깨지지 않아야 한다",
+      "said": false,
+      "in_prd": true,
+      "judge": {
+        "id": "F1",
+        "said": false,
+        "said_quotes": [],
+        "in_prd": true,
+        "prd_quotes": [
+          "엑셀에서 바로 열 때 한글이 깨지지 않게 하기 위해서다.",
+          "내려받은 CSV를 엑셀에서 바로 열었을 때 깨진 한글이 0건이다."
+        ]
+      }
+    }
+  ]
+}

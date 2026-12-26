@@ -1,6 +1,8 @@
 # Bookmark Manager SaaS PRD
 
 > **For AI agents:** This document is your implementation instruction. Where it is unclear, do not guess — ask the user. When a decision changes during implementation, update this document so it remains the source of truth (living document). Items marked `(assumption)` were not confirmed by the user — verify them before relying on them.
+>
+> **Decision records (ADRs):** From the first implementation step on, record each significant decision yourself; never ask the user to. Write one short numbered markdown file per decision in `docs/adr/` (or the project's existing ADR folder): context, decision, alternatives considered, consequences. A decision is significant if it overturns an `(assumption)` item, fills a gap here that would be costly to reverse (stack, data model, auth, hosting, external services), or departs from this document. Smaller choices get no ADR. An `(assumption)` confirmed as written gets none either; just remove its mark. If a decision changes this document, update it and link the ADR from the changed line.
 
 ## 1. Overview
 Current bookmark managers suffer from cluttered organizational hierarchies and lack frictionless saving across workflows. This product provides a lightweight Next.js web application and Chrome extension to capture bookmarks seamlessly and organize them with tag-based filtering. The goal is to reduce link retrieval time for power web users.
