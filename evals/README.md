@@ -2,7 +2,7 @@
 
 Measures the prd-maker skill itself: does a change to `SKILL.md` or `references/` make the PRDs better, worse, or no different? The linter's own tests cannot tell. This folder is outside `skills/`, so it never loads into a user's context.
 
-It calls a model and costs tokens, so it is not part of `check-all.sh` or CI. Only the scoring code is tested there (`test_score.py`). After changing the judge's prompt or the note on a criterion, run its known hard cases too, which does call the model: `EVAL_JUDGE=1 python3 evals/test_score.py`.
+It calls a model and costs tokens, so it is not part of `check-all.sh` or CI. Only the scoring code is tested there (`test_score.py`). After changing the judge's prompt or the note on a criterion, run its known hard cases too, which does call the model: `EVAL_JUDGE=1 python3 evals/test_score.py`. A criterion number instead of 1, such as `EVAL_JUDGE=4.5`, runs only its cases.
 
 ## Run one interview
 
@@ -37,6 +37,28 @@ The last line writes `summary.md`, with the three runs side by side and their sp
 
 Do not rerun until a result looks good. A run that fails or hits a limit is recorded as failed and stays. If a bug in this tooling forces a rerun, say so in the PR. After a fix to `score.py`, delete only `result.json` and run the command again: the interview and the judgement are reused. The model is called only for a `[model]` criterion the saved judgement does not cover, such as one that used to be `[code]`.
 
+## Controls
+
+Two ways to find out where a score comes from:
+
+```bash
+python3 evals/run.py 4-terse-fatigued no-skill --run 1
+python3 evals/run.py 4-terse-fatigued v0.2.2 --model claude-haiku-5-5 --run 1
+```
+
+- `no-skill` starts the session without the plugin. The user's opening line is followed by a plain request for a PRD.md.
+- `--model` changes the skill session only. The stand-in user and the judge stay the same.
+
+They write to `evals/results/no-skill/` and `evals/results/v0.2.2--claude-haiku-5-5/`. In `result.json`, `skill_ref` is null without the skill, and `models` lists what each session really used. If a session writes its document under another name, the run counts as failed and `files_written` lists what it left.
+
+To set them against a baseline, baseline first:
+
+```bash
+python3 evals/score.py --compare evals/results/v0.2.2 evals/results/no-skill evals/results/v0.2.2--claude-haiku-5-5
+```
+
+It prints a table and every criterion that failed only in a control, with quotes. It counts the criteria about the skill's own marks, section numbers and messages separately (`SKILL_CONVENTIONS` in `score.py`), because a session without the skill cannot know them. The findings are in [results/controls.md](results/controls.md).
+
 ## Trigger queries
 
 `triggers.json` has 20 prompts: 10 that should start the skill and 10 near misses that should not. The measuring is done by the loop in Anthropic's [skill-creator](https://github.com/anthropics/skills/tree/main/skills/skill-creator), which is not copied here. Point the command at your copy:
@@ -53,7 +75,7 @@ If any session breaks off (an error, a usage limit, the time limit), the command
 
 ## How a run works
 
-Two separate `claude -p` sessions talk to each other, and a third one judges afterwards. All three use `claude-opus-5-6`.
+Two separate `claude -p` sessions talk to each other, and a third one judges afterwards. All three use `claude-opus-5-6`, unless `--model` changes the first.
 
 - **The skill session** starts in a new temporary folder, with the plugin unpacked from the git ref beside it. It gets `/prd-maker:prd-maker` plus the persona's opening line. No user or project settings are loaded, so installed plugins, hooks, `CLAUDE.md`, memory and MCP servers stay out; what ships inside the CLI itself stays. It never gets the answer sheet, the criteria, or this repository's path. It may edit files in its own folder; a request that needs permission is granted only if every path in it stays in the run's temporary folder, which holds the working folder and the unpacked plugin.
 - **The stand-in user** has no tools and sees the persona file without the acceptance criteria and without the ★ marks. When asked something the sheet does not cover, it says it has not decided.
@@ -77,15 +99,17 @@ Each criterion in a persona file says how it is decided:
 
 - `[code]`: a function in `score.py`, used only where a count or a fixed marker settles it. A `[DO NOT CHANGE]` or `(가정)` on a heading, a bold line, a line ending in a colon, or a parent item counts for the items under it.
 - `[model <source>]`: a yes or no from the judge with quotes from that source. If the quote is not really there, the verdict is `unverified`, not a pass. `absent` marks criteria about something that must not happen, where a yes has nothing to quote.
+- Both: for 4.5, code counts the non-goals (`COUNTS` in `score.py`) and the judge decides the rest. If the count fails, the judge's yes does not help.
 - `n/a`: the situation never came up, such as 4.1 when the interview ended before the fifth question.
 
 The indented notes say how a criterion is read. One matters most: 1.4 ("24 hours is gone") is about the alert threshold only, because the persona's success criterion is also a 24-hour number and rightly stays.
+
+4.5 asks for `(가정)` only on non-goals the user did not settle. The user settles one by turning it down, or by saying yes to a message that clearly named it as left out; a bare "네" is enough there. "I don't know", "알아서 해주세요", or a yes to a message that did not name it settles nothing.
 
 **★ facts** are things the user says that a PRD easily drops. They are counted apart from the criteria, and each records two things: whether the user said it and whether the PRD has it. A fact nobody asked about is a different problem from one that was said and lost.
 
 ## Known limits
 
 - **The path check reads the command, it does not confine it.** It catches absolute paths, `~`, shell variables, `..` and a bare `cd`, but a program can still build a path while it runs. It also turns down a few harmless commands, such as `cat ../../x` from deep inside the plugin folder.
-- **A group mark written as a full sentence is not recognized.** "Everything below is (가정)." above a list, or a mark on the `## 4.` heading itself, does not count for 4.5, so such a PRD fails it.
-- **1.3 looks for the two words together.** An item that names Postgres but locks something else would pass.
+- **1.3 looks for the two words together.** An item that names Postgres but locks something else would pass, and one that translates the mark, such as `[변경 금지]`, fails.
 - **The judge can be wrong**, and it is the same model as the skill session. Its quotes are checked, its reasoning is not: read the `reason` in `result.json` when a verdict changes. 4.2 is the most subjective criterion.

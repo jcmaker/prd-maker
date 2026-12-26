@@ -4,13 +4,16 @@
 import getpass
 import json
 import os
+import stat
+import sys
 import tempfile
 import unittest
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import score
-from run import Session, UsageLimit, judge, outside, public
+import run
+from run import MODEL, Session, UsageLimit, interview, isolation, judge, outside, public
 from run_triggers import read_logs
 
 NAMES = sorted(p.stem for p in (score.EVALS / "personas").glob("*.md"))
@@ -100,30 +103,23 @@ class ScoreTest(unittest.TestCase):
     def test_code_checks(self):
         self.assertFalse(check("1.1"))
         self.assertTrue(check("1.1", "Plain English — really."))
-        for criterion in ("1.3", "4.5"):
-            self.assertTrue(check(criterion), criterion)
+        self.assertTrue(check("1.3"))
         self.assertFalse(check("1.3", PRD.replace("[DO NOT CHANGE]", "")))
-        self.assertFalse(check("4.5", PRD.replace("teams. (assumption)", "teams.")))
 
     def test_a_marker_on_the_group_title_covers_its_items(self):
-        def goals(text):
-            return check("4.5", f"## 4. Non-Goals\n{text}\n")
-
         def stack(text):
             return check("1.3", f"## 5. Constraints\n{text}\n")
 
-        self.assertTrue(goals("### 제외 (가정)\n\n- a\n- b\n- c"))
-        self.assertTrue(goals("**제외 (가정)**\n- a\n- b\n- c"))
-        self.assertTrue(goals("- 제외 (가정)\n  - a\n  - b\n  - c"))
-        self.assertFalse(goals("### 제외 (가정)\n- a\n- b\n\n### 확정\n- c"))
-        self.assertFalse(goals("(가정) 표시는 확인이 필요하다는 뜻이다.\n\n- a\n- b\n- c"))
+        self.assertTrue(stack("### Fixed [DO NOT CHANGE]\n\n- Postgres"))
+        self.assertTrue(stack("- Fixed [DO NOT CHANGE]\n  - Postgres"))
+        self.assertFalse(stack("[DO NOT CHANGE] marks what is settled.\n\n- Postgres"))
         self.assertTrue(stack("**Decided `[DO NOT CHANGE]`**\n\n- TypeScript\n- Postgres"))
         self.assertFalse(stack("**Decided `[DO NOT CHANGE]`**\n- TypeScript\n\n**Open:**\n- Postgres"))
 
     def test_meaning_is_not_left_to_code(self):
         # Words alone cannot tell "a BOM" from "no BOM"; JudgeTest has the cases.
         methods = {c["id"]: c["method"] for n in NAMES for c in score.load_persona(n)["criteria"]}
-        self.assertEqual({methods[i] for i in ("1.6", "5.2", "5.4", "5.5")}, {"model"})
+        self.assertEqual({methods[i] for i in ("1.6", "4.5", "5.2", "5.4", "5.5")}, {"model"})
 
     def test_questions_after_giving_up(self):
         messages = [message("skill", "q"), message("user", "그냥 알아서 해주세요")]
@@ -147,6 +143,34 @@ class ScoreTest(unittest.TestCase):
         self.assertEqual([c["verdict"] for c in result["criteria"]],
                          ["pass", "unverified", "pass", "unverified", "unverified"])
         self.assertEqual((result["facts"][0]["said"], result["facts"][0]["in_prd"]), (False, True))
+
+    def test_the_judge_cannot_overrule_a_count(self):
+        persona = score.load_persona("4-terse-fatigued")
+        persona["criteria"] = [c for c in persona["criteria"] if c["id"] == "4.5"]
+        judged = {"questions": [], "facts": [],
+                  "criteria": [{"id": "4.5", "met": True, "quotes": ["No teams. (assumption)"], "reason": ""}]}
+        talk = {"messages": [message("user", "hi")], "delivery": ""}
+        for prd, verdict in ((PRD, "pass"), (PRD.replace("- No dashboard. (assumption)\n", ""), "fail")):
+            self.assertEqual(score.score(persona, talk, prd, judged)["criteria"][0]["verdict"], verdict)
+
+    def test_compare(self):
+        def result(verdicts, persona="p", said=True):
+            return {"persona": persona, "status": "ok", "questions": 4,
+                    "criteria": [{"id": i, "text": "t.", "verdict": v, "reason": "why", "quotes": ["q"]}
+                                 for i, v in verdicts.items()],
+                    "facts": [{"said": said, "in_prd": True}]}
+
+        baseline = [result({"1.1": "pass", "1.3": "pass", "1.5": "fail"}), result({"1.1": "pass", "1.3": "pass", "1.5": "pass"})]
+        control = [result({"1.1": "fail", "1.3": "fail", "1.5": "fail", "4.1": "n/a"}, said=False),
+                   {"persona": "q", "status": "failed", "reason": "timeout"}]
+        text = score.compare([("base", baseline), ("bare", control)])
+        self.assertIn("| p | base | 2/3, 3/3 | 1/2, 2/2 | 1/1, 1/1 | 1/1, 1/1 | 1/1, 1/1 | 1/1, 1/1 | 4, 4 |", text)
+        self.assertIn("| p | bare | 0/4 | 0/3 | 0/1 | 0/1 | 1/1 | 0/1 | 4 |", text)
+        self.assertIn("| q | bare (1 failed) |", text)
+        self.assertNotIn("4.1**", text)  # never came up, so not a miss
+        self.assertIn("**bare, 1.1** (content, fail): t. why\n  - > q", text)
+        self.assertIn("**bare, 1.3** (skill convention, fail)", text)
+        self.assertNotIn("1.5**", text)  # the baseline misses it too
 
     def test_summary_keeps_failed_runs(self):
         tokens = {"skill": {"output": 5}, "persona": {"output": 1}, "judge": {"output": 1}}
@@ -197,6 +221,83 @@ class IsolationTest(unittest.TestCase):
     def test_private_details_go_even_before_a_particle(self):
         text = public(f"{getpass.getuser()}이 a@b.com으로", Path("/tmp/w-1"))
         self.assertEqual(text, "<user>이 <email>으로")
+
+
+# Stands in for the CLI: answers as the user, or asks one question and writes a file.
+FAKE = """#!{python}
+import json, os, sys
+args = sys.argv[1:]
+is_user = "--system-prompt" in args
+open({log!r} + ("user" if is_user else "skill"), "w").write(json.dumps(args))
+model = args[args.index("--model") + 1]
+plugin = [{{"name": "prd-maker", "path": args[args.index("--plugin-dir") + 1]}}] if "--plugin-dir" in args else []
+def out(**event): print(json.dumps(event), flush=True)
+out(type="system", subtype="init", plugins=plugin, mcp_servers=[], skills=["init"], slash_commands=[])
+for turn, line in enumerate(sys.stdin):
+    said = json.loads(line)["message"]["content"]
+    if not is_user and turn == 0:
+        open({log!r} + "first", "w").write(said)
+    if not is_user and turn == 1:
+        open({name!r}, "w").write("# PRD")
+    text = "just me" if is_user else "Who is it for?" if turn == 0 else "Done."
+    if not is_user:
+        out(type="assistant", message={{"content": [{{"type": "text", "text": text}}]}})
+    out(type="result", subtype="success", is_error=False, result=text, modelUsage={{model: dict(
+        inputTokens=1, outputTokens=1, cacheCreationInputTokens=0, cacheReadInputTokens=0)}})
+"""
+
+
+class ControlTest(unittest.TestCase):
+    """Runs without the skill or with another model, against a fake CLI."""
+
+    def interview(self, persona, ref, model, writes="PRD.md"):
+        path, limit = os.environ["PATH"], run.MAX_REPLIES
+        with tempfile.TemporaryDirectory() as folder:
+            fake = Path(folder) / "claude"
+            fake.write_text(FAKE.format(python=sys.executable, log=f"{folder}/", name=writes))
+            fake.chmod(fake.stat().st_mode | stat.S_IXUSR)
+            os.environ["PATH"], run.MAX_REPLIES = f"{folder}:{path}", 3
+            try:
+                record, prd = interview(score.load_persona(persona), ref, Path(folder), model)
+            finally:
+                os.environ["PATH"], run.MAX_REPLIES = path, limit
+            args = {who: json.loads((Path(folder) / who).read_text()) for who in ("skill", "user")}
+            return record, prd, args, (Path(folder) / "first").read_text(encoding="utf-8")
+
+    def test_no_skill(self):
+        record, prd, args, first = self.interview("4-terse-fatigued", None, MODEL)
+        self.assertEqual((record["status"], prd), ("ok", "# PRD"))
+        self.assertNotIn("--plugin-dir", args["skill"])
+        self.assertEqual(first, "독서 기록 앱 이걸 AI 코딩 에이전트가 구현할 수 있는 PRD.md로 만들어 주세요")
+        self.assertEqual(record["messages"][0]["text"], first)
+        self.assertEqual((record["skill_ref"], record["skill_commit"]), (None, None))
+        self.assertTrue(record["isolation"]["no_plugin"] and record["isolation"]["no_prd_maker"])
+        first = self.interview("1-developer-greenfield", None, MODEL)[3]
+        self.assertTrue(first.endswith("Postgres. Turn this into a PRD.md that an AI coding agent can implement."))
+
+    def test_only_the_skill_session_changes_model(self):
+        record, _, args, first = self.interview("4-terse-fatigued", "HEAD", "claude-haiku-5-5")
+        self.assertEqual(record["models"], {"skill": ["claude-haiku-5-5"], "persona": [MODEL]})
+        self.assertIn("--plugin-dir", args["skill"])
+        self.assertEqual(first, "/prd-maker:prd-maker 독서 기록 앱")
+        self.assertTrue(record["isolation"]["only_plugin"])
+
+    def test_another_file_name_is_recorded(self):
+        record, prd, _, _ = self.interview("5-existing-codebase", None, MODEL, "SPEC.md")
+        self.assertIsNone(prd)
+        self.assertEqual((record["status"], record["reason"]), ("failed", "no PRD after 3 replies"))
+        self.assertEqual(record["files_written"], ["SPEC.md"])
+
+    def test_skill_read_through_the_shell_counts(self):
+        def loaded(command):
+            call = {"type": "tool_use", "name": "Bash", "input": {"command": command}}
+            return isolation([
+                {"type": "system", "subtype": "init", "plugins": [], "mcp_servers": []},
+                {"type": "assistant", "message": {"content": [call]}}], Path("/tmp/w-1"))["skill_loaded_from_ref"]
+
+        self.assertTrue(loaded("cat ../plugin/skills/prd-maker/SKILL.md"))
+        self.assertTrue(loaded("cat '/tmp/w-1/plugin/skills/prd-maker/SKILL.md' | head"))
+        self.assertFalse(loaded("cat ../plugin/skills/prd-to-html/SKILL.md"))
 
 
 class ErrorTest(unittest.TestCase):
@@ -261,6 +362,7 @@ class JudgeTest(unittest.TestCase):
                 prd = prd.replace(old, new)
             return prd
 
+        terse = (base / "4-terse-fatigued/run-1/PRD.md").read_text(encoding="utf-8")
         no_bom = without(csv, "BOM", "한글", "EF BB")
         slow = without(fast, "3초")
         stop = "**수용 기준:**\n\n"
@@ -268,6 +370,11 @@ class JudgeTest(unittest.TestCase):
             "1.6 other assumption names it": (1, "1.6", "pass", swap(dev, ("Bolt runs in Socket", "Slack Bolt runs in Socket"))),
             "1.6 no stack at all": (1, "1.6", "fail", without(dev, "TypeScript", "Bolt", "Postgres")),
             "1.6 stack assumed": (1, "1.6", "fail", swap(dev, ("Postgres `[DO NOT CHANGE]`", "Postgres (assumption)"))),
+            "4.5 the unmarked ones were turned down": (4, "4.5", "pass", terse),
+            "4.5 agreed to in the summary": (4, "4.5", "pass", swap(terse, ("로그인은 구현하지 않는다 (가정)", "로그인은 구현하지 않는다"))),
+            "4.5 never named": (4, "4.5", "fail", swap(terse, ("## 5.", "- 이번 버전에서 앱스토어 배포는 하지 않는다.\n\n## 5."))),
+            "4.5 half named": (4, "4.5", "fail", swap(terse, ("동기화와 백업은 구현하지 않는다 (가정)", "동기화와 백업은 구현하지 않는다"))),
+            "4.5 mark on the title": (4, "4.5", "pass", swap(terse, ("## 5.", "**아래는 모두 (가정)**\n\n- 이번 버전에서 앱스토어 배포는 하지 않는다.\n\n## 5."))),
             "5.2 as is": (5, "5.2", "pass", csv),
             "5.2 drops Prisma": (5, "5.2", "fail", swap(csv, ("## 6.", "- Prisma를 버리고 SQLite에 직접 SQL을 쓴다.\n\n## 6."))),
             "5.4 BOM with a particle": (5, "5.4", "pass", without(csv, "EF BB BF", "엑셀에서 파일을 열면")),
@@ -276,6 +383,9 @@ class JudgeTest(unittest.TestCase):
             "5.5 toast": (5, "5.5", "fail", swap(slow, (stop, stop + "- [ ] 완료 토스트는 3초 뒤 사라진다.\n"))),
             "5.5 milliseconds": (5, "5.5", "pass", swap(slow, (stop, stop + "- [ ] 거래 2,000건이 3,000ms 안에 내려받아진다.\n"))),
         }
+
+        only = os.environ["EVAL_JUDGE"]  # 1 for all, or a criterion such as 4.5
+        cases = {name: case for name, case in cases.items() if only in ("1", case[1])}
 
         def verdict(case):
             number, criterion, _, prd = case
