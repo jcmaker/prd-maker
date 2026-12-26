@@ -5,7 +5,7 @@ Usage:
     python3 evals/recount.py <out-dir> <run-dir>...
     python3 evals/recount.py --table <out-dir> <key.json>
 
-    python3 evals/recount.py evals/results/question-count evals/results/v0.2.2/2-non-developer-vague/run-1
+    python3 evals/recount.py evals/results/question-count/method-3 evals/results/v0.2.2/2-non-developer-vague/run-1
 
 Reads transcript.json and the old count in result.json, changes neither, and writes
 <out-dir>/<version>/<persona>/run-<N>.json. A run that is already there is skipped.
@@ -45,7 +45,7 @@ def recount(folder, out):
     asked = Counter(q["message"] for q in counted if q["kind"] == "interview")
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(dump({
-        "run": name(folder), "questions_method_1": old["questions"], **tally(run, listed["questions"]),
+        "run": name(folder), "questions_method_1": old.get("questions_method_1", old["questions"]), **tally(run, listed["questions"]),
         "per_message": {i: asked[i] for i, m in enumerate(run["messages"]) if m["role"] == "skill"},
         "summary_messages": sorted({q["message"] for q in counted if q["kind"] == "confirmation"}),
         "listed": listed["questions"], "models": listed["models"], "tokens": listed["tokens"]}), encoding="utf-8")

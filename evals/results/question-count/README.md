@@ -132,3 +132,38 @@ Two mistakes in the code around the count, neither in the prompt, the definition
 - Whether the new line in `interview-guide.md` works. No interview was run.
 - How the count does against a person's. The hand counts and the made-up interviews are by the Claude session that also wrote the prompt, not by a person, and the 32 runs were read before the prompt was written. An independent reading may differ, mostly on what is a detail of the answer.
 - How steady the count is. Each run was counted once.
+
+---
+
+## Changes before the measurement
+
+Made after an independent review of the pull request, before any interview was run with the new wording, and pushed before anything was counted again. Everything above stays as it was; where the two differ, this part holds.
+
+### Method 3: a detail asked for on a condition is still a detail
+
+The question added in feat-mark-once, persona 2, run 1 was not chance: the review counted that message three times and got it every time. The prompt gave "if one comes to mind" as an example of a conditional request, against its own rule that the detail completing an answer is not counted. The prompt now says that such a detail stays "same answer", also when it is asked for on a condition and the reply gives it. The definition is meant to be the same as before.
+
+The line between the two is now spelled out in [evals/README.md](../../README.md#counting-rules). The amount, unit, name or time zone of what the user picks is a detail, even if the user could leave it open. Another fact about the same people or thing, such as what work they do or whether others use it too, is a question of its own.
+
+Everything is counted once more with the new prompt, into [method-3](method-3). The counts of method 2 stay where they are. The hand counts do not change. A third made-up interview (`plant-shop`, 6 messages, 2 compound) is added to `evals/fixtures/questions.json`, with its hand count, for details asked for on a condition. If the prompt still gets something wrong, that is written down and the prompt is not changed again.
+
+### How the measurement is judged
+
+The condition is the same: at most 1 of the 6 runs of personas 2 and 3 has a second request in a message, and no run has more than 10 questions. What was left open is how that is read:
+
+- **Second request: by what the skill wrote, not by what the user answered.** A conditional request for another fact or decision is a second request whether or not the case applied. A detail that completes the answer is not one.
+- **Read directly, by an independent reviewer**, not by whoever wrote this change, and before opening the list the new count makes. If the two differ, the reading decides and both are reported.
+- **More than 10 questions: by method 3.** The hand count is reported next to it.
+- **Tool or text.** For every run it is reported whether the questions were asked through the question tool or in text (`asked_by_tool`, `asked_in_text`). In the 36 stored runs every second request was in a text message and none in one sent through the tool. So the condition could also be met because the skill used the tool more, and not because of the wording.
+
+By this reading it is still 5 of the 8 runs since #71, in the same six messages. The other conditional requests in those runs ask for a detail ("원하시는 시간이 있으면"), another choice, or a correction. Before #71 the reading does make a difference: feat-adr-header, persona 2, run 2, message 9 ("이미 가지고 계신 기기가 있으면 함께 알려 주세요") is a second request by its wording, though the user had nothing to answer and the count stays 1. In v0.2.2, persona 2, run 2, the same goes for message 11, but that run already had one.
+
+**The 3% is too low.** It takes 5 of 8 as the true share. With only 8 runs that share is uncertain. Starting from any share being equally likely, those 8 runs give about 8% for 1 or fewer of 6 if the wording does nothing (beta-binomial, 8.4%).
+
+### Limits for the mean
+
+The next measurement compares counts made with the same method. Its limits come from the earlier runs counted again with method 3, by the same rule: the mean before #65 plus 1. By method 2 they are 9.00, 8.83 and 8.33; the values of method 3 are below. The old count (`questions_method_1`) and its limits (9.00, 8.67, 8.33) are reported next to them. They become final when the conditions of the next measurement of the marks are fixed.
+
+### What "missed 0" means
+
+The prompt was written after reading these interviews. So 0 missed, above and below, says that it finds what was already known. It is not how accurate it is on an interview nobody has seen. The made-up interviews are no such test either, because the same session wrote them and the prompt.

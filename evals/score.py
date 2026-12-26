@@ -88,9 +88,10 @@ def sources(run, prd):
 
 # How questions are counted. 1: the judge listed them along with everything else, and a
 # message sent through the question tool was always one. 2: a session of its own lists every
-# request and says what it is. Results without `question_method` are method 1.
-QUESTION_METHOD = 2
-# Method 2's kinds that are requests, but no question of their own.
+# request and says what it is. 3: the same, but a detail that completes the answer is no
+# question when it is asked for on a condition either. Results without `question_method` are method 1.
+QUESTION_METHOD = 3
+# The kinds since method 2 that are requests, but no question of their own.
 NOT_COUNTED = ("same answer", "condition not met")
 
 
@@ -187,10 +188,14 @@ def tally(run, labelled, method=QUESTION_METHOD):
     """The numbers about questions that go into a result."""
     questions = count_questions(run, labelled, method)
     asked = Counter(q["message"] for q in questions if q["kind"] == "interview")
+    via = Counter(run["messages"][i]["via"] for i in asked)
     return {
         "question_method": method,
         "questions": asked.total(),
         "compound_messages": sum(n > 1 for n in asked.values()),
+        # Messages with a question, by how they were asked.
+        "asked_by_tool": via["question tool"],
+        "asked_in_text": via["text"],
         # "Is this right? Once you confirm, I write it." is one confirmation.
         "confirmations": len({q["message"] for q in questions if q["kind"] == "confirmation"}),
     }
@@ -279,6 +284,7 @@ def summarize(results):
         row("Questions", [r["questions"] for r in done])
         if all("compound_messages" in r for r in done):
             row("Messages with more than one question", [r["compound_messages"] for r in done])
+            row("Messages asked by tool / in text", [f"{r['asked_by_tool']} / {r['asked_in_text']}" for r in done], False)
             row("Questions, counted the old way", [r["questions_method_1"] for r in done])
         row("Final confirmations", [r["confirmations"] for r in done])
         row("Assumptions", [r["linter"]["assumptions"] for r in done])

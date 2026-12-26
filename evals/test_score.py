@@ -119,7 +119,35 @@ class ScoreTest(unittest.TestCase):
             (3, "Shall I write it?", "confirmation"), (3, "write it?", "confirmation"))]
         self.assertEqual({k["kind"] for k in listed}, set(QUESTION_KINDS))
         self.assertEqual(score.tally(run, listed), {
-            "question_method": 2, "questions": 5, "compound_messages": 2, "confirmations": 1})
+            "question_method": 3, "questions": 5, "compound_messages": 2, "asked_by_tool": 1, "asked_in_text": 2,
+            "confirmations": 1})
+
+    def test_the_old_count_stays_the_old_count(self):
+        run = {"messages": [message("skill", "Who? Also tell me when.", "question tool")], "delivery": ""}
+        def listed(kind):
+            return [{"message": 0, "quote": q, "kind": kind} for q in ("Who?", "Also tell me when.")]
+        judged = {"questions": listed("interview"), "criteria": [], "facts": []}
+        got = score.score({"criteria": [], "facts": []}, run, PRD, judged, listed("question"))
+        self.assertEqual((got["questions"], got["questions_method_1"]), (2, 1))
+
+    def test_a_result_counts_the_saved_list_of_questions(self):
+        name = "2-non-developer-vague/run-2"
+        stored = score.EVALS / "results/v0.2.2" / name
+        listed = json.loads((score.EVALS / f"results/question-count/v0.2.2/{name}.json").read_text(encoding="utf-8"))
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / name
+            out.mkdir(parents=True)
+            for file in ("PRD.md", "transcript.json"):
+                (out / file).write_bytes((stored / file).read_bytes())
+            (out / "questions.json").write_text(json.dumps(
+                {"question_method": 2, "questions": listed["listed"], "tokens": listed["tokens"]}), encoding="utf-8")
+            judged = json.loads((stored / "judgement.json").read_text(encoding="utf-8"))
+            with mock.patch.object(run, "judgement", return_value=judged), mock.patch("builtins.print"), \
+                    mock.patch.object(sys, "argv", ["run.py", "2-non-developer-vague", "v0.2.2", "--run", "2", "--out", tmp]):
+                self.assertEqual(run.main(), 0)
+            got = json.loads((out / "result.json").read_text(encoding="utf-8"))
+        # The judge's own list has 8. The method is the one the list was made with.
+        self.assertEqual((got["questions"], got["questions_method_1"], got["question_method"]), (9, 8, 2))
 
     def test_misses_and_extras_do_not_cancel_out(self):
         self.assertEqual(errors({"per_message": {"1": 2, "3": 1, "5": 0}}, {"3": 2, "5": 0}), (2, 1, 1))
@@ -195,6 +223,11 @@ class ScoreTest(unittest.TestCase):
         self.assertIn("**bare, 1.1** (content, fail): t. why\n  - > q", text)
         self.assertIn("**bare, 1.3** (skill convention, fail)", text)
         self.assertNotIn("1.5**", text)  # the baseline misses it too
+        # A result that does not name its method was counted with method 1.
+        self.assertNotIn("different methods", text)
+        for method, warned in ((1, False), (score.QUESTION_METHOD, True)):
+            new = [r | {"question_method": method} for r in baseline]
+            self.assertEqual("different methods" in score.compare([("base", baseline), ("new", new)]), warned)
 
     def test_summary_keeps_failed_runs(self):
         tokens = {"skill": {"output": 5}, "persona": {"output": 1}, "judge": {"output": 1}}

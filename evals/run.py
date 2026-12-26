@@ -95,7 +95,7 @@ fact, in any wording, with prd_quotes from the PRD.
 """
 
 
-# Counting method 2, see score.py. The definition is in evals/README.md.
+# Counting method 3, see score.py. The definition is in evals/README.md.
 QUESTION_PROMPT = """\
 You list what an interviewer asked a user. You get the messages of an interview about \
 something the user wants to build. Go through every message whose role is "skill", one by \
@@ -116,8 +116,10 @@ counts by its parts, and the general one is "same answer". One rule with its ter
 of this for how much of that) is one thing. Being asked for in passing, or as something that \
 would be nice to have, changes nothing.
 - "condition met" or "condition not met": it asks for a different fact or decision, but \
-only in a certain case ("if you do X, also tell me Y", "if one comes to mind"). It is met if \
-the user's reply shows that the case applies, or if the reply gives what was asked for.
+only in a certain case ("if you do X, also tell me Y"). It is met if the user's reply shows \
+that the case applies, or if the reply gives what was asked for. The detail that completes \
+the answer (see "same answer") is never one of these: it stays "same answer" when it is asked \
+for on a condition ("if you have a figure in mind, add it") and when the reply gives it.
 - "same answer": it asks for nothing new. This covers saying the same question again in \
 other words or more narrowly; choices and examples; how to reply (by number, with yes, in \
 any words, how many to pick); what to write if no choice fits; an open invitation to add, \
@@ -553,6 +555,7 @@ def main():
                 listed.write_text(dump(list_questions(run, logs)), encoding="utf-8")
             asked = json.loads(listed.read_text(encoding="utf-8"))
             result |= score(persona, run, prd, judged["answers"], asked["questions"])
+            result["question_method"] = asked["question_method"]  # a saved list may be older than the prompt
             result["tokens"]["judge"] = {k: v + asked["tokens"][k] for k, v in judged["tokens"].items()}
             result["models"]["judge"] = judged["models"]
         (out / "result.json").write_text(dump(result), encoding="utf-8")
