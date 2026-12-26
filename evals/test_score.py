@@ -18,6 +18,7 @@ import score
 import run
 from run import MODEL, QUESTION_KINDS, Session, UsageLimit, interview, isolation, judge, list_questions, outside, public
 from run_triggers import read_logs
+import recount
 from recount import errors
 
 NAMES = sorted(p.stem for p in (score.EVALS / "personas").glob("*.md"))
@@ -129,6 +130,19 @@ class ScoreTest(unittest.TestCase):
         judged = {"questions": listed("interview"), "criteria": [], "facts": []}
         got = score.score({"criteria": [], "facts": []}, run, PRD, judged, listed("question"))
         self.assertEqual((got["questions"], got["questions_method_1"]), (2, 1))
+
+    def test_recounting_a_new_result_keeps_its_old_count(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "results/v/p/run-1"
+            folder.mkdir(parents=True)
+            (folder / "transcript.json").write_text(json.dumps({"messages": [message("skill", "Who?")]}), encoding="utf-8")
+            listed = {"questions": [], "models": [], "tokens": {}}
+            for i, (old, wanted) in enumerate((({"questions": 9, "questions_method_1": 8}, 8), ({"questions": 7}, 7))):
+                (folder / "result.json").write_text(json.dumps(old), encoding="utf-8")
+                with mock.patch.object(recount, "list_questions", return_value=listed):
+                    recount.recount(folder, Path(tmp) / str(i))
+                got = json.loads((Path(tmp) / str(i) / "v/p/run-1.json").read_text(encoding="utf-8"))
+                self.assertEqual(got["questions_method_1"], wanted)
 
     def test_a_result_counts_the_saved_list_of_questions(self):
         name = "2-non-developer-vague/run-2"

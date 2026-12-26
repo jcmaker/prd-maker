@@ -141,9 +141,11 @@ Made after an independent review of the pull request, before any interview was r
 
 ### Method 3: a detail asked for on a condition is still a detail
 
-The question added in feat-mark-once, persona 2, run 1 was not chance: the review counted that message three times and got it every time. The prompt gave "if one comes to mind" as an example of a conditional request, against its own rule that the detail completing an answer is not counted. The prompt now says that such a detail stays "same answer", also when it is asked for on a condition and the reply gives it. The definition is meant to be the same as before.
+The question added in feat-mark-once, persona 2, run 1 was not chance: with that prompt this pull request counted the message once and the review twice, and it came out as a question all three times. The prompt gave "if one comes to mind" as an example of a conditional request, against its own rule that the detail completing an answer is not counted. The prompt now says that such a detail stays "same answer", also when it is asked for on a condition and the reply gives it. The definition is meant to be the same as before.
 
 The line between the two is now spelled out in [evals/README.md](../../README.md#counting-rules). The amount, unit, name or time zone of what the user picks is a detail, even if the user could leave it open. Another fact about the same people or thing, such as what work they do or whether others use it too, is a question of its own.
+
+Added after the count with method 3 and before the measurement, to the definition only: whether there will be two or more of something is another fact; what a rule earns is a question next to how the rule works, while how many of this for how much of that is one; and asking to name every choice that applies is only how to reply. The prompt, the method number and the stored counts did not change. The stored lists of method 3 were read again for this, and all of them already sort such requests this way.
 
 Everything is counted once more with the new prompt, into [method-3](method-3). The counts of method 2 stay where they are. The hand counts do not change. A third made-up interview (`plant-shop`, 6 messages, 2 compound) is added to `evals/fixtures/questions.json`, with its hand count, for details asked for on a condition. If the prompt still gets something wrong, that is written down and the prompt is not changed again.
 
