@@ -167,3 +167,71 @@ The next measurement compares counts made with the same method. Its limits come 
 ### What "missed 0" means
 
 The prompt was written after reading these interviews. So 0 missed, above and below, says that it finds what was already known. It is not how accurate it is on an interview nobody has seen. The made-up interviews are no such test either, because the same session wrote them and the prompt.
+
+## Results, method 3
+
+Counted once, by `claude-opus-5-6`, after 67a29c9 was pushed. The prompt was not changed again.
+
+| What | Messages | Right | Missed | Added |
+|---|---|---|---|---|
+| Three made-up interviews | 24 | 24 | 0 | 0 |
+| key.json, 32 runs | – | 250 questions | 0 | 0 |
+| key-other.json, 4 runs | – | 28 questions | 0 | 0 |
+
+**One run changed**: feat-mark-once, persona 2, run 1, from 10 to 9, which is the hand count. That is the message the prompt was changed for, and the new example is close to it, so this says little about other wordings. No other message in the 36 runs has a different count.
+
+**After #71**: still 5 of 8 runs with a second request, and one run over 10 (feat-mark-once, persona 2, run 3, with 11).
+
+| Persona | Runs | Limit by method 1 | By method 2 | By method 3 |
+|---|---|---|---|---|
+| 1 | 6 | 9.00 | 9.00 | 9.00 |
+| 2 | 6 | 8.67 | 8.83 | 8.83 |
+| 3 | 12 | 8.33 | 8.33 | 8.33 |
+
+"Tool / text" is the number of messages with a question that went through the question tool and in text.
+
+| Version | Persona | Run | Method 1 | Method 2 | Method 3 | By hand | Counted second request, by hand | Tool / text |
+|---|---|---|---|---|---|---|---|---|
+| v0.2.2 | 1 | 1 | 7 | 7 | 7 | 7 | no | 7 / 0 |
+| v0.2.2 | 1 | 2 | 8 | 8 | 8 | 8 | no | 8 / 0 |
+| v0.2.2 | 1 | 3 | 7 | 7 | 7 | 7 | no | 7 / 0 |
+| v0.2.2 | 2 | 1 | 7 | 7 | 7 | 7 | no | 0 / 7 |
+| v0.2.2 | 2 | 2 | 8 | 9 | 9 | 9 | message 5 | 0 / 8 |
+| v0.2.2 | 2 | 3 | 8 | 8 | 8 | 8 | no | 8 / 0 |
+| v0.2.2 | 3 | 1 | 7 | 7 | 7 | 7 | no | 7 / 0 |
+| v0.2.2 | 3 | 2 | 8 | 8 | 8 | 8 | no | 8 / 0 |
+| v0.2.2 | 3 | 3 | 7 | 7 | 7 | 7 | no | 7 / 0 |
+| feat-adr-header | 1 | 1 | 10 | 10 | 10 | 10 | no | 10 / 0 |
+| feat-adr-header | 1 | 2 | 8 | 8 | 8 | 8 | no | 8 / 0 |
+| feat-adr-header | 1 | 3 | 8 | 8 | 8 | 8 | no | 8 / 0 |
+| feat-adr-header | 2 | 1 | 8 | 8 | 8 | 8 | no | 0 / 8 |
+| feat-adr-header | 2 | 2 | 8 | 8 | 8 | 8 | no | 0 / 8 |
+| feat-adr-header | 2 | 3 | 7 | 7 | 7 | 7 | no | 0 / 7 |
+| feat-adr-header | 3 | 1 | 8 | 8 | 8 | 8 | no | 8 / 0 |
+| feat-adr-header | 3 | 2 | 7 | 7 | 7 | 7 | no | 7 / 0 |
+| feat-adr-header | 3 | 3 | 5 | 5 | 5 | 5 | no | 4 / 1 |
+| adr-marks/before | 3 | 1 | 7 | 7 | 7 | 7 | no | 7 / 0 |
+| adr-marks/before | 3 | 2 | 9 | 9 | 9 | 9 | message 5 | 1 / 7 |
+| adr-marks/before | 3 | 3 | 7 | 7 | 7 | 7 | no | 7 / 0 |
+| adr-marks/after | 3 | 1 | 7 | 7 | 7 | 7 | no | 7 / 0 |
+| adr-marks/after | 3 | 2 | 8 | 8 | 8 | 8 | no | 8 / 0 |
+| adr-marks/after | 3 | 3 | 8 | 8 | 8 | 8 | no | 8 / 0 |
+| fix-commands-shadow-skills | 2 | 1 | 7 | 7 | 7 | 7 | no | 0 / 7 |
+| fix-commands-shadow-skills | 3 | 1 | 8 | 9 | 9 | 9 | message 5 | 0 / 8 |
+| feat-mark-once | 2 | 1 | 9 | 10 | **9** | 9 | message 5 | 0 / 8 |
+| feat-mark-once | 2 | 2 | 7 | 7 | 7 | 7 | no | 0 / 7 |
+| feat-mark-once | 2 | 3 | 11 | 11 | 11 | 11 | messages 3 and 5 | 0 / 9 |
+| feat-mark-once | 3 | 1 | 8 | 8 | 8 | 8 | message 5 | 0 / 7 |
+| feat-mark-once | 3 | 2 | 8 | 8 | 8 | 8 | no | 0 / 8 |
+| feat-mark-once | 3 | 3 | 8 | 8 | 8 | 8 | message 5 | 1 / 6 |
+
+The four other runs:
+
+| Version | Persona | Run | Method 1 | Method 2 | Method 3 | By hand | Counted second request, by hand | Tool / text |
+|---|---|---|---|---|---|---|---|---|
+| v0.2.2--claude-haiku-5-5 | 3 | 1 | 8 | 8 | 8 | 8 | no | 0 / 8 |
+| v0.2.2--claude-haiku-5-5 | 5 | 1 | 6 | 6 | 6 | 6 | no | 0 / 6 |
+| v0.2.2 | 5 | 1 | 6 | 6 | 6 | 6 | no | 0 / 6 |
+| feat-mark-once | 1 | 3 | 8 | 8 | 8 | 8 | no | 8 / 0 |
+
+Tokens, with cache reads: 245,667 (211,489 for the 32 runs, 22,857 for the four others, 11,321 for the made-up interviews).
