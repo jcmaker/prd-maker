@@ -7,8 +7,8 @@ Global rules:
 - Pure markdown only — no tool-specific syntax (no CLAUDE.md / .cursorrules / AGENTS.md conventions). Any AI coding agent must be able to consume it.
 - `(가정)` (or `(assumption)` in English documents) marks a decision the user has not confirmed and should check. Confirmed means they said it or agreed to it, also by a yes to the summary (one exception in section 5).
   - **Mark:** what the user would notice if it were wrong (features, rules, limits, defaults, loss of data), what is costly to undo (stack, stored data, login, hosting, outside services), and numbers you promise.
-  - **Do not mark:** details the user cannot see and that are cheap to change, the usual controls of a confirmed feature, and what follows directly from the user's words.
-  - **Once per decision:** right behind it where it first appears, but technical defaults and the data list in section 5. Repeats carry no mark.
+  - **Do not mark:** details the user cannot see and that are cheap to change, the usual controls of a confirmed feature (but rules, limits, defaults and loss of data always count, however usual), and what follows directly from the user's words.
+  - **Once per decision:** right behind it where it first appears. Repeats carry no mark. Exception: mark the stack, storage, hosting, login and the data list in section 5 only, even if an earlier section already mentions them. What is left out, login included, is stated and marked in section 4 and not listed again in section 5.
 
 ## Document header
 
@@ -35,13 +35,13 @@ Positive statements only: "이번 버전에서 사용자 인증은 구현하지 
 ### 5. Technical Constraints & Prior Decisions
 - Developer-track answers: record as stated.
 - Non-developer-track defaults: record WITH the rationale — e.g. "혼자 쓰는 도구이므로 로그인 없이 로컬 저장 — 필요 시 에이전트가 변경 가능 (가정)". If you chose the stack, storage or hosting without asking about it, a yes to the summary does not confirm it: keep the mark.
-- Data/content (interview checklist element B8): list the kinds of information the product stores or displays, as constraints on the data model — e.g. "기록 항목: 날짜, 거리, 참여자 목록, 비상 연락처 (가정)". The list is one decision: one mark for all of it, next to what is new, and only if it holds a kind of information the user did not mention.
+- Data/content (interview checklist element B8): list the kinds of information the product stores or displays, as constraints on the data model — e.g. "기록 항목: 날짜, 거리, 참여자 목록, 비상 연락처 (가정)". The list is one decision: one mark for all of it, next to what is new, and only if it holds a kind of information the user did not mention. IDs, order and creation time are not new kinds.
 - Decisions the agent must not reopen: tag with `[변경 금지]` / `[DO NOT CHANGE]`.
 
 ### 6. Phased Requirements
 Phase order follows the user's priority answer (checklist element 7). For each phase:
 - **Goal**: one sentence.
-- **Requirements**: numbered list. Max 50 per phase, aim for ~30 or fewer. Mark a behavior, rule, limit or default that first appears here.
+- **Requirements**: numbered list. Max 50 per phase, aim for ~30 or fewer. Mark an unconfirmed behavior, rule, limit or default that first appears here, but not the usual controls of a confirmed feature.
 - **Acceptance criteria**: checkbox list (`- [ ]`), every item machine-verifiable (a number, an observable behavior, or a command that can pass/fail). Mark only a number that is new here and not from the user; new behavior belongs in the requirements.
 
 Phase rules:

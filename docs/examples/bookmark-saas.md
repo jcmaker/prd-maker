@@ -27,7 +27,7 @@ Current bookmark managers suffer from cluttered organizational hierarchies and l
 - Framework: Next.js 14 App Router on Vercel [DO NOT CHANGE]
 - Database & Auth: Supabase (PostgreSQL + Row Level Security) [DO NOT CHANGE]
 - Extension: Manifest V3 Chrome Extension
-- Managed Data: URL, title, description, favicon_url, tags, created_at, user_id (assumption)
+- Managed Data: URL, title, description, favicon_url (assumption), tags, created_at, user_id
 
 ## 6. Phased Requirements
 
@@ -40,21 +40,21 @@ Current bookmark managers suffer from cluttered organizational hierarchies and l
 4. Saving a URL again updates the existing bookmark instead of creating a duplicate. (assumption)
 **Acceptance criteria:**
 - [ ] User can authenticate in Chrome extension via Supabase OAuth.
-- [ ] After login, the save button is reachable within 2 clicks from the extension icon.
+- [ ] After login, the save button is reachable within 2 clicks from the extension icon. (assumption)
 - [ ] Clicking save creates a new record in the Supabase `bookmarks` table within 500ms. (assumption)
 - [ ] Re-saving the same URL updates the existing record instead of creating a duplicate.
 
 ### Phase 2: Web Management Dashboard
 **Goal:** Users can browse, search, and tag their saved bookmarks in a clean web UI.
 **Requirements:**
-1. Build responsive list and card views for bookmarks.
+1. Build responsive list and card views for bookmarks, 20 per page. (assumption)
 2. Implement instant client-side search by title and tags.
 3. Support tag management (create, assign, remove tags).
 **Acceptance criteria:**
-- [ ] Dashboard displays all user bookmarks with pagination (20 per page). (assumption)
+- [ ] Dashboard displays all user bookmarks with pagination (20 per page).
 - [ ] Searching a keyword updates displayed list in < 100ms. (assumption)
 - [ ] Tag clicks filter the bookmark stream accurately.
 
 ## 7. Success Metrics
 - Average time to save a bookmark from extension is under 2 seconds. (assumption)
-- 95% of user link searches complete in under 3 seconds.
+- 95% of user link searches complete in under 3 seconds. (assumption)
