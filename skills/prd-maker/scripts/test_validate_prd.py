@@ -499,6 +499,7 @@ ORDINARY_TEXT = [
     ("사용자는 [X] 버튼으로 창을 닫는다.", None),
     ("- [X] [X] 버튼", None),
     ("- 이번 버전에서 [X] 버튼은 구현하지 않는다.", None),
+    ("- 이번 버전에서 [X]는 구현하지 않고 바깥 영역을 눌러 닫는다.", None),
     ("Phase 2 requires Phase 1's [X] button.", None),
     ("### Phase 2: 공유 (requires Phase 1's [X] button)", None),
     ("골격에는 `(Phase 1의 [X] 필요)`라고 적혀 있다.", None),
@@ -578,6 +579,11 @@ ORDINARY_TEXT = [
     ("| `TODO` | `DOING` |", None),
     ("주석은 `TODO: 이유` 형식으로 쓴다.", None),
     ("인사말에 `[이름]`을 넣는다.", None),
+    ("### Phase 2: `공유 (Phase 1의 [X] 필요)`", None),
+    ("### Phase 2: `share (requires Phase 1's [X])`", None),
+    ("- 예시 — `이유 — [근거] (가정)`", None),
+    ("- 예시는 `결정 — [근거] [변경 금지]` 형식이다.", None),
+    ("1. **예시** `**이름** — [한 문단]`", None),
     ("`[측정 가능한 지표]` 칸은 비워 둔다.", None),
     ("```\n# [제품 이름] PRD\n[이름] TODO ???\n```", None),
     ("~~~\n### Phase 1: [이름]\nTBD\n~~~", None),
@@ -711,8 +717,31 @@ class TestLeftoverPlaceholders(unittest.TestCase):
             ("- Next.js — [근거][필요 시 `[변경 금지]` 또는 `(가정)`]", "[근거]"),
             ("- 이번 버전에서 [X]는 구현하지 않습니다.", "[X]"),
             ("(Phase 2 requires Phase 1's [X])", "[X]"),
+            ("- Next.js — [근거]()", "[근거]"),
+            # one line of a type listing is not a link definition
+            ("### Phase 1: [이름]\n\n[이름]: string", "[이름]"),
             ("### Phase 2: Sharing (Phase 2 requires Phase 1's [X])", "[X]"),
             ("본문 [누가, 어떤 상황에서, 무엇을 이루려고]", "[누가, 어떤 상황에서, 무엇을 이루려고]"),
+        )
+
+    def test_inline_code_on_the_same_line_does_not_hide_a_slot(self):
+        self.assert_failed(
+            ("### Phase 2: `/api/share` 연동 (Phase 1의 [X] 필요)", "[X]"),
+            ("### Phase 2: `share` API (requires Phase 1's [X])", "[X]"),
+            ("### Phase 2: `a` `b` (Phase 2 requires Phase 1's [X])", "[X]"),
+            ("### Phase 2: 5` 연동 (Phase 1의 [X] 필요)", "[X]"),
+            ("### Phase 2: 공유 (Phase 1의 [X] 필요) `v2`", "[X]"),
+            ("### Phase 2: [이름] (`v2`)", "[이름]"),
+            ("- 이번 버전에서 [X]는 구현하지 않는다. `v2`", "[X]"),
+            ("- [X] is not implemented in `v1`.", "[X]"),
+            ("1. **[기능명]** — `/api` 호출", "[기능명]"),
+            ("1. **`/api` 저장** — [한 문단]", "[한 문단]"),
+            ("- [결정] — `next` 사용", "[결정]"),
+            ("- `next` 사용 — [근거]", "[근거]"),
+            ("- Next.js — [근거] (`next`)", "[근거]"),
+            ("**목표 `a*b`:** [1문장]", "[1문장]"),
+            ("- `p95` 200ms [(가정)]", "[(가정)]"),
+            ("- `p95`: [측정 가능한 지표] `ms`", "[측정 가능한 지표]"),
         )
 
     def test_short_slot_outside_its_position_is_advised(self):
@@ -790,7 +819,8 @@ class TestLongLines(unittest.TestCase):
         for unit in (
             "(", "[", "_", " ", "`", "*", "<!--", "* ", "- ", "# ", "> ", ": ", ". ",
             "|", "TODO(", ": TODO ", "[이름](", "[이름](a", "[이름](<a", "[이름](a(b)",
-            '[이름](a "b', "[이름](a 'b", "[이름](a (b", "[이름][a", "[이름](a) ", "`a` [이름] ", " — ", "**a** — ",
+            '[이름](a "b', "[이름](a 'b", "[이름](a (b", "[이름][a", "[이름](a) ",
+            "`a` (", "`a` [이름] ", " — ", "**a** — ",
         ):
             with self.subTest(unit=unit):
                 self.assert_fast(unit * (64000 // len(unit)) + "x")
@@ -800,7 +830,10 @@ class TestLongLines(unittest.TestCase):
             for run in ("x", " ", "(b)", "()", "\\("):
                 with self.subTest(prefix=prefix, run=run):
                     self.assert_fast(prefix + run * (64000 // len(run)) + "x")
-        for prefix in ("- ", "- a — ", "1. **", "**a** ", "### Phase 1: ", ": TODO", "초"):
+        for prefix in (
+            "- ", "- a — ", "1. **", "**a** ", "### Phase 1: ", ": TODO", "초",
+            "[이름]:",
+        ):
             with self.subTest(prefix=prefix):
                 self.assert_fast(prefix + " " * 64000 + "x")
 

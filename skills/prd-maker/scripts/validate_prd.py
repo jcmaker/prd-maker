@@ -87,13 +87,13 @@ SLOT_POSITIONS = [
         r"#\s+(\[(?i:제품 이름|Product Name)\]) PRD\s*$",
         _ITEM + r"\*\*(\[(?i:기능명|Feature Name)\])\*\*\s*(?:[—–:-]|$)",
         _ITEM + r"\*\*.+\*\*\s*[—–:-]\s*(\[(?i:한 문단|One paragraph)\])\s*$",
-        _ITEM + r"이번 버전에서 (\[X\])[은는] 구현하지 않",
+        _ITEM + r"이번 버전에서 (\[X\])[은는] 구현하지 않(?:는다|습니다)",
         _ITEM + r"(?:In this version, )?(\[X\]) (?:is|are) not implemented",
         r"\s*[-*+]\s+(\[(?i:결정|Decision)\])\s*[—–-]\s",
         r"\s*[-*+]\s.+\s[—–-]\s*(\[(?i:근거|Rationale)\])\s*(?:[\[(]|$)",
         r"### Phase \d+: (\[(?i:이름|Name)\])\s*(?:\s\(|$)",
-        r"### Phase \d+: [^`]*\(Phase \d+의 (\[X\]) 필요",
-        r"(?:### Phase \d+: [^`]*|\s*)\((?:Phase \d+ )?requires Phase \d+['’]s (\[X\])\s*(?:[).,]|$)",
+        r"### Phase \d+: .*\(Phase \d+의 (\[X\]) 필요",
+        r"(?:### Phase \d+: .*|\s*)\((?:Phase \d+ )?requires Phase \d+['’]s (\[X\])\s*(?:[).,]|$)",
         _ITEM + r"\*\*[^*]+\*\*\s*(\[(?i:1문장|One sentence)\])\s*$",
         r"\s*[-*+]\s.+\s(\[\((?i:가정|assumption)\)\])\s*$",
     )
@@ -110,11 +110,14 @@ _LINK_TARGET = (
     r"(?:\s+(?:\"[^\"]*\"|'[^']*'|\([^()]*\)))?\s*"
 )
 LINK_TAIL_RE = re.compile(
-    rf"\({_LINK_TARGET}\)"
+    rf"\((?!\s*\)){_LINK_TARGET}\)"
     rf"|(?!\[변경 금지\]|\[DO NOT CHANGE\]|{_any_slot(DESCRIPTIVE_SLOTS + SHORT_SLOTS)})"
     r"\[[^\[\]]*\]"
 )
-LINK_DEFINITION_RE = re.compile(rf" {{0,3}}\[([^\[\]]+)\]:\s*(?=\S){_LINK_TARGET}$")
+# The target must look like a path or URL: `[이름]: string` only lists a type.
+LINK_DEFINITION_RE = re.compile(
+    rf" {{0,3}}\[([^\[\]]+)\]:\s*(?=<|\S*(?:[/#]|\.\w)){_LINK_TARGET}$"
+)
 
 # Inline code only mentions a slot; matching it first skips what is inside.
 SLOT_RE = re.compile(
@@ -397,10 +400,13 @@ def check6_placeholders(lines):
     leftovers = []
     advisories = []
     for line_no, line in enumerate(lines, 1):
+        # Same length, so columns hold: code around a slot must not hide it, and
+        # a slot inside code is only a mention.
+        masked = INLINE_CODE_RE.sub(lambda m: "`" * len(m[0]), line)
         certain = {
             m.start(1): m[1]
             for position in SLOT_POSITIONS
-            if (m := position.match(line))
+            if (m := position.match(masked))
         }
         possible = {}
         for m in SLOT_RE.finditer(line):
