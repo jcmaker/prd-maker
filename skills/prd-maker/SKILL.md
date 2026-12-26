@@ -11,7 +11,7 @@ Turn a product idea into a single `PRD.md` that any AI coding agent can execute,
 
 ## Core rules (apply throughout)
 
-- Conduct the interview in the user's language. Write `PRD.md` and every message to the user in that same language. The Korean text in this skill's files is example wording: for any other language, translate it. Marks have only two forms, in `PRD.md` and in your messages alike, because the linter knows only these: `[변경 금지]` / `(가정)` when the user writes Korean, `[DO NOT CHANGE]` / `(assumption)` for every other language.
+- Conduct the interview in the user's language. Write `PRD.md` in that same language. The Korean text in this skill's files is example wording: for any other language, translate its headings and sentences. Never translate the marks, because the linter knows only two forms: `[변경 금지]` / `(가정)` in a Korean document, `[DO NOT CHANGE]` / `(assumption)` in every other language.
 - One question per message. Never batch questions.
 - Prefer multiple-choice questions when the options are enumerable.
 - Never re-ask something the user already said.
@@ -34,12 +34,12 @@ Summarize everything collected in 3–5 lines. Ask the user to confirm or correc
 Read `references/prd-template.md` and draft the full PRD following its structure and per-section rules.
 
 ### Step 4 — Self-review and deliver
-Save the draft as `PRD.md` in the current working directory. Run the structural linter — the `scripts/validate_prd.py` file in this skill's own directory — on it: `python3 <this-skill-dir>/scripts/validate_prd.py PRD.md` (in Claude Code the skill directory is `${CLAUDE_PLUGIN_ROOT}/skills/prd-maker`; other agents expose it as the folder this SKILL.md was loaded from). Fix any FAIL and re-run (if it still fails after 3 attempts, show the report to the user and ask how to proceed). Look at every ADVISORY line before delivery as well and fix what it points out; leave text unchanged only where the line itself allows it and the text is intended. Then read `references/quality-rules.md` and check the draft against every semantic rule ONCE, fixing violations. In your delivery message, list every marked assumption explicitly (the linter's ASSUMPTIONS output helps) and ask the user to review them.
+Save the draft as `PRD.md` in the current working directory. Run the structural linter — the `scripts/validate_prd.py` file in this skill's own directory — on it: `python3 <this-skill-dir>/scripts/validate_prd.py PRD.md` (in Claude Code the skill directory is `${CLAUDE_PLUGIN_ROOT}/skills/prd-maker`; other agents expose it as the folder this SKILL.md was loaded from). Fix any FAIL and re-run (if it still fails after 3 attempts, show the report to the user and ask how to proceed). Look at every ADVISORY line before delivery as well and fix what it points out; leave text unchanged only where the line itself allows it and the text is intended. Then read `references/quality-rules.md` and check the draft against every semantic rule ONCE, fixing violations. In your delivery message, list every `(가정)` item explicitly (the linter's ASSUMPTIONS output helps) and ask the user to review them.
 
 ## Edge cases
 
 - **Idea too big** (3+ independent subsystems, e.g. "chat + payments + analytics platform"): detect early, propose narrowing v1 to the single most essential piece. If the user insists on everything, keep the full vision in the Overview but move everything beyond the core into Non-Goals with a "future version" note.
-- **Terse answers / user seems fatigued**: don't push. Fill remaining checklist gaps with sensible defaults marked as assumptions and say clearly that the PRD is assumption-heavy and needs review.
+- **Terse answers / user seems fatigued**: don't push. Fill remaining checklist gaps with sensible defaults marked `(가정)` and say clearly that the PRD is assumption-heavy and needs review.
 - **`PRD.md` already exists in the current directory**: never overwrite silently. Ask whether to (a) create a new file with a different name or (b) read the existing document and update it with the new interview results.
 - **Running inside an existing codebase**: skim for stack signals (package.json, pyproject.toml, go.mod, etc.) and use them as defaults for the Technical Constraints section. On the developer track, confirm the detected stack with the user.
 - **User revises an earlier answer**: the newest answer wins. Update silently — do not point out the contradiction.

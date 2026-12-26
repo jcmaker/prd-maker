@@ -68,3 +68,9 @@ A condition that is not met is reported as it is. The wording is not changed aga
 **What can be said about #64 now.** On `claude-haiku-5-5`, PRDs without Korean went from 1 of 3 to 5 of 5 with the first change. For chat messages no improvement has been shown. The original criterion stands at 2 of 5. No full interview was run with the second change, and what Korean users see at delivery with it was not checked.
 
 **Tokens**, cache reads included: 82,700, 89,012 and 81,923, together 253,635 of the 1,200,000 cap. Each is above the 80,000 the script expected, so that figure was too low. No session failed or was repeated, and every isolation check passed.
+
+### Afterwards: the second change was taken back
+
+Because it could not be confirmed, the maintainer decided to keep only the first change. The files under `skills/` are again the same as at `3b76b11`, the state all nine interviews of the first check used. The wording of the second change is in commit `dcf9504`, and the lines given under "The change" are those of that commit. `chat.py` and the three sessions stay as a record of the attempt.
+
+"이 PRD대로 구현해줘" is therefore back in `quality-rules.md`, and condition 5, which was a yes for the second change, is a no when `chat.py check` is run now. #64 stays open: Korean can still reach an English user's chat on a small model.

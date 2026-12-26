@@ -15,11 +15,11 @@ Structural checks (section presence/order, non-goals ≥ 3, phase checkboxes, �
 ## Delivery message requirements
 
 After saving `PRD.md`, the message to the user MUST:
-1. List every marked assumption as a bullet list and ask the user to confirm or correct them.
-2. Remind the user the PRD is a living document: when a decision changes during implementation, they should update it.
+1. List every `(가정)` item as a bullet list and ask the user to confirm or correct them.
+2. Remind the user the PRD is a living document: "구현 중 결정이 바뀌면 이 문서를 갱신하세요."
 3. Tell the user, in one line, that the implementing agent will record its significant decisions under `docs/adr/`, so they know where to look later. The user has nothing to do for this.
-4. Suggest the natural next step: hand `PRD.md` to an AI coding agent (a fresh Claude Code, Codex, or Cursor session) with a one-line request, in the user's language, to implement this PRD.
-5. If the user then confirms or corrects any assumption, update `PRD.md` accordingly and remove the confirmed marks — otherwise the implementing agent will re-verify them with the user before starting.
+4. Suggest the natural next step: hand `PRD.md` to an AI coding agent (a fresh Claude Code, Codex, or Cursor session) with "이 PRD대로 구현해줘".
+5. If the user then confirms or corrects any `(가정)` item, update `PRD.md` accordingly and remove the confirmed marks — otherwise the implementing agent will re-verify them with the user before starting.
 6. Offer the human-readable HTML view — the PRD is written for coding agents, but the
    project owner has to understand it too. Ask whether to generate it; only run
    `python3 <this-skill-dir>/scripts/prd_to_html.py PRD.md` if the user agrees. The

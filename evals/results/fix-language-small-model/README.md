@@ -151,3 +151,5 @@ Cache reads included. After: 2,192,287 for the five runs of persona 1 and 1,379,
 The token figure for the short comparisons is too low. 4,119,717 leaves out 31 sessions that were stopped at a question. With them (1,036,635), the prd-to-html sessions (238,836) and the batch that was stopped at the start (45,852) it is about 5.44 million. These three figures come from the raw logs and do not include output tokens. Nothing else above changes.
 
 The second change and the check made for it are in [fix-language-chat](../fix-language-chat/README.md).
+
+That second change could not be confirmed and was taken back. The skill is the one judged above, at `3b76b11`. #64 stays open for the chat messages.
