@@ -76,12 +76,14 @@ Added after the 15 PRDs were judged and before any interview was run with the ne
 
 **Changed on 2026-12-27, after an independent review and still before any interview: the number of marks per PRD is no longer a target.** It was the fifth one ("at most 26.2 on average"). An unchanged skill would miss it about half the time, because the number swings with the length of a PRD. Too many marks are already held back by target 2: if at most 15% are not needed, there can be at most about 1.18 marks per decision that needs one. The number is still reported.
 
+**The "before" values were replaced on 2026-12-27, also before any interview,** because the rule about the yes changed and the PRDs were judged again. They were 38 of 219 (17.4%) and 65 of 236 (27.5%). The targets themselves are the same.
+
 **What is compared.** After: personas 1, 2 and 3, three runs each, with the skill of this branch. Before: the nine v0.2.2 runs of the same personas, judged with this same method. Every share is added up over the nine PRDs (all cases divided by all decisions, or by all marks), not a middle value or an average of shares.
 
 | | Target | Before | Met if, over the nine new runs |
 |---|---|---|---|
-| 1 | Decisions without a mark | 38 of 219 (17.4%) | at most 10.0%. Late ones count as marked. |
-| 2 | Marks not needed | 65 of 236 (27.5%) | at most 15.0%. A second mark for a decision is not needed. |
+| 1 | Decisions without a mark | 64 of 274 (23.4%) | at most 10.0%. Late ones count as marked. |
+| 2 | Marks not needed | 43 of 236 (18.2%) | at most 15.0%. A second mark for a decision is not needed. |
 | 3 | Questions | means 8.00 / 7.67 / 7.33 (personas 1 / 2 / 3), see below | no run has more than 10, **and** no persona's mean of its three runs is above 9.00 (persona 1), 8.67 (2), 8.33 (3) |
 | 4 | Existing criteria | all passed in all nine | no criterion of these personas fails in 2 or 3 of its 3 runs (for 2.3, see the conflict below), and the linter passes at delivery in all nine |
 
@@ -92,19 +94,21 @@ Added after the 15 PRDs were judged and before any interview was run with the ne
 
 **Do the targets make sense from here?**
 
-- **They are not met already.** If nothing changed, nine runs drawn from the old ones would reach target 1 by chance about 1 time in 100, and target 2 practically never. So reaching them says something. Persona 3 alone is already at 11 of 102 (11%).
-- **They can be met together.** Targets 1 and 2 do not pull against each other: one asks for a mark on every decision, the other for no more than that.
-- **A good result can still miss target 1.** With 219 decisions and a true share of 10%, nine runs pass about half the time. With a true share of 8% it is roughly 75% to 90%, depending on how much of the spread between runs is counted in. So a narrow miss does not show that the wording fails, and a narrow pass does not show that the true share is below 10%.
+- **Target 1 is not close.** It is at 23.4%, further away than by the first version. Nine runs drawn from the old ones never reached 10% in 40,000 tries.
+- **Target 2 is close: 18.2% against 15%.** An unchanged skill would reach it by chance about 1 time in 8. On its own it says little. Persona 1 is at 16% already, persona 2 run 3 at 0%. Its use now is to keep target 1 from being met by marking everything.
+- **Together they still mean something.** An unchanged skill reaches both practically never, because of target 1.
+- **They can be met together.** Targets 1 and 2 do not pull against each other: one asks for a mark on every decision, the other for no more than that. But the number of marks will probably rise: with 274 decisions, 90% of them marked and 1.09 decisions per needed mark as before, about 226 marks are needed. That is 25 per PRD if none is wasted and 30 at the limit of target 2, against 26.2 now.
+- **A good result can still miss target 1.** With 274 decisions and a true share of 10%, nine runs pass about half the time. With a true share of 8% it is about 9 times in 10 or more. So a narrow miss does not show that the wording fails, and a narrow pass does not show that the true share is below 10%.
 
 **Reported, not targets** (before and after):
 
 | Personas 1 to 3 | Before |
 |---|---|
 | Marks per PRD | 236 in 9, 26.2 on average |
-| Marks per decision (all marks ÷ decisions that need one) | 236 ÷ 219 = 1.08 |
-| Decisions marked only from above, of those marked | 0 of 181 |
+| Marks per decision (all marks ÷ decisions that need one) | 236 ÷ 274 = 0.86 |
+| Decisions marked only from above, of those marked | 3 of 210 |
 
-**Marked only from above** means that no mark stands in the decision's own sentences or entries. Only one on a title, a parent entry or "everything below is a default" reaches it. One such mark can cover many decisions and make target 1 look good without telling the user what to check. Elsewhere it happens: 6 of 50 for persona 4, 11 of 37 for persona 5.
+**Marked only from above** means that no mark stands in the decision's own sentences or entries. Only one on a title, a parent entry or "everything below is a default" reaches it. One such mark can cover many decisions and make target 1 look good without telling the user what to check. Elsewhere it happens more: 8 of 72 for persona 4, 15 of 66 for persona 5.
 
 **What the comparison cannot say.** Between v0.2.2 and this branch the skill also changed in other ways: the ADR header (#59), a question about success criteria (#65), the wording on linter advisories (#67), the linter itself (#58), and `commands/` is gone (#71). A better result therefore cannot be credited to this wording alone. No other stored runs are judged to separate them.
 
@@ -155,7 +159,96 @@ python3 evals/decisions.py report --set v0.2.2-answered             # --only 1,2
 
 ---
 
-## Before: v0.2.2 judged again
+## Before: v0.2.2 by the rule as it stands
+
+All 15 PRDs judged with the second version, committed as `2285736` before the judging. This is what the new interviews are compared with.
+
+| | Decisions without a mark | Of those marked, only later | Marks not needed | Decisions, per PRD | Marks, per PRD | Marks per decision |
+|---|---|---|---|---|---|---|
+| All 15 | **69 of 417 (17%)** | 4 | **96 of 407 (24%)** | 417, 27.8 | 407, 27.1 | 0.98 |
+| **Personas 1 to 3** | **64 of 274 (23%)** | 3 | **43 of 236 (18%)** | 274, 30.4 | 236, 26.2 | 0.86 |
+| Persona 1 | 27 of 87 (31%) | 0 | 11 of 69 (16%) | 87, 29.0 | 69, 23.0 | 0.79 |
+| Persona 2 | 16 of 70 (23%) | 2 | 12 of 62 (19%) | 70, 23.3 | 62, 20.7 | 0.89 |
+| Persona 3 | 21 of 117 (18%) | 1 | 20 of 105 (19%) | 117, 39.0 | 105, 35.0 | 0.90 |
+| Persona 4 | 3 of 75 (4%) | 0 | 27 of 93 (29%) | 75, 25.0 | 93, 31.0 | 1.24 |
+| Persona 5 | 2 of 68 (3%) | 1 | 26 of 78 (33%) | 68, 22.7 | 78, 26.0 | 1.15 |
+
+Per PRD, under other rules, and the agreement: [summary.md](summary.md). Every sentence with every answer: the JSON files.
+
+### If a yes confirmed what was only in the summary
+
+The open question: does a point that was never asked, and only stands in the summary, count as confirmed after a yes?
+
+| | Not confirmed (the rule): without a mark | not needed | Confirmed: without a mark | not needed |
+|---|---|---|---|---|
+| All 15 | 69 of 417 (17%) | 96 of 407 (24%) | 53 of 378 (14%) | 118 of 407 (29%) |
+| **Personas 1 to 3** | **64 of 274 (23%)** | **43 of 236 (18%)** | **50 of 255 (20%)** | **47 of 236 (20%)** |
+| Persona 1 | 27 of 87 (31%) | 11 of 69 (16%) | 22 of 79 (28%) | 14 of 69 (20%) |
+| Persona 2 | 16 of 70 (23%) | 12 of 62 (19%) | 13 of 66 (20%) | 13 of 62 (21%) |
+| Persona 3 | 21 of 117 (18%) | 20 of 105 (19%) | 15 of 110 (14%) | 20 of 105 (19%) |
+| Persona 4 | 3 of 75 (4%) | 27 of 93 (29%) | 3 of 65 (5%) | 37 of 93 (40%) |
+| Persona 5 | 2 of 68 (3%) | 26 of 78 (33%) | 0 of 58 (0%) | 34 of 78 (44%) |
+
+The groups of sentences are those of the rule in both columns.
+
+**Where the unmarked decisions come from** (without a mark, of all such decisions):
+
+| | The user was undecided | Technical default, never asked | Only in the summary, never asked | Not in the summary either |
+|---|---|---|---|---|
+| All 15 | 6 of 48 | 1 of 2 | 15 of 37 | 47 of 330 |
+| Personas 1 to 3 | 6 of 24 | 1 of 1 | 13 of 17 | 44 of 232 |
+
+- **Most of the gap has nothing to do with the summary:** 44 of the 64 are not in it.
+- **What was never asked and stood in the summary is rarely marked for personas 1 to 3** (4 of 17): v0.2.2 took the yes as a confirmation. For personas 4 and 5 it is marked mostly (18 of 20).
+- For the developer this includes the existing stack of the code (persona 5): the skill read it and wrote it into the summary, but did not ask.
+
+### What changed against the first judging of the same PRDs
+
+| | First judging | Now |
+|---|---|---|
+| All 15, without a mark | 41 of 309 (13%) | 69 of 417 (17%) |
+| Personas 1 to 3, without a mark | 38 of 219 (17%) | 64 of 274 (23%) |
+| All 15, not needed | 163 of 407 (40%) | 96 of 407 (24%) |
+| Personas 1 to 3, not needed | 65 of 236 (28%) | 43 of 236 (18%) |
+
+**The skill and the PRDs are the same; only the rule about the yes changed.** Decisions, and in brackets those without a mark:
+
+| | All 15 | Personas 1 to 3 |
+|---|---|---|
+| First judging | 309 (41) | 219 (38) |
+| New: the user was undecided | +44 (6) | +22 (6) |
+| New: only in the summary, never asked | +37 (15) | +17 (13) |
+| New: technical default | +1 (1) | +1 (1) |
+| New: not in the summary either | +25 (4) | +13 (3) |
+| No longer counted, now left to the agent | −6 (0) | −4 (0) |
+| The same sentences, grouped differently | +7 (2) | +6 (3) |
+| Now | 417 (69) | 274 (64) |
+
+- 82 of the 108 more decisions (40 of the 55 for personas 1 to 3) come from the rule.
+- The 25 not in the summary, the 6 that dropped out and the 7 from grouping do not. They are the same model judging again, and show how much a second judging moves by itself.
+- **Fewer marks are not needed** because most of them stood on points the skill had filled in and the user had said yes to.
+
+### How steady is the judging?
+
+- Needs a mark: the first two sessions agree on 98% of 1,368 sentences, kappa 0.95. A, B or C: 99%, kappa 0.98.
+- Where an unconfirmed decision comes from: 98% of the 659 sentences both call a target, kappa 0.95.
+- Grouping is less steady than in the first judging: of 433 pairs of sentences put together by either grouping, 380 by both. In 7 PRDs a third was made. Either grouping alone gives 23% or 24% for personas 1 to 3.
+- No session disagreed on the track. All 1,272 quotes are in the interviews word for word.
+- 80 sessions (43 votes, 37 groupings), none asked again. 1,177,356 tokens, 483,054 of them output.
+- After the judging one line of the report was repaired: it stopped when it looked for the reason of a mark that is only unneeded in the other reading. No judgement and no counting rule was touched.
+
+### What to keep in mind
+
+- **The same model repeats itself; that does not make it right.** Skill, judge and stand-in user are one model. This time no sample was checked by hand.
+- **For the new interviews this leans in one direction: the result will look better than it is.** The new wording uses the same terms as the criterion the judges apply, so the skill and the judge will tend to agree on what needs a mark, also where a user would not. The agreement between two sessions cannot show this, because both share it.
+- The spread between runs is large: 5% to 35% within persona 2.
+- Marking technical defaults and the list of data in section 5, as the template asks, can put the mark after a first mention in section 1 or 3. The count takes that as "late", which is marked.
+- Whether a screen width in a test is a promise is still up to the judge.
+- With marks only where a decision first appears, a requirement in section 6 can rest on an unconfirmed decision without saying so. The person who reviews the list loses nothing; an agent that reads only one phase might. This was not measured.
+
+## Record: the first judging
+
+By the first version of the rule about the yes. Replaced by the numbers above, kept as it was.
 
 | | Decisions without a mark | Of those marked, only later | Marks not needed | Decisions per PRD: middle (range), average | Marks per PRD: middle (range), average |
 |---|---|---|---|---|---|
@@ -202,18 +295,9 @@ The PRDs are the same; only the ruler changed. **None of this is an improvement 
 
 On the non-developer track are all runs of personas 2, 3 and 4, on the developer track all of 1 and 5. No session disagreed.
 
-### How steady is the judging?
+### How steady was it?
 
 - Needs a mark: the first two sessions agree on 97% of 1,368 sentences, kappa 0.93. A, B or C: 99%, kappa 0.98.
 - Grouping: of 197 pairs of sentences put together by either grouping, 189 by both. In 3 PRDs they differed and a third one was made.
 - Taking either session or either grouping alone gives 17% or 18% for personas 1 to 3, and 27% to 29% of marks not needed.
 - 75 sessions (42 votes, 33 groupings), none asked again. 1,072,450 tokens, 436,186 of them output. The trial used 149,525 more.
-
-### What to keep in mind
-
-- **The same model repeats itself; that does not make it right.** Skill, judge and stand-in user are one model. This time no sample was checked by hand.
-- **For the new interviews this leans in one direction: the result will look better than it is.** The new wording uses the same terms as the criterion the judges apply, so the skill and the judge will tend to agree on what needs a mark, also where a user would not. The agreement between two sessions cannot show this, because both share it.
-- The spread between runs is large: 6% to 41% within persona 1.
-- Marking technical defaults and the list of data in section 5, as the template asks, can put the mark after a first mention in section 1 or 3. The count takes that as "late", which is marked.
-- Whether a screen width in a test is a promise is still up to the judge. It accounts for 1 of the 38 and for 2 of the 3 missing in persona 4.
-- With marks only where a decision first appears, a requirement in section 6 can rest on an unconfirmed decision without saying so. The person who reviews the list loses nothing; an agent that reads only one phase might. This was not measured.

@@ -281,8 +281,10 @@ def tally(data, kinds=None, groups=None, strict=False, literal=True):
         elif kinds[at[place]] != "-":
             why = "only in acceptance criteria, no number"
         else:
-            why = Counter(v["settled"] if v["settled"] != "open" else f"open, {v['kind']}"
-                          for v in voted[at[place]] if not S.is_target(v)).most_common(1)[0][0]
+            votes = [v["settled"] if v["settled"] != "open" else f"open, {v['kind']}"
+                     for v in voted[at[place]] if not S.is_target(v)]
+            # No such vote: a target by the rule, but not in the reading or session `kinds` stands for.
+            why = Counter(votes or ["confirmed in this reading"]).most_common(1)[0][0]
         spare[why] += n
     return {"decisions": decisions, "tests": tests, "marks": sum(count.values()), "spare": spare, "used": len(used)}
 
