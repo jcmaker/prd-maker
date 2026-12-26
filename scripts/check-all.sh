@@ -6,6 +6,8 @@ cd "$(dirname "$0")/.."
 python3 skills/prd-maker/scripts/test_validate_prd.py
 python3 skills/prd-maker/scripts/test_prd_to_html.py
 python3 evals/test_score.py
+python3 .github/scripts/test_check_examples.py
+python3 .github/scripts/check_examples.py
 python3 .github/scripts/test_check_skill_structure.py
 python3 .github/scripts/check_skill_structure.py
 python3 .github/scripts/check_manifests.py
