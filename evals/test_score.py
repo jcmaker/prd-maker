@@ -12,6 +12,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import marks
+import sentences
 import score
 import run
 from run import MODEL, Session, UsageLimit, interview, isolation, judge, outside, public
@@ -347,6 +348,47 @@ class MarksTest(unittest.TestCase):
             ("순서는 아래 번호를 따른다.", True), ("검색한다.", False),
             ("아래 세부 동작은 모두 기본값이다.", True), ("내보낸다.", True), ("가정용 태블릿에서 5초", False)])
         self.assertFalse(any("(" in u["text"] + u["where"] for u in found))
+
+    def test_sentences_and_marks(self):
+        prd = """# X
+> `(가정)` 안내
+## 1. 개요
+하나다. 둘이다. (가정)
+## 5. 제약
+- 셋이다 (가정). `a. b`는 넷이다.
+- 다섯이다. 배치는 (가정)
+- 데이터 (가정):
+  - 이름. 번호.
+**수용 기준 (가정):**
+- [ ] 3.5초 안에 된다. (배치는 (가정))
+## 6. 페이즈
+아래 세부 동작은 모두 기본값이다. (가정)
+### Phase 1
+1. 여섯이다. (이후 버전)
+"""
+        lines, found = sentences.parse(prd)
+        self.assertFalse(any("가정" in x["text"] for x in lines))
+        for s in found:
+            s["confirmed"] = s["text"] == "하나다."
+        sentences.cover(found)
+        self.assertEqual([(s["text"].lstrip("-1. "), s["marked"]) for s in found], [
+            ("하나다.", ""), ("둘이다.", "own"), ("셋이다.", "own"), ("`a. b`는 넷이다.", ""),
+            ("다섯이다.", "own"), ("이름.", "above"), ("번호.", "above"), ("[ ] 3.5초 안에 된다.", "own"),
+            ("아래 세부 동작은 모두 기본값이다.", "own"), ("여섯이다. (이후 버전)", "above")])
+        found[0]["confirmed"] = False
+        sentences.cover(found)
+        self.assertEqual(found[0]["marked"], "item")
+
+    def test_third_session_only_breaks_ties(self):
+        def v(settled, kind):
+            return {"settled": settled, "kind": kind}
+
+        a, b, no, said = v("open", "A"), v("open", "B"), v("open", "free"), v("said", "A")
+        self.assertEqual(sentences.decide([a, a, no]), ("A", False))
+        self.assertEqual(sentences.decide([a, no, b]), ("B", False))
+        self.assertEqual(sentences.decide([a, said, said]), ("-", True))
+        self.assertEqual(sentences.decide([a, b, no]), ("B", False))
+        self.assertAlmostEqual(sentences.kappa([(1, 1), (1, 0), (0, 0), (0, 0)])[1], 0.5)
 
     def test_one_stray_run_cannot_make_a_difference(self):
         self.assertFalse(marks.differs([0.3, 0.3, 0.3], [0.3, 0.3, 1.0]))
