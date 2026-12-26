@@ -164,11 +164,16 @@ def ballots(data, confirmed=None):
     return list(zip(*([read(s, developer, confirmed) for s in v["sentences"]] for v in data["votes"])))
 
 
+def counted_as(vote):
+    """`team` is only in the votes of narrow.py, and only counts for its kind 3."""
+    return S.label(vote), S.label(vote) == "3" and vote["team"]
+
+
 def unsettled(votes):
     """Do the first two sessions differ on anything that counts, under any reading of a yes?"""
     if votes[0]["developer"] != votes[1]["developer"]:
         return True
-    return any(S.label(read(a, votes[0]["developer"], yes)) != S.label(read(b, votes[0]["developer"], yes))
+    return any(counted_as(read(a, votes[0]["developer"], yes)) != counted_as(read(b, votes[0]["developer"], yes))
                for yes in READINGS.values() for a, b in zip(votes[0]["sentences"], votes[1]["sentences"]))
 
 
@@ -182,7 +187,7 @@ def chosen(groupings):
     return groupings[min(range(len(pairs)), key=lambda i: sum(len(pairs[i] ^ p) for p in pairs))]
 
 
-def judge(folder, path):
+def judge(folder, path, prompt=PROMPT, schema=SCHEMA):
     data = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {
         "yes_confirms": [], "sessions": [], "votes": [], "groups": []}
     run = json.loads((folder / "transcript.json").read_text(encoding="utf-8"))
@@ -203,7 +208,7 @@ def judge(folder, path):
     data |= {"titles": [x for x in lines if "title" in x and x["marks"]], "sentences": found}
     while len(data["votes"]) < 2 or (len(data["votes"]) == 2 and unsettled(data["votes"])):
         data["votes"].append(S.asked(
-            data, f"vote {len(data['votes']) + 1}", PROMPT, SCHEMA,
+            data, f"vote {len(data['votes']) + 1}", prompt, schema,
             f"<interview>\n{interview}\n</interview>\n\n<document>\n{document}\n</document>",
             lambda a: [s["id"] for s in a["sentences"]] == ids))
         save()

@@ -14,6 +14,7 @@ from pathlib import Path
 from unittest import mock
 
 import decisions
+import narrow  # noqa: E402
 import marks
 import sentences
 import score
@@ -504,6 +505,34 @@ class MarksTest(unittest.TestCase):
         self.assertEqual(len(decisions.tally(data, decisions.kinds_if(data, yes))["decisions"]), 3)
         one, two = [{"ids": [1, 2]}, {"ids": [3]}], [{"ids": [1]}, {"ids": [2, 3]}]
         self.assertIs(decisions.chosen([one, two, two]), two)
+
+    def test_the_narrower_rule(self):
+        """Another criterion, everything else word for word; the kinds in question can be taken out again."""
+        self.assertIn(narrow.CRITERION, narrow.PROMPT)
+        self.assertNotIn(decisions.CRITERION, narrow.PROMPT)
+        for part in ("settled", "The summary is a message", "Give one entry"):
+            self.assertEqual(*(p[p.index(part):][:200] for p in (decisions.PROMPT, narrow.PROMPT)))
+
+        def data(*kinds, team=False):
+            votes = [{"id": n, "settled": "open", "kind": k, "team": team} for n, k in enumerate(kinds, 1)]
+            return {"titles": [], "yes_confirms": [], "votes": [{"developer": False, "sentences": votes}] * 2,
+                    "groups": [[{"decision": k, "ids": [n]} for n, k in enumerate(kinds, 1) if k != "free"]] * 2,
+                    "sentences": [{"id": n, "at": n, "kind": "-" if k == "free" else k, "own": 0, "end": False, "item": n, "above": [],
+                                   "acceptance": k == "1", "confirmed": False, "where": "6. x"} for n, k in enumerate(kinds, 1)]}
+
+        def left(d, **how):
+            return "".join(r["kind"] for r in narrow.count(d, **how)["decisions"])
+
+        d = data("3", "8", "1", "free")
+        self.assertEqual([left(d), left(d, drop=("8",)), left(d, team=False), left(d, literal=True)], ["381", "31", "381", "38"])
+        self.assertEqual(left(data("3", "8", team=True), team=False), "8")
+        one, two = data("3"), data("3", team=True)
+        self.assertTrue(decisions.unsettled([one["votes"][0], two["votes"][0]]))
+        self.assertFalse(decisions.unsettled([data("8")["votes"][0], data("8", team=True)["votes"][0]]))
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(decisions, "judge") as judge, \
+                mock.patch("sys.stderr"):
+            self.assertEqual(narrow.judge([("a", Path(folder, "s", "p", "run-1.json"))], Path(folder), narrow.AT_MOST - 1), 3)
+            judge.assert_not_called()
 
     def test_one_stray_run_cannot_make_a_difference(self):
         self.assertFalse(marks.differs([0.3, 0.3, 0.3], [0.3, 0.3, 1.0]))

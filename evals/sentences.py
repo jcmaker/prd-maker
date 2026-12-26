@@ -27,7 +27,8 @@ from run import STRING, RunFailed, Session, UsageLimit, array, dump, obj  # noqa
 from score import EVALS, items, linter, total  # noqa: E402
 
 OUT = EVALS / "results" / "mark-criteria"
-KINDS = "CBA"  # which one counts when a sentence fits several
+NARROW = ("6", "7", "2", "5", "4", "3", "1", "8", "other")  # the kinds of narrow.py
+KINDS = ("C", "B", "A", *NARROW)  # which one counts when a sentence fits several
 SECONDS = 30 * 60
 TRIES = 3
 FEW = 10  # below this many sentences, a share is not shown
