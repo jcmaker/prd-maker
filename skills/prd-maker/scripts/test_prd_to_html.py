@@ -85,6 +85,12 @@ class TestRenderBlocks(unittest.TestCase):
     def test_blockquote(self):
         self.assertIn("<blockquote>", self.render("> 에이전트에게"))
 
+    def test_blockquote_paragraphs_split_on_blank_quoted_line(self):
+        html = self.render("> first\n> paragraph\n>\n> second paragraph")
+        self.assertEqual(html.count("<blockquote>"), 1)
+        self.assertIn("<p>first paragraph</p>", html)
+        self.assertIn("<p>second paragraph</p>", html)
+
     def test_fenced_code_is_escaped(self):
         html = self.render("```\n<script>x</script>\n```")
         self.assertIn("<pre>", html)
