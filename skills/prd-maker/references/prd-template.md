@@ -12,6 +12,8 @@ Global rules:
 Start the PRD with this blockquote, translated into the user's language:
 
 > **For AI agents:** This document is your implementation instruction. Where it is unclear, do not guess — ask the user. When a decision changes during implementation, update this document so it remains the source of truth (living document). Items marked `(가정)` were not confirmed by the user — verify them before relying on them.
+>
+> **Decision records (ADRs):** From the first implementation step on, record each significant decision yourself; never ask the user to. Write one short numbered markdown file per decision in `docs/adr/` (or the project's existing ADR folder): context, decision, alternatives considered, consequences. A decision is significant if it confirms or overturns a `(가정)` item, fills a gap here that would be costly to reverse (stack, data model, auth, hosting, external services), or departs from this document. Smaller choices get no ADR. If a decision changes this document, update it and link the ADR from the changed line.
 
 ## Sections and rules
 
@@ -57,6 +59,15 @@ Use this as the output scaffold (translate headings to the user's language):
 > 사용자에게 질문하세요. 구현 중 결정이 바뀌면 이 문서를 갱신해 source of truth로
 > 유지하세요. `(가정)` 표시 항목은 사용자가 확인하지 않은 내용이니, 의존하기
 > 전에 사용자에게 확인하세요.
+>
+> **결정 기록(ADR):** 첫 구현 단계부터 중요한 결정은 사용자에게 시키지 말고
+> 직접 기록하세요. 결정마다 번호를 붙인 짧은 마크다운 파일 하나를
+> `docs/adr/`(이미 ADR 폴더가 있으면 그곳)에 만들고 맥락, 결정, 검토한 대안,
+> 결과를 적으세요. 중요한 결정은 `(가정)` 항목을 확정하거나 뒤집는 것, 이
+> 문서의 빈 곳을 채우면서 되돌리기 어려운 것(스택, 데이터 모델, 인증,
+> 호스팅, 외부 서비스), 이 문서와 다르게 가는 것입니다. 더 작은 선택은
+> 남기지 마세요. 결정으로 이 문서가 바뀌면 문서를 고치고 바뀐 줄에 ADR을
+> 링크하세요.
 
 ## 1. 개요
 [문제와 목표 2~3문장 — "왜" 포함]
