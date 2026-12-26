@@ -202,7 +202,7 @@ def report(runs, wide):
                 [part, f"{sum(t['marks'] for t in ts) / len(ts):.1f}", f"{sum(len(t['decisions']) for t in ts) / len(ts):.1f}",
                  f"{sum(len(t['decisions']) for t in ts) / len(ts) * used / marked:.1f}"]
                 for part, some in parts.items() for ts in [[count(d) for _, d in some]]])]
-    out += ["### Agreement of the first two sessions\n", D.agreement(runs)]
+    out += ["### Agreement of the first two sessions\n", D.agreement(runs).replace("A, B or C?", "Which kind?")]
     differ = [(p, d, s, b) for p, d in runs for s, b in zip(d["sentences"], D.ballots(d)) if S.is_target(b[0]) != S.is_target(b[1])]
     out += [f"\n{len(differ)} sentences on which they differ whether a mark is needed:\n",
             *(f"- {p}, {d['run']}, [{s['id']}] {s['text'].strip()}\n  {' / '.join(v['settled'] + ' ' + v['kind'] for v in b)}: {'needs one' if s['kind'] != '-' else 'needs none'}"

@@ -69,7 +69,7 @@ It finds what a PRD decides without the user and without an `(가정)` mark, and
 
 Not everything it finds needs a mark. `evals/sentences.py` counts, sentence by sentence, only what the user would notice or what is hard to reverse: [results/mark-criteria](results/mark-criteria/README.md).
 
-`evals/decisions.py` asks the question [#72](https://github.com/jcmaker/prd-maker/issues/72) is about: which decisions need a mark once each, which have none, and which marks nobody needs. How: [results/mark-once](results/mark-once/README.md).
+`evals/decisions.py` asks the question [#72](https://github.com/jcmaker/prd-maker/issues/72) is about: which decisions need a mark once each, which have none, and which marks nobody needs. How: [results/mark-once](results/mark-once/README.md). `evals/narrow.py` asks the same with a narrower rule: [results/mark-narrow](results/mark-narrow/README.md).
 
 ## Trigger queries
 
