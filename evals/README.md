@@ -91,7 +91,7 @@ Two separate `claude -p` sessions talk to each other, and a third one judges aft
 - **The end** is the first time the skill hands control back after `PRD.md` exists. If the fixture already holds a `PRD.md`, it is the first time after the skill has changed it. Everything it said since the last answer is the delivery message. Confirming assumptions after delivery is not tested.
 - **Limits**: 25 replies and 30 minutes per interview.
 
-`result.json` has an `isolation` block, read from the skill session's own log. A run with a failed check there counts as failed. `paths_outside_run_folder` is the number of paths in tool calls that point elsewhere; look at the raw log if it is not 0. The raw logs stay in a temporary folder that the command prints. Do not commit them: they hold local paths and account details. Local paths, the user name and email addresses are replaced in the committed files.
+`result.json` has an `isolation` block, read from the skill session's own log. A run with a failed check there counts as failed. `paths_outside_run_folder` is the number of paths in tool calls that point elsewhere; look at the raw log if it is not 0. `skill_loaded_from_ref` needs the skill's text, or its `SKILL.md`, in that log. A skill the user calls directly is not logged, so on a ref without `commands/` reading a file of the skill counts too. A copy of the skill read from anywhere else fails the check. The raw logs stay in a temporary folder that the command prints. Do not commit them: they hold local paths and account details. Local paths, the user name and email addresses are replaced in the committed files.
 
 ## Counting rules
 
