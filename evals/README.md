@@ -2,7 +2,7 @@
 
 Measures the prd-maker skill itself: does a change to `SKILL.md` or `references/` make the PRDs better, worse, or no different? The linter's own tests cannot tell. This folder is outside `skills/`, so it never loads into a user's context.
 
-It calls a model and costs tokens, so it is not part of `check-all.sh` or CI. Only the scoring code is tested there (`test_score.py`). After changing the judge's prompt or the note on a criterion, run its known hard cases too, which does call the model: `EVAL_JUDGE=1 python3 evals/test_score.py`. A criterion number instead of 1, such as `EVAL_JUDGE=4.5`, runs only its cases.
+It calls a model and costs tokens, so it is not part of `check-all.sh` or CI. Only the scoring code is tested there (`test_score.py`). After changing the judge's prompt or the note on a criterion, run its known hard cases too, which does call the model: `EVAL_JUDGE=1 python3 evals/test_score.py`. A criterion number instead of 1, such as `EVAL_JUDGE=4.5`, runs only its cases, and `EVAL_JUDGE=questions` only those for counting questions.
 
 ## Run one interview
 
@@ -19,6 +19,7 @@ It writes to `evals/results/<ref>/<persona>/run-<N>/`:
 | `PRD.md` | The PRD, as it was when the skill handed it over |
 | `transcript.json` | Every message of the interview, and the delivery message |
 | `judgement.json` | The judge's answers and quotes, unprocessed |
+| `questions.json` | Every request in the interview, with a quote and what kind it is |
 | `result.json` | Linter result, question count, `(가정)` count, tokens, criteria, ★ facts, models, isolation checks |
 
 ## Compare two versions
@@ -35,7 +36,7 @@ python3 evals/score.py "evals/results/$REF"
 
 The last line writes `summary.md`, with the three runs side by side and their spread. Compare it with [results/v0.2.2/summary.md](results/v0.2.2/summary.md). A difference smaller than the baseline's own spread is not a finding. Use the same `claude` CLI version and model on both sides where you can; `result.json` records both.
 
-Do not rerun until a result looks good. A run that fails or hits a limit is recorded as failed and stays. If a bug in this tooling forces a rerun, say so in the PR. After a fix to `score.py`, delete only `result.json` and run the command again: the interview and the judgement are reused. The model is called only for a `[model]` criterion the saved judgement does not cover, such as one that used to be `[code]`.
+Do not rerun until a result looks good. A run that fails or hits a limit is recorded as failed and stays. If a bug in this tooling forces a rerun, say so in the PR. After a fix to `score.py`, delete only `result.json` and run the command again: the interview, the judgement and the list of questions are reused. The model is called only for a `[model]` criterion the saved judgement does not cover, such as one that used to be `[code]`, or for a run without `questions.json`.
 
 ## Controls
 
@@ -95,9 +96,13 @@ Two separate `claude -p` sessions talk to each other, and a third one judges aft
 
 ## Counting rules
 
-- **Questions**: every question the user had to answer before delivery, including "shall I leave X out?" and agreeing to a proposed default. Two separate questions in one message count as two. Choices and examples do not count.
+- **Questions**: every question the user had to answer before delivery, including "shall I leave X out?" and agreeing to a proposed default. Every fact or decision the user has to answer separately is one question, also when several are in one message and however casually the extra one is put ("also tell me ..."). The test: could the user settle one and leave the other open?
+  - Not counted: the same question in other words, choices and examples, how to reply, an open invitation to add or change something, and the detail that completes the answer itself (the amount, unit, name or time zone of what the user picks).
+  - A request that depends on something ("if you do X, also tell me Y") counts only if the reply shows that the case applies, or answers it anyway. Otherwise the user had nothing to answer.
+  - A yes or no to one proposal is one question, however many points it has. So is picking from one list. A general question spelled out as named parts counts by its parts.
 - **Final confirmations**: "is this summary right?" is counted separately and is not in the number above, because the skill's limit of 10 is about the interview.
-- Questions asked through the tool are counted by code. Questions in plain text are listed by the judge with a quote, and count only if the quote is really in that message.
+- A session of its own lists every request with a quote and its kind (`questions.json`). Code does the counting, and a quote counts only if it is really in that message. A message sent through the question tool counts as at least one. `compound_messages` is the number of messages with more than one question.
+- **This is counting method 2** (`question_method` in `result.json`). Results without that field are method 1: the judge listed the questions along with everything else, missed some second requests, and a message through the tool was always one. Do not compare the two. `questions_method_1` holds the old count of the same interview. To count stored interviews again without changing them: `evals/recount.py`. How well it counts, and the recounted baselines: [results/question-count](results/question-count/README.md).
 - **`(가정)`**: the number of lines the linter lists under ASSUMPTIONS. The linter is always the one in your working tree, so two versions get the same ruler.
 - **Tokens**: as the CLI reports them. "All" includes cache reads, which are most of the total and cheap; "output" says more about how much work the skill did.
 

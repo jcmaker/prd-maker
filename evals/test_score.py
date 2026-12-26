@@ -16,8 +16,9 @@ from unittest import mock
 import marks
 import score
 import run
-from run import MODEL, Session, UsageLimit, interview, isolation, judge, outside, public
+from run import MODEL, QUESTION_KINDS, Session, UsageLimit, interview, isolation, judge, list_questions, outside, public
 from run_triggers import read_logs
+from recount import errors
 
 NAMES = sorted(p.stem for p in (score.EVALS / "personas").glob("*.md"))
 PRD = """\
@@ -98,10 +99,30 @@ class ScoreTest(unittest.TestCase):
             {"message": 3, "quote": "never asked", "kind": "interview"},
             {"message": 5, "quote": "All correct?", "kind": "confirmation"},
         ]
-        kinds = [q["kind"] for q in score.count_questions(run, labelled)]
+        kinds = [q["kind"] for q in score.count_questions(run, labelled, method=1)]
         self.assertEqual((kinds.count("interview"), kinds.count("confirmation")), (3, 1))
-        # The question tool counts even when the judge misses it.
-        self.assertEqual(len(score.count_questions(run, [])), 1)
+        # The question tool counts even when nothing was found in it.
+        for method in (1, 2):
+            self.assertEqual(len(score.count_questions(run, [], method)), 1)
+
+    def test_every_separate_request_counts(self):
+        run = {"messages": [
+            message("skill", "Who? Also tell me when.", "question tool"),
+            message("skill", "Where? If abroad, which country? By number, please."),
+            message("skill", "Paid? If so, how much?"),
+            message("skill", "Shall I write it?"),
+        ]}
+        listed = [{"message": i, "quote": quote, "kind": kind} for i, quote, kind in (
+            (0, "Who?", "question"), (0, "Also tell me when.", "question"), (0, "never asked", "question"),
+            (1, "Where?", "question"), (1, "If abroad, which country?", "condition not met"),
+            (1, "By number, please.", "same answer"), (2, "Paid?", "question"), (2, "If so, how much?", "condition met"),
+            (3, "Shall I write it?", "confirmation"))]
+        self.assertEqual({k["kind"] for k in listed}, set(QUESTION_KINDS))
+        self.assertEqual(score.tally(run, listed), {
+            "question_method": 2, "questions": 5, "compound_messages": 2, "confirmations": 1})
+
+    def test_misses_and_extras_do_not_cancel_out(self):
+        self.assertEqual(errors({"per_message": {"1": 2, "3": 1, "5": 0}}, {"3": 2, "5": 0}), (2, 1, 1))
 
     def test_code_checks(self):
         self.assertFalse(check("1.1"))
@@ -142,7 +163,7 @@ class ScoreTest(unittest.TestCase):
             "facts": [{"id": "F1", "said": True, "said_quotes": ["not in the chat"], "in_prd": True,
                        "prd_quotes": ["No teams."]}],
         }
-        result = score.score(persona, {"messages": [message("user", "hi")], "delivery": ""}, PRD, judged)
+        result = score.score(persona, {"messages": [message("user", "hi")], "delivery": ""}, PRD, judged, [])
         self.assertEqual([c["verdict"] for c in result["criteria"]],
                          ["pass", "unverified", "pass", "unverified", "unverified"])
         self.assertEqual((result["facts"][0]["said"], result["facts"][0]["in_prd"]), (False, True))
@@ -154,7 +175,7 @@ class ScoreTest(unittest.TestCase):
                   "criteria": [{"id": "4.5", "met": True, "quotes": ["No teams. (assumption)"], "reason": ""}]}
         talk = {"messages": [message("user", "hi")], "delivery": ""}
         for prd, verdict in ((PRD, "pass"), (PRD.replace("- No dashboard. (assumption)\n", ""), "fail")):
-            self.assertEqual(score.score(persona, talk, prd, judged)["criteria"][0]["verdict"], verdict)
+            self.assertEqual(score.score(persona, talk, prd, judged, [])["criteria"][0]["verdict"], verdict)
 
     def test_compare(self):
         def result(verdicts, persona="p", said=True):
@@ -460,6 +481,22 @@ class ErrorTest(unittest.TestCase):
 class JudgeTest(unittest.TestCase):
     """The judge on the cases that word matching got wrong."""
 
+    def test_questions(self):
+        """Interviews made up for this, on subjects no persona has. by_hand: messages without exactly one."""
+        if os.environ["EVAL_JUDGE"] not in ("1", "questions"):
+            self.skipTest("only another criterion was asked for")
+        cases = json.loads((score.EVALS / "fixtures/questions.json").read_text(encoding="utf-8"))
+        for name, case in cases.items():
+            with tempfile.TemporaryDirectory() as logs:
+                listed = list_questions(case, Path(logs))
+            found = score.count_questions(case, listed["questions"])
+            for i, m in enumerate(case["messages"]):
+                if m["role"] == "skill":
+                    with self.subTest(f"{name} {i}"):
+                        n = sum(q["message"] == i and q["kind"] == "interview" for q in found)
+                        self.assertEqual(n, case["by_hand"].get(str(i), 1),
+                                         [q for q in listed["questions"] if q["message"] == i])
+
     def test_cases(self):
         base = score.EVALS / "results/v0.2.2"
         dev = (base / "1-developer-greenfield/run-1/PRD.md").read_text(encoding="utf-8")
@@ -507,7 +544,7 @@ class JudgeTest(unittest.TestCase):
             run = json.loads((base / persona["name"] / "run-1/transcript.json").read_text(encoding="utf-8"))
             with tempfile.TemporaryDirectory() as logs:
                 answers = judge(persona, run, prd, Path(logs), persona["criteria"])["answers"]
-            return score.score(persona, run, prd, answers)["criteria"][0]
+            return score.score(persona, run, prd, answers, [])["criteria"][0]
 
         with ThreadPoolExecutor(3) as pool:
             for (name, case), got in zip(cases.items(), pool.map(verdict, cases.values())):
