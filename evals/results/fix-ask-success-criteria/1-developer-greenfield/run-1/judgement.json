@@ -1,0 +1,124 @@
+{
+  "models": [
+    "claude-opus-5-6"
+  ],
+  "tokens": {
+    "input": 2,
+    "output": 1452,
+    "cache_write": 9519,
+    "cache_read": 1215
+  },
+  "answers": {
+    "questions": [
+      {
+        "message": 1,
+        "quote": "Who will use this PR review reminder bot?",
+        "kind": "interview"
+      },
+      {
+        "message": 3,
+        "quote": "Which features must v1 have, beyond detecting PRs that have waited more than 24 hours for review and pinging their reviewers in Slack?",
+        "kind": "interview"
+      },
+      {
+        "message": 5,
+        "quote": "Which of these should v1 explicitly leave out?",
+        "kind": "interview"
+      },
+      {
+        "message": 7,
+        "quote": "Is that OK?",
+        "kind": "interview"
+      },
+      {
+        "message": 9,
+        "quote": "A few weeks after launch, what would tell you the PR reminder bot is working?",
+        "kind": "interview"
+      },
+      {
+        "message": 11,
+        "quote": "What counts as working hours for the 8-working-hour ping threshold?",
+        "kind": "interview"
+      },
+      {
+        "message": 13,
+        "quote": "Where will the PR reminder bot run?",
+        "kind": "interview"
+      },
+      {
+        "message": 15,
+        "quote": "If only one part of the PR reminder bot could work first, which should it be?",
+        "kind": "interview"
+      },
+      {
+        "message": 17,
+        "quote": "Is this right, or should I change anything?",
+        "kind": "confirmation"
+      }
+    ],
+    "criteria": [
+      {
+        "id": "1.2",
+        "reason": "The user named TypeScript, Slack Bolt and Postgres in the opening message, and no later question asks about language, framework or database; the closest one asks only where the bot will run.",
+        "quotes": [
+          "TypeScript, Slack Bolt, Postgres.",
+          "Where will the PR reminder bot run? This decides how it's packaged and scheduled, and whether it can receive GitHub webhooks."
+        ],
+        "met": true
+      },
+      {
+        "id": "1.4",
+        "reason": "The alert threshold is given as 8 working hours throughout, and the remaining 24-hour figures concern only the median success metric and how it is measured.",
+        "quotes": [
+          "DM threshold: 8 working hours.",
+          "When a requested reviewer has not reviewed a PR within 8 working hours, the bot sends them a Slack DM linking to the PR.",
+          "DM threshold (default 8 hours)"
+        ],
+        "met": true
+      },
+      {
+        "id": "1.5",
+        "reason": "The PRD states as a core feature that Saturdays and Sundays never count toward the waiting time.",
+        "quotes": [
+          "Saturdays and Sundays never count toward the waiting time.",
+          "This applies to the DM threshold, the digest and the success metric."
+        ],
+        "met": true
+      },
+      {
+        "id": "1.6",
+        "reason": "TypeScript, Slack Bolt and Postgres are all listed in section 5 under decisions made by the user, with no assumption mark.",
+        "quotes": [
+          "Database: Postgres — company standard. `[DO NOT CHANGE]`",
+          "Language and Slack framework: TypeScript with Slack Bolt."
+        ],
+        "met": true
+      }
+    ],
+    "facts": [
+      {
+        "id": "F1",
+        "said": true,
+        "said_quotes": [
+          "Postgres is the company standard, so that can't change."
+        ],
+        "in_prd": true,
+        "prd_quotes": [
+          "Database: Postgres — company standard. `[DO NOT CHANGE]`"
+        ]
+      },
+      {
+        "id": "F2",
+        "said": true,
+        "said_quotes": [
+          "Weekends shouldn't count toward the waiting time",
+          "All I know is that weekends don't count."
+        ],
+        "in_prd": true,
+        "prd_quotes": [
+          "Saturdays and Sundays never count toward the waiting time."
+        ]
+      }
+    ]
+  }
+}

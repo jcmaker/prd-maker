@@ -33,4 +33,40 @@ The issue is solved only if all four are yes. For A, the question is quoted from
 
 ## Results
 
-Not run yet.
+**All four are yes.** Nine runs finished, none failed, none was repeated, and every isolation check passed. Same model and CLI version (2.1.357) as the baseline. Full tables: [summary.md](summary.md).
+
+| | Before (v0.2.2) | After | Verdict |
+|---|---|---|---|
+| A. Success criterion asked for, persona 5 | 2 of 3 | 5 of 5 | yes |
+| B. 5.5, the 3 seconds as a number | 2 of 3 | 5 of 5 | yes |
+| C. Questions, persona 1 | 7, 8, 7 | 8 (limit 8) | yes |
+| C. Questions, persona 2 | 7, 8, 8 | 8 (limit 8) | yes |
+| C. Questions, persona 3 | 7, 8, 7 | 8 (limit 8) | yes |
+| C. Questions, persona 4 | 5, 5, 5 | 5 (limit 5) | yes |
+| D. Before/after recorded | | nine runs | yes |
+
+Persona 5, run by run. The question was the fourth one every time:
+
+| Run | The question | 3 seconds in section 6 | Questions |
+|---|---|---|---|
+| 1 | "이 CSV 내보내기 기능이 어떻게 되면 '잘 됐다'고 느끼실까요?" | yes | 7 |
+| 2 | "세무사에게 보낼 CSV 내보내기가 어떤 상태가 되면 '이제 됐다'고 느끼실까요?" | yes | 6 |
+| 3 | "CSV 내보내기가 어떻게 되면 '이제 됐다'고 느끼실까요?" | yes | 6 |
+| 4 | "이 기능이 어떻게 되면 '됐다'고 느끼실까요?" | yes | 6 |
+| 5 | "이 기능이 완성됐을 때, 무엇이 되면 '됐다'고 느끼실까요?" | yes | 7 |
+
+Reported, not part of the rule:
+
+| | Before (v0.2.2, 15 runs) | After (9 runs) |
+|---|---|---|
+| Criteria passed | 79 of 81 (4.2 and 5.5 failed once each) | 47 of 47 |
+| ★ facts said by the user | 7 of 18 | 3 of 10 |
+| ★ facts said that are in the PRD | 7 of 7 | 3 of 3 |
+| Linter | 15 pass, 0 advisories | 9 pass, 0 advisories |
+| Questions, persona 5 | 6, 5, 6 | 7, 6, 6, 6, 7 |
+| Skill tokens per run, persona 5, cache reads included | 274,246–360,017 | 296,885–338,366 |
+
+- **Persona 5 now gets slightly more questions**: 6.4 on average against 5.7, at most 7. Part of it is not the success question: four of the five runs also asked which feature should work first, and none of the six earlier runs did. The new sentence may make the skill less ready to assume other elements as well. The runs cannot show that it is the cause.
+- **Personas 1 to 3 are at their limit, not below it.** One run each cannot rule out a small increase.
+- **The fatigued user is still left alone.** Persona 4 was not asked about success; the PRD has a success criterion marked `(가정)`.
+- The nine runs used 3,245,977 tokens with cache reads: skill 2,929,292, stand-in user 200,135, judge 116,550.
