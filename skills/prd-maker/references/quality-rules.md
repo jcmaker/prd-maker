@@ -10,7 +10,7 @@ Structural checks (section presence/order, non-goals ≥ 3, phase checkboxes, �
 | 2 | Non-goals are positive statements, at least 3 items, and cover the likely scope-creep risks of this product | 멀티유저 앱인데 인증 관련 non-goal 없음 → "이번 버전에서 소셜 로그인은 구현하지 않는다" 추가 |
 | 3 | Phase 1 alone produces something runnable and manually verifiable | Phase 1이 "DB 설계만" → 눈에 보이는 동작 하나를 Phase 1로 이동 |
 | 4 | No adjective/adverb-only requirements remain | "직관적인 UI" → "모든 핵심 기능이 2클릭 이내로 도달 가능" |
-| 5 | Nothing was invented: every item the user did not confirm carries `(가정)`, and derived tech defaults carry a rationale | 조용히 선택된 스택 → 근거 병기 + `(가정)` 표시 |
+| 5 | Nothing was invented unseen: every decision the user should check carries `(가정)` once, by the marking rule at the top of `references/prd-template.md` — also in features, the data list, requirements and new numbers in acceptance criteria. Confirmed points, repeats and details left to the agent carry none. Tech defaults carry a rationale; on the non-developer track, those chosen without asking keep their mark after a yes to the summary | 조용히 선택된 스택 → 근거 병기 + `(가정)` 표시; 같은 결정에 표시 세 번 → 처음 한 번만 남김 |
 
 ## Delivery message requirements
 

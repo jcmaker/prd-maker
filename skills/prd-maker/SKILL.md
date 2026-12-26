@@ -16,7 +16,7 @@ Turn a product idea into a single `PRD.md` that any AI coding agent can execute,
 - Prefer multiple-choice questions when the options are enumerable.
 - Never re-ask something the user already said.
 - If the user says "I don't know", propose one sensible default with a one-line reason and ask only for agreement.
-- Anything assumed rather than heard from the user MUST be marked `(가정)` / `(assumption)` in the PRD.
+- Anything assumed rather than heard from the user MUST be marked `(가정)` / `(assumption)` in the PRD, by the marking rule in `references/prd-template.md`.
 - Keep the total number of interview questions at 10 or fewer. Fill low-priority gaps with marked assumptions instead of asking more.
 
 ## Workflow
