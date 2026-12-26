@@ -8,7 +8,7 @@
 
 [![CI](https://github.com/jcmaker/prd-maker/actions/workflows/ci.yml/badge.svg)](https://github.com/jcmaker/prd-maker/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-5ed6c4.svg?style=flat-square)](LICENSE)
-![Version](https://img.shields.io/badge/version-0.2.1-8b7cf6.svg?style=flat-square)
+![Version](https://img.shields.io/badge/version-0.2.2-8b7cf6.svg?style=flat-square)
 ![Works with](https://img.shields.io/badge/works%20with-Claude%20Code%20%C2%B7%20Codex-d97757.svg?style=flat-square)
 ![Output](https://img.shields.io/badge/output-pure%20markdown-24292f.svg?style=flat-square)
 ![No dependencies](https://img.shields.io/badge/deps-stdlib%20only-3d4488.svg?style=flat-square)
@@ -171,15 +171,16 @@ An agent-instruction header always sits at the top:
 
 LLM self-review is useful, but deterministic checks — "are all 7 sections present," "are there at least 3 non-goals," "are acceptance criteria in checkbox form" — need to pass identically every time to be trustworthy. So those structural checks are handled by code.
 
-`scripts/validate_prd.py` (Python stdlib only, language-agnostic) runs five checks right before the PRD is saved:
+`scripts/validate_prd.py` (Python stdlib only, language-agnostic) runs six checks right before the PRD is saved:
 
 1. the agent-instruction header (blockquote) exists
-2. sections `## 1.`–`## 7.` are present, once each, in order
+2. sections `## 1.`–`## 7.` are present, once each, in order, and none is empty
 3. there are at least 3 non-goals
 4. each phase has acceptance-criteria checkboxes
-5. each phase has at most 50 requirements
+5. each phase has between 1 and 50 requirements
+6. no unfilled template slot (`[Product Name]`) or standalone `TODO` / `TBD` / `???` is left
 
-It also lists every `(가정)`/`(assumption)` item with its line number. On failure the skill fixes and re-runs; it only saves once the linter exits 0. Examples inside code fences are ignored so they don't cause false positives, and semantic judgment ("is 'intuitive UI' too vague") stays with the human and the LLM.
+It also lists every `(가정)`/`(assumption)` item with its line number, and prints an `ADVISORY` for a phase with more than 30 requirements or an acceptance criterion that is only a vague word ("fast") with nothing measurable. Advisories don't change the exit code. The placeholder and vague-word lists cover Korean and English. On failure the skill fixes and re-runs; it only saves once the linter exits 0. Examples inside code fences are ignored so they don't cause false positives, and the final semantic judgment ("is this criterion really verifiable") stays with the human and the LLM.
 
 The linter runs standalone too:
 
