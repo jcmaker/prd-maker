@@ -6,6 +6,7 @@ run.py holds the sessions.
 
 Usage:
     python3 evals/score.py <results-dir>    # rewrites <results-dir>/summary.md
+    python3 evals/score.py --compare <baseline-dir> <control-dir>...    # prints a table
 """
 
 import json
@@ -119,10 +120,6 @@ def items(lines):
     return out
 
 
-def assumed(text):
-    return bool(linter.ASSUMPTION_RE.search(linter.INLINE_CODE_RE.sub("", text)))
-
-
 def english(c):
     letters = [ch for ch in c["prd"] if ch.isalpha()]
     return bool(letters) and sum(ch.isascii() for ch in letters) / len(letters) > 0.99
@@ -153,9 +150,8 @@ def grouped(lines):
     return out
 
 
-def non_goals_assumed(c):
-    goals = [text for item, text in grouped(section(c["prd"], 4)) if linter.NON_GOAL_ITEM_RE.match(item)]
-    return len(goals) >= 3 and all(map(assumed, goals))
+def three_non_goals(c):
+    return sum(bool(linter.NON_GOAL_ITEM_RE.match(line)) for line in section(c["prd"], 4)) >= 3
 
 
 def postgres_locked(c):
@@ -170,8 +166,12 @@ CODE_CHECKS = {
     "1.3": postgres_locked,
     "2.6": lambda c: sum(q["kind"] == "interview" for q in c["questions"]) <= 10,
     "4.1": after_giving_up,
-    "4.5": non_goals_assumed,
 }
+# The part of a [model] criterion that is a count. If it fails, the judge's yes does not help.
+COUNTS = {"4.5": (three_non_goals, "fewer than 3 items in section 4")}
+# Criteria about marks, section numbers and messages only the skill asks for. A session
+# without the skill cannot know them, so a miss there says little about the PRD's content.
+SKILL_CONVENTIONS = {"1.3", "1.6", "2.3", "4.2", "4.3", "4.4", "4.5", "5.2"}
 
 
 def score(persona, run, prd, judged):
@@ -196,6 +196,9 @@ def score(persona, run, prd, judged):
                 needs_quote = answer["met"] != c["absent"]
                 row["verdict"] = ("unverified" if needs_quote and not row["quotes_found"]
                                   else "pass" if answer["met"] else "fail")
+            enough, otherwise = COUNTS.get(c["id"], (None, ""))
+            if enough and not enough(context):
+                row |= {"verdict": "fail", "count": otherwise}
         criteria.append(row)
     facts = []
     for i, fact in enumerate(persona["facts"]):
@@ -300,13 +303,65 @@ def summarize_triggers(data):
         f"Tokens seen before the loop stopped each session: {total(data['tokens']):,}", ""])
 
 
+def compare(columns):
+    """Markdown that sets controls against a baseline. `columns` is [(name, results)],
+    baseline first.
+    """
+    def row(name, results):
+        done = [r for r in results if r["status"] == "ok"]
+        failed = len(results) - len(done)
+
+        def passes(keep):
+            picked = [[c["verdict"] == "pass" for c in r["criteria"] if keep(c["id"])] for r in done]
+            return ", ".join(f"{sum(p)}/{len(p)}" if p else "–" for p in picked)
+
+        def facts(keep):
+            return ", ".join(f"{sum(map(keep, r['facts']))}/{len(r['facts'])}" if r["facts"] else "–" for r in done)
+
+        return [
+            name + (f" ({failed} failed)" if failed else ""),
+            passes(lambda i: True),
+            passes(lambda i: i not in SKILL_CONVENTIONS),
+            passes(lambda i: i in SKILL_CONVENTIONS),
+            facts(lambda f: f["said"]),
+            facts(lambda f: f["in_prd"]),
+            facts(lambda f: f["said"] and f["in_prd"]),
+            ", ".join(str(r["questions"]) for r in done),
+        ]
+
+    out = ["| Persona | Version | Criteria | Content | Skill convention | ★ said | ★ in PRD | ★ said and in PRD | Questions |",
+           "|" + "---|" * 9]
+    for persona in sorted({r["persona"] for _, results in columns for r in results}):
+        for name, results in columns:
+            cells = row(name, [r for r in results if r["persona"] == persona])
+            out.append(f"| {persona} | " + " | ".join(cells) + " |")
+    missed = {c["id"] for r in columns[0][1] if r["status"] == "ok" for c in r["criteria"] if c["verdict"] not in ("pass", "n/a")}
+    out += ["", "Missed by a control and never by the baseline:", ""]
+    for name, results in columns[1:]:
+        for r in sorted(results, key=lambda r: r["persona"]):
+            for c in r.get("criteria", []):
+                if c["verdict"] in ("pass", "n/a") or c["id"] in missed:
+                    continue
+                kind = "skill convention" if c["id"] in SKILL_CONVENTIONS else "content"
+                why = "; ".join(filter(None, [c.get("count"), c.get("reason")])) or "decided by code"
+                quotes = "".join(f"\n  - > {normalize(q)}" for q in c.get("quotes", []))
+                out.append(f"- **{name}, {c['id']}** ({kind}, {c['verdict']}): {c['text']} {why}{quotes}")
+    return "\n".join(out) + "\n"
+
+
+def load(folder):
+    return [json.loads(p.read_text(encoding="utf-8")) for p in sorted(folder.glob("*/run-*/result.json"))]
+
+
 def main(argv):
+    if len(argv) > 3 and argv[1] == "--compare":
+        print(compare([(Path(a).name, load(Path(a))) for a in argv[2:]]), end="")
+        return 0
     if len(argv) != 2:
         print(__doc__, file=sys.stderr)
         return 2
     folder = Path(argv[1])
-    results = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(folder.glob("*/run-*/result.json"))]
-    text = summarize(results)
+    text = summarize(load(folder))
     if (folder / "triggers.json").exists():
         text += "\n" + summarize_triggers(json.loads((folder / "triggers.json").read_text(encoding="utf-8")))
     (folder / "summary.md").write_text(text, encoding="utf-8")
