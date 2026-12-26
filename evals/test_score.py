@@ -259,7 +259,8 @@ class ControlTest(unittest.TestCase):
             fake.chmod(fake.stat().st_mode | stat.S_IXUSR)
             os.environ["PATH"], run.MAX_REPLIES = f"{folder}:{path}", 3
             try:
-                record, prd = interview(score.load_persona(persona), ref, Path(folder), model)
+                loaded = persona if isinstance(persona, dict) else score.load_persona(persona)
+                record, prd = interview(loaded, ref, Path(folder), model)
             finally:
                 os.environ["PATH"], run.MAX_REPLIES = path, limit
             args = {who: json.loads((Path(folder) / who).read_text()) for who in ("skill", "user")}
@@ -288,6 +289,12 @@ class ControlTest(unittest.TestCase):
         self.assertIsNone(prd)
         self.assertEqual((record["status"], record["reason"]), ("failed", "no PRD after 3 replies"))
         self.assertEqual(record["files_written"], ["SPEC.md"])
+
+    def test_a_given_prd_is_not_a_delivery(self):
+        persona = score.load_persona("4-terse-fatigued") | {"fixture": "booking-draft"}
+        record, prd, _, _ = self.interview(persona, None, MODEL)
+        self.assertEqual((record["status"], prd), ("ok", "# PRD"))
+        self.assertEqual([m["role"] for m in record["messages"]], ["user", "skill", "user"])
 
     def test_skill_read_through_the_shell_counts(self):
         def loaded(command):

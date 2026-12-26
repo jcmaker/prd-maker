@@ -298,6 +298,14 @@ def interview(persona, ref, logs, model=MODEL):
     else:
         work.mkdir()
     given_files = {p.relative_to(work) for p in work.rglob("*")}
+    document = work / "PRD.md"
+    given_prd = document.read_text(encoding="utf-8") if document.exists() else None
+
+    def saved_prd():
+        """The PRD once the skill has saved one. A fixture's own PRD.md is not it until changed."""
+        text = document.read_text(encoding="utf-8") if document.exists() else None
+        return None if text == given_prd else text
+
     if ref:
         extract(ref, plugin)
         first, start = persona["opening"], f"/prd-maker:prd-maker {persona['opening']}"
@@ -342,9 +350,8 @@ def interview(persona, ref, logs, model=MODEL):
                             skill.answer(event, behavior="deny", message="Only this folder is available.")
                         else:
                             skill.answer(event, behavior="allow", updatedInput=given)
-                    elif (work / "PRD.md").exists():
+                    elif (prd := saved_prd()) is not None:
                         # The PRD is saved and the skill is waiting for the user: delivered.
-                        prd = (work / "PRD.md").read_text(encoding="utf-8")
                         said += [show(q) for q in given["questions"]]
                         skill.stopping = True
                         skill.answer(event, behavior="deny", message="Stop here.", interrupt=True)
@@ -355,8 +362,7 @@ def interview(persona, ref, logs, model=MODEL):
                             text, said[:] = "\n\n".join(said), []
                             answers[q["question"]] = reply_to(text, "question tool")
                         skill.answer(event, behavior="allow", updatedInput={**given, "answers": answers})
-            if prd is None and (work / "PRD.md").exists():
-                prd = (work / "PRD.md").read_text(encoding="utf-8")
+            prd = saved_prd() if prd is None else prd
             if prd is None:
                 text, said[:] = "\n\n".join(said), []
                 skill.say(reply_to(text, "text"))
