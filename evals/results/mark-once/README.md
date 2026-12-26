@@ -53,7 +53,32 @@ For all 15 PRDs and for personas 1 to 3 apart, because the new interviews are on
 - the same under other rules: late counts as missing, rule 2 as in the first measurement, decisions only in acceptance criteria included, no exception for technical defaults, each grouping and each session
 - agreement of the first two sessions, and why the numbers differ from the first measurement
 
-## For the new interviews
+## Targets for the new interviews
+
+Added after the 15 PRDs were judged and before any interview was run with the new wording. The five targets are those of the issue; this fixes what each is compared with.
+
+**What is compared.** After: personas 1, 2 and 3, three runs each, with the skill of this branch. Before: the nine v0.2.2 runs of the same personas, judged with this same method. Every share is added up over the nine PRDs (all cases divided by all decisions, or by all marks), not a middle value or an average of shares.
+
+| | Target | Before | Met if, over the nine new runs |
+|---|---|---|---|
+| 1 | Decisions without a mark | 38 of 219 (17.4%) | at most 10.0%. Late ones count as marked. |
+| 2 | Marks not needed | 65 of 236 (27.5%) | at most 15.0%. A second mark for a decision is not needed. |
+| 3 | Questions | see below | no run has more than 10, **and** no persona's mean of its three runs is above 9.00 (persona 1), 8.67 (2), 8.33 (3) |
+| 4 | Marks per PRD | 26.2 on average (236 in 9) | the average is at most 26.2. Not compared per persona. |
+| 5 | Existing criteria | all passed in all nine | no criterion of these personas fails in 2 or 3 of its 3 runs, and the linter passes at delivery in all nine |
+
+- **3**: the means are 1 above those before #65, from [main-96569e2](../main-96569e2/README.md). Final confirmations do not count as questions, as in all earlier runs.
+- **5**: `unverified` counts as a failure. A criterion that fails once does not miss the target, but is named with its quote. 2.3 has failed once in each of two earlier sets (2 of 15 stored runs), so a single failure cannot be told from chance.
+- **All five have to be met** for the change to count as working. Each is reported as met or missed, also if another is missed.
+- A run that fails is recorded and not replaced; the shares and the average are then over the runs that finished, and the report says so. Only a bug in the tooling allows a rerun, with the reason.
+
+**Do the targets make sense from here?**
+
+- **They are not met already.** If nothing changed, nine runs drawn from the old ones would reach target 1 by chance about 1 time in 100, and target 2 practically never. So reaching them says something. Persona 3 alone is already at 11 of 102 (11%).
+- **They can be met together.** With 219 decisions, 90% marked and 1.06 decisions per needed mark as before, about 186 marks are needed. With 15% on top that are not, it is about 219 marks, or 24.3 per PRD, below 26.2. Fewer missing marks fit because unneeded ones go.
+- **Target 4 is the weakest.** The number of marks also swings with the length of a PRD and with how much was asked: an unchanged skill would be above 26.2 about half the time. If the new PRDs hold more than about 26 decisions on average, 1 and 4 pull against each other, so the number of decisions is reported next to it.
+
+## How the new interviews are judged
 
 They are judged the same way. Criterion 2.3 of persona 2 ("기술 결정마다 근거와 `(가정)`이 있다") is reported on its own for each of its three runs. If it fails, the report says for every technical decision which half is missing: the rationale, the mark, or both.
 
@@ -67,3 +92,66 @@ Before this was committed, code and prompts were tried on two saved PRDs that ar
 python3 evals/decisions.py judge v0.2.2=evals/results/v0.2.2
 python3 evals/decisions.py report             # --only 1,2,3 for these personas
 ```
+
+---
+
+## Before: v0.2.2 judged again
+
+| | Decisions without a mark | Of those marked, only later | Marks not needed | Decisions per PRD: middle (range), average | Marks per PRD: middle (range), average |
+|---|---|---|---|---|---|
+| All 15 | **41 of 309 (13%)** | 2 | **163 of 407 (40%)** | 20 (9–38), 20.6 | 25 (15–44), 27.1 |
+| **Personas 1 to 3** | **38 of 219 (17%)** | 2 | **65 of 236 (28%)** | 22 (9–38), 24.3 | 24 (15–37), 26.2 |
+
+Per PRD, under other rules, and the agreement: [summary.md](summary.md). Every sentence with every answer: the JSON files.
+
+| Personas 1 to 3 | Decisions without a mark | Marks not needed |
+|---|---|---|
+| Persona 1 | 18 of 68 (26%) | 20 of 69 (29%) |
+| Persona 2 | 9 of 49 (18%) | 24 of 62 (39%) |
+| Persona 3 | 11 of 102 (11%) | 21 of 105 (20%) |
+
+**Why marks are not needed** (personas 1 to 3, 65): 25 on details left to the agent, 15 on points agreed to as an assumption, 10 on other confirmed points or what follows from them, 8 on sentences that decide nothing, 7 on repeats.
+
+### How far from the first measurement, and why
+
+| Without a mark | First measurement | Now |
+|---|---|---|
+| All 15 | 109 of 416 (26%) | 41 of 309 (13%) |
+| Personas 1 to 3 | 99 of 297 (33%) | 38 of 219 (17%) |
+
+The PRDs are the same; only the ruler changed. **None of this is an improvement of the skill.** What became of the 99 decisions of personas 1 to 3 that had no mark:
+
+| Now | Of 99 |
+|---|---|
+| Still without a mark | 37 |
+| Follows from what the user confirmed. Mostly lists of data without a new kind of information. | 23 |
+| Left to the agent: the usual way of operating a confirmed feature | 21 |
+| Judged confirmed (said, agreed, agreed as an assumption) | 10 |
+| Marked: a mark at the end of the same entry now reaches it | 5 |
+| Marked: merged with a decision that has one | 3 |
+
+- The new exclusions and the lists of data (44) are the largest part. That is what the refined criterion asks for.
+- The 10 now called confirmed are not explained by a new rule. They are the judges reading the same interview differently.
+- Rule 2 matters less: read as before, it is 44 of 219 (20%).
+- **More marks are not needed than before:** 163 instead of 126 of 407 (40%, was 31%), and for personas 1 to 3 65 instead of 48 of 236 (28%, was 20%). Mostly because repeats and the usual way of operating a feature no longer need one.
+
+### The exception for technical defaults changes almost nothing here
+
+**Personas 1 to 3: no difference (38 of 219 with and without it). All 15: one decision more, 309 instead of 308, and one mark less that is not needed.** It touches two sentences of one PRD, persona 4 run 3: a web app opened in the phone's browser, and that no records are sent to the host. Both have a mark. In the other runs the summary did not name the technology, so the defaults were unconfirmed anyway, or the point had been proposed in a question of its own.
+
+On the non-developer track are all runs of personas 2, 3 and 4, on the developer track all of 1 and 5. No session disagreed.
+
+### How steady is the judging?
+
+- Needs a mark: the first two sessions agree on 97% of 1,368 sentences, kappa 0.93. A, B or C: 99%, kappa 0.98.
+- Grouping: of 197 pairs of sentences put together by either grouping, 189 by both. In 3 PRDs they differed and a third one was made.
+- Taking either session or either grouping alone gives 17% or 18% for personas 1 to 3, and 27% to 29% of marks not needed.
+- 75 sessions (42 votes, 33 groupings), none asked again. 1,072,450 tokens, 436,186 of them output. The trial used 149,525 more.
+
+### What to keep in mind
+
+- **The same model repeats itself; that does not make it right.** Skill, judge and stand-in user are one model. This time no sample was checked by hand.
+- The spread between runs is large: 6% to 41% within persona 1.
+- Marking technical defaults and the list of data in section 5, as the template asks, can put the mark after a first mention in section 1 or 3. The count takes that as "late", which is marked.
+- Whether a screen width in a test is a promise is still up to the judge. It accounts for 1 of the 38 and for 2 of the 3 missing in persona 4.
+- With marks only where a decision first appears, a requirement in section 6 can rest on an unconfirmed decision without saying so. The person who reviews the list loses nothing; an agent that reads only one phase might. This was not measured.
