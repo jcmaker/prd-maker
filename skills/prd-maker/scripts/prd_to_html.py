@@ -133,7 +133,12 @@ def render_blocks(lines, used_slugs=None, ids=None):
 
     def close(stack):
         while stack:
-            out.append("</" + stack.pop() + ">")
+            tag = stack.pop()
+            if tag == "p" and out:
+                # Keep a quoted paragraph on one line: <p>text</p>.
+                out[-1] += "</p>"
+            else:
+                out.append("</" + tag + ">")
 
     open_tags = []
     while i < n:
@@ -228,11 +233,22 @@ def render_blocks(lines, used_slugs=None, ids=None):
 
         m = QUOTE_RE.match(stripped)
         if m:
-            if open_tags[-1:] != ["blockquote"]:
+            if "blockquote" not in open_tags:
                 close(open_tags)
                 out.append("<blockquote>")
                 open_tags.append("blockquote")
-            out.append(render_inline(m.group(1)) + " ")
+            text = m.group(1).strip()
+            if not text:
+                # A blank quoted line (`>` on its own) ends the paragraph
+                # but keeps the blockquote open for the next one.
+                if open_tags[-1:] == ["p"]:
+                    open_tags.pop()
+                    out[-1] += "</p>"
+            elif open_tags[-1:] == ["p"]:
+                out[-1] += " " + render_inline(text)
+            else:
+                out.append("<p>" + render_inline(text))
+                open_tags.append("p")
             i += 1
             continue
 
@@ -541,6 +557,7 @@ th{background:var(--surface);font-weight:600}
 pre{background:var(--code-bg);border:1px solid var(--border);border-radius:8px;
 padding:12px 14px;overflow-x:auto;font-size:.83rem;break-inside:avoid}
 blockquote{border-left:3px solid var(--accent);margin:1em 0;padding:.2em 0 .2em 14px;color:var(--muted)}
+blockquote p{margin:.4em 0}
 .tl{list-style:none;padding:0;margin:1.2em 0;position:relative}
 .tl:before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:var(--border)}
 .tl>li{position:relative;padding:0 0 16px 34px;break-inside:avoid}
