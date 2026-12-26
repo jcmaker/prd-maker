@@ -145,3 +145,9 @@ By the rule, one English session with Hangul makes it a no. The text is copied f
 ### Tokens
 
 Cache reads included. After: 2,192,287 for the five runs of persona 1 and 1,379,340 for personas 2 to 5. Before: 1,861,066 for three runs. The short comparisons above: 4,119,717, without the one batch that was stopped at the start because its output could have been mixed up, which was then run in full. The six prd-to-html sessions were not counted.
+
+### Correction, added later
+
+The token figure for the short comparisons is too low. 4,119,717 leaves out 31 sessions that were stopped at a question. With them (1,036,635), the prd-to-html sessions (238,836) and the batch that was stopped at the start (45,852) it is about 5.44 million. These three figures come from the raw logs and do not include output tokens. Nothing else above changes.
+
+The second change and the check made for it are in [fix-language-chat](../fix-language-chat/README.md).

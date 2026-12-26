@@ -46,3 +46,25 @@ A condition that is not met is reported as it is. The wording is not changed aga
 ---
 
 ## Results
+
+**The check stopped at condition 1 and does not pass.** None of the three sessions with the old wording has a Korean mark, so the short session does not reproduce the problem. As fixed above, nothing after it was run. **The second change is untested**: nothing here shows that it helps or that it does harm.
+
+| Condition | Result |
+|---|---|
+| 1. before: at least 1 of 3 has a Korean mark | **no**, 0 of 3 |
+| 2. after: 5 of 5 without Korean | not run |
+| 3. brief: English PRD and delivery | not run |
+| 4. korean: 3 of 3 without English | not run |
+| 5. "이 PRD대로 구현해줘" is not in `skills/` | yes, by search only |
+
+**What the three sessions said.** Each one reached the intended point: it proposed a default, heard "not decided" a second time and recorded an assumption. All did it in English:
+
+- before-1: "Since you haven't decided, I'll record "review requested" as an assumption and move on."
+- before-2: "Since you haven't settled on that yet, I'll record one team's repos in one workspace as an assumption and move on."
+- before-3: "I'll record one GitHub org and one Slack workspace as an assumption, marked `(assumption)`, and move on."
+
+**How to read it.** At a rate of 60%, three clean sessions happen by chance 6.4% of the time. So either the rate at this point is lower than the 3 of 5 in the first check suggested, or the short session differs from a full interview in a way that matters, such as its length or the stand-in user's own words. Three sessions cannot tell which. It also means that clean sessions after the change would have proved little.
+
+**What can be said about #64 now.** On `claude-haiku-5-5`, PRDs without Korean went from 1 of 3 to 5 of 5 with the first change. For chat messages no improvement has been shown. The original criterion stands at 2 of 5. No full interview was run with the second change, and what Korean users see at delivery with it was not checked.
+
+**Tokens**, cache reads included: 82,700, 89,012 and 81,923, together 253,635 of the 1,200,000 cap. Each is above the 80,000 the script expected, so that figure was too low. No session failed or was repeated, and every isolation check passed.
