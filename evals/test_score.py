@@ -480,6 +480,9 @@ class MarksTest(unittest.TestCase):
         self.assertEqual(decisions.left_out(data), [])
         data["sentences"][7]["own"] = 0
         self.assertEqual([s["id"] for s in decisions.left_out(data)], [8])
+        self.assertEqual(decisions.taken_as_confirmed(data), [])
+        data["votes"] = [{"developer": False, "sentences": [vote(n, "agreed") for n in range(1, 9)]}] * 2
+        self.assertEqual([s["id"] for s in decisions.taken_as_confirmed(data)], [8])
         data["sentences"][7]["own"], data["votes"] = 1, kept
         data["groups"] = [[{"decision": "", "ids": [4, 7]}]] * 2
         self.assertEqual(decisions.tally(data)["spare"]["repeats a marked decision"], 1)
@@ -497,6 +500,7 @@ class MarksTest(unittest.TestCase):
                 ["summary_only", "undecided", "said", "open", "said", "said", "tech_default", "said"], 1)]}] * 2
         data["sentences"][4]["kind"] = data["sentences"][5]["kind"] = "-"
         self.assertEqual([k for k, _ in decisions.sources(data)], ["summary_only", "undecided", "open", "tech_default"])
+        self.assertEqual([decisions.in_summary(data, r) for r in decisions.tally(data)["decisions"]], [True, True, False, True])
         self.assertEqual(len(decisions.tally(data, decisions.kinds_if(data, yes))["decisions"]), 3)
         one, two = [{"ids": [1, 2]}, {"ids": [3]}], [{"ids": [1]}, {"ids": [2, 3]}]
         self.assertIs(decisions.chosen([one, two, two]), two)

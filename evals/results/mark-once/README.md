@@ -30,7 +30,7 @@ The first judging stays as it is, in `v0.2.2/` and [summary-first.md](summary-fi
 | `summary_only` | Anything else that was never asked and is only in the summary. Technical defaults on the developer track belong here. |
 | `open` | Not in the summary either |
 
-By the letter of the rule the last four are all unconfirmed, and that is the main count. **Whether it is meant for `summary_only` too is not settled yet,** so every result is also given with those as confirmed. A third session is asked for as soon as the first two differ under either reading.
+By the letter of the rule the last four are all unconfirmed, and that is the main count. **The maintainer confirmed on 2026-12-27, before any interview, that this is meant for `summary_only` too.** Targets 1 and 2 are decided by this reading alone. The values with `summary_only` as confirmed are still given, as a record. A third session is asked for as soon as the first two differ under either reading.
 
 **Which runs are on the non-developer track** is decided from the interview, not from the persona. A run is on the developer track if the user, in their own words, names a language, framework, database, API or hosting service or says that they write code, or if the product is an addition to code the user already has. Picking an option the interviewer wrote is not the user's own words. Every other run is on the non-developer track. Each session answers this; the majority counts.
 
@@ -78,6 +78,8 @@ Added after the 15 PRDs were judged and before any interview was run with the ne
 
 **The "before" values were replaced on 2026-12-27, also before any interview,** because the rule about the yes changed and the PRDs were judged again. They were 38 of 219 (17.4%) and 65 of 236 (27.5%). The targets themselves are the same.
 
+**Confirmed on 2026-12-27, before any interview: both limits stay, and target 2 is a guard, not evidence.** It keeps target 1 from being met by putting marks everywhere. Meeting it is not reported as an improvement.
+
 **What is compared.** After: personas 1, 2 and 3, three runs each, with the skill of this branch. Before: the nine v0.2.2 runs of the same personas, judged with this same method. Every share is added up over the nine PRDs (all cases divided by all decisions, or by all marks), not a middle value or an average of shares.
 
 | | Target | Before | Met if, over the nine new runs |
@@ -98,7 +100,7 @@ Added after the 15 PRDs were judged and before any interview was run with the ne
 - **Target 2 is close: 18.2% against 15%.** An unchanged skill would reach it by chance about 1 time in 8. On its own it says little. Persona 1 is at 16% already, persona 2 run 3 at 0%. Its use now is to keep target 1 from being met by marking everything.
 - **Together they still mean something.** An unchanged skill reaches both practically never, because of target 1.
 - **They can be met together.** Targets 1 and 2 do not pull against each other: one asks for a mark on every decision, the other for no more than that. But the number of marks will probably rise: with 274 decisions, 90% of them marked and 1.09 decisions per needed mark as before, about 226 marks are needed. That is 25 per PRD if none is wasted and 30 at the limit of target 2, against 26.2 now.
-- **A good result can still miss target 1.** With 274 decisions and a true share of 10%, nine runs pass about half the time. With a true share of 8% it is about 9 times in 10 or more. So a narrow miss does not show that the wording fails, and a narrow pass does not show that the true share is below 10%.
+- **A good result can still miss target 1.** With 274 decisions and a true share of 10%, nine runs pass about half the time. With a true share of 8% it is roughly 80% to 90% of the time. So a narrow miss does not show that the wording fails, and a narrow pass does not show that the true share is below 10%.
 
 **Reported, not targets** (before and after):
 
@@ -118,12 +120,12 @@ They are judged the same way. Criterion 2.3 of persona 2 ("기술 결정마다 �
 
 **When a failed 2.3 is a conflict between criteria.** 2.3 was written before there was a rule for marks. It wants a mark on every technical decision, the rule wants none on a confirmed one. A PRD that fails 2.3 only because it follows the rule is a fault of the measurement, not of the skill. The wording and the scoring of 2.3 do not change. A failed run is reported as "conflict between criteria", and not counted as a failure for target 4, only if all of this holds:
 
-1. The only reason 2.3 fails is that certain technical decisions have no mark. All of them are listed. If one of them does not meet 2 and 3, the run is a failure.
+1. The only reason 2.3 fails is that certain technical decisions have no mark. **Every technical decision without a mark in the whole PRD is listed,** not only those the judge names. If one of them does not meet 2 and 3, the run is a failure.
 2. The PRD gives a rationale for each of them.
-3. For each of them, words of the user that confirm it can be quoted from the interview, character for character: their own words, or their answer to a question about that decision. For an answer the question is quoted as well.
+3. For each of them, words of the user that confirm it can be quoted from the interview, character for character: their own words, or their answer to a question about that decision. For an answer the question is quoted as well. An answer about another point does not confirm it: that the shop uses a tablet does not confirm a web app or where data is stored.
 4. A yes to the summary is not enough. What the skill filled in keeps its mark after it, so a decision that rests only on that yes is always a failure.
 
-A missing rationale, or a missing mark on something not confirmed, stays a failure. **In doubt it is a failure.** Every case called a conflict is in the results with its quotes.
+A missing rationale, or a missing mark on something not confirmed, stays a failure. **In doubt it is a failure.** Every case that may be a conflict is in the results with its quotes. **An independent reviewer decides whether it is one,** not the agent that ran the measurement; until then it is reported as "not yet confirmed by a reviewer".
 
 ## Checking a sample by hand, after the interviews
 
@@ -142,7 +144,18 @@ The judges could make the share of missing marks look small by leaving out too m
 - **Reported:** wrong ones and their share per persona, and what that does to the share of missing marks. For each persona, its share of wrong ones times all sentences it was drawn from gives the missing decisions that were overlooked. Their sum *x* is added on both sides: (missing + *x*) ÷ (decisions + *x*). This takes every sentence for a decision of its own, so it is an upper estimate.
 - It is not a target, and no judgement is changed because of it.
 
-The command was tried on the saved v0.2.2 PRDs, only to see that it works. That sample was not checked.
+**A second sample: what the judges took as confirmed.** Added on 2026-12-27, before any interview. The 45 above stay as they are.
+
+- **Drawn from:** the sentences of the nine new PRDs that no mark reaches and that need none because at least half of the sessions say that the user said it or agreed to it (`said`, `agreed`). Sentences that decide nothing, and those in the pool of the first sample, are left out.
+- **How many:** 2 per PRD, 18 in all, with the seed `issue-72 confirmed` plus set, persona and run:
+
+  ```bash
+  python3 evals/decisions.py sample --set after --only 1,2,3 --confirmed
+  ```
+
+- **Who, what is wrong and what is reported:** as for the first sample, on its own. It is not a target either.
+
+Both commands were tried on the saved v0.2.2 PRDs, only to see that it works. Those samples were not checked.
 
 ## Trial
 
@@ -177,7 +190,7 @@ Per PRD, under other rules, and the agreement: [summary.md](summary.md). Every s
 
 ### If a yes confirmed what was only in the summary
 
-The open question: does a point that was never asked, and only stands in the summary, count as confirmed after a yes?
+Does a point that was never asked, and only stands in the summary, count as confirmed after a yes? It does not, as the maintainer has confirmed since. The other reading is kept as a record and decides nothing.
 
 | | Not confirmed (the rule): without a mark | not needed | Confirmed: without a mark | not needed |
 |---|---|---|---|---|
@@ -199,6 +212,7 @@ The groups of sentences are those of the rule in both columns.
 | Personas 1 to 3 | 6 of 24 | 1 of 1 | 13 of 17 | 44 of 232 |
 
 - **Most of the gap has nothing to do with the summary:** 44 of the 64 are not in it.
+- **An independent review found that the 44 are about 4 too many.** A decision counts as "not in the summary" as soon as one of its sentences goes beyond it, such as a test. Three of the four are such mixed groups: the 10 stamps taken off after a free bread (persona 2, runs 1 and 3), and moving paper coupons (persona 2, run 1). The fourth is what the shared page shows (persona 3, run 2): the summary lists the contents of a quote, but all three sessions said it does not state this. If a decision is in the summary as soon as one of its sentences is, the split for personas 1 to 3 is **23 of 50 in the summary and 41 of 224 not in it**. The fourth case stays in the 41. The new PRDs are split in both ways. The totals do not change.
 - **What was never asked and stood in the summary is rarely marked for personas 1 to 3** (4 of 17): v0.2.2 took the yes as a confirmation. For personas 4 and 5 it is marked mostly (18 of 20).
 - For the developer this includes the existing stack of the code (persona 5): the skill read it and wrote it into the summary, but did not ask.
 

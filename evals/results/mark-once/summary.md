@@ -68,6 +68,18 @@ Without a mark, by where the decision comes from:
 | 4-terse-fatigued | 0/8 | 0/1 | 0/10 | 3/56 |
 | 5-existing-codebase | 0/16 | 0/0 | 2/10 | 0/42 |
 
+The same, if a decision is in the summary as soon as one of its sentences is:
+
+| Runs | In the summary | Not in the summary |
+|---|---|---|
+| all | 25/101 | 44/316 |
+| personas 1 to 3 | 23/50 | 41/224 |
+| 1-developer-greenfield | 6/17 | 21/70 |
+| 2-non-developer-vague | 8/18 | 8/52 |
+| 3-oversized-idea | 9/15 | 12/102 |
+| 4-terse-fatigued | 0/23 | 3/52 |
+| 5-existing-codebase | 2/28 | 0/40 |
+
 Marks not needed, all: open, free 45, repeats a marked decision 28, follows 10, open, none 5, none 5, agreed 3.
 
 Marks not needed, personas 1 to 3: open, free 24, repeats a marked decision 10, follows 4, none 2, agreed 2, open, none 1.

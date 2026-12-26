@@ -17,10 +17,10 @@ Current bookmark managers suffer from cluttered organizational hierarchies and l
 3. **Authentication & Data Sync** — User login via Supabase Auth with real-time PostgreSQL database persistence.
 
 ## 4. Non-Goals
-- AI-based auto-tagging suggestions are not implemented in this version.
-- Paid subscription billing and Stripe checkout are not implemented in this version.
-- Multi-user collaborative workspace sharing is not implemented in this version.
-- Browser extensions for Firefox or Safari are not supported in this version.
+- AI-based auto-tagging suggestions are not implemented in this version, because quick manual tags are enough.
+- Paid subscription billing and Stripe checkout are not implemented in this version, because the first version is free.
+- Multi-user collaborative workspace sharing is not implemented in this version, because each user saves links for themselves.
+- Browser extensions for Firefox or Safari are not supported in this version, because the target users work in Chrome.
 - Folder/collection-based classification is not implemented in this version (tags cover it).
 
 ## 5. Technical Constraints & Prior Decisions

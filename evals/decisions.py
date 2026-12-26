@@ -4,7 +4,7 @@
 Usage:
     python3 evals/decisions.py judge <set>=<results-dir>... [--only 1,2,3] [--out DIR]
     python3 evals/decisions.py report [--set <set>] [--only 1,2,3] [--out DIR]
-    python3 evals/decisions.py sample --set <set> [--only 1,2,3] [--verdicts]  # left out and unmarked, to check by hand
+    python3 evals/decisions.py sample --set <set> [--only 1,2,3] [--confirmed] [--verdicts]  # unmarked, to check by hand
 
 Works like sentences.py, which it builds on, with the criterion of issue #72: a decision
 is marked once, where it first appears. The method: results/mark-once/README.md.
@@ -27,7 +27,7 @@ from run import BOOL, STRING, RunFailed, UsageLimit, array, dump, obj  # noqa: E
 from score import EVALS, total  # noqa: E402
 
 OUT = EVALS / "results" / "mark-once"
-SEED, PER_PRD = "issue-72", 5  # of the sample to check by hand
+SEED, PER_PRD, PER_PRD_CONFIRMED = "issue-72", 5, 2  # of the samples to check by hand
 
 CRITERION = """\
 **확인된 내용**은 사용자가 직접 말한 것과 묻는 말에 답한 것입니다. 질문이 내놓은 제안이나 선택지에 동의한 것, 요약을 보고 직접 고친 것도 여기에 듭니다. 요약에 "네"라고 한 것은 그 전에 묻고 답한 것만 확인합니다. 인터뷰어가 대신 채운 것은 "네" 뒤에도 확인되지 않은 것입니다.
@@ -353,6 +353,13 @@ def sources(data):
     return out
 
 
+def in_summary(data, row):
+    """Does the summary state any of its sentences? `sources` puts a decision under "not in the
+    summary" as soon as one of them, such as a test of it, goes beyond the summary."""
+    return any(sum(v["sentences"][i - 1]["settled"] in FILLED for v in data["votes"]) * 2 >= len(data["votes"])
+               for i in row["ids"])
+
+
 def kinds_of(data):
     return {s["id"]: s["kind"] for s in data["sentences"]}
 
@@ -402,6 +409,10 @@ def report(sets):
             out += ["Without a mark, by where the decision comes from:\n", S.table(
                 ["Runs", "The user was undecided", "Technical default, never asked", "Only in the summary, never asked",
                  "Not in the summary either"], rows)]
+            rows = [[part, *(f"{without(rs)}/{len(rs)}" for rs in ([r for s, r in found if s == there] for there in (True, False)))]
+                    for part, some in each.items() for found in [[(in_summary(d, r), r) for _, d in some for r in tally(d)["decisions"]]]]
+            out += ["The same, if a decision is in the summary as soon as one of its sentences is:\n", S.table(
+                ["Runs", "In the summary", "Not in the summary"], rows)]
         for part, some in parts.items():
             _, _, spare = pooled([tally(d) for _, d in some])
             out += [f"Marks not needed, {part}: " + ", ".join(f"{k} {n}" for k, n in spare.most_common()) + ".\n"]
@@ -452,11 +463,22 @@ def left_out(data):
             if s["kind"] == "-" and not places[s["id"]] and sum(map(fits, votes)) * 2 >= len(votes)]
 
 
-def sample(name, personas, verdicts):
+def taken_as_confirmed(data):
+    """Sentences without a mark that need none because at least half of the sessions say the
+    user said it or agreed to it. Those that decide nothing are left out."""
+    places, _ = reach(data)
+    others = {s["id"] for s in left_out(data)}
+    return [s for s, votes in zip(data["sentences"], ballots(data))
+            if s["kind"] == "-" and not places[s["id"]] and s["id"] not in others
+            and sum(v["settled"] in ("said", "agreed") and v["kind"] != "none" for v in votes) * 2 >= len(votes)]
+
+
+def sample(name, personas, verdicts, confirmed=False):
+    seed, size = (f"{SEED} confirmed", PER_PRD_CONFIRMED) if confirmed else (SEED, PER_PRD)
     for persona, runs in personas.items():
         for d in runs:
-            pool = left_out(d)
-            pick = random.Random(f"{SEED} {name} {persona} {d['run']}").sample(pool, min(PER_PRD, len(pool)))
+            pool = (taken_as_confirmed if confirmed else left_out)(d)
+            pick = random.Random(f"{seed} {name} {persona} {d['run']}").sample(pool, min(size, len(pool)))
             print(f"## {name}/{persona}/{d['run']}: {len(pick)} of {len(pool)}\n")
             for s in sorted(pick, key=lambda s: s["id"]):
                 print(f"- [{s['id']}] {s['where']}\n  {s['text']}")
@@ -471,6 +493,7 @@ def main():
     cli.add_argument("sets", nargs="*")
     cli.add_argument("--only", default="1,2,3,4,5", help="numbers of the personas")
     cli.add_argument("--set", help="the set to report, or to draw the sample from")
+    cli.add_argument("--confirmed", action="store_true", help="draw from what the judges took as said or agreed")
     cli.add_argument("--verdicts", action="store_true", help="show the answers of the judges with the sample")
     cli.add_argument("--out", type=Path, default=OUT)
     given = cli.parse_args()
@@ -480,7 +503,7 @@ def main():
         if given.command == "report":
             print(report({n: x for n, x in sets.items() if given.set in (None, n)}), end="")
         elif given.set in sets:
-            sample(given.set, sets[given.set], given.verdicts)
+            sample(given.set, sets[given.set], given.verdicts, given.confirmed)
         else:
             cli.error(f"--set must be one of: {', '.join(sets)}")
         return 0

@@ -17,10 +17,10 @@ Building positive daily habits is difficult when tracking apps are overly compli
 3. **Local Data Persistence** — Check-ins are saved instantly on the device, also offline.
 
 ## 4. Non-Goals
-- Social sharing and leaderboards are not implemented in this version.
-- Complex numeric habit tracking (e.g. counting exact milliliters of water) is not implemented in this version.
+- Social sharing and leaderboards are not implemented in this version, because the app is for one person.
+- Complex numeric habit tracking (e.g. counting exact milliliters of water) is not implemented in this version, because logging has to take a single tap.
 - User accounts and login are not implemented in this version, because habits stay on one device. (assumption)
-- Push notifications via native mobile device services are not implemented in this version. (assumption)
+- Push notifications via native mobile device services are not implemented in this version, because the product is a web app. (assumption)
 
 ## 5. Technical Constraints & Prior Decisions
 - Single-page web application using standard React and Tailwind CSS — rationale: non-developer personal utility tool with quick deployment (assumption)
