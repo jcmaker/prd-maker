@@ -1,0 +1,3714 @@
+{
+  "sessions": [
+    {
+      "step": "vote 1",
+      "ok": true,
+      "tokens": {
+        "input": 2,
+        "output": 9644,
+        "cache_write": 6518,
+        "cache_read": 2142
+      },
+      "models": [
+        "claude-opus-5-6"
+      ]
+    },
+    {
+      "step": "vote 2",
+      "ok": true,
+      "tokens": {
+        "input": 2,
+        "output": 9977,
+        "cache_write": 362,
+        "cache_read": 8300
+      },
+      "models": [
+        "claude-opus-5-6"
+      ]
+    },
+    {
+      "step": "vote 3",
+      "ok": true,
+      "tokens": {
+        "input": 2,
+        "output": 10381,
+        "cache_write": 362,
+        "cache_read": 8300
+      },
+      "models": [
+        "claude-opus-5-6"
+      ]
+    },
+    {
+      "step": "groups 1",
+      "ok": true,
+      "tokens": {
+        "input": 2,
+        "output": 670,
+        "cache_write": 4389,
+        "cache_read": 738
+      },
+      "models": [
+        "claude-opus-5-6"
+      ]
+    },
+    {
+      "step": "groups 2",
+      "ok": true,
+      "tokens": {
+        "input": 2,
+        "output": 709,
+        "cache_write": 361,
+        "cache_read": 4766
+      },
+      "models": [
+        "claude-opus-5-6"
+      ]
+    }
+  ],
+  "votes": [
+    [
+      {
+        "id": 1,
+        "what": "",
+        "why": "Background on the problem; it decides nothing.",
+        "quote": "",
+        "settled": "none",
+        "kind": "none"
+      },
+      {
+        "id": 2,
+        "what": "Core features with a weekday morning summary",
+        "why": "The user confirmed the features, and weekday posting was marked as an assumption in the approved summary.",
+        "quote": "the summary goes out at 09:00 on weekdays `(assumption)`",
+        "settled": "agreed_as_assumption",
+        "kind": "A"
+      },
+      {
+        "id": 3,
+        "what": "Median first-review wait below 24 hours",
+        "why": "The user stated this success target.",
+        "quote": "the median review wait drops below 24 hours",
+        "settled": "said",
+        "kind": "C"
+      },
+      {
+        "id": 4,
+        "what": "One team of 8 in one Slack workspace",
+        "why": "The user picked the own-team option, which states one Slack workspace.",
+        "quote": "One Slack workspace and one GitHub org.",
+        "settled": "agreed",
+        "kind": "A"
+      },
+      {
+        "id": 5,
+        "what": "Reminder contains a link",
+        "why": "The DM was confirmed, but the link in it was never mentioned.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 6,
+        "what": "Summary shows every waiting PR",
+        "why": "The user never confirmed that the summary covers all waiting PRs rather than overdue ones.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 7,
+        "what": "Poll GitHub for pending review requests",
+        "why": "Polling was marked as an assumption in the approved summary, and it sets the integration with GitHub.",
+        "quote": "The bot polls GitHub and uses Slack Socket Mode, so it needs no public URL `(assumption)`.",
+        "settled": "agreed_as_assumption",
+        "kind": "B"
+      },
+      {
+        "id": 8,
+        "what": "Nights and weekends do not count",
+        "why": "The approved summary states this rule.",
+        "quote": "weekends don't count, and nights don't either because only working hours do.",
+        "settled": "agreed",
+        "kind": "A"
+      },
+      {
+        "id": 9,
+        "what": "DM includes a link to the PR",
+        "why": "The 8-hour DM was confirmed, but its link content was not.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 10,
+        "what": "DMs only during working hours",
+        "why": "The approved summary states this.",
+        "quote": "DMs therefore go out only during working hours.",
+        "settled": "agreed",
+        "kind": "A"
+      },
+      {
+        "id": 11,
+        "what": "Summary at 09:00 on weekdays",
+        "why": "The time was marked as an assumption in the approved summary.",
+        "quote": "the summary goes out at 09:00 on weekdays `(assumption)`",
+        "settled": "agreed_as_assumption",
+        "kind": "A"
+      },
+      {
+        "id": 12,
+        "what": "One DM per review request",
+        "why": "This was marked as an assumption in the approved summary.",
+        "quote": "Each reviewer gets one DM per review request `(assumption)`",
+        "settled": "agreed_as_assumption",
+        "kind": "A"
+      },
+      {
+        "id": 13,
+        "what": "No repeat pings or escalation",
+        "why": "The approved summary lists this as not in v1.",
+        "quote": "**Not in v1:** repeat pings and escalation",
+        "settled": "agreed",
+        "kind": "A"
+      },
+      {
+        "id": 14,
+        "what": "No other interactive message controls",
+        "why": "Only the snooze button was excluded in the interview, not all interactive controls.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 15,
+        "what": "No on-demand PR list",
+        "why": "The approved summary lists this as not in v1.",
+        "quote": "a snooze button, an on-demand PR list command",
+        "settled": "agreed",
+        "kind": "A"
+      },
+      {
+        "id": 16,
+        "what": "One team in one workspace only",
+        "why": "Excluding other teams and workspaces was marked as an assumption in the approved summary.",
+        "quote": "support for other teams or workspaces `(the last one is an assumption)`",
+        "settled": "agreed_as_assumption",
+        "kind": "A"
+      },
+      {
+        "id": 17,
+        "what": "Other teams and workspaces excluded",
+        "why": "This exclusion was marked as an assumption in the approved summary.",
+        "quote": "support for other teams or workspaces `(the last one is an assumption)`",
+        "settled": "agreed_as_assumption",
+        "kind": "A"
+      },
+      {
+        "id": 18,
+        "what": "Holidays and time off count as working days",
+        "why": "Holidays and time off were never discussed, and they change when DMs arrive.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 19,
+        "what": "No web dashboard or settings screen",
+        "why": "A dashboard or settings screen was never discussed.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 20,
+        "what": "Bot only reads from GitHub",
+        "why": "The read-only limit was never discussed.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 21,
+        "what": "No PR comments, assignment or state changes",
+        "why": "These exclusions were never discussed.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 22,
+        "what": "TypeScript with Slack Bolt",
+        "why": "The user named this stack.",
+        "quote": "TypeScript, Slack Bolt, Postgres.",
+        "settled": "said",
+        "kind": "B"
+      },
+      {
+        "id": 23,
+        "what": "Postgres as fixed company standard",
+        "why": "The user said this cannot be changed.",
+        "quote": "Postgres is the company standard, so that can't be changed.",
+        "settled": "said",
+        "kind": "B"
+      },
+      {
+        "id": 24,
+        "what": "In-house Kubernetes deployment",
+        "why": "The user stated the deployment target.",
+        "quote": "It deploys to our in-house Kubernetes",
+        "settled": "said",
+        "kind": "B"
+      },
+      {
+        "id": 25,
+        "what": "GitHub polling and Slack Socket Mode",
+        "why": "This was marked as an assumption in the approved summary.",
+        "quote": "The bot polls GitHub and uses Slack Socket Mode, so it needs no public URL `(assumption)`.",
+        "settled": "agreed_as_assumption",
+        "kind": "B"
+      },
+      {
+        "id": 26,
+        "what": "Config file maps GitHub users to Slack users",
+        "why": "This was marked as an assumption in the approved summary.",
+        "quote": "A config file maps GitHub usernames to Slack users `(assumption)`.",
+        "settled": "agreed_as_assumption",
+        "kind": "B"
+      },
+      {
+        "id": 27,
+        "what": "Threshold of 8 working hours",
+        "why": "The user set this threshold and excluded weekends.",
+        "quote": "Let's make the threshold 8 working hours, not 24 hours.",
+        "settled": "said",
+        "kind": "A"
+      },
+      {
+        "id": 28,
+        "what": "Default working hours 09:00–18:00",
+        "why": "The default was marked as an assumption in the message the user approved.",
+        "quote": "I'll make working hours a config setting with a default of 09:00–18:00 in one team timezone, marked `(assumption)`.",
+        "settled": "agreed_as_assumption",
+        "kind": "A"
+      },
+      {
+        "id": 29,
+        "what": "Working hours are configurable",
+        "why": "The configurable setting was stated as part of an assumption the user approved.",
+        "quote": "I'll make working hours a config setting with a default of 09:00–18:00 in one team timezone, marked `(assumption)`.",
+        "settled": "agreed_as_assumption",
+        "kind": "A"
+      },
+      {
+        "id": 30,
+        "what": "Timezone as a required IANA setting",
+        "why": "The setting's format and required status were not confirmed, but they are easily changed configuration details.",
+        "quote": "",
+        "settled": "open",
+        "kind": "free"
+      },
+      {
+        "id": 31,
+        "what": "Only explicitly listed repositories are watched",
+        "why": "Which repositories are covered was never discussed, and the user would notice missing ones.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 32,
+        "what": "Read-only token for GitHub access",
+        "why": "The GitHub authentication method was never confirmed.",
+        "quote": "",
+        "settled": "open",
+        "kind": "B"
+      },
+      {
+        "id": 33,
+        "what": "Polling every 10 minutes",
+        "why": "The interval was not confirmed, but it is an easily changed internal setting.",
+        "quote": "",
+        "settled": "open",
+        "kind": "free"
+      },
+      {
+        "id": 34,
+        "what": "Single replica",
+        "why": "This was not confirmed, but it is an easily changed operational detail.",
+        "quote": "",
+        "settled": "open",
+        "kind": "free"
+      },
+      {
+        "id": 35,
+        "what": "Stored PR fields",
+        "why": "The stored data was never confirmed, and it defines the data model.",
+        "quote": "",
+        "settled": "open",
+        "kind": "B"
+      },
+      {
+        "id": 36,
+        "what": "Stored review request fields",
+        "why": "The stored data was never confirmed, and it defines the data model.",
+        "quote": "",
+        "settled": "open",
+        "kind": "B"
+      },
+      {
+        "id": 37,
+        "what": "Stored first-review data",
+        "why": "The user never confirmed storing this data.",
+        "quote": "",
+        "settled": "open",
+        "kind": "B"
+      },
+      {
+        "id": 38,
+        "what": "Stored summary post data",
+        "why": "The user never confirmed storing this data.",
+        "quote": "",
+        "settled": "open",
+        "kind": "B"
+      },
+      {
+        "id": 39,
+        "what": "Secrets come from environment variables",
+        "why": "This was not discussed, but it is an invisible and easily changed implementation detail.",
+        "quote": "",
+        "settled": "open",
+        "kind": "free"
+      },
+      {
+        "id": 40,
+        "what": "One DM at 8 working hours",
+        "why": "One DM per request was marked as an assumption in the approved summary.",
+        "quote": "Each reviewer gets one DM per review request `(assumption)`",
+        "settled": "agreed_as_assumption",
+        "kind": "A"
+      },
+      {
+        "id": 41,
+        "what": "Load settings at startup",
+        "why": "This was not discussed and is an internal implementation detail.",
+        "quote": "",
+        "settled": "open",
+        "kind": "free"
+      },
+      {
+        "id": 42,
+        "what": "Exit when a setting is missing or invalid",
+        "why": "This was not discussed and is an easily changed startup detail.",
+        "quote": "",
+        "settled": "open",
+        "kind": "free"
+      },
+      {
+        "id": 43,
+        "what": "Versioned schema migrations",
+        "why": "This was not discussed and is an implementation detail within the fixed stack.",
+        "quote": "",
+        "settled": "open",
+        "kind": "free"
+      },
+      {
+        "id": 44,
+        "what": "Fetching with pagination from configured repositories",
+        "why": "The fetching details were not discussed and are internal.",
+        "quote": "",
+        "settled": "open",
+        "kind": "free"
+      },
+      {
+        "id": 45,
+        "what": "When the wait starts, including drafts",
+        "why": "The start rule for draft PRs was never discussed, and it changes when DMs arrive.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 46,
+        "what": "What ends the wait",
+        "why": "The user never confirmed these ending conditions, and they decide who gets a DM.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 47,
+        "what": "Re-request gets its own wait and DM",
+        "why": "Handling of re-requested reviews was never discussed.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 48,
+        "what": "Count only working hours in the team timezone",
+        "why": "The working-hours setting in one team timezone was approved as an assumption, and daylight saving handling follows from it.",
+        "quote": "I'll make working hours a config setting with a default of 09:00–18:00 in one team timezone, marked `(assumption)`.",
+        "settled": "agreed_as_assumption",
+        "kind": "A"
+      },
+      {
+        "id": 49,
+        "what": "DM the mapped Slack user at 8 hours",
+        "why": "The DM was confirmed, and the user mapping was approved as an assumption.",
+        "quote": "A config file maps GitHub usernames to Slack users `(assumption)`.",
+        "settled": "agreed_as_assumption",
+        "kind": "A"
+      },
+      {
+        "id": 50,
+        "what": "DM contents",
+        "why": "The fields shown in the DM were never discussed.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 51,
+        "what": "Hold late DMs until the next working period",
+        "why": "The user left the hold undecided, and the approved summary does not say when a held DM is sent.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 52,
+        "what": "Record sent DMs in Postgres",
+        "why": "The recording mechanism was not confirmed, but it is an internal way to keep to one DM.",
+        "quote": "",
+        "settled": "open",
+        "kind": "free"
+      },
+      {
+        "id": 53,
+        "what": "Log and retry failed Slack sends",
+        "why": "Error handling was not discussed and is an internal detail.",
+        "quote": "",
+        "settled": "open",
+        "kind": "free"
+      },
+      {
+        "id": 54,
+        "what": "Unmapped reviewers get only a log warning",
+        "why": "This case was never discussed, and those reviewers would get no DM.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 55,
+        "what": "No DMs for team review requests",
+        "why": "Team review requests were never discussed, and people would notice missing DMs.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 56,
+        "what": "Handling of failed GitHub requests",
+        "why": "This was not discussed and is internal error handling.",
+        "quote": "",
+        "settled": "open",
+        "kind": "free"
+      },
+      {
+        "id": 57,
+        "what": "Store first review time by a non-author",
+        "why": "Storing this data and excluding the author were never confirmed.",
+        "quote": "",
+        "settled": "open",
+        "kind": "B"
+      },
+      {
+        "id": 58,
+        "what": "Dockerfile, manifests and health endpoint",
+        "why": "These were not discussed and are implementation details of the confirmed Kubernetes deployment.",
+        "quote": "",
+        "settled": "open",
+        "kind": "free"
+      },
+      {
+        "id": 59,
+        "what": "Replaceable clock and clients in tests",
+        "why": "This was not discussed and is an internal test design detail.",
+        "quote": "",
+        "settled": "open",
+        "kind": "free"
+      },
+      {
+        "id": 60,
+        "what": "Test and build commands pass",
+        "why": "The commands were not discussed and are tooling details.",
+        "quote": "",
+        "settled": "open",
+        "kind": "free"
+      },
+      {
+        "id": 61,
+        "what": "DM at 17:00 for a 09:00 request",
+        "why": "The example applies the threshold to the default working hours approved as an assumption.",
+        "quote": "I'll make working hours a config setting with a default of 09:00–18:00 in one team timezone, marked `(assumption)`.",
+        "settled": "agreed_as_assumption",
+        "kind": "A"
+      },
+      {
+        "id": 62,
+        "what": "Wait carries over the weekend",
+        "why": "The example applies the weekend rule to the default working hours approved as an assumption.",
+        "quote": "I'll make working hours a config setting with a default of 09:00–18:00 in one team timezone, marked `(assumption)`.",
+        "settled": "agreed_as_assumption",
+        "kind": "A"
+      },
+      {
+        "id": 63,
+        "what": "Late-detected DM waits until next working day",
+        "why": "The user never confirmed when a held DM is sent.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 64,
+        "what": "No duplicate DM after a restart",
+        "why": "This tests the one-DM rule, which was approved as an assumption.",
+        "quote": "Each reviewer gets one DM per review request `(assumption)`",
+        "settled": "agreed_as_assumption",
+        "kind": "A"
+      },
+      {
+        "id": 65,
+        "what": "No DM when reviewed before the threshold",
+        "why": "This follows directly from the confirmed 8-working-hour threshold.",
+        "quote": "",
+        "settled": "follows",
+        "kind": "A"
+      },
+      {
+        "id": 66,
+        "what": "Retry a failed send on the next poll",
+        "why": "The retry behaviour was not discussed and is internal error handling.",
+        "quote": "",
+        "settled": "open",
+        "kind": "free"
+      },
+      {
+        "id": 67,
+        "what": "Unmapped reviewer gets only a log warning",
+        "why": "Handling of unmapped reviewers was never discussed.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 68,
+        "what": "Exit when the timezone is missing",
+        "why": "This was not discussed and is an easily changed startup detail.",
+        "quote": "",
+        "settled": "open",
+        "kind": "free"
+      },
+      {
+        "id": 69,
+        "what": "Health endpoint returns 200",
+        "why": "The health endpoint was not discussed and is an operational detail.",
+        "quote": "",
+        "settled": "open",
+        "kind": "free"
+      },
+      {
+        "id": 70,
+        "what": "One summary every weekday morning",
+        "why": "Weekday posting was marked as an assumption in the approved summary.",
+        "quote": "the summary goes out at 09:00 on weekdays `(assumption)`",
+        "settled": "agreed_as_assumption",
+        "kind": "A"
+      },
+      {
+        "id": 71,
+        "what": "Channel ID as a required setting",
+        "why": "This was not discussed and is an easily changed configuration detail.",
+        "quote": "",
+        "settled": "open",
+        "kind": "free"
+      },
+      {
+        "id": 72,
+        "what": "Summary at 09:00 Monday to Friday",
+        "why": "The time was marked as an assumption in the approved summary.",
+        "quote": "the summary goes out at 09:00 on weekdays `(assumption)`",
+        "settled": "agreed_as_assumption",
+        "kind": "A"
+      },
+      {
+        "id": 73,
+        "what": "Summary lists all waiting PRs, not only overdue",
+        "why": "The scope of the summary was never confirmed.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 74,
+        "what": "Fields shown per PR in the summary",
+        "why": "The summary contents were never discussed.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 75,
+        "what": "Sort order and overdue mark",
+        "why": "Sorting and marking were never discussed.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 76,
+        "what": "How unmapped reviewers and teams are shown",
+        "why": "This display rule was never discussed.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 77,
+        "what": "Message when nothing is waiting",
+        "why": "The empty case was never discussed, and the team would see the message.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 78,
+        "what": "Record summary posts in Postgres",
+        "why": "The recording mechanism was not confirmed, but it is an internal way to avoid duplicates.",
+        "quote": "",
+        "settled": "open",
+        "kind": "free"
+      },
+      {
+        "id": 79,
+        "what": "Late summary after an outage, or skip the day",
+        "why": "Catch-up behaviour was never discussed, and the team would notice it.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 80,
+        "what": "Command that prints the success metric",
+        "why": "The user never asked for or confirmed a metrics command.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 81,
+        "what": "Phase 2 tests pass",
+        "why": "The test command was not discussed and is a tooling detail.",
+        "quote": "",
+        "settled": "open",
+        "kind": "free"
+      },
+      {
+        "id": 82,
+        "what": "Summary scope, order and overdue mark",
+        "why": "The listing, sorting and marking rules were never confirmed.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 83,
+        "what": "Summaries only on weekdays at 09:00",
+        "why": "This tests the schedule approved as an assumption.",
+        "quote": "the summary goes out at 09:00 on weekdays `(assumption)`",
+        "settled": "agreed_as_assumption",
+        "kind": "A"
+      },
+      {
+        "id": 84,
+        "what": "No second summary on the same day",
+        "why": "This follows from one summary every morning.",
+        "quote": "",
+        "settled": "follows",
+        "kind": "A"
+      },
+      {
+        "id": 85,
+        "what": "Late summary when the bot starts after 09:00",
+        "why": "Catch-up posting was never discussed.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 86,
+        "what": "Message when no PRs are waiting",
+        "why": "The empty case was never discussed.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 87,
+        "what": "Metrics command prints the median",
+        "why": "The command was never confirmed, and the numbers are only example input.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 88,
+        "what": "Median first-review wait below 24 hours",
+        "why": "The user stated this success target.",
+        "quote": "the median review wait drops below 24 hours",
+        "settled": "said",
+        "kind": "C"
+      },
+      {
+        "id": 89,
+        "what": "Metric measured as elapsed time without weekends",
+        "why": "This measurement was marked as an assumption in the approved summary, and it defines the 24-hour target.",
+        "quote": "I'd measure that as elapsed time excluding weekends `(assumption)`.",
+        "settled": "agreed_as_assumption",
+        "kind": "C"
+      },
+      {
+        "id": 90,
+        "what": "30-day window for the median",
+        "why": "The user never mentioned a 30-day window for the success metric.",
+        "quote": "",
+        "settled": "open",
+        "kind": "C"
+      }
+    ],
+    [
+      {
+        "id": 1,
+        "what": "",
+        "why": "Background on the problem; it decides nothing.",
+        "quote": "",
+        "settled": "none",
+        "kind": "none"
+      },
+      {
+        "id": 2,
+        "what": "Core features, with the summary on weekday mornings",
+        "why": "Features were confirmed, and the weekday schedule was agreed as an assumption.",
+        "quote": "the summary goes out at 09:00 on weekdays `(assumption)`",
+        "settled": "agreed_as_assumption",
+        "kind": "A"
+      },
+      {
+        "id": 3,
+        "what": "Success target of median wait below 24 hours",
+        "why": "The user stated this target number.",
+        "quote": "the median review wait drops below 24 hours",
+        "settled": "said",
+        "kind": "C"
+      },
+      {
+        "id": 4,
+        "what": "One team of 8 in one Slack workspace",
+        "why": "The user picked the own-team option, which states one workspace.",
+        "quote": "My own team: One Slack workspace and one GitHub org.",
+        "settled": "agreed",
+        "kind": "A"
+      },
+      {
+        "id": 5,
+        "what": "Reminder contains a link",
+        "why": "The user confirmed the DM but never a link in it, which reviewers would see.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 6,
+        "what": "Summary shows every waiting PR",
+        "why": "Whether the summary covers every waiting PR or only overdue ones was never confirmed.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 7,
+        "what": "Polling GitHub for pending review requests",
+        "why": "Polling was stated as an assumption in the confirmed summary and is an integration choice.",
+        "quote": "The bot polls GitHub and uses Slack Socket Mode, so it needs no public URL `(assumption)`",
+        "settled": "agreed_as_assumption",
+        "kind": "B"
+      },
+      {
+        "id": 8,
+        "what": "Only working hours count",
+        "why": "The confirmed summary states this counting rule.",
+        "quote": "weekends don't count, and nights don't either because only working hours do",
+        "settled": "agreed",
+        "kind": "A"
+      },
+      {
+        "id": 9,
+        "what": "DM includes a link to the PR",
+        "why": "The DM and threshold were confirmed, but the link content was not.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 10,
+        "what": "DMs only during working hours",
+        "why": "The confirmed summary states it.",
+        "quote": "DMs therefore go out only during working hours.",
+        "settled": "agreed",
+        "kind": "A"
+      },
+      {
+        "id": 11,
+        "what": "Summary at 09:00 on weekdays",
+        "why": "The time was agreed as an assumption in the summary.",
+        "quote": "the summary goes out at 09:00 on weekdays `(assumption)`",
+        "settled": "agreed_as_assumption",
+        "kind": "A"
+      },
+      {
+        "id": 12,
+        "what": "One DM per review request",
+        "why": "It was marked as an assumption in the confirmed summary.",
+        "quote": "Each reviewer gets one DM per review request `(assumption)`",
+        "settled": "agreed_as_assumption",
+        "kind": "A"
+      },
+      {
+        "id": 13,
+        "what": "No repeat pings or escalation",
+        "why": "The confirmed summary lists this as not in v1.",
+        "quote": "**Not in v1:** repeat pings and escalation, a snooze button, an on-demand PR list command",
+        "settled": "agreed",
+        "kind": "A"
+      },
+      {
+        "id": 14,
+        "what": "No other interactive message controls",
+        "why": "Only the snooze button was confirmed as excluded, not all interactive controls.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 15,
+        "what": "No on-demand PR list",
+        "why": "The confirmed summary lists this as not in v1.",
+        "quote": "repeat pings and escalation, a snooze button, an on-demand PR list command",
+        "settled": "agreed",
+        "kind": "A"
+      },
+      {
+        "id": 16,
+        "what": "One team in one workspace",
+        "why": "The user picked the option that states this scope.",
+        "quote": "My own team: One Slack workspace and one GitHub org.",
+        "settled": "agreed",
+        "kind": "A"
+      },
+      {
+        "id": 17,
+        "what": "Other teams and workspaces excluded",
+        "why": "The confirmed summary marks this exclusion as an assumption.",
+        "quote": "support for other teams or workspaces `(the last one is an assumption)`",
+        "settled": "agreed_as_assumption",
+        "kind": "A"
+      },
+      {
+        "id": 18,
+        "what": "Holidays and time off count as working days",
+        "why": "Never discussed, and it changes when DMs and summaries arrive.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 19,
+        "what": "No web dashboard or settings screen",
+        "why": "This exclusion was never raised with the user.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 20,
+        "what": "Bot only reads from GitHub",
+        "why": "The read-only limit was never raised with the user.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 21,
+        "what": "No PR comments, assignment or state changes",
+        "why": "These exclusions were never raised with the user.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 22,
+        "what": "TypeScript with Slack Bolt",
+        "why": "The user named this stack.",
+        "quote": "TypeScript, Slack Bolt, Postgres.",
+        "settled": "said",
+        "kind": "B"
+      },
+      {
+        "id": 23,
+        "what": "Postgres, fixed",
+        "why": "The user said it is the company standard and cannot change.",
+        "quote": "Postgres is the company standard, so that can't be changed",
+        "settled": "said",
+        "kind": "B"
+      },
+      {
+        "id": 24,
+        "what": "In-house Kubernetes deployment",
+        "why": "The user stated the hosting.",
+        "quote": "It deploys to our in-house Kubernetes",
+        "settled": "said",
+        "kind": "B"
+      },
+      {
+        "id": 25,
+        "what": "GitHub polling and Slack Socket Mode",
+        "why": "Agreed in the summary, where it is marked as an assumption.",
+        "quote": "The bot polls GitHub and uses Slack Socket Mode, so it needs no public URL `(assumption)`",
+        "settled": "agreed_as_assumption",
+        "kind": "B"
+      },
+      {
+        "id": 26,
+        "what": "Config file for user mapping",
+        "why": "Agreed in the summary, where it is marked as an assumption.",
+        "quote": "A config file maps GitHub usernames to Slack users `(assumption)`",
+        "settled": "agreed_as_assumption",
+        "kind": "B"
+      },
+      {
+        "id": 27,
+        "what": "Threshold of 8 working hours",
+        "why": "The user set this threshold and excluded weekends.",
+        "quote": "Let's make the threshold 8 working hours, not 24 hours.",
+        "settled": "said",
+        "kind": "A"
+      },
+      {
+        "id": 28,
+        "what": "Default working hours 09:00–18:00",
+        "why": "Stated as an assumption in the message the user confirmed.",
+        "quote": "a default of 09:00–18:00 in one team timezone, marked `(assumption)`",
+        "settled": "agreed_as_assumption",
+        "kind": "A"
+      },
+      {
+        "id": 29,
+        "what": "Working hours are configurable",
+        "why": "The confirmed message makes working hours a config setting, marked as an assumption.",
+        "quote": "I'll make working hours a config setting with a default of 09:00–18:00 in one team timezone, marked `(assumption)`",
+        "settled": "agreed_as_assumption",
+        "kind": "A"
+      },
+      {
+        "id": 30,
+        "what": "Timezone as a required IANA config value",
+        "why": "The format and required status were not confirmed but are easily changed configuration details.",
+        "quote": "",
+        "settled": "open",
+        "kind": "free"
+      },
+      {
+        "id": 31,
+        "what": "Only explicitly listed repositories are watched",
+        "why": "Never discussed, and it determines which PRs get reminders.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 32,
+        "what": "Read-only token for GitHub access",
+        "why": "The authentication method for GitHub was never confirmed.",
+        "quote": "",
+        "settled": "open",
+        "kind": "B"
+      },
+      {
+        "id": 33,
+        "what": "10-minute polling interval",
+        "why": "Not confirmed, but it is an easily changed internal setting.",
+        "quote": "",
+        "settled": "open",
+        "kind": "free"
+      },
+      {
+        "id": 34,
+        "what": "Single replica",
+        "why": "Not confirmed, but it is an invisible, easily changed deployment detail.",
+        "quote": "",
+        "settled": "open",
+        "kind": "free"
+      },
+      {
+        "id": 35,
+        "what": "Stored PR fields",
+        "why": "The stored data was never confirmed.",
+        "quote": "",
+        "settled": "open",
+        "kind": "B"
+      },
+      {
+        "id": 36,
+        "what": "Stored review request fields",
+        "why": "The stored data was never confirmed.",
+        "quote": "",
+        "settled": "open",
+        "kind": "B"
+      },
+      {
+        "id": 37,
+        "what": "Stored first-review data",
+        "why": "The stored data was never confirmed.",
+        "quote": "",
+        "settled": "open",
+        "kind": "B"
+      },
+      {
+        "id": 38,
+        "what": "Stored summary post data",
+        "why": "The stored data was never confirmed.",
+        "quote": "",
+        "settled": "open",
+        "kind": "B"
+      },
+      {
+        "id": 39,
+        "what": "Secrets come from environment variables",
+        "why": "Not confirmed, but it is an invisible and easily changed implementation detail.",
+        "quote": "",
+        "settled": "open",
+        "kind": "free"
+      },
+      {
+        "id": 40,
+        "what": "One DM at 8 working hours",
+        "why": "The threshold was confirmed, and the single DM was agreed as an assumption.",
+        "quote": "Each reviewer gets one DM per review request `(assumption)`",
+        "settled": "agreed_as_assumption",
+        "kind": "A"
+      },
+      {
+        "id": 41,
+        "what": "Load settings at startup",
+        "why": "Unconfirmed internal implementation detail.",
+        "quote": "",
+        "settled": "open",
+        "kind": "free"
+      },
+      {
+        "id": 42,
+        "what": "Exit on missing or invalid setting",
+        "why": "Unconfirmed startup handling that is easy to change.",
+        "quote": "",
+        "settled": "open",
+        "kind": "free"
+      },
+      {
+        "id": 43,
+        "what": "Versioned schema migrations",
+        "why": "Unconfirmed internal implementation detail.",
+        "quote": "",
+        "settled": "open",
+        "kind": "free"
+      },
+      {
+        "id": 44,
+        "what": "Fetching procedure with pagination",
+        "why": "Unconfirmed internal detail of how polling works.",
+        "quote": "",
+        "settled": "open",
+        "kind": "free"
+      },
+      {
+        "id": 45,
+        "what": "When the wait starts, including drafts",
+        "why": "The start point and draft handling were never confirmed and change when DMs arrive.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 46,
+        "what": "Events that end the wait",
+        "why": "The ending conditions were never confirmed and decide who gets a DM.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 47,
+        "what": "Re-requested review gets a new wait and DM",
+        "why": "Handling of re-requests was never raised, and reviewers would notice it.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 48,
+        "what": "Wait counted in working hours in the team timezone",
+        "why": "Configured hours in one team timezone were agreed as an assumption.",
+        "quote": "I'll make working hours a config setting with a default of 09:00–18:00 in one team timezone, marked `(assumption)`",
+        "settled": "agreed_as_assumption",
+        "kind": "A"
+      },
+      {
+        "id": 49,
+        "what": "DM the mapped user at 8 working hours",
+        "why": "The DM was confirmed, and the user mapping was agreed as an assumption.",
+        "quote": "A config file maps GitHub usernames to Slack users `(assumption)`",
+        "settled": "agreed_as_assumption",
+        "kind": "A"
+      },
+      {
+        "id": 50,
+        "what": "DM contents",
+        "why": "The fields shown in the DM were never confirmed.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 51,
+        "what": "Hold off-hours DMs until the next working period",
+        "why": "It follows from the confirmed rule that DMs go out only during working hours.",
+        "quote": "",
+        "settled": "follows",
+        "kind": "A"
+      },
+      {
+        "id": 52,
+        "what": "No repeated DM after a restart",
+        "why": "It follows from one DM per review request and Postgres as the database.",
+        "quote": "",
+        "settled": "follows",
+        "kind": "A"
+      },
+      {
+        "id": 53,
+        "what": "Log and retry failed sends",
+        "why": "Unconfirmed internal error handling that is easy to change.",
+        "quote": "",
+        "settled": "open",
+        "kind": "free"
+      },
+      {
+        "id": 54,
+        "what": "Unmapped reviewers get only a log warning",
+        "why": "Never confirmed, and it means such a reviewer gets no DM.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 55,
+        "what": "No DMs for team review requests",
+        "why": "Never confirmed, and the team would notice missing reminders.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 56,
+        "what": "Handling of GitHub request failures",
+        "why": "Unconfirmed internal error handling.",
+        "quote": "",
+        "settled": "open",
+        "kind": "free"
+      },
+      {
+        "id": 57,
+        "what": "Store the first review time by a non-author",
+        "why": "This stored information was never confirmed.",
+        "quote": "",
+        "settled": "open",
+        "kind": "B"
+      },
+      {
+        "id": 58,
+        "what": "Dockerfile, manifests and health endpoint",
+        "why": "Unconfirmed deployment details within the chosen Kubernetes hosting.",
+        "quote": "",
+        "settled": "open",
+        "kind": "free"
+      },
+      {
+        "id": 59,
+        "what": "Replaceable clock and clients in tests",
+        "why": "Unconfirmed internal test design.",
+        "quote": "",
+        "settled": "open",
+        "kind": "free"
+      },
+      {
+        "id": 60,
+        "what": "Test and build commands pass",
+        "why": "Unconfirmed tooling check, not a product performance number.",
+        "quote": "",
+        "settled": "open",
+        "kind": "free"
+      },
+      {
+        "id": 61,
+        "what": "DM timing for a Tuesday 09:00 request",
+        "why": "The example follows from the 8-hour threshold, default hours and single DM.",
+        "quote": "",
+        "settled": "follows",
+        "kind": "A"
+      },
+      {
+        "id": 62,
+        "what": "DM timing across a weekend",
+        "why": "The example follows from the threshold, default hours and weekend exclusion.",
+        "quote": "",
+        "settled": "follows",
+        "kind": "A"
+      },
+      {
+        "id": 63,
+        "what": "DM detected after hours goes out next working day",
+        "why": "It follows from DMs going out only during working hours.",
+        "quote": "",
+        "settled": "follows",
+        "kind": "A"
+      },
+      {
+        "id": 64,
+        "what": "No duplicate DM after restart",
+        "why": "It follows from one DM per review request.",
+        "quote": "",
+        "settled": "follows",
+        "kind": "A"
+      },
+      {
+        "id": 65,
+        "what": "No DM when reviewed before the threshold",
+        "why": "It follows from the 8-working-hour threshold.",
+        "quote": "",
+        "settled": "follows",
+        "kind": "A"
+      },
+      {
+        "id": 66,
+        "what": "Retry after a failed send",
+        "why": "Tests unconfirmed internal retry handling.",
+        "quote": "",
+        "settled": "open",
+        "kind": "free"
+      },
+      {
+        "id": 67,
+        "what": "Unmapped reviewer gets only a log warning",
+        "why": "The handling of unmapped reviewers was never confirmed.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 68,
+        "what": "Exit when the timezone setting is missing",
+        "why": "Tests unconfirmed startup handling that is easy to change.",
+        "quote": "",
+        "settled": "open",
+        "kind": "free"
+      },
+      {
+        "id": 69,
+        "what": "Health endpoint check in the cluster",
+        "why": "The DM follows from the feature, and the health endpoint is an unconfirmed internal detail.",
+        "quote": "",
+        "settled": "open",
+        "kind": "free"
+      },
+      {
+        "id": 70,
+        "what": "One summary every weekday morning",
+        "why": "The weekday schedule was agreed as an assumption.",
+        "quote": "the summary goes out at 09:00 on weekdays `(assumption)`",
+        "settled": "agreed_as_assumption",
+        "kind": "A"
+      },
+      {
+        "id": 71,
+        "what": "Channel ID as a required setting",
+        "why": "Unconfirmed configuration detail that is easy to change.",
+        "quote": "",
+        "settled": "open",
+        "kind": "free"
+      },
+      {
+        "id": 72,
+        "what": "Summary at 09:00 Monday to Friday",
+        "why": "Agreed in the summary, where it is marked as an assumption.",
+        "quote": "the summary goes out at 09:00 on weekdays `(assumption)`",
+        "settled": "agreed_as_assumption",
+        "kind": "A"
+      },
+      {
+        "id": 73,
+        "what": "Summary lists all waiting PRs, not only overdue",
+        "why": "The user never confirmed which PRs the summary includes.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 74,
+        "what": "Fields shown per PR in the summary",
+        "why": "The summary contents were never confirmed.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 75,
+        "what": "Sort order and overdue mark",
+        "why": "The summary's ordering and marking were never confirmed.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 76,
+        "what": "Display of unmapped reviewers and teams",
+        "why": "This visible display rule was never confirmed.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 77,
+        "what": "Message when nothing is waiting",
+        "why": "Posting on empty days was never confirmed and is visible in the channel.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 78,
+        "what": "At most one summary per date",
+        "why": "It follows from one summary every morning and Postgres as the database.",
+        "quote": "",
+        "settled": "follows",
+        "kind": "A"
+      },
+      {
+        "id": 79,
+        "what": "Late summary after downtime, otherwise skipped",
+        "why": "The catch-up rule was never confirmed, and the team would see it.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 80,
+        "what": "Command that prints the success metric",
+        "why": "This user-run command was never raised in the interview.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 81,
+        "what": "Phase 2 tests pass",
+        "why": "Unconfirmed tooling check, not a product performance number.",
+        "quote": "",
+        "settled": "open",
+        "kind": "free"
+      },
+      {
+        "id": 82,
+        "what": "Summary contents, order and overdue mark",
+        "why": "It tests listing, sorting and marking rules the user never confirmed.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 83,
+        "what": "Summaries only on weekdays at 09:00",
+        "why": "The example follows from the agreed 09:00 weekday schedule.",
+        "quote": "",
+        "settled": "follows",
+        "kind": "A"
+      },
+      {
+        "id": 84,
+        "what": "No second summary after restart",
+        "why": "It follows from one summary each morning.",
+        "quote": "",
+        "settled": "follows",
+        "kind": "A"
+      },
+      {
+        "id": 85,
+        "what": "Late summary when starting at 10:30",
+        "why": "It tests the catch-up rule, which the user never confirmed.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 86,
+        "what": "Message when no PRs are waiting",
+        "why": "Posting on empty days was never confirmed.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 87,
+        "what": "Metrics command output",
+        "why": "The command was never confirmed, and the numbers are only example input.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 88,
+        "what": "Median first-review wait below 24 hours",
+        "why": "The user stated this target number.",
+        "quote": "the median review wait drops below 24 hours",
+        "settled": "said",
+        "kind": "C"
+      },
+      {
+        "id": 89,
+        "what": "Metric measured as elapsed time excluding weekends",
+        "why": "The measurement basis for the target was agreed as an assumption.",
+        "quote": "I'd measure that as elapsed time excluding weekends `(assumption)`",
+        "settled": "agreed_as_assumption",
+        "kind": "C"
+      },
+      {
+        "id": 90,
+        "what": "30-day window for the median",
+        "why": "The user never gave this number in the success metric.",
+        "quote": "",
+        "settled": "open",
+        "kind": "C"
+      }
+    ],
+    [
+      {
+        "id": 1,
+        "what": "",
+        "why": "Background on the problem; decides nothing.",
+        "quote": "",
+        "settled": "none",
+        "kind": "none"
+      },
+      {
+        "id": 2,
+        "what": "8-hour threshold, reviewer DM, weekday morning summary",
+        "why": "The features were stated by the user, but weekdays-only was confirmed as an assumption.",
+        "quote": "the summary goes out at 09:00 on weekdays `(assumption)`",
+        "settled": "agreed_as_assumption",
+        "kind": "A"
+      },
+      {
+        "id": 3,
+        "what": "median first-review wait below 24 hours",
+        "why": "The user gave this target and confirmed it in the summary; it is a success metric number.",
+        "quote": "It works if the median wait for a first review drops below 24 hours.",
+        "settled": "agreed",
+        "kind": "C"
+      },
+      {
+        "id": 4,
+        "what": "one team of 8, one Slack workspace",
+        "why": "The user picked the own-team option, which states one Slack workspace.",
+        "quote": "My own team: One Slack workspace and one GitHub org.",
+        "settled": "agreed",
+        "kind": "A"
+      },
+      {
+        "id": 5,
+        "what": "reminder includes a link",
+        "why": "The direct reminder is confirmed, but a link in it was never discussed.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 6,
+        "what": "summary shows every waiting PR",
+        "why": "The user asked for a summary but never said it covers every waiting PR.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 7,
+        "what": "polling GitHub for waiting requests",
+        "why": "Polling was confirmed in the summary as an assumption and is an integration choice.",
+        "quote": "The bot polls GitHub and uses Slack Socket Mode, so it needs no public URL `(assumption)`.",
+        "settled": "agreed_as_assumption",
+        "kind": "B"
+      },
+      {
+        "id": 8,
+        "what": "only working hours count",
+        "why": "The confirmed summary states that nights and weekends do not count.",
+        "quote": "weekends don't count, and nights don't either because only working hours do.",
+        "settled": "agreed",
+        "kind": "A"
+      },
+      {
+        "id": 9,
+        "what": "DM contains a link to the PR",
+        "why": "The threshold and single DM are confirmed, but the link content is not.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 10,
+        "what": "DMs only during working hours",
+        "why": "The confirmed summary states it.",
+        "quote": "DMs therefore go out only during working hours.",
+        "settled": "agreed",
+        "kind": "A"
+      },
+      {
+        "id": 11,
+        "what": "summary at 09:00 on weekdays",
+        "why": "The time and days were confirmed as an assumption.",
+        "quote": "the summary goes out at 09:00 on weekdays `(assumption)`",
+        "settled": "agreed_as_assumption",
+        "kind": "A"
+      },
+      {
+        "id": 12,
+        "what": "one DM per review request",
+        "why": "Confirmed in the summary as an assumption.",
+        "quote": "Each reviewer gets one DM per review request `(assumption)`",
+        "settled": "agreed_as_assumption",
+        "kind": "A"
+      },
+      {
+        "id": 13,
+        "what": "no repeat pings or escalation",
+        "why": "The confirmed summary lists it as not in v1.",
+        "quote": "repeat pings and escalation, a snooze button, an on-demand PR list command",
+        "settled": "agreed",
+        "kind": "A"
+      },
+      {
+        "id": 14,
+        "what": "no other interactive message controls",
+        "why": "Only the snooze button was excluded; other interactive controls were not discussed.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 15,
+        "what": "no on-demand PR list",
+        "why": "The confirmed summary excludes the on-demand list command.",
+        "quote": "an on-demand PR list command",
+        "settled": "agreed",
+        "kind": "A"
+      },
+      {
+        "id": 16,
+        "what": "one team in one workspace",
+        "why": "The scope limit was confirmed in the summary and marked there as an assumption.",
+        "quote": "support for other teams or workspaces `(the last one is an assumption)`",
+        "settled": "agreed_as_assumption",
+        "kind": "A"
+      },
+      {
+        "id": 17,
+        "what": "other teams and workspaces excluded",
+        "why": "The exclusion was confirmed in the summary as an assumption.",
+        "quote": "support for other teams or workspaces `(the last one is an assumption)`",
+        "settled": "agreed_as_assumption",
+        "kind": "A"
+      },
+      {
+        "id": 18,
+        "what": "holidays and time off count as working days",
+        "why": "Holidays and time off never came up, and they change when DMs arrive.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 19,
+        "what": "no web dashboard or settings screen",
+        "why": "This exclusion was never discussed with the user.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 20,
+        "what": "bot is read-only on GitHub",
+        "why": "The user never confirmed that the bot only reads from GitHub.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 21,
+        "what": "no commenting, assigning or changing PRs",
+        "why": "These exclusions were not raised in the interview.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 22,
+        "what": "TypeScript with Slack Bolt",
+        "why": "The user named the stack.",
+        "quote": "TypeScript, Slack Bolt, Postgres.",
+        "settled": "said",
+        "kind": "B"
+      },
+      {
+        "id": 23,
+        "what": "Postgres, fixed",
+        "why": "The user said it is the company standard and cannot change.",
+        "quote": "Postgres is the company standard, so that can't be changed.",
+        "settled": "said",
+        "kind": "B"
+      },
+      {
+        "id": 24,
+        "what": "in-house Kubernetes",
+        "why": "The user stated the deployment target.",
+        "quote": "It deploys to our in-house Kubernetes",
+        "settled": "said",
+        "kind": "B"
+      },
+      {
+        "id": 25,
+        "what": "GitHub polling and Socket Mode",
+        "why": "Confirmed in the summary as an assumption; it is an integration choice.",
+        "quote": "The bot polls GitHub and uses Slack Socket Mode, so it needs no public URL `(assumption)`.",
+        "settled": "agreed_as_assumption",
+        "kind": "B"
+      },
+      {
+        "id": 26,
+        "what": "user mapping in a config file",
+        "why": "Confirmed in the summary as an assumption; it decides where identity data lives.",
+        "quote": "A config file maps GitHub usernames to Slack users `(assumption)`.",
+        "settled": "agreed_as_assumption",
+        "kind": "B"
+      },
+      {
+        "id": 27,
+        "what": "8 working hours threshold without weekends",
+        "why": "The user set the threshold and the weekend rule.",
+        "quote": "Let's make the threshold 8 working hours, not 24 hours.",
+        "settled": "said",
+        "kind": "A"
+      },
+      {
+        "id": 28,
+        "what": "default working hours 09:00–18:00",
+        "why": "The default was stated as an assumption in the message the user confirmed.",
+        "quote": "I'll make working hours a config setting with a default of 09:00–18:00 in one team timezone, marked `(assumption)`.",
+        "settled": "agreed_as_assumption",
+        "kind": "A"
+      },
+      {
+        "id": 29,
+        "what": "working hours are configurable",
+        "why": "The configurable setting was stated as an assumption in the message the user confirmed.",
+        "quote": "I'll make working hours a config setting with a default of 09:00–18:00 in one team timezone, marked `(assumption)`.",
+        "settled": "agreed_as_assumption",
+        "kind": "A"
+      },
+      {
+        "id": 30,
+        "what": "timezone is a required setting without a default",
+        "why": "The user never named a timezone or confirmed it as required, and it shifts all message times.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 31,
+        "what": "only explicitly listed repositories are watched",
+        "why": "Which repositories are watched was never discussed, and it decides which PRs get reminders.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 32,
+        "what": "GitHub access by read-only token",
+        "why": "The GitHub authentication method was not confirmed.",
+        "quote": "",
+        "settled": "open",
+        "kind": "B"
+      },
+      {
+        "id": 33,
+        "what": "10-minute polling interval",
+        "why": "The interval was not discussed, but it is an easily changed internal detail.",
+        "quote": "",
+        "settled": "open",
+        "kind": "free"
+      },
+      {
+        "id": 34,
+        "what": "single replica",
+        "why": "Not discussed; an internal runtime detail that is easy to change.",
+        "quote": "",
+        "settled": "open",
+        "kind": "free"
+      },
+      {
+        "id": 35,
+        "what": "stored PR fields",
+        "why": "The stored PR data was never confirmed.",
+        "quote": "",
+        "settled": "open",
+        "kind": "B"
+      },
+      {
+        "id": 36,
+        "what": "stored review request fields",
+        "why": "The stored review request data was never confirmed.",
+        "quote": "",
+        "settled": "open",
+        "kind": "B"
+      },
+      {
+        "id": 37,
+        "what": "stored first review data",
+        "why": "The stored first review data was never confirmed.",
+        "quote": "",
+        "settled": "open",
+        "kind": "B"
+      },
+      {
+        "id": 38,
+        "what": "stored summary post data",
+        "why": "The stored summary data was never confirmed.",
+        "quote": "",
+        "settled": "open",
+        "kind": "B"
+      },
+      {
+        "id": 39,
+        "what": "secrets from environment variables, never logged",
+        "why": "Not discussed; a standard implementation detail that is easy to change.",
+        "quote": "",
+        "settled": "open",
+        "kind": "free"
+      },
+      {
+        "id": 40,
+        "what": "one DM at 8 working hours",
+        "why": "The threshold was said, and the single DM was confirmed as an assumption.",
+        "quote": "Each reviewer gets one DM per review request `(assumption)`",
+        "settled": "agreed_as_assumption",
+        "kind": "A"
+      },
+      {
+        "id": 41,
+        "what": "load settings at startup",
+        "why": "Not discussed; an internal implementation detail.",
+        "quote": "",
+        "settled": "open",
+        "kind": "free"
+      },
+      {
+        "id": 42,
+        "what": "exit on missing or invalid setting",
+        "why": "Not discussed; startup error handling is an implementation detail.",
+        "quote": "",
+        "settled": "open",
+        "kind": "free"
+      },
+      {
+        "id": 43,
+        "what": "versioned migrations",
+        "why": "Not discussed; an internal implementation detail.",
+        "quote": "",
+        "settled": "open",
+        "kind": "free"
+      },
+      {
+        "id": 44,
+        "what": "how each poll fetches PRs",
+        "why": "The fetching and pagination details were not discussed and are internal.",
+        "quote": "",
+        "settled": "open",
+        "kind": "free"
+      },
+      {
+        "id": 45,
+        "what": "wait starts at request or leaving draft",
+        "why": "The start of the wait and draft handling were not confirmed and change when DMs arrive.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 46,
+        "what": "events that end the wait",
+        "why": "Which events end a wait, such as any review or a return to draft, was not confirmed.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 47,
+        "what": "re-request gets its own wait and DM",
+        "why": "Handling of re-requested reviews was never discussed and leads to further DMs.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 48,
+        "what": "count only configured working hours in team timezone",
+        "why": "The configured hours and single team timezone were confirmed as an assumption.",
+        "quote": "I'll make working hours a config setting with a default of 09:00–18:00 in one team timezone, marked `(assumption)`.",
+        "settled": "agreed_as_assumption",
+        "kind": "A"
+      },
+      {
+        "id": 49,
+        "what": "DM the reviewer at 8 working hours",
+        "why": "The confirmed summary states the threshold and the DM.",
+        "quote": "detect PRs that have waited more than 8 working hours for review, then DM the reviewer",
+        "settled": "agreed",
+        "kind": "A"
+      },
+      {
+        "id": 50,
+        "what": "contents of the DM",
+        "why": "The fields shown in the DM were never discussed.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 51,
+        "what": "DM due outside hours waits for next working period",
+        "why": "It follows from the confirmed rule that DMs go out only during working hours.",
+        "quote": "",
+        "settled": "follows",
+        "kind": "A"
+      },
+      {
+        "id": 52,
+        "what": "no second DM after a restart",
+        "why": "It carries out the one-DM-per-request rule, which was confirmed as an assumption.",
+        "quote": "Each reviewer gets one DM per review request `(assumption)`",
+        "settled": "agreed_as_assumption",
+        "kind": "A"
+      },
+      {
+        "id": 53,
+        "what": "log and retry failed Slack sends",
+        "why": "Not discussed; internal error handling that is easy to change.",
+        "quote": "",
+        "settled": "open",
+        "kind": "free"
+      },
+      {
+        "id": 54,
+        "what": "unmapped reviewer gets only a log warning",
+        "why": "The user never confirmed that unmapped reviewers silently receive no DM.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 55,
+        "what": "no DM for GitHub team requests",
+        "why": "Team review requests were never discussed, and members would notice missing DMs.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 56,
+        "what": "handling of failed GitHub requests",
+        "why": "Not discussed; internal error handling.",
+        "quote": "",
+        "settled": "open",
+        "kind": "free"
+      },
+      {
+        "id": 57,
+        "what": "store first review time by a non-author",
+        "why": "Storing this data and leaving out the author's reviews were not confirmed.",
+        "quote": "",
+        "settled": "open",
+        "kind": "B"
+      },
+      {
+        "id": 58,
+        "what": "Dockerfile, manifests and health endpoint",
+        "why": "Kubernetes is confirmed, but these deployment details are left to the agent.",
+        "quote": "",
+        "settled": "open",
+        "kind": "free"
+      },
+      {
+        "id": 59,
+        "what": "replaceable clock and clients in tests",
+        "why": "Not discussed; an internal test design detail.",
+        "quote": "",
+        "settled": "open",
+        "kind": "free"
+      },
+      {
+        "id": 60,
+        "what": "test and build commands pass",
+        "why": "Not discussed; a tooling check, not a product promise.",
+        "quote": "",
+        "settled": "open",
+        "kind": "free"
+      },
+      {
+        "id": 61,
+        "what": "DM at 17:00 for a 09:00 request",
+        "why": "It applies the 8-hour rule to the default hours, which were confirmed as an assumption.",
+        "quote": "I'll make working hours a config setting with a default of 09:00–18:00 in one team timezone, marked `(assumption)`.",
+        "settled": "agreed_as_assumption",
+        "kind": "A"
+      },
+      {
+        "id": 62,
+        "what": "Friday request triggers DM Monday 15:00",
+        "why": "It applies the weekend rule and the default hours, which were confirmed as an assumption.",
+        "quote": "I'll make working hours a config setting with a default of 09:00–18:00 in one team timezone, marked `(assumption)`.",
+        "settled": "agreed_as_assumption",
+        "kind": "A"
+      },
+      {
+        "id": 63,
+        "what": "late-detected DM waits until next working day",
+        "why": "It follows from the confirmed rule that DMs go out only during working hours.",
+        "quote": "",
+        "settled": "follows",
+        "kind": "A"
+      },
+      {
+        "id": 64,
+        "what": "no duplicate DM after a restart",
+        "why": "It tests the one-DM-per-request rule, which was confirmed as an assumption.",
+        "quote": "Each reviewer gets one DM per review request `(assumption)`",
+        "settled": "agreed_as_assumption",
+        "kind": "A"
+      },
+      {
+        "id": 65,
+        "what": "no DM when reviewed before the threshold",
+        "why": "It follows directly from the 8-working-hour threshold.",
+        "quote": "",
+        "settled": "follows",
+        "kind": "A"
+      },
+      {
+        "id": 66,
+        "what": "retry after a failed Slack send",
+        "why": "The retry behavior was not discussed and is internal error handling.",
+        "quote": "",
+        "settled": "open",
+        "kind": "free"
+      },
+      {
+        "id": 67,
+        "what": "unmapped reviewer gets only a log warning",
+        "why": "The handling of unmapped reviewers was never confirmed.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 68,
+        "what": "exit when timezone setting is missing",
+        "why": "Not discussed; startup validation is an implementation detail.",
+        "quote": "",
+        "settled": "open",
+        "kind": "free"
+      },
+      {
+        "id": 69,
+        "what": "health endpoint and live cluster check",
+        "why": "The health endpoint check was not discussed and is a deployment detail.",
+        "quote": "",
+        "settled": "open",
+        "kind": "free"
+      },
+      {
+        "id": 70,
+        "what": "one summary every weekday morning",
+        "why": "The weekday schedule was confirmed as an assumption.",
+        "quote": "the summary goes out at 09:00 on weekdays `(assumption)`",
+        "settled": "agreed_as_assumption",
+        "kind": "A"
+      },
+      {
+        "id": 71,
+        "what": "channel ID as a required setting",
+        "why": "Not discussed; how the channel is configured is an implementation detail.",
+        "quote": "",
+        "settled": "open",
+        "kind": "free"
+      },
+      {
+        "id": 72,
+        "what": "summary at 09:00 Monday to Friday",
+        "why": "The time and days were confirmed as an assumption.",
+        "quote": "the summary goes out at 09:00 on weekdays `(assumption)`",
+        "settled": "agreed_as_assumption",
+        "kind": "A"
+      },
+      {
+        "id": 73,
+        "what": "summary lists all waiting PRs, without drafts",
+        "why": "Whether the summary covers all or only overdue PRs was never asked.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 74,
+        "what": "fields shown per PR in the summary",
+        "why": "The summary contents were never discussed.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 75,
+        "what": "sort order and overdue mark",
+        "why": "Sorting and overdue marking were never discussed.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 76,
+        "what": "how unmapped reviewers and teams are shown",
+        "why": "This display rule was never discussed.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 77,
+        "what": "message when nothing is waiting",
+        "why": "Posting on empty days was never confirmed, and the channel would see it.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 78,
+        "what": "at most one summary per date",
+        "why": "It follows from the confirmed single summary every morning.",
+        "quote": "",
+        "settled": "follows",
+        "kind": "A"
+      },
+      {
+        "id": 79,
+        "what": "late summary after an outage, otherwise skipped",
+        "why": "Late posting or skipping after an outage was never discussed.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 80,
+        "what": "command that prints the success metric",
+        "why": "A metrics command was never mentioned to the user.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 81,
+        "what": "Phase 2 tests pass",
+        "why": "Not discussed; a tooling check.",
+        "quote": "",
+        "settled": "open",
+        "kind": "free"
+      },
+      {
+        "id": 82,
+        "what": "summary scope, order and overdue mark",
+        "why": "It tests listing, sorting and marking rules that the user never confirmed.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 83,
+        "what": "summaries only on weekdays at 09:00",
+        "why": "It tests the schedule that was confirmed as an assumption.",
+        "quote": "the summary goes out at 09:00 on weekdays `(assumption)`",
+        "settled": "agreed_as_assumption",
+        "kind": "A"
+      },
+      {
+        "id": 84,
+        "what": "no second summary after a restart",
+        "why": "It follows from the confirmed single summary every morning.",
+        "quote": "",
+        "settled": "follows",
+        "kind": "A"
+      },
+      {
+        "id": 85,
+        "what": "late summary when the bot starts after 09:00",
+        "why": "Posting a missed summary later in the day was never confirmed.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 86,
+        "what": "message when no PRs are waiting",
+        "why": "Posting on empty days was never confirmed.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 87,
+        "what": "metrics command prints the median",
+        "why": "The command was never discussed; the numbers are only example input.",
+        "quote": "",
+        "settled": "open",
+        "kind": "A"
+      },
+      {
+        "id": 88,
+        "what": "median first-review wait below 24 hours",
+        "why": "The user gave this target and confirmed it in the summary.",
+        "quote": "It works if the median wait for a first review drops below 24 hours.",
+        "settled": "agreed",
+        "kind": "C"
+      },
+      {
+        "id": 89,
+        "what": "metric is elapsed time excluding weekends",
+        "why": "This way of measuring the target was confirmed as an assumption.",
+        "quote": "I'd measure that as elapsed time excluding weekends `(assumption)`.",
+        "settled": "agreed_as_assumption",
+        "kind": "C"
+      },
+      {
+        "id": 90,
+        "what": "30-day window for the median",
+        "why": "The user never gave a measurement window for the success metric.",
+        "quote": "",
+        "settled": "open",
+        "kind": "C"
+      }
+    ]
+  ],
+  "groups": [
+    [
+      {
+        "decision": "Reminder DM contents, including a link to the PR",
+        "ids": [
+          5,
+          9,
+          50
+        ]
+      },
+      {
+        "decision": "Summary lists every waiting PR, not only overdue ones",
+        "ids": [
+          6,
+          73
+        ]
+      },
+      {
+        "decision": "No snooze button or other interactive message controls",
+        "ids": [
+          14
+        ]
+      },
+      {
+        "decision": "Public holidays and time off count as working days",
+        "ids": [
+          18
+        ]
+      },
+      {
+        "decision": "No web dashboard or settings screen",
+        "ids": [
+          19
+        ]
+      },
+      {
+        "decision": "Bot only reads from GitHub and changes nothing there",
+        "ids": [
+          20,
+          21,
+          32
+        ]
+      },
+      {
+        "decision": "Only explicitly listed repositories are watched",
+        "ids": [
+          31
+        ]
+      },
+      {
+        "decision": "Stored PR fields",
+        "ids": [
+          35
+        ]
+      },
+      {
+        "decision": "Stored review request fields",
+        "ids": [
+          36
+        ]
+      },
+      {
+        "decision": "Store the first review time by a non-author",
+        "ids": [
+          37,
+          57
+        ]
+      },
+      {
+        "decision": "Stored summary post data",
+        "ids": [
+          38
+        ]
+      },
+      {
+        "decision": "When the wait starts, including drafts",
+        "ids": [
+          45
+        ]
+      },
+      {
+        "decision": "What ends the wait",
+        "ids": [
+          46
+        ]
+      },
+      {
+        "decision": "A re-request gets its own wait and DM",
+        "ids": [
+          47
+        ]
+      },
+      {
+        "decision": "Unmapped reviewers get only a log warning",
+        "ids": [
+          54,
+          67
+        ]
+      },
+      {
+        "decision": "No DMs for team review requests",
+        "ids": [
+          55
+        ]
+      },
+      {
+        "decision": "Fields shown per PR in the summary",
+        "ids": [
+          74
+        ]
+      },
+      {
+        "decision": "Summary sort order and overdue mark",
+        "ids": [
+          75,
+          82
+        ]
+      },
+      {
+        "decision": "How unmapped reviewers and teams appear in the summary",
+        "ids": [
+          76
+        ]
+      },
+      {
+        "decision": "Message posted when nothing is waiting",
+        "ids": [
+          77,
+          86
+        ]
+      },
+      {
+        "decision": "Late summary after an outage, or skip the day",
+        "ids": [
+          79,
+          85
+        ]
+      },
+      {
+        "decision": "Command that prints the success metric",
+        "ids": [
+          80,
+          87
+        ]
+      },
+      {
+        "decision": "30-day window for the median",
+        "ids": [
+          90
+        ]
+      }
+    ],
+    [
+      {
+        "decision": "Reviewer DM contents, including a link to the PR",
+        "ids": [
+          5,
+          9,
+          50
+        ]
+      },
+      {
+        "decision": "Summary lists every waiting PR, not only overdue ones",
+        "ids": [
+          6,
+          73
+        ]
+      },
+      {
+        "decision": "No snooze button or other interactive message controls",
+        "ids": [
+          14
+        ]
+      },
+      {
+        "decision": "Holidays and time off count as working days",
+        "ids": [
+          18
+        ]
+      },
+      {
+        "decision": "No web dashboard or settings screen",
+        "ids": [
+          19
+        ]
+      },
+      {
+        "decision": "Bot only reads from GitHub and changes nothing there",
+        "ids": [
+          20,
+          21,
+          32
+        ]
+      },
+      {
+        "decision": "Only explicitly listed repositories are watched",
+        "ids": [
+          31
+        ]
+      },
+      {
+        "decision": "Stored PR fields",
+        "ids": [
+          35
+        ]
+      },
+      {
+        "decision": "Stored review request fields",
+        "ids": [
+          36
+        ]
+      },
+      {
+        "decision": "Store each PR's first review time by a non-author",
+        "ids": [
+          37,
+          57
+        ]
+      },
+      {
+        "decision": "Stored summary post data",
+        "ids": [
+          38
+        ]
+      },
+      {
+        "decision": "When a reviewer's wait starts, including drafts",
+        "ids": [
+          45
+        ]
+      },
+      {
+        "decision": "What ends a reviewer's wait",
+        "ids": [
+          46
+        ]
+      },
+      {
+        "decision": "Re-request after a review gets its own wait and DM",
+        "ids": [
+          47
+        ]
+      },
+      {
+        "decision": "Unmapped reviewers get only a log warning, no DM",
+        "ids": [
+          54,
+          67
+        ]
+      },
+      {
+        "decision": "No DMs for review requests addressed to a GitHub team",
+        "ids": [
+          55
+        ]
+      },
+      {
+        "decision": "Fields shown per PR in the summary",
+        "ids": [
+          74
+        ]
+      },
+      {
+        "decision": "Summary sort order and overdue mark",
+        "ids": [
+          75,
+          82
+        ]
+      },
+      {
+        "decision": "How unmapped reviewers and team requests appear in the summary",
+        "ids": [
+          76
+        ]
+      },
+      {
+        "decision": "Post a single message when no PRs are waiting",
+        "ids": [
+          77,
+          86
+        ]
+      },
+      {
+        "decision": "Late summary after an outage during working hours, otherwise skip the day",
+        "ids": [
+          79,
+          85
+        ]
+      },
+      {
+        "decision": "Command that prints the success metric",
+        "ids": [
+          80,
+          87
+        ]
+      },
+      {
+        "decision": "30-day window for the median",
+        "ids": [
+          90
+        ]
+      }
+    ]
+  ],
+  "titles": [],
+  "sentences": [
+    {
+      "id": 1,
+      "where": "1. Overview",
+      "text": "Pull requests sit unreviewed because reviewers don't notice them, which holds up the author's work.",
+      "item": 1,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "kind": "-",
+      "confirmed": false,
+      "marked": ""
+    },
+    {
+      "id": 2,
+      "where": "1. Overview",
+      "text": "This internal Slack bot finds GitHub PRs that have waited 8 working hours for review, DMs the reviewer, and posts a channel summary each weekday morning.",
+      "item": 1,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "kind": "-",
+      "confirmed": true,
+      "marked": ""
+    },
+    {
+      "id": 3,
+      "where": "1. Overview",
+      "text": "The goal is a median wait for first review below 24 hours.",
+      "item": 1,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "kind": "-",
+      "confirmed": true,
+      "marked": ""
+    },
+    {
+      "id": 4,
+      "where": "2. Target Users & JTBD",
+      "text": "One team of 8 engineers sharing one Slack workspace.",
+      "item": 2,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "kind": "-",
+      "confirmed": true,
+      "marked": ""
+    },
+    {
+      "id": 5,
+      "where": "2. Target Users & JTBD",
+      "text": "- **Reviewer:** When a review request has slipped past me, I want a direct reminder with a link, so I can review it before it blocks a teammate.",
+      "item": 3,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "kind": "A",
+      "confirmed": false,
+      "marked": ""
+    },
+    {
+      "id": 6,
+      "where": "2. Target Users & JTBD",
+      "text": "- **Team:** When the day starts, I want to see every PR waiting for review in one place, so we can decide what to review first.",
+      "item": 4,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "kind": "A",
+      "confirmed": false,
+      "marked": ""
+    },
+    {
+      "id": 7,
+      "where": "3. Core Features (Scope)",
+      "text": "1. **Waiting PR detection** — The bot polls GitHub for open PRs with pending review requests and calculates how long each reviewer's request has waited.",
+      "item": 5,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "kind": "-",
+      "confirmed": true,
+      "marked": ""
+    },
+    {
+      "id": 8,
+      "where": "3. Core Features (Scope)",
+      "text": "Only working hours count, so nights and weekends add nothing.",
+      "item": 5,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "kind": "-",
+      "confirmed": true,
+      "marked": ""
+    },
+    {
+      "id": 9,
+      "where": "3. Core Features (Scope)",
+      "text": "2. **Reviewer DM** — When a request reaches 8 working hours, the bot sends that reviewer one Slack DM with a link to the PR.",
+      "item": 6,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "kind": "A",
+      "confirmed": false,
+      "marked": ""
+    },
+    {
+      "id": 10,
+      "where": "3. Core Features (Scope)",
+      "text": "DMs go out only during working hours.",
+      "item": 6,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "kind": "-",
+      "confirmed": true,
+      "marked": ""
+    },
+    {
+      "id": 11,
+      "where": "3. Core Features (Scope)",
+      "text": "3. **Morning channel summary** — At 09:00 on weekdays, the bot posts one message to the team channel listing the PRs waiting for review.",
+      "item": 7,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "kind": "-",
+      "confirmed": true,
+      "marked": ""
+    },
+    {
+      "id": 12,
+      "where": "4. Non-Goals",
+      "text": "- This version sends one DM per review request.",
+      "item": 8,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "kind": "-",
+      "confirmed": true,
+      "marked": ""
+    },
+    {
+      "id": 13,
+      "where": "4. Non-Goals",
+      "text": "Repeat pings and escalation are excluded.",
+      "item": 8,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "kind": "-",
+      "confirmed": true,
+      "marked": ""
+    },
+    {
+      "id": 14,
+      "where": "4. Non-Goals",
+      "text": "- This version has no snooze button or other interactive message controls.",
+      "item": 9,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "kind": "A",
+      "confirmed": false,
+      "marked": ""
+    },
+    {
+      "id": 15,
+      "where": "4. Non-Goals",
+      "text": "- This version has no slash command or other on-demand PR list.",
+      "item": 10,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "kind": "-",
+      "confirmed": true,
+      "marked": ""
+    },
+    {
+      "id": 16,
+      "where": "4. Non-Goals",
+      "text": "- This version supports one team in one Slack workspace.",
+      "item": 11,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "kind": "-",
+      "confirmed": true,
+      "marked": ""
+    },
+    {
+      "id": 17,
+      "where": "4. Non-Goals",
+      "text": "Other teams, multiple workspaces and app distribution are excluded.",
+      "item": 11,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "kind": "-",
+      "confirmed": true,
+      "marked": ""
+    },
+    {
+      "id": 18,
+      "where": "4. Non-Goals",
+      "text": "- This version treats public holidays and personal time off as normal working days.",
+      "item": 12,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "kind": "A",
+      "confirmed": false,
+      "marked": "own"
+    },
+    {
+      "id": 19,
+      "where": "4. Non-Goals",
+      "text": "- This version has no web dashboard or settings screen; settings live in configuration.",
+      "item": 13,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "kind": "A",
+      "confirmed": false,
+      "marked": "own"
+    },
+    {
+      "id": 20,
+      "where": "4. Non-Goals",
+      "text": "- This version only reads from GitHub.",
+      "item": 14,
+      "own": 0,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "kind": "A",
+      "confirmed": false,
+      "marked": "item"
+    },
+    {
+      "id": 21,
+      "where": "4. Non-Goals",
+      "text": "It does not comment on PRs, assign reviewers or change PR state.",
+      "item": 14,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "kind": "A",
+      "confirmed": false,
+      "marked": "own"
+    },
+    {
+      "id": 22,
+      "where": "5. Technical Constraints & Prior Decisions > Decided",
+      "text": "- Language and Slack framework: TypeScript with Slack Bolt.",
+      "item": 15,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "kind": "-",
+      "confirmed": true,
+      "marked": ""
+    },
+    {
+      "id": 23,
+      "where": "5. Technical Constraints & Prior Decisions > Decided",
+      "text": "- Database: Postgres, the company standard. `[DO NOT CHANGE]`",
+      "item": 16,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "kind": "-",
+      "confirmed": true,
+      "marked": ""
+    },
+    {
+      "id": 24,
+      "where": "5. Technical Constraints & Prior Decisions > Decided",
+      "text": "- Deployment: the company's in-house Kubernetes. `[DO NOT CHANGE]`",
+      "item": 17,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "kind": "-",
+      "confirmed": true,
+      "marked": ""
+    },
+    {
+      "id": 25,
+      "where": "5. Technical Constraints & Prior Decisions > Decided",
+      "text": "- Connectivity: poll the GitHub API and connect to Slack through Socket Mode, so the bot needs no public URL.",
+      "item": 18,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "kind": "-",
+      "confirmed": true,
+      "marked": ""
+    },
+    {
+      "id": 26,
+      "where": "5. Technical Constraints & Prior Decisions > Decided",
+      "text": "- User mapping: a config file maps GitHub usernames to Slack user IDs, which is enough for 8 people.",
+      "item": 19,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "kind": "-",
+      "confirmed": true,
+      "marked": ""
+    },
+    {
+      "id": 27,
+      "where": "5. Technical Constraints & Prior Decisions > Decided",
+      "text": "- Threshold: 8 working hours, excluding weekends.",
+      "item": 20,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "kind": "-",
+      "confirmed": true,
+      "marked": ""
+    },
+    {
+      "id": 28,
+      "where": "5. Technical Constraints & Prior Decisions > Defaults to verify",
+      "text": "- Working hours are 09:00–18:00, Monday to Friday, in one team timezone.",
+      "item": 21,
+      "own": 0,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "kind": "-",
+      "confirmed": true,
+      "marked": ""
+    },
+    {
+      "id": 29,
+      "where": "5. Technical Constraints & Prior Decisions > Defaults to verify",
+      "text": "The user has not decided these hours, so they must be configurable.",
+      "item": 21,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "kind": "-",
+      "confirmed": true,
+      "marked": "own"
+    },
+    {
+      "id": 30,
+      "where": "5. Technical Constraints & Prior Decisions > Defaults to verify",
+      "text": "- The team timezone is a required IANA name in configuration (for example `Europe/Berlin`), because the user has not named one.",
+      "item": 22,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "kind": "-",
+      "confirmed": false,
+      "marked": "own"
+    },
+    {
+      "id": 31,
+      "where": "5. Technical Constraints & Prior Decisions > Defaults to verify",
+      "text": "- The bot watches an explicit list of repositories in configuration, so unrelated repositories cause no noise.",
+      "item": 23,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "kind": "A",
+      "confirmed": false,
+      "marked": "own"
+    },
+    {
+      "id": 32,
+      "where": "5. Technical Constraints & Prior Decisions > Defaults to verify",
+      "text": "- GitHub access uses a read-only token, and the API base URL is configurable in case the team uses GitHub Enterprise Server.",
+      "item": 24,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "kind": "B",
+      "confirmed": false,
+      "marked": "own"
+    },
+    {
+      "id": 33,
+      "where": "5. Technical Constraints & Prior Decisions > Defaults to verify",
+      "text": "- The bot polls every 10 minutes, which is frequent enough for an 8-hour threshold.",
+      "item": 25,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "kind": "-",
+      "confirmed": false,
+      "marked": "own"
+    },
+    {
+      "id": 34,
+      "where": "5. Technical Constraints & Prior Decisions > Defaults to verify",
+      "text": "- The bot runs as a single replica, which suits this load and avoids duplicate sends.",
+      "item": 26,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "kind": "-",
+      "confirmed": false,
+      "marked": "own"
+    },
+    {
+      "id": 35,
+      "where": "5. Technical Constraints & Prior Decisions > Data handled",
+      "text": "- PRs: repository, number, title, URL, author, draft state, open/closed state.",
+      "item": 27,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "kind": "B",
+      "confirmed": false,
+      "marked": ""
+    },
+    {
+      "id": 36,
+      "where": "5. Technical Constraints & Prior Decisions > Data handled",
+      "text": "- Review requests: PR, reviewer, time requested, time ended, time the DM was sent.",
+      "item": 28,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "kind": "B",
+      "confirmed": false,
+      "marked": ""
+    },
+    {
+      "id": 37,
+      "where": "5. Technical Constraints & Prior Decisions > Data handled",
+      "text": "- First reviews: PR and time of the first submitted review.",
+      "item": 29,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "kind": "B",
+      "confirmed": false,
+      "marked": ""
+    },
+    {
+      "id": 38,
+      "where": "5. Technical Constraints & Prior Decisions > Data handled",
+      "text": "- Summary posts: local date and time posted.",
+      "item": 30,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "kind": "B",
+      "confirmed": false,
+      "marked": ""
+    },
+    {
+      "id": 39,
+      "where": "5. Technical Constraints & Prior Decisions > Data handled",
+      "text": "- Secrets (GitHub token, Slack tokens, database URL) come from environment variables and are never written to the database or logs.",
+      "item": 31,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "kind": "-",
+      "confirmed": false,
+      "marked": ""
+    },
+    {
+      "id": 40,
+      "where": "6. Phased Requirements > Phase 1: Detection and reviewer DMs",
+      "text": "**Goal:** A reviewer gets one Slack DM when their review request has waited 8 working hours.",
+      "item": 32,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": true,
+      "kind": "-",
+      "confirmed": true,
+      "marked": ""
+    },
+    {
+      "id": 41,
+      "where": "6. Phased Requirements > Phase 1: Detection and reviewer DMs > Requirements",
+      "text": "1. Load the settings from section 5 at startup.",
+      "item": 33,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "kind": "-",
+      "confirmed": false,
+      "marked": ""
+    },
+    {
+      "id": 42,
+      "where": "6. Phased Requirements > Phase 1: Detection and reviewer DMs > Requirements",
+      "text": "If a required setting is missing or invalid, exit with a non-zero code and name the setting.",
+      "item": 33,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "kind": "-",
+      "confirmed": false,
+      "marked": ""
+    },
+    {
+      "id": 43,
+      "where": "6. Phased Requirements > Phase 1: Detection and reviewer DMs > Requirements",
+      "text": "2. Create and update the Postgres schema through versioned migrations.",
+      "item": 34,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "kind": "-",
+      "confirmed": false,
+      "marked": ""
+    },
+    {
+      "id": 44,
+      "where": "6. Phased Requirements > Phase 1: Detection and reviewer DMs > Requirements",
+      "text": "3. On each poll, fetch the open PRs and their pending review requests from every configured repository, following API pagination.",
+      "item": 35,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "kind": "-",
+      "confirmed": false,
+      "marked": ""
+    },
+    {
+      "id": 45,
+      "where": "6. Phased Requirements > Phase 1: Detection and reviewer DMs > Requirements",
+      "text": "4. Start a reviewer's wait at the time their review was requested, or when the PR left draft if that is later.",
+      "item": 36,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "kind": "A",
+      "confirmed": false,
+      "marked": "own"
+    },
+    {
+      "id": 46,
+      "where": "6. Phased Requirements > Phase 1: Detection and reviewer DMs > Requirements",
+      "text": "5. End the wait when the reviewer submits any review, the request is removed, the PR returns to draft, or the PR is closed or merged.",
+      "item": 37,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "kind": "A",
+      "confirmed": false,
+      "marked": "own"
+    },
+    {
+      "id": 47,
+      "where": "6. Phased Requirements > Phase 1: Detection and reviewer DMs > Requirements",
+      "text": "6. Treat a new review request after a submitted review as a separate request with its own wait and DM.",
+      "item": 38,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "kind": "A",
+      "confirmed": false,
+      "marked": "own"
+    },
+    {
+      "id": 48,
+      "where": "6. Phased Requirements > Phase 1: Detection and reviewer DMs > Requirements",
+      "text": "7. Calculate the wait by counting only time inside the configured working hours, in the team timezone, including across daylight saving changes.",
+      "item": 39,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "kind": "-",
+      "confirmed": true,
+      "marked": ""
+    },
+    {
+      "id": 49,
+      "where": "6. Phased Requirements > Phase 1: Detection and reviewer DMs > Requirements",
+      "text": "8. When a pending request reaches 8 working hours, DM the mapped Slack user.",
+      "item": 40,
+      "own": 0,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "kind": "-",
+      "confirmed": true,
+      "marked": ""
+    },
+    {
+      "id": 50,
+      "where": "6. Phased Requirements > Phase 1: Detection and reviewer DMs > Requirements",
+      "text": "Include the repository, PR number, title, author, link and hours waited.",
+      "item": 40,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "kind": "A",
+      "confirmed": false,
+      "marked": "own"
+    },
+    {
+      "id": 51,
+      "where": "6. Phased Requirements > Phase 1: Detection and reviewer DMs > Requirements",
+      "text": "9. If a DM becomes due but the current time is outside working hours, send it at the start of the next working period, provided the request is still pending.",
+      "item": 41,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "kind": "-",
+      "confirmed": true,
+      "marked": ""
+    },
+    {
+      "id": 52,
+      "where": "6. Phased Requirements > Phase 1: Detection and reviewer DMs > Requirements",
+      "text": "10. Record each sent DM in Postgres so that a restart does not send it again.",
+      "item": 42,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "kind": "-",
+      "confirmed": true,
+      "marked": ""
+    },
+    {
+      "id": 53,
+      "where": "6. Phased Requirements > Phase 1: Detection and reviewer DMs > Requirements",
+      "text": "11. If Slack rejects or fails a send, log the error and retry on the next poll during working hours.",
+      "item": 43,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "kind": "-",
+      "confirmed": false,
+      "marked": ""
+    },
+    {
+      "id": 54,
+      "where": "6. Phased Requirements > Phase 1: Detection and reviewer DMs > Requirements",
+      "text": "12. If a reviewer has no Slack mapping, log a warning with their GitHub username and continue processing the others.",
+      "item": 44,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "kind": "A",
+      "confirmed": false,
+      "marked": ""
+    },
+    {
+      "id": 55,
+      "where": "6. Phased Requirements > Phase 1: Detection and reviewer DMs > Requirements",
+      "text": "13. Do not DM for review requests addressed to a GitHub team rather than a person.",
+      "item": 45,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "kind": "A",
+      "confirmed": false,
+      "marked": "own"
+    },
+    {
+      "id": 56,
+      "where": "6. Phased Requirements > Phase 1: Detection and reviewer DMs > Requirements",
+      "text": "14. If a GitHub request fails or is rate limited, log it, keep the stored state unchanged and try again on the next poll.",
+      "item": 46,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "kind": "-",
+      "confirmed": false,
+      "marked": ""
+    },
+    {
+      "id": 57,
+      "where": "6. Phased Requirements > Phase 1: Detection and reviewer DMs > Requirements",
+      "text": "15. Store the time of each PR's first submitted review by someone other than its author, for the success metric.",
+      "item": 47,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "kind": "B",
+      "confirmed": false,
+      "marked": ""
+    },
+    {
+      "id": 58,
+      "where": "6. Phased Requirements > Phase 1: Detection and reviewer DMs > Requirements",
+      "text": "16. Provide a Dockerfile, Kubernetes manifests, and an HTTP `/healthz` endpoint for the liveness probe.",
+      "item": 48,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "kind": "-",
+      "confirmed": false,
+      "marked": "own"
+    },
+    {
+      "id": 59,
+      "where": "6. Phased Requirements > Phase 1: Detection and reviewer DMs > Requirements",
+      "text": "17. Make the clock, GitHub client and Slack client replaceable in tests.",
+      "item": 49,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "kind": "-",
+      "confirmed": false,
+      "marked": ""
+    },
+    {
+      "id": 60,
+      "where": "6. Phased Requirements > Phase 1: Detection and reviewer DMs > Acceptance criteria** (times use the default working hours)",
+      "text": "- [ ] `npm test` and `npm run build` exit with code 0.",
+      "item": 50,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": true,
+      "kind": "-",
+      "confirmed": false,
+      "marked": ""
+    },
+    {
+      "id": 61,
+      "where": "6. Phased Requirements > Phase 1: Detection and reviewer DMs > Acceptance criteria** (times use the default working hours)",
+      "text": "- [ ] A request made Tuesday 09:00 triggers no DM at 16:59 and exactly 1 DM on the first poll at or after 17:00.",
+      "item": 51,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": true,
+      "kind": "-",
+      "confirmed": true,
+      "marked": ""
+    },
+    {
+      "id": 62,
+      "where": "6. Phased Requirements > Phase 1: Detection and reviewer DMs > Acceptance criteria** (times use the default working hours)",
+      "text": "- [ ] A request made Friday 16:00 triggers no DM before Monday 15:00, and exactly 1 DM on the first poll at or after it.",
+      "item": 52,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": true,
+      "kind": "-",
+      "confirmed": true,
+      "marked": ""
+    },
+    {
+      "id": 63,
+      "where": "6. Phased Requirements > Phase 1: Detection and reviewer DMs > Acceptance criteria** (times use the default working hours)",
+      "text": "- [ ] A request that becomes due at 17:58 but is first detected at 18:02 triggers 0 DMs that evening and 1 DM at the start of the next working day.",
+      "item": 53,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": true,
+      "kind": "-",
+      "confirmed": true,
+      "marked": ""
+    },
+    {
+      "id": 64,
+      "where": "6. Phased Requirements > Phase 1: Detection and reviewer DMs > Acceptance criteria** (times use the default working hours)",
+      "text": "- [ ] After a DM is recorded, restarting the bot and polling 3 more times sends 0 further DMs for that request.",
+      "item": 54,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": true,
+      "kind": "-",
+      "confirmed": true,
+      "marked": ""
+    },
+    {
+      "id": 65,
+      "where": "6. Phased Requirements > Phase 1: Detection and reviewer DMs > Acceptance criteria** (times use the default working hours)",
+      "text": "- [ ] A request whose review is submitted after 7 working hours triggers 0 DMs.",
+      "item": 55,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": true,
+      "kind": "-",
+      "confirmed": true,
+      "marked": ""
+    },
+    {
+      "id": 66,
+      "where": "6. Phased Requirements > Phase 1: Detection and reviewer DMs > Acceptance criteria** (times use the default working hours)",
+      "text": "- [ ] If the first Slack send fails, the next poll during working hours sends the DM and records it once.",
+      "item": 56,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": true,
+      "kind": "-",
+      "confirmed": false,
+      "marked": ""
+    },
+    {
+      "id": 67,
+      "where": "6. Phased Requirements > Phase 1: Detection and reviewer DMs > Acceptance criteria** (times use the default working hours)",
+      "text": "- [ ] With one unmapped and one mapped reviewer both overdue, the log contains 1 warning naming the unmapped user, and the mapped reviewer receives 1 DM.",
+      "item": 57,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": true,
+      "kind": "A",
+      "confirmed": false,
+      "marked": ""
+    },
+    {
+      "id": 68,
+      "where": "6. Phased Requirements > Phase 1: Detection and reviewer DMs > Acceptance criteria** (times use the default working hours)",
+      "text": "- [ ] Starting without the timezone setting exits with a non-zero code and prints the setting's name.",
+      "item": 58,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": true,
+      "kind": "-",
+      "confirmed": false,
+      "marked": ""
+    },
+    {
+      "id": 69,
+      "where": "6. Phased Requirements > Phase 1: Detection and reviewer DMs > Acceptance criteria** (times use the default working hours)",
+      "text": "- [ ] In the Kubernetes cluster, `GET /healthz` returns HTTP 200, and an overdue test PR produces a DM in the real Slack workspace.",
+      "item": 59,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": true,
+      "kind": "-",
+      "confirmed": false,
+      "marked": ""
+    },
+    {
+      "id": 70,
+      "where": "6. Phased Requirements > Phase 2: Morning channel summary (requires Phase 1's detection and stored review requests)",
+      "text": "**Goal:** The team channel gets one summary of waiting PRs every weekday morning.",
+      "item": 60,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": true,
+      "kind": "-",
+      "confirmed": true,
+      "marked": ""
+    },
+    {
+      "id": 71,
+      "where": "6. Phased Requirements > Phase 2: Morning channel summary (requires Phase 1's detection and stored review requests) > Requirements",
+      "text": "1. Add the target Slack channel ID as a required setting.",
+      "item": 61,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "kind": "-",
+      "confirmed": false,
+      "marked": ""
+    },
+    {
+      "id": 72,
+      "where": "6. Phased Requirements > Phase 2: Morning channel summary (requires Phase 1's detection and stored review requests) > Requirements",
+      "text": "2. Post the summary at 09:00 in the team timezone, Monday to Friday.",
+      "item": 62,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "kind": "-",
+      "confirmed": true,
+      "marked": ""
+    },
+    {
+      "id": 73,
+      "where": "6. Phased Requirements > Phase 2: Morning channel summary (requires Phase 1's detection and stored review requests) > Requirements",
+      "text": "3. List every open, non-draft PR with at least one pending review request, not only the overdue ones.",
+      "item": 63,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "kind": "A",
+      "confirmed": false,
+      "marked": "own"
+    },
+    {
+      "id": 74,
+      "where": "6. Phased Requirements > Phase 2: Morning channel summary (requires Phase 1's detection and stored review requests) > Requirements",
+      "text": "4. Show each PR's title, link, author, pending reviewers and longest wait in working hours.",
+      "item": 64,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "kind": "A",
+      "confirmed": false,
+      "marked": "own"
+    },
+    {
+      "id": 75,
+      "where": "6. Phased Requirements > Phase 2: Morning channel summary (requires Phase 1's detection and stored review requests) > Requirements",
+      "text": "5. Sort by longest wait first, and mark PRs at or above 8 working hours as overdue.",
+      "item": 65,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "kind": "A",
+      "confirmed": false,
+      "marked": "own"
+    },
+    {
+      "id": 76,
+      "where": "6. Phased Requirements > Phase 2: Morning channel summary (requires Phase 1's detection and stored review requests) > Requirements",
+      "text": "6. Show reviewers without a Slack mapping by GitHub username, and team requests by team name.",
+      "item": 66,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "kind": "A",
+      "confirmed": false,
+      "marked": "own"
+    },
+    {
+      "id": 77,
+      "where": "6. Phased Requirements > Phase 2: Morning channel summary (requires Phase 1's detection and stored review requests) > Requirements",
+      "text": "7. If nothing is waiting, post a single line saying so, which also shows the bot is running.",
+      "item": 67,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "kind": "A",
+      "confirmed": false,
+      "marked": "own"
+    },
+    {
+      "id": 78,
+      "where": "6. Phased Requirements > Phase 2: Morning channel summary (requires Phase 1's detection and stored review requests) > Requirements",
+      "text": "8. Record each post in Postgres so that each date has at most one summary.",
+      "item": 68,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "kind": "-",
+      "confirmed": true,
+      "marked": ""
+    },
+    {
+      "id": 79,
+      "where": "6. Phased Requirements > Phase 2: Morning channel summary (requires Phase 1's detection and stored review requests) > Requirements",
+      "text": "9. If the bot was down or Slack failed at 09:00, post the summary once it recovers during that day's working hours; otherwise skip that day.",
+      "item": 69,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "kind": "A",
+      "confirmed": false,
+      "marked": "own"
+    },
+    {
+      "id": 80,
+      "where": "6. Phased Requirements > Phase 2: Morning channel summary (requires Phase 1's detection and stored review requests) > Requirements",
+      "text": "10. Provide the command `npm run metrics`, which prints the success metric defined in section 7.",
+      "item": 70,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "kind": "A",
+      "confirmed": false,
+      "marked": "own"
+    },
+    {
+      "id": 81,
+      "where": "6. Phased Requirements > Phase 2: Morning channel summary (requires Phase 1's detection and stored review requests) > Acceptance criteria",
+      "text": "- [ ] `npm test` exits with code 0 with the Phase 2 tests included.",
+      "item": 71,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": true,
+      "kind": "-",
+      "confirmed": false,
+      "marked": ""
+    },
+    {
+      "id": 82,
+      "where": "6. Phased Requirements > Phase 2: Morning channel summary (requires Phase 1's detection and stored review requests) > Acceptance criteria",
+      "text": "- [ ] With waiting PRs at 2, 9 and 5 working hours, the summary lists 3 PRs in the order 9, 5, 2 and marks only the first as overdue.",
+      "item": 72,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": true,
+      "kind": "A",
+      "confirmed": false,
+      "marked": ""
+    },
+    {
+      "id": 83,
+      "where": "6. Phased Requirements > Phase 2: Morning channel summary (requires Phase 1's detection and stored review requests) > Acceptance criteria",
+      "text": "- [ ] With the clock advanced from Friday 00:00 to the following Monday 23:59, exactly 2 summaries are posted: Friday 09:00 and Monday 09:00.",
+      "item": 73,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": true,
+      "kind": "-",
+      "confirmed": true,
+      "marked": ""
+    },
+    {
+      "id": 84,
+      "where": "6. Phased Requirements > Phase 2: Morning channel summary (requires Phase 1's detection and stored review requests) > Acceptance criteria",
+      "text": "- [ ] Restarting the bot at 09:05 after a successful post sends 0 further summaries that day.",
+      "item": 74,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": true,
+      "kind": "-",
+      "confirmed": true,
+      "marked": ""
+    },
+    {
+      "id": 85,
+      "where": "6. Phased Requirements > Phase 2: Morning channel summary (requires Phase 1's detection and stored review requests) > Acceptance criteria",
+      "text": "- [ ] Starting the bot at 10:30 with no summary recorded for that weekday posts exactly 1 summary.",
+      "item": 75,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": true,
+      "kind": "A",
+      "confirmed": false,
+      "marked": ""
+    },
+    {
+      "id": 86,
+      "where": "6. Phased Requirements > Phase 2: Morning channel summary (requires Phase 1's detection and stored review requests) > Acceptance criteria",
+      "text": "- [ ] With 0 waiting PRs, exactly 1 message is posted, stating that no PRs are waiting.",
+      "item": 76,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": true,
+      "kind": "A",
+      "confirmed": false,
+      "marked": ""
+    },
+    {
+      "id": 87,
+      "where": "6. Phased Requirements > Phase 2: Morning channel summary (requires Phase 1's detection and stored review requests) > Acceptance criteria",
+      "text": "- [ ] With seeded first-review waits of 10, 20 and 40 hours, `npm run metrics` prints a median of 20 hours.",
+      "item": 77,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": true,
+      "kind": "A",
+      "confirmed": false,
+      "marked": ""
+    },
+    {
+      "id": 88,
+      "where": "7. Success Metrics",
+      "text": "- The median wait for a first review is below 24 hours.",
+      "item": 78,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "kind": "-",
+      "confirmed": true,
+      "marked": ""
+    },
+    {
+      "id": 89,
+      "where": "7. Success Metrics",
+      "text": "The wait is elapsed time from the first review request to the first submitted review, excluding weekends but including weekday nights.",
+      "item": 78,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "kind": "-",
+      "confirmed": true,
+      "marked": ""
+    },
+    {
+      "id": 90,
+      "where": "7. Success Metrics",
+      "text": "- The median covers PRs first reviewed in the last 30 days.",
+      "item": 79,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "kind": "C",
+      "confirmed": false,
+      "marked": "own"
+    }
+  ]
+}
