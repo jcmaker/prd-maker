@@ -1,6 +1,6 @@
 # Samples to check by hand
 
-Drawn by code, before anyone looked at the content. Nothing here is checked yet. How and by whom: [README](README.md#checking-a-sample-by-hand-after-the-interviews).
+Drawn by code, before anyone looked at the content. How they are checked: [README](README.md#checking-a-sample-by-hand-after-the-interviews). What was found: [review](README.md#independent-review).
 
 # Left to the agent, or follows (45)
 

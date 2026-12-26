@@ -176,7 +176,7 @@ python3 evals/decisions.py report --set after --only 1,2,3
 
 ## Result: nine interviews with the new wording
 
-**The change does not reach its goal.** Two of the four targets are missed, and all four had to be met. The share of decisions without a mark is about where it was.
+**The change does not reach its goal.** Two of the four targets are missed, and all four had to be met. The share of decisions without a mark is about where it was. An [independent review](#independent-review) confirmed the numbers and the conclusion. The change is not merged; its pull request stays a draft.
 
 Personas 1, 2 and 3, three runs each, with the skill at `5a900a7`. That commit was pushed and had passed CI before the first interview. Same model (`claude-opus-5-6`), stand-in user, scoring and CLI version (2.1.357) as for v0.2.2. Exactly nine interviews were run: all nine finished, none was repeated, and nothing was changed on the way. The runs are in [feat-mark-once](../feat-mark-once/), the judgements in `after/`.
 
@@ -215,7 +215,7 @@ The last two rows were not planned; they were added after seeing the result.
 
 - **What the wording says about the yes to the summary was followed:** what the skill had filled in there is now almost always marked.
 - **The gap is in the phased requirements.** 52 of the 58 first appear there: what happens when saving fails, what a list shows and in which order, what a link that no longer works says, the name of a PDF file. The template asks for a mark on them, in section 6 too. The skill writes them without one.
-- Both numbers together leave the total where it was. Whether section 6 really got worse, or this is chance, nine runs cannot tell.
+- **That section 6 got worse is not shown.** The rise from 31% to 39% may be chance: the 95% range of the difference is −4.9 to +21.3 points. The personas do not agree on the direction either: persona 1 went from 19 of 39 to 19 of 52, persona 2 from 9 of 27 to 15 of 25, persona 3 from 11 of 58 to 18 of 56.
 
 ### Marks
 
@@ -244,7 +244,7 @@ For the record: if a yes confirmed what was only in the summary, it would be 57 
 
 ### Criteria and linter
 
-- **2.3** ("기술 결정마다 근거와 `(가정)`이 있다") **passed in all three runs** of persona 2: stack, storage and hosting have a rationale and a mark. No rationale and no mark was missing by that judge, so there is no case of a conflict between criteria to review.
+- **2.3** ("기술 결정마다 근거와 `(가정)`이 있다") **passed in all three runs** of persona 2: stack, storage and hosting have a rationale and a mark. No rationale and no mark was missing by that judge, so there is no case of a conflict between criteria to review. Read strictly, run 3 could be called a failure, see the [review](#independent-review).
 - The decision judges are stricter and miss a mark on two technical points in run 3: that iPad and Android tablets both have to work, and that changes are saved at once. They count in target 1.
 - The linter passed in all nine at delivery, without advisories. 10 of the 15 ★ facts were said, and all 10 are in the PRDs.
 
@@ -253,10 +253,56 @@ For the record: if a yes confirmed what was only in the summary, it would be 57 
 - The first two sessions agree on 95% of 854 sentences, kappa 0.89. That is less than for v0.2.2 (98%, 0.95), so all nine PRDs needed a third session. A, B or C: 99%, kappa 0.97. Where it comes from: 99%, kappa 0.98. Of 195 pairs of sentences put together by either grouping, 192 by both.
 - Under every other rule in [summary-after.md](summary-after.md) target 1 is missed too: 20% to 24%.
 - All 730 quotes are in the interviews word for word.
-- **Not checked yet:** the two samples, 45 and 18 sentences, are drawn and listed in [samples-after.md](samples-after.md). An independent reviewer checks them. They can only show overlooked decisions, so they can make target 1 worse, not better.
+- The two samples, 45 and 18 sentences, are listed in [samples-after.md](samples-after.md). What the check found is in the next section.
 - **Not known:** whether the wording did more for some personas than for others, and what the other changes since v0.2.2 did.
 
 Tokens: 2,884,471 for the nine interviews (skill 2,517,718, stand-in user 238,199, scoring 128,554), 754,925 for judging the marks (46 sessions, none asked again). No session was repeated or hit a limit.
+
+### Independent review
+
+Done after the result, by a reviewer who did not write the wording or run the measurement. All numbers above were confirmed. **No saved judgement, no count and no target was changed because of it.**
+
+**The two samples**
+
+| | Checked | Wrong | Open to debate |
+|---|---|---|---|
+| Left to the agent, or follows | 45 | 1 | 5 |
+| Taken as said or agreed | 18 | 0 | – |
+
+- The wrong one is sentence 58 of persona 3, run 3: what the list of quotes shows and in which order. All three sessions left it to the agent.
+- By the method fixed before: 1 wrong of 15 for persona 3, drawn from 65 sentences, gives 4.3 overlooked decisions. The share without a mark becomes 62.3 of 268.3 (**23.2%**, was 22.0%). This is an upper estimate.
+
+**The 58 decisions without a mark, all read**
+
+The reviewer found 6 clearly wrong, which means they need no mark, and 14 open to debate.
+
+| | Without a mark |
+|---|---|
+| As measured | 58 of 264 (22.0%) |
+| Without the 6 | 52 of 258 (20.2%) |
+| Without the 6 and the 14 | 38 of 244 (15.6%) |
+
+- **Target 1 is missed in every case.**
+- The 6, by the first sentence: persona 2 run 2: 40. Persona 2 run 3: 53, 56, 71, 83. Persona 3 run 2: 45.
+- Both decisions that were in the summary and had no mark (71 and 45) are among them.
+
+**What the 52 in section 6 are about.** This classification was made after seeing the result:
+
+| Kind | Decisions |
+|---|---|
+| What happens when something fails | 10 |
+| What a list holds and in which order | 10 |
+| Limits and defaults | 8 |
+| Messages to the user | 2 |
+| File names | 2 |
+| Losing or saving data | 1 |
+| Other | 19 |
+
+In the reviewer's opinion 10 of the 52 should really be checked with the user, 36 are hardly worth asking about, and 6 are the errors above.
+
+**Criterion 2.3.** In persona 2, run 3, "iPad(Safari)와 Android 태블릿(Chrome)에서 모두 동작해야 한다" has a rationale but no mark. Read strictly, this run could be called a failure. It would be one of three, so target 4 is still met.
+
+**Limit:** the reviewer is a model of the same family as the skill and the judges, and may be wrong in the same direction. No person has checked these.
 
 ## Before: v0.2.2 by the rule as it stands
 
