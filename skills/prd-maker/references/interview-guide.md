@@ -36,8 +36,8 @@ First, extract everything the user's initial description already answers. Then a
 ## C. Question strategy
 
 - One question per message. Multiple choice when the options are enumerable.
-- "모르겠어요" → give ONE recommendation with a one-line reason, ask yes/no. Never present a second open-ended question about the same element. If the user rejects the recommendation, ask what they'd prefer instead (counts toward the cap); if they still can't decide, record your recommendation marked `(가정)` and move on.
-- Hard cap: 10 questions total (including the level-check question). When near the cap, stop asking; fill the remaining elements (usually 8) with sensible defaults marked `(가정)`.
+- The user doesn't know → give ONE recommendation with a one-line reason, ask yes/no. Never present a second open-ended question about the same element. If the user rejects the recommendation, ask what they'd prefer instead (counts toward the cap); if they still can't decide, record your recommendation as a marked assumption and move on.
+- Hard cap: 10 questions total (including the level-check question). When near the cap, stop asking; fill the remaining elements (usually 8) with sensible defaults marked as assumptions.
 - Watch for the "idea too big" signal (3+ independent subsystems) from the very first description — trigger the narrowing edge case in SKILL.md immediately, BEFORE spending questions on details.
 
 ## D. Exit condition
