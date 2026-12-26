@@ -129,16 +129,18 @@ def render_blocks(lines, used_slugs=None, ids=None):
         )
 
     out, headings = [], []
+    quote_lines = []
     i, n = 0, len(lines)
 
+    def close_quote_paragraph():
+        if quote_lines:
+            out.append("<p>" + " ".join(quote_lines) + "</p>")
+            quote_lines.clear()
+
     def close(stack):
+        close_quote_paragraph()
         while stack:
-            tag = stack.pop()
-            if tag == "p" and out:
-                # Keep a quoted paragraph on one line: <p>text</p>.
-                out[-1] += "</p>"
-            else:
-                out.append("</" + tag + ">")
+            out.append("</" + stack.pop() + ">")
 
     open_tags = []
     while i < n:
@@ -238,17 +240,11 @@ def render_blocks(lines, used_slugs=None, ids=None):
                 out.append("<blockquote>")
                 open_tags.append("blockquote")
             text = m.group(1).strip()
-            if not text:
-                # A blank quoted line (`>` on its own) ends the paragraph
-                # but keeps the blockquote open for the next one.
-                if open_tags[-1:] == ["p"]:
-                    open_tags.pop()
-                    out[-1] += "</p>"
-            elif open_tags[-1:] == ["p"]:
-                out[-1] += " " + render_inline(text)
+            if text:
+                quote_lines.append(render_inline(text))
             else:
-                out.append("<p>" + render_inline(text))
-                open_tags.append("p")
+                # A blank quoted line ends the paragraph but keeps the blockquote open.
+                close_quote_paragraph()
             i += 1
             continue
 

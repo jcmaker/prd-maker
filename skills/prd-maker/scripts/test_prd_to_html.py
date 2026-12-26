@@ -9,6 +9,7 @@ import sys
 import tempfile
 import unittest
 from html.parser import HTMLParser
+from time import perf_counter
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 
@@ -83,7 +84,19 @@ class TestRenderBlocks(unittest.TestCase):
         self.assertIn("☑", html)
 
     def test_blockquote(self):
-        self.assertIn("<blockquote>", self.render("> 에이전트에게"))
+        self.assertEqual(
+            self.render("> first **line**\n> second & last"),
+            "<blockquote>\n<p>first <strong>line</strong> second &amp; last</p>\n</blockquote>",
+        )
+
+    def test_long_blockquote_paragraph_renders_in_under_one_second(self):
+        line = "A long quotation can span many Markdown lines within a single rendered paragraph."
+        lines = ["> " + line] * 80_000
+        start = perf_counter()
+        html, _ = p.render_blocks(lines)
+        elapsed = perf_counter() - start
+        self.assertLess(elapsed, 1.0, f"long blockquote took {elapsed:.3f}s")
+        self.assertEqual(html, "<blockquote>\n<p>" + " ".join([line] * len(lines)) + "</p>\n</blockquote>")
 
     def test_blockquote_paragraphs_split_on_blank_quoted_line(self):
         html = self.render("> first\n> paragraph\n>\n> second paragraph")

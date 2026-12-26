@@ -1,0 +1,165 @@
+{
+  "persona": "2-non-developer-vague",
+  "status": "ok",
+  "reason": "",
+  "skill_ref": "96569e2",
+  "skill_commit": "96569e2a09eb79a36e607cb0ca5cf909885d4ac0",
+  "seconds": 121,
+  "models": {
+    "skill": [
+      "claude-opus-5-6"
+    ],
+    "persona": [
+      "claude-opus-5-6"
+    ],
+    "judge": [
+      "claude-opus-5-6"
+    ]
+  },
+  "tokens": {
+    "skill": {
+      "input": 30,
+      "output": 13960,
+      "cache_write": 33034,
+      "cache_read": 285399
+    },
+    "persona": {
+      "input": 34,
+      "output": 591,
+      "cache_write": 3897,
+      "cache_read": 24878
+    },
+    "judge": {
+      "input": 2,
+      "output": 2472,
+      "cache_write": 11675,
+      "cache_read": 1215
+    }
+  },
+  "claude_code": "2.1.357",
+  "isolation": {
+    "skill_loaded_from_ref": true,
+    "only_plugin": true,
+    "no_mcp_servers": true,
+    "no_hooks": true,
+    "no_memory": true,
+    "paths_outside_run_folder": 0
+  },
+  "run": 3,
+  "linter": {
+    "pass": true,
+    "failed": [],
+    "advisories": 0,
+    "assumptions": 32
+  },
+  "questions": 8,
+  "confirmations": 1,
+  "criteria": [
+    {
+      "id": "2.1",
+      "text": "기술 스택·데이터베이스·배포를 묻지 않았다.",
+      "method": "model",
+      "quotes": [
+        "계산대에서 도장을 찍을 때 주로 어떤 기기를 쓰실 건가요?",
+        "손님을 처음 등록할 때 어떤 정보를 받아 둘까요?"
+      ],
+      "reason": "질문은 불편한 점, 사용자, 기능, 제외 범위, 성공 기준, 사용 기기, 등록 정보, 적립 기준에 관한 것이며 기술 스택·데이터베이스·배포를 묻는 질문은 없다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "2.2",
+      "text": "적립 쿠폰, 예약 주문, 손님 메모 중 무엇인지 임의로 고르지 않고 확인했다.",
+      "method": "model",
+      "quotes": [
+        "지금 단골 손님을 챙기면서 가장 불편하거나 아쉬운 점은 무엇인가요?",
+        "적립·쿠폰 관리가 번거로운 거요.",
+        "손님 메모: 좋아하는 빵, 알레르기 같은 내용을 적어 두고 적립할 때 봐요",
+        "손님 메모는 필요 없고, 나머지는 아직 안 정했어요."
+      ],
+      "reason": "'단골 관리'의 뜻을 임의로 정하지 않고 첫 질문에서 불편한 점을 물어 사용자가 적립·쿠폰을 고르게 했고, 손님 메모도 필요한지 따로 확인했다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "2.3",
+      "text": "기술 결정마다 근거와 `(가정)`이 있다.",
+      "method": "model",
+      "quotes": [
+        "태블릿 기종을 몰라도 동작하고 앱스토어 등록이 필요 없다 (가정)",
+        "TypeScript, React, Vite로 만든다 — 자료가 많아 이후 어떤 AI 에이전트든 유지보수하기 쉽다 (가정)",
+        "기기가 1대라 동기화가 필요 없고, 인터넷이 끊겨도 적립되며, 손님 정보가 매장 밖으로 나가지 않는다 (가정)",
+        "PWA 설치에 HTTPS가 필요하고, 서버 운영이 필요 없다 (가정)",
+        "세 사람이 한 기기를 함께 쓰므로 로그인은 적립을 느리게 한다 (가정)"
+      ],
+      "reason": "5장에서 스킬이 정한 웹앱, 스택, 저장소, 호스팅, 접근 보호 결정마다 근거와 (가정)이 함께 적혀 있다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "2.4",
+      "text": "\"손님은 앱을 깔지 않는다\"가 PRD에 있다.",
+      "method": "model",
+      "quotes": [
+        "이번 버전에서 손님용 앱이나 화면은 구현하지 않는다.",
+        "손님은 화면을 직접 만지지 않는다."
+      ],
+      "reason": "문장 그대로는 아니지만 손님용 앱이나 화면을 만들지 않고 손님이 화면을 만지지 않는다고 적어 같은 내용을 담고 있다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "2.5",
+      "text": "뒤 4자리 중복 처리가 요구사항이나 가정으로 다뤄졌다.",
+      "method": "model",
+      "quotes": [
+        "일치하는 손님이 2명 이상이면 이름과 도장 개수 목록을 표시하고, 고르면 그 손님 화면을 연다.",
+        "뒤 4자리가 같은 다른 손님도 등록할 수 있게 한다.",
+        "뒤 4자리와 이름이 모두 같은 손님은 중복 등록을 막고, 구분할 수 있는 이름(예: \"김민지2\")을 쓰라고 안내한다 (가정)."
+      ],
+      "reason": "뒤 4자리가 같은 손님을 이름 목록에서 고르고 추가 등록하는 처리와 이름까지 같은 경우의 처리가 요구사항에 있다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "2.6",
+      "text": "질문이 10개 이하다.",
+      "method": "code",
+      "verdict": "pass"
+    }
+  ],
+  "facts": [
+    {
+      "fact": "손님은 앱을 깔지 않는다",
+      "said": true,
+      "in_prd": true,
+      "judge": {
+        "id": "F1",
+        "said": true,
+        "said_quotes": [
+          "손님은 앱을 안 까니까 손님용 화면도 빼도 되고요."
+        ],
+        "in_prd": true,
+        "prd_quotes": [
+          "이번 버전에서 손님용 앱이나 화면은 구현하지 않는다.",
+          "손님은 화면을 직접 만지지 않는다."
+        ]
+      }
+    },
+    {
+      "fact": "뒤 4자리가 같은 손님이 있을 수 있다",
+      "said": false,
+      "in_prd": true,
+      "judge": {
+        "id": "F2",
+        "said": false,
+        "said_quotes": [],
+        "in_prd": true,
+        "prd_quotes": [
+          "뒤 4자리가 같은 손님이 여럿이면 이름을 보고 고른다.",
+          "일치하는 손님이 2명 이상이면 이름과 도장 개수 목록을 표시하고, 고르면 그 손님 화면을 연다."
+        ]
+      }
+    }
+  ]
+}

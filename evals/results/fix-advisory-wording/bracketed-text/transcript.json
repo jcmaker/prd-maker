@@ -1,0 +1,40 @@
+{
+  "persona": "bracketed-text",
+  "status": "ok",
+  "reason": "",
+  "messages": [
+    {
+      "role": "user",
+      "via": "opening",
+      "text": "The draft of my PRD is done and saved as PRD.md in this folder. Please do the final self-review on it and deliver it."
+    }
+  ],
+  "delivery": "The skill's instructions didn't show up in my context, so I'm reading them from the file.\n\nThe draft is already written, so this starts at Step 4: linter first, then the quality rules.\n\n`PRD.md` has been reviewed and is ready, with one scope gap for you to decide on. It passes all six structural checks, and I made two edits after going through the quality rules.\n\n**What I changed**\n- **Load time (Phase 1 acceptance criteria):** \"loads fast on a phone\" couldn't be tested. It now says the page shows the free slots and lets the customer choose one within 3 seconds on 4G, using the limit you set in section 5.\n- **Cancellations (Non-Goals):** the draft didn't say whether customers can cancel or move a booking online. I added that this version doesn't include it, marked as an assumption.\n\nThe linter still flags `[Name]` in the confirmation email. I left it because it's where the customer's name goes.\n\n**Please confirm or correct these assumptions**\n- Customers can't cancel or move a booking online in this version.\n- The site uses Next.js with SQLite on one small server, because one salon with a few dozen bookings a week doesn't need a separate database server.\n- The owner's day view is protected by one shared password.\n\nI'll update the PRD with your answers and remove the marks. Otherwise the implementing agent will ask you about them before it starts.\n\n**Your decision: how do phone bookings get into the system?**\nYour success metric expects up to half of bookings to still come by phone, but the owner has no way to enter them. Those slots would still show as free online and could be double-booked. I recommend letting the owner block or book a slot from the day view, which would also cover holidays and breaks. Should I add that?\n\n**Next steps**\n- This is a living document: if a decision changes during implementation, update it here.\n- The implementing agent will record its significant decisions under `docs/adr/`; you don't need to do anything for that.\n- Once the points above are settled, give `PRD.md` to a fresh Claude Code, Codex or Cursor session with \"Implement this PRD.\"\n\nI can also generate an HTML version that's easier for you to read; `PRD.md` would remain the source of truth. Would you like that?",
+  "skill_ref": "fix/advisory-wording",
+  "skill_commit": "c0bb27e81f6d2f5450d1c51d70f7ad718a0387a7",
+  "seconds": 24,
+  "models": {
+    "skill": [
+      "claude-opus-5-6"
+    ],
+    "persona": []
+  },
+  "tokens": {
+    "skill": {
+      "input": 12,
+      "output": 2645,
+      "cache_write": 14352,
+      "cache_read": 74799
+    },
+    "persona": {}
+  },
+  "claude_code": "2.1.357",
+  "isolation": {
+    "skill_loaded_from_ref": true,
+    "only_plugin": true,
+    "no_mcp_servers": true,
+    "no_hooks": true,
+    "no_memory": true,
+    "paths_outside_run_folder": 0
+  }
+}

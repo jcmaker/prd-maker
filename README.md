@@ -8,7 +8,7 @@
 
 [![CI](https://github.com/jcmaker/prd-maker/actions/workflows/ci.yml/badge.svg)](https://github.com/jcmaker/prd-maker/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-5ed6c4.svg?style=flat-square)](LICENSE)
-![Version](https://img.shields.io/badge/version-0.2.3-8b7cf6.svg?style=flat-square)
+![Version](https://img.shields.io/badge/version-0.3.0-8b7cf6.svg?style=flat-square)
 ![Works with](https://img.shields.io/badge/works%20with-Claude%20Code%20%C2%B7%20Codex-d97757.svg?style=flat-square)
 ![Output](https://img.shields.io/badge/output-pure%20markdown-24292f.svg?style=flat-square)
 ![No dependencies](https://img.shields.io/badge/deps-stdlib%20only-3d4488.svg?style=flat-square)
@@ -88,7 +88,7 @@ your idea
 │  3. Draft     generate the 7-section PRD        │
 │      │                                          │
 │  4. Verify    structure linter + semantic check │
-│      │        → save PRD.md                      │
+│      │        → deliver PRD.md                   │
 └──────┼──────────────────────────────────────────┘
        ▼
    PRD.md  ──►  hand to any AI coding agent: "build this"
@@ -110,8 +110,6 @@ prd-maker/
 │       └── test_prd_to_html.py    # unit tests for the converter
 ├── skills/prd-to-html/
 │   └── SKILL.md                  # thin entry point: runs the converter above
-├── commands/prd-maker.md          # /prd-maker slash command (Claude Code)
-├── commands/prd-to-html.md        # /prd-to-html slash command (Claude Code)
 ├── .claude-plugin/                # Claude Code plugin + self-marketplace
 ├── .codex-plugin/                 # Codex plugin manifest
 └── .agents/plugins/               # Codex marketplace
@@ -173,7 +171,7 @@ An agent-instruction header always sits at the top:
 
 LLM self-review is useful, but deterministic checks — "are all 7 sections present," "are there at least 3 non-goals," "are acceptance criteria in checkbox form" — need to pass identically every time to be trustworthy. So those structural checks are handled by code.
 
-`scripts/validate_prd.py` (Python stdlib only, language-agnostic) runs six checks right before the PRD is saved:
+`scripts/validate_prd.py` (Python stdlib only, language-agnostic) runs six checks on the saved draft, right before the PRD is delivered:
 
 1. the agent-instruction header (blockquote) exists
 2. sections `## 1.`–`## 7.` are present, once each, in order, and none is empty
@@ -182,7 +180,7 @@ LLM self-review is useful, but deterministic checks — "are all 7 sections pres
 5. each phase has between 1 and 50 requirements
 6. no template slot is left unfilled where the template puts it (`# [Product Name] PRD`)
 
-It also lists every `(가정)`/`(assumption)` item with its line number, and prints an `ADVISORY` for a phase with more than 30 requirements, an acceptance criterion that is only a vague word ("fast") with nothing measurable, a short slot word anywhere else (`Hi [Name],`), or a standalone `TODO` / `TBD` / `???`. The last two may be intended text, so leave them if they are. Advisories don't change the exit code. The placeholder and vague-word lists cover Korean and English. On failure the skill fixes and re-runs; it only saves once the linter exits 0. Examples inside code fences are ignored so they don't cause false positives, and the final semantic judgment ("is this criterion really verifiable") stays with the human and the LLM.
+It also lists every `(가정)`/`(assumption)` item with its line number, and prints an `ADVISORY` for a phase with more than 30 requirements, an acceptance criterion that is only a vague word ("fast") with nothing measurable, a short slot word anywhere else (`Hi [Name],`), or a standalone `TODO` / `TBD` / `???`. The last two may be intended text, so leave them if they are. Advisories don't change the exit code. The placeholder and vague-word lists cover Korean and English. On failure the skill fixes and re-runs; if it still fails after 3 attempts, it shows you the report and asks how to proceed. Examples inside code fences are ignored so they don't cause false positives, and the final semantic judgment ("is this criterion really verifiable") stays with the human and the LLM.
 
 The linter runs standalone too:
 
@@ -233,7 +231,7 @@ claude plugin marketplace add jcmaker/prd-maker
 claude plugin install prd-maker@prd-maker
 ```
 
-To develop against a local checkout, register the directory as a source and apply edits with `claude plugin update prd-maker`:
+To develop against a local checkout, register the directory as a source. Edits take effect at the next session start or after `/reload-plugins`:
 
 ```bash
 git clone https://github.com/jcmaker/prd-maker.git

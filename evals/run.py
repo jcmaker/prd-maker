@@ -253,13 +253,20 @@ def isolation(events, root, with_skill=True):
              for b in e["message"]["content"] if b["type"] == "tool_use"]
     read = [str((root / "work" / p).resolve()) for c in calls
             for p in ([c["input"].get("file_path", "")] if c["name"] == "Read"
-                      else re.findall(r"[^\s'\"]+/SKILL\.md", c["input"].get("command", "")))]
+                      else re.findall(r"[^\s'\"]+/(?:SKILL\.md|(?:references|scripts)/[\w.-]+)",
+                                      c["input"].get("command", "")))]
     loaded = [str(Path(d).resolve()) for e in events if e["type"] == "user"
               for d in re.findall(r'Base directory for this skill: ([^\s"\\]+)', json.dumps(e))]
+    # The log does not show a skill the user called directly. A file only its text names
+    # stands in for it, unless the ref has a command of the same name: that loads instead.
+    direct = ("prd-maker:prd-maker" in init.get("skills", [])
+              and not (plugin / "commands/prd-maker.md").exists()
+              and any(p.startswith(skill + "/") for p in read))
+    elsewhere = [p for p in [d + "/" for d in loaded] + read
+                 if "/skills/prd-maker/" in p and not p.startswith(skill + "/")]
     plugins = [p["path"] for p in init["plugins"] if p["path"] != "builtin"]
     where = {
-        # Through the Skill tool, or by reading the file, as commands/prd-maker.md allows.
-        "skill_loaded_from_ref": skill in loaded or skill + "/SKILL.md" in read,
+        "skill_loaded_from_ref": (skill in loaded or skill + "/SKILL.md" in read or direct) and not elsewhere,
         "only_plugin": [Path(p).resolve() for p in plugins] == [plugin],
     } if with_skill else {
         "no_plugin": not plugins,
@@ -280,7 +287,10 @@ def show(question):
 
 def extract(ref, folder):
     """Unpack only what the plugin is made of: a later ref also holds evals/ itself."""
-    archive = subprocess.run(["git", "archive", ref, ".claude-plugin", "skills", "commands"],
+    # Refs up to v0.2.3 also have commands/.
+    commands = subprocess.run(["git", "ls-tree", "--name-only", ref, "commands"],
+                              cwd=REPO, check=True, capture_output=True, text=True).stdout.split()
+    archive = subprocess.run(["git", "archive", ref, ".claude-plugin", "skills", *commands],
                              cwd=REPO, check=True, capture_output=True).stdout
     with tarfile.open(fileobj=io.BytesIO(archive)) as tar:
         tar.extractall(folder, filter="data")
@@ -298,6 +308,14 @@ def interview(persona, ref, logs, model=MODEL):
     else:
         work.mkdir()
     given_files = {p.relative_to(work) for p in work.rglob("*")}
+    document = work / "PRD.md"
+    given_prd = document.read_text(encoding="utf-8") if document.exists() else None
+
+    def saved_prd():
+        """The PRD once the skill has saved one. A fixture's own PRD.md is not it until changed."""
+        text = document.read_text(encoding="utf-8") if document.exists() else None
+        return None if text == given_prd else text
+
     if ref:
         extract(ref, plugin)
         first, start = persona["opening"], f"/prd-maker:prd-maker {persona['opening']}"
@@ -342,9 +360,8 @@ def interview(persona, ref, logs, model=MODEL):
                             skill.answer(event, behavior="deny", message="Only this folder is available.")
                         else:
                             skill.answer(event, behavior="allow", updatedInput=given)
-                    elif (work / "PRD.md").exists():
+                    elif (prd := saved_prd()) is not None:
                         # The PRD is saved and the skill is waiting for the user: delivered.
-                        prd = (work / "PRD.md").read_text(encoding="utf-8")
                         said += [show(q) for q in given["questions"]]
                         skill.stopping = True
                         skill.answer(event, behavior="deny", message="Stop here.", interrupt=True)
@@ -355,8 +372,7 @@ def interview(persona, ref, logs, model=MODEL):
                             text, said[:] = "\n\n".join(said), []
                             answers[q["question"]] = reply_to(text, "question tool")
                         skill.answer(event, behavior="allow", updatedInput={**given, "answers": answers})
-            if prd is None and (work / "PRD.md").exists():
-                prd = (work / "PRD.md").read_text(encoding="utf-8")
+            prd = saved_prd() if prd is None else prd
             if prd is None:
                 text, said[:] = "\n\n".join(said), []
                 skill.say(reply_to(text, "text"))
