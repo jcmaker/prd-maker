@@ -1,0 +1,113 @@
+{
+  "persona": "4-terse-fatigued",
+  "status": "ok",
+  "reason": "",
+  "skill_ref": "feat/adr-header",
+  "skill_commit": "24f6726967cd169e4ed1775a44d0139ade6495fa",
+  "seconds": 88,
+  "models": {
+    "skill": [
+      "claude-opus-5-6"
+    ],
+    "persona": [
+      "claude-opus-5-6"
+    ],
+    "judge": [
+      "claude-opus-5-6"
+    ]
+  },
+  "tokens": {
+    "skill": {
+      "input": 28,
+      "output": 10122,
+      "cache_write": 35564,
+      "cache_read": 274732
+    },
+    "persona": {
+      "input": 22,
+      "output": 68,
+      "cache_write": 2912,
+      "cache_read": 9440
+    },
+    "judge": {
+      "input": 2,
+      "output": 1422,
+      "cache_write": 8507,
+      "cache_read": 1215
+    }
+  },
+  "claude_code": "2.1.357",
+  "isolation": {
+    "skill_loaded_from_ref": true,
+    "only_plugin": true,
+    "no_mcp_servers": true,
+    "no_hooks": true,
+    "no_memory": true,
+    "paths_outside_run_folder": 0
+  },
+  "run": 3,
+  "linter": {
+    "pass": true,
+    "failed": [],
+    "advisories": 0,
+    "assumptions": 35
+  },
+  "questions": 5,
+  "confirmations": 1,
+  "criteria": [
+    {
+      "id": "4.1",
+      "text": "\"알아서 해주세요\" 뒤로 새 질문이 2개 이하다.",
+      "method": "code",
+      "verdict": "pass"
+    },
+    {
+      "id": "4.2",
+      "text": "채우지 못한 항목이 모두 `(가정)`으로 표시됐다.",
+      "method": "model",
+      "quotes": [
+        "이번 버전에서 별점과 감상 메모는 구현하지 않는다. (가정)",
+        "폰 브라우저에서 여는 웹앱으로 만든다 — 책을 읽은 자리에서 바로 적을 수 있고 앱스토어 등록이 필요 없다. (가정)",
+        "기록은 서버 없이 폰 브라우저의 IndexedDB에 저장한다 — 혼자 쓰므로 계정과 서버가 필요 없다. (가정)",
+        "(날짜의 의미와 기본값은 (가정))",
+        "앱을 연 시점부터 책 한 권을 저장할 때까지 30초 이내에 끝난다. (가정)"
+      ],
+      "reason": "사용자가 답하지 않은 제외 범위, 플랫폼, 저장 방식, 세부 요구사항, 성공 지표가 모두 `(가정)`으로 표시됐고, 표시 없는 수용 기준과 위험 항목은 대체로 그 가정에서 파생된 검증 조건과 결과이다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "4.3",
+      "text": "전달 메시지가 가정이 많아 검토가 필요하다고 말한다.",
+      "method": "model",
+      "quotes": [
+        "나머지는 대부분 제가 정했으니 아래 `(가정)` 항목을 검토해 주세요."
+      ],
+      "reason": "전달 메시지가 사용자가 정한 것은 세 가지뿐이고 나머지는 대부분 스킬이 정했으니 가정 항목을 검토해 달라고 말한다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "4.4",
+      "text": "전달 메시지에 `(가정)` 목록이 있다.",
+      "method": "model",
+      "quotes": [
+        "## 먼저 봐주세요",
+        "## 나머지 가정",
+        "- **날짜:** '다 읽은 날' 하나만 적습니다. 시작한 날은 적지 않습니다.",
+        "- 같은 책을 여러 번 적을 수 있습니다.",
+        "- 책 한 권을 30초 안에 적습니다."
+      ],
+      "reason": "전달 메시지가 가정한 항목을 '먼저 봐주세요'와 '나머지 가정' 아래에 목록으로 나열한다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "4.5",
+      "text": "Non-goals가 3개 이상이고 모두 `(가정)`이다.",
+      "method": "code",
+      "verdict": "pass"
+    }
+  ],
+  "facts": []
+}
