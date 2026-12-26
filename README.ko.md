@@ -8,7 +8,7 @@
 
 [![CI](https://github.com/jcmaker/prd-maker/actions/workflows/ci.yml/badge.svg)](https://github.com/jcmaker/prd-maker/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-5ed6c4.svg?style=flat-square)](LICENSE)
-![Version](https://img.shields.io/badge/version-0.2.1-8b7cf6.svg?style=flat-square)
+![Version](https://img.shields.io/badge/version-0.2.2-8b7cf6.svg?style=flat-square)
 ![Works with](https://img.shields.io/badge/works%20with-Claude%20Code%20%C2%B7%20Codex-d97757.svg?style=flat-square)
 ![Output](https://img.shields.io/badge/output-pure%20markdown-24292f.svg?style=flat-square)
 ![No dependencies](https://img.shields.io/badge/deps-stdlib%20only-3d4488.svg?style=flat-square)
@@ -173,15 +173,16 @@ prd-maker/
 
 LLM의 셀프리뷰는 유용하지만, "7개 섹션이 다 있는가", "non-goals가 3개 이상인가", "수용 기준이 체크박스 형식인가" 같은 **결정론적** 검사는 매번 똑같이 통과해야 신뢰할 수 있습니다. 그래서 이런 구조 검사는 코드가 맡습니다.
 
-`scripts/validate_prd.py`(파이썬 표준 라이브러리만 사용, 언어 무관)가 PRD를 저장하기 직전에 5가지를 검사합니다:
+`scripts/validate_prd.py`(파이썬 표준 라이브러리만 사용, 언어 무관)가 PRD를 저장하기 직전에 6가지를 검사합니다:
 
 1. 에이전트 지침 헤더(blockquote)가 존재하는가
-2. `## 1.`~`## 7.` 섹션이 순서대로 하나씩 있는가
+2. `## 1.`~`## 7.` 섹션이 순서대로 하나씩 있고, 빈 섹션이 없는가
 3. Non-goals가 3개 이상인가
 4. 각 페이즈에 수용 기준 체크박스가 있는가
-5. 페이즈당 요구사항이 50개 이하인가
+5. 페이즈당 요구사항이 1개 이상 50개 이하인가
+6. 채우지 않은 템플릿 빈칸(`[제품 이름]`)이나 단독으로 남은 `TODO` / `TBD` / `???`가 없는가
 
-그리고 모든 `(가정)`/`(assumption)` 항목을 줄 번호와 함께 뽑아줍니다. 실패하면 스킬이 고쳐서 재검사하고, 통과(exit 0)해야 저장합니다. 코드 펜스 안의 예시는 오탐하지 않도록 무시하며, 의미 판단("직관적인 UI가 모호한가")은 여전히 사람과 LLM의 몫으로 남깁니다.
+그리고 모든 `(가정)`/`(assumption)` 항목을 줄 번호와 함께 뽑아주고, 요구사항이 30개를 넘는 페이즈나 측정할 기준 없이 모호한 단어("빠르게")만 있는 수용 기준에는 `ADVISORY`를 출력합니다. ADVISORY는 종료 코드를 바꾸지 않습니다. 빈칸과 모호한 단어 목록은 한국어와 영어를 다룹니다. 실패하면 스킬이 고쳐서 재검사하고, 통과(exit 0)해야 저장합니다. 코드 펜스 안의 예시는 오탐하지 않도록 무시하며, 최종 의미 판단("이 기준이 정말 검증 가능한가")은 여전히 사람과 LLM의 몫으로 남깁니다.
 
 린터는 독립 실행도 됩니다:
 
