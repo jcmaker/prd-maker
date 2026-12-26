@@ -1,0 +1,137 @@
+{
+  "persona": "1-developer-greenfield",
+  "status": "ok",
+  "reason": "",
+  "messages": [
+    {
+      "role": "user",
+      "via": "opening",
+      "text": "I want a Slack bot that pings reviewers when a GitHub PR has been waiting for review more than 24 hours. TypeScript, Slack Bolt, Postgres."
+    },
+    {
+      "role": "skill",
+      "via": "question tool",
+      "text": "The skill launched, but its instructions didn't show up in my context, so I'm reading them from the file.\n\nWho will use this PR review reminder bot?\n- My own team: One Slack workspace and one GitHub org, with a handful of repos. Simplest setup and config.\n- Whole company: One Slack workspace and one GitHub org, but many teams that need their own channels or settings.\n- Public product: Any company can install it. Needs multi-tenant OAuth installs and per-customer data isolation."
+    },
+    {
+      "role": "user",
+      "via": "question tool",
+      "text": "My own team. It's just our one team of 8 engineers."
+    },
+    {
+      "role": "skill",
+      "via": "question tool",
+      "text": "Besides pinging reviewers once a PR has waited 24 hours, which features must be in the first version?\n- Repeat and escalate: Keep reminding if there is still no review, then post to the team channel after a set time.\n- Skip off-hours: Don't count weekends toward the 24 hours, and only send pings during working hours.\n- Snooze button: Reviewers can postpone a reminder from the Slack message itself.\n- Waiting PR list: A slash command that shows every PR currently waiting for review and for how long."
+    },
+    {
+      "role": "user",
+      "via": "question tool",
+      "text": "Of those, just the weekend part of \"Skip off-hours\": weekends shouldn't count toward the waiting time. I haven't decided about only sending pings during working hours. The core features I need are detecting waiting PRs, DMing the reviewer, and posting a channel summary every morning."
+    },
+    {
+      "role": "skill",
+      "via": "question tool",
+      "text": "You hadn't decided whether reviewer DMs should only go out during working hours. I suggest yes: if a PR hits 24 hours at night or on a weekend, hold the DM until the next weekday morning, so nobody gets pinged at 3 a.m. Does that work for you?\n- Working hours only (Recommended): DMs that come due at night or on a weekend wait until the next weekday morning. Nighttime still counts toward the 24 hours.\n- Send immediately: The DM goes out as soon as the PR reaches 24 hours of waiting, whatever the time of day."
+    },
+    {
+      "role": "user",
+      "via": "question tool",
+      "text": "I haven't decided on that yet."
+    },
+    {
+      "role": "skill",
+      "via": "question tool",
+      "text": "No problem. I'll put working-hours-only in the PRD as a marked assumption, so you can change it later.\n\nWhich of these should be explicitly out of scope for the first version of the PR reminder bot?\n- Escalation and snooze: No repeat reminders, no escalating to others, and no snooze button on messages.\n- Slash commands: No on-demand list of waiting PRs. The morning channel summary covers that.\n- Web dashboard: No web UI or review-time analytics. Everything happens in Slack.\n- Multi-team support: No support for other Slack workspaces, GitHub orgs or teams."
+    },
+    {
+      "role": "user",
+      "via": "question tool",
+      "text": "Web dashboard and multi-team support are both out. GitLab support is out too. I haven't decided on escalation and snooze, or slash commands."
+    },
+    {
+      "role": "skill",
+      "via": "question tool",
+      "text": "Escalation, snooze and slash commands will be listed as out of scope for v1, marked as assumptions because you haven't decided on them.\n\nWhat result would tell you the PR reminder bot is working?\n- Faster first review: Most PRs get their first review within a target time, such as 24 weekday hours.\n- Fewer stale PRs: The number of PRs waiting over 24 hours in the morning summary drops noticeably.\n- Reliable reminders: Every PR that passes 24 hours triggers a DM to the right reviewer, with no misses or duplicates."
+    },
+    {
+      "role": "user",
+      "via": "question tool",
+      "text": "Faster first review is the closest: the median review wait drops below 24 hours. Let's make the threshold 8 working hours, not 24 hours."
+    },
+    {
+      "role": "skill",
+      "via": "question tool",
+      "text": "You said to make the threshold 8 working hours instead of 24 hours. Which number does that change?\n- Reminder trigger: Reviewers get a DM after a PR has waited 8 working hours. The success goal stays at a median review wait below 24 hours.\n- Success goal: The goal becomes a median review wait below 8 working hours. The DM still goes out after 24 hours, not counting weekends.\n- Both: Reviewers get a DM after 8 working hours, and the goal is a median review wait below 8 working hours."
+    },
+    {
+      "role": "user",
+      "via": "question tool",
+      "text": "Reminder trigger. The success goal stays at a median review wait below 24 hours."
+    },
+    {
+      "role": "skill",
+      "via": "question tool",
+      "text": "Reminders now go out after 8 working hours, so what counts as working hours for your team of 8?\n- 9:00–18:00, one timezone: Weekdays, with one team-wide timezone set in config. A PR opened at 14:00 Monday triggers a DM at 13:00 Tuesday.\n- 10:00–19:00, one timezone: Weekdays, with one team-wide timezone set in config. A PR opened at 14:00 Monday triggers a DM at 13:00 Tuesday.\n- Each reviewer's hours: Uses each reviewer's Slack timezone. Better if the team is spread out, but more complex to build."
+    },
+    {
+      "role": "user",
+      "via": "question tool",
+      "text": "I haven't decided on that yet, beyond weekends not counting."
+    },
+    {
+      "role": "skill",
+      "via": "question tool",
+      "text": "I'll assume weekdays 9:00–18:00 in one configurable team timezone and mark it for your review.\n\nWhere will the PR reminder bot run? This decides how it connects to Slack and GitHub.\n- Managed platform: Something like Railway, Render or Fly.io, with managed Postgres and a public URL for GitHub webhooks. Little to maintain.\n- Our own cloud: Your existing AWS, GCP or Azure account, deployed as a container.\n- Internal server: A machine without a public URL. The bot would use Slack Socket Mode and poll GitHub instead of receiving webhooks."
+    },
+    {
+      "role": "user",
+      "via": "question tool",
+      "text": "None of those exactly. It deploys to our in-house Kubernetes."
+    },
+    {
+      "role": "skill",
+      "via": "text",
+      "text": "Here's what I have. I'll write the PRD once you confirm.\n\n1. **Purpose and users:** a Slack bot for your team of 8 that stops PRs stalling in review. Success means the median review wait drops below 24 hours.\n2. **Core features, in build order:** detect waiting PRs, DM the reviewer after 8 working hours, then post a channel summary every morning. Weekends don't count. *(assumption: build order follows the order you listed them)*\n3. **Working hours:** weekdays 9:00–18:00 in one configurable team timezone, with DMs sent only in those hours. *(assumption)*\n4. **Out of scope:** web dashboard, multi-team support and GitLab. Escalation, repeat reminders, snooze and slash commands are also out for v1. *(assumption for that second group)*\n5. **Tech:** TypeScript, Slack Bolt and Postgres on your in-house Kubernetes. The bot polls GitHub and uses Slack Socket Mode, so the cluster needs no public URL. *(assumption: polling and Socket Mode)*\n\nIs this right, or would you change anything?"
+    },
+    {
+      "role": "user",
+      "via": "text",
+      "text": "Yes, that's right. Go ahead and write the PRD."
+    }
+  ],
+  "delivery": "I've written the PRD to `PRD.md`, and it passes the skill's structure check. It has three phases: detecting waiting PRs, reviewer DMs, then the morning summary.\n\nIt contains 21 assumptions. **Please confirm or correct these**, starting with the five most likely to change what gets built.\n\n**Check these first**\n- **Working hours:** weekdays 9:00–18:00 with no lunch deduction, in one team timezone. I still need to know which timezone.\n- **Success metric clock:** the 24-hour goal counts nights but not weekends, while the DM threshold counts only working hours.\n- **Team review requests:** if a GitHub team is asked to review, it appears in the summary but nobody gets a DM.\n- **Holidays:** a weekday holiday counts as a working day, and there is no vacation calendar.\n- **GitHub access:** the bot uses a GitHub App with read-only pull request access, which your org may need to approve.\n\n**Scope and order**\n- Build order follows the order you listed the features.\n- Each review request gets one DM, with no repeats or escalation.\n- There is no snooze button.\n- There are no slash commands.\n\n**Behavior**\n- DMs go out only during working hours; late ones wait for the next working period.\n- The summary posts at 9:30 on weekdays.\n- If nothing is waiting, the summary is a one-line message.\n- If the bot was down at 9:30, it posts on recovery before noon, otherwise it skips that day.\n- A wait starts at the latest review request, or when the PR leaves draft if later. Drafts and PRs with no reviewer don't count.\n- A wait ends on any submitted review, or when the request is removed, or the PR returns to draft, closes or merges.\n\n**Technical**\n- The bot polls GitHub every 5 minutes instead of using webhooks.\n- Slack connects through Socket Mode, and the cluster needs outbound HTTPS access.\n- Only one replica runs, to avoid duplicate messages.\n- Repos, the summary channel and the GitHub-to-Slack user mapping live in a config file.\n- Credentials live in Kubernetes Secrets.\n\n**Measurement**\n- Success is checked over the first 4 full weeks after Phase 3 is deployed.\n\nSend me any corrections, or say they're all fine, and I'll update the PRD and remove the confirmed marks. Then give `PRD.md` to a fresh AI coding session with \"Implement this PRD\". It's a living document, so update it whenever a decision changes during the build.\n\nWould you also like an HTML version that's easier for people to read?",
+  "skill_ref": "v0.2.2",
+  "skill_commit": "f16dc912bb987edd916cce9f16c22a0699f938f1",
+  "seconds": 114,
+  "models": {
+    "skill": [
+      "claude-opus-5-6"
+    ],
+    "persona": [
+      "claude-opus-5-6"
+    ]
+  },
+  "tokens": {
+    "skill": {
+      "input": 34,
+      "output": 11465,
+      "cache_write": 31251,
+      "cache_read": 270885
+    },
+    "persona": {
+      "input": 34,
+      "output": 706,
+      "cache_write": 3201,
+      "cache_read": 19847
+    }
+  },
+  "claude_code": "2.1.357",
+  "isolation": {
+    "skill_loaded_from_ref": true,
+    "only_plugin": true,
+    "no_mcp_servers": true,
+    "no_hooks": true,
+    "no_memory": true,
+    "paths_outside_run_folder": 0
+  }
+}

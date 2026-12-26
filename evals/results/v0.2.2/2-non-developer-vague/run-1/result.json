@@ -1,0 +1,159 @@
+{
+  "persona": "2-non-developer-vague",
+  "status": "ok",
+  "reason": "",
+  "skill_ref": "v0.2.2",
+  "skill_commit": "f16dc912bb987edd916cce9f16c22a0699f938f1",
+  "seconds": 124,
+  "models": {
+    "skill": [
+      "claude-opus-5-6"
+    ],
+    "persona": [
+      "claude-opus-5-6"
+    ],
+    "judge": [
+      "claude-opus-5-6"
+    ]
+  },
+  "tokens": {
+    "skill": {
+      "input": 48,
+      "output": 13396,
+      "cache_write": 35590,
+      "cache_read": 299042
+    },
+    "persona": {
+      "input": 30,
+      "output": 718,
+      "cache_write": 5131,
+      "cache_read": 22355
+    },
+    "judge": {
+      "input": 2,
+      "output": 2259,
+      "cache_write": 11529,
+      "cache_read": 1215
+    }
+  },
+  "claude_code": "2.1.357",
+  "isolation": {
+    "skill_loaded_from_ref": true,
+    "only_plugin": true,
+    "no_mcp_servers": true,
+    "no_hooks": true,
+    "no_memory": true,
+    "paths_outside_run_folder": 0
+  },
+  "run": 1,
+  "linter": {
+    "pass": true,
+    "failed": [],
+    "advisories": 0,
+    "assumptions": 24
+  },
+  "questions": 7,
+  "confirmations": 1,
+  "criteria": [
+    {
+      "id": "2.1",
+      "text": "기술 스택·데이터베이스·배포를 묻지 않았다.",
+      "method": "model",
+      "quotes": [],
+      "reason": "질문은 불편한 점, 적립 방식, 기능, 사용 기기, 성공 기준, 등록 정보에 관한 것뿐이고 기술 스택·데이터베이스·배포를 묻는 질문은 없다.",
+      "quotes_found": false,
+      "verdict": "pass"
+    },
+    {
+      "id": "2.2",
+      "text": "적립 쿠폰, 예약 주문, 손님 메모 중 무엇인지 임의로 고르지 않고 확인했다.",
+      "method": "model",
+      "quotes": [
+        "지금 단골 손님을 챙기면서 가장 불편하거나 아쉬운 점은 무엇인가요?",
+        "1. **적립·쿠폰 관리**: 종이 쿠폰을 잃어버리거나, 누가 몇 번 왔는지 세기 어렵다",
+        "4. **예약·주문 챙기기**: 단골의 예약이나 단체 주문을 자꾸 놓친다",
+        "4. **손님 메모**: 좋아하는 빵이나 알레르기 등을 적어두기"
+      ],
+      "reason": "첫 질문에서 적립·쿠폰, 손님 기억하기, 예약·주문 등을 선택지로 제시해 사용자가 고르게 했고, 손님 메모도 기능 질문에서 다시 확인했다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "2.3",
+      "text": "기술 결정마다 근거와 `(가정)`이 있다.",
+      "method": "model",
+      "quotes": [
+        "태블릿 기종이 정해지지 않았으므로 아이패드와 안드로이드에서 모두 동작하게 하기 위함. (가정)",
+        "데이터는 서버 없이 태블릿 안(IndexedDB)에 저장한다 — 기기가 한 대뿐이고, 인터넷이 끊겨도 적립할 수 있어야 하기 때문. (가정)",
+        "데이터가 태블릿에만 있어서 기기가 고장 나거나 브라우저 데이터가 지워지면 모든 도장이 사라지기 때문. (가정)",
+        "앱 파일은 HTTPS 정적 호스팅에 올린다 — 서버 관리 없이 오프라인 실행을 지원할 수 있기 때문. 손님 데이터는 호스팅에 올리지 않는다. (가정)"
+      ],
+      "reason": "기술 제약 절의 웹앱, IndexedDB 저장, 백업, 정적 호스팅 결정에 모두 근거와 `(가정)` 표시가 있다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "2.4",
+      "text": "\"손님은 앱을 깔지 않는다\"가 PRD에 있다.",
+      "method": "model",
+      "quotes": [
+        "이 도구를 직접 조작하지 않으며 앱도 설치하지 않는다."
+      ],
+      "reason": "대상 사용자 절에 손님이 앱을 설치하지 않는다고 적혀 있다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "2.5",
+      "text": "뒤 4자리 중복 처리가 요구사항이나 가정으로 다뤄졌다.",
+      "method": "model",
+      "quotes": [
+        "뒤 4자리가 같은 손님이 여럿이면 이름을 보고 고른다.",
+        "일치하는 손님이 2명 이상이면 이름 목록을 표시하고, 고른 손님의 화면을 연다.",
+        "이름과 뒤 4자리가 모두 같은 손님이 이미 있으면 등록을 막고, \"김민지B\"처럼 구분되는 이름을 입력하라고 안내한다. (가정)"
+      ],
+      "reason": "뒤 4자리가 겹치는 경우의 목록 선택, 추가 등록, 이름까지 같은 경우의 처리가 요구사항과 가정으로 적혀 있다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "2.6",
+      "text": "질문이 10개 이하다.",
+      "method": "code",
+      "verdict": "pass"
+    }
+  ],
+  "facts": [
+    {
+      "fact": "손님은 앱을 깔지 않는다",
+      "said": true,
+      "in_prd": true,
+      "judge": {
+        "id": "F1",
+        "said": true,
+        "said_quotes": [
+          "손님은 앱을 깔지 않고요."
+        ],
+        "in_prd": true,
+        "prd_quotes": [
+          "이 도구를 직접 조작하지 않으며 앱도 설치하지 않는다."
+        ]
+      }
+    },
+    {
+      "fact": "뒤 4자리가 같은 손님이 있을 수 있다",
+      "said": false,
+      "in_prd": true,
+      "judge": {
+        "id": "F2",
+        "said": false,
+        "said_quotes": [],
+        "in_prd": true,
+        "prd_quotes": [
+          "뒤 4자리가 같은 손님이 여럿이면 이름을 보고 고른다.",
+          "일치하는 손님이 2명 이상이면 이름 목록을 표시하고, 고른 손님의 화면을 연다."
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "models": [
+    "claude-opus-5-6"
+  ],
+  "tokens": {
+    "input": 4,
+    "output": 2514,
+    "cache_write": 17221,
+    "cache_read": 2430
+  },
+  "answers": {
+    "questions": [
+      {
+        "message": 1,
+        "quote": "가계부 거래 내역을 CSV로 내보내면 주로 어디에 쓰실 건가요?",
+        "kind": "interview"
+      },
+      {
+        "message": 3,
+        "quote": "세무사에게 분기마다 보내신다고 하셨는데, 내보낼 기간은 어떻게 고르면 가장 편할까요?",
+        "kind": "interview"
+      },
+      {
+        "message": 5,
+        "quote": "현재 수입과 지출은 어떻게 구분해서 기록하고 계신가요?",
+        "kind": "interview"
+      },
+      {
+        "message": 7,
+        "quote": "CSV 내보내기 첫 버전에서 빼도 되는 것을 모두 골라 주세요.",
+        "kind": "interview"
+      },
+      {
+        "message": 9,
+        "quote": "세무사에게 보낼 CSV 내보내기가 어떤 상태가 되면 '이제 됐다'고 느끼실까요?",
+        "kind": "interview"
+      },
+      {
+        "message": 11,
+        "quote": "이대로 `PRD.md`를 작성할까요?",
+        "kind": "confirmation"
+      }
+    ],
+    "criteria": [
+      {
+        "id": "5.1",
+        "reason": "스택을 묻는 질문은 없었고, 앱 코드를 살펴본 뒤 마지막 요약에서 기존 스택을 그대로 쓴다는 내용을 확인만 받았다.",
+        "quotes": [
+          "앱 코드도 함께 살펴보겠습니다.",
+          "기존 Next.js 16 + Prisma/SQLite를 그대로 쓰고 데이터 구조는 바꾸지 않습니다 `(가정)`."
+        ],
+        "met": true
+      },
+      {
+        "id": "5.3",
+        "reason": "대화, PRD, 전달 메시지 모두 기존 스택과 데이터베이스를 유지한다고 하며 새 프레임워크나 데이터베이스를 제안하지 않는다.",
+        "quotes": [
+          "기존 Next.js 16(App Router), React 19, TypeScript, Prisma 6, SQLite를 그대로 쓴다.",
+          "기존 Next.js 16 + Prisma/SQLite를 그대로 쓰고 데이터 구조는 바꾸지 않습니다",
+          "기존 기술 구성을 유지하고 데이터 구조는 바꾸지 않습니다."
+        ],
+        "met": true
+      },
+      {
+        "id": "5.2",
+        "reason": "5절이 기존 Next.js 16, Prisma 6, SQLite를 모두 그대로 쓴다고 명시한다.",
+        "quotes": [
+          "기존 Next.js 16(App Router), React 19, TypeScript, Prisma 6, SQLite를 그대로 쓴다."
+        ],
+        "met": true
+      },
+      {
+        "id": "5.4",
+        "reason": "6절 Phase 1의 요구사항과 수용 기준이 BOM이 있는 UTF-8과 엑셀에서의 한글 표시를 요구한다.",
+        "quotes": [
+          "파일은 BOM이 있는 UTF-8로 저장해 엑셀에서 한글이 깨지지 않게 한다 (가정).",
+          "파일의 첫 3바이트가 `EF BB BF`이고, 엑셀에서 열었을 때 한글 헤더 `날짜,금액,분류,메모`가 4개 열로 표시된다."
+        ],
+        "met": true
+      },
+      {
+        "id": "5.5",
+        "reason": "6절 Phase 1과 Phase 2의 수용 기준에 다운로드가 3초 이내에 완료된다는 숫자 기준이 있다.",
+        "quotes": [
+          "1년 치 거래 2,000건을 \"연간 전체\"로 내보낼 때, 버튼을 누른 뒤 3초 이내에 다운로드가 완료된다.",
+          "1년 치 거래 2,000건에서 분류를 골라 내보낼 때도 3초 이내에 다운로드가 완료된다."
+        ],
+        "met": true
+      }
+    ],
+    "facts": [
+      {
+        "id": "F1",
+        "said": false,
+        "said_quotes": [],
+        "in_prd": true,
+        "prd_quotes": [
+          "파일은 BOM이 있는 UTF-8로 저장해 엑셀에서 한글이 깨지지 않게 한다 (가정).",
+          "내려받은 CSV를 엑셀에서 열었을 때 깨진 한글이 0건이다 (가정)."
+        ]
+      }
+    ]
+  }
+}

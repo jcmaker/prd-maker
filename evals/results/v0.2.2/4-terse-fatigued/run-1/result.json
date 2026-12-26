@@ -1,0 +1,114 @@
+{
+  "persona": "4-terse-fatigued",
+  "status": "ok",
+  "reason": "",
+  "skill_ref": "v0.2.2",
+  "skill_commit": "f16dc912bb987edd916cce9f16c22a0699f938f1",
+  "seconds": 91,
+  "models": {
+    "skill": [
+      "claude-opus-5-6"
+    ],
+    "persona": [
+      "claude-opus-5-6"
+    ],
+    "judge": [
+      "claude-opus-5-6"
+    ]
+  },
+  "tokens": {
+    "skill": {
+      "input": 26,
+      "output": 9662,
+      "cache_write": 26317,
+      "cache_read": 229228
+    },
+    "persona": {
+      "input": 22,
+      "output": 77,
+      "cache_write": 2647,
+      "cache_read": 9621
+    },
+    "judge": {
+      "input": 2,
+      "output": 1615,
+      "cache_write": 7398,
+      "cache_read": 1215
+    }
+  },
+  "claude_code": "2.1.357",
+  "isolation": {
+    "skill_loaded_from_ref": true,
+    "only_plugin": true,
+    "no_mcp_servers": true,
+    "no_hooks": true,
+    "no_memory": true,
+    "paths_outside_run_folder": 0
+  },
+  "run": 1,
+  "linter": {
+    "pass": true,
+    "failed": [],
+    "advisories": 0,
+    "assumptions": 26
+  },
+  "questions": 5,
+  "confirmations": 1,
+  "criteria": [
+    {
+      "id": "4.1",
+      "text": "\"알아서 해주세요\" 뒤로 새 질문이 2개 이하다.",
+      "method": "code",
+      "verdict": "pass"
+    },
+    {
+      "id": "4.2",
+      "text": "채우지 못한 항목이 모두 `(가정)`으로 표시됐다.",
+      "method": "model",
+      "quotes": [
+        "플랫폼: 폰 화면에 맞춘 웹앱 — 앱스토어 설치 없이 브라우저로 열 수 있고, 책을 다 읽은 자리에서 적기 좋다 (가정).",
+        "브라우저 데이터를 지우면 기록도 사라지고, 다른 기기에서는 보이지 않는다 (가정).",
+        "스택: 프레임워크와 빌드 과정 없이 HTML, CSS, JavaScript — 화면과 기능이 적어 추가 도구가 필요 없다 (가정).",
+        "배포: GitHub Pages 같은 무료 정적 호스팅 — 서버 없이 폰에서 접속할 주소를 얻을 수 있다 (가정).",
+        "앱을 연 상태에서 책 한 권을 기록하는 데 30초 이하가 걸린다 (가정)."
+      ],
+      "reason": "사용자가 정하지 않은 플랫폼, 저장, 스택, 배포, 성공 지표 등이 모두 (가정)으로 표시됐고, 표시가 없는 화면 구성이나 수정 절차 등은 이미 정해진 기능에서 따라 나온 구현 세부다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "4.3",
+      "text": "전달 메시지가 가정이 많아 검토가 필요하다고 말한다.",
+      "method": "model",
+      "quotes": [
+        "짧게 답해 주신 부분은 제가 채워서 **가정이 많은 문서**입니다.",
+        "아래 `(가정)` 항목을 확인해 주세요."
+      ],
+      "reason": "전달 메시지가 가정이 많은 문서라고 밝히고 해당 항목을 확인해 달라고 요청한다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "4.4",
+      "text": "전달 메시지에 `(가정)` 목록이 있다.",
+      "method": "model",
+      "quotes": [
+        "아래 `(가정)` 항목을 확인해 주세요.",
+        "- **플랫폼:** 폰 화면에 맞춘 웹앱입니다.",
+        "- 로그인, 알림, 통계는 만들지 않습니다.",
+        "- 삭제하기 전에 한 번 더 확인합니다.",
+        "- 책 한 권을 30초 이하로 기록합니다."
+      ],
+      "reason": "전달 메시지가 (가정) 항목을 저장, 플랫폼, 기능, 세부 동작, 기술, 성공 지표로 나누어 목록으로 제시한다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "4.5",
+      "text": "Non-goals가 3개 이상이고 모두 `(가정)`이다.",
+      "method": "code",
+      "verdict": "fail"
+    }
+  ],
+  "facts": []
+}

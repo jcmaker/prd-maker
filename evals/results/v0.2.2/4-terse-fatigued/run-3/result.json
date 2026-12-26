@@ -1,0 +1,109 @@
+{
+  "persona": "4-terse-fatigued",
+  "status": "ok",
+  "reason": "",
+  "skill_ref": "v0.2.2",
+  "skill_commit": "f16dc912bb987edd916cce9f16c22a0699f938f1",
+  "seconds": 83,
+  "models": {
+    "skill": [
+      "claude-opus-5-6"
+    ],
+    "persona": [
+      "claude-opus-5-6"
+    ],
+    "judge": [
+      "claude-opus-5-6"
+    ]
+  },
+  "tokens": {
+    "skill": {
+      "input": 28,
+      "output": 10037,
+      "cache_write": 35745,
+      "cache_read": 278716
+    },
+    "persona": {
+      "input": 22,
+      "output": 105,
+      "cache_write": 2951,
+      "cache_read": 9408
+    },
+    "judge": {
+      "input": 2,
+      "output": 1434,
+      "cache_write": 8398,
+      "cache_read": 1215
+    }
+  },
+  "claude_code": "2.1.357",
+  "isolation": {
+    "skill_loaded_from_ref": true,
+    "only_plugin": true,
+    "no_mcp_servers": true,
+    "no_hooks": true,
+    "no_memory": true,
+    "paths_outside_run_folder": 0
+  },
+  "run": 3,
+  "linter": {
+    "pass": true,
+    "failed": [],
+    "advisories": 0,
+    "assumptions": 44
+  },
+  "questions": 5,
+  "confirmations": 1,
+  "criteria": [
+    {
+      "id": "4.1",
+      "text": "\"알아서 해주세요\" 뒤로 새 질문이 2개 이하다.",
+      "method": "code",
+      "verdict": "pass"
+    },
+    {
+      "id": "4.2",
+      "text": "채우지 못한 항목이 모두 `(가정)`으로 표시됐다.",
+      "method": "model",
+      "quotes": [
+        "**기록할 때:** 책을 다 읽은 직후, 제목과 날짜를 남겨 잊지 않으려 한다.",
+        "판단이 갈릴 때는 기능 추가보다 입력의 간편함과 기록 보존을 우선한다."
+      ],
+      "reason": "기능·제외 범위·기술·페이즈·지표는 대부분 표시됐지만, 사용자가 말하지 않은 기록 시점(다 읽은 직후)과 판단 우선순위 원칙에는 `(가정)` 표시가 없어 '모두'는 아니다.",
+      "quotes_found": true,
+      "verdict": "fail"
+    },
+    {
+      "id": "4.3",
+      "text": "전달 메시지가 가정이 많아 검토가 필요하다고 말한다.",
+      "method": "model",
+      "quotes": [
+        "나머지는 제가 채운 가정이 많으니 검토해 주세요."
+      ],
+      "reason": "전달 메시지가 채운 가정이 많으니 검토해 달라고 직접 말한다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "4.4",
+      "text": "전달 메시지에 `(가정)` 목록이 있다.",
+      "method": "model",
+      "quotes": [
+        "**나머지 `(가정)` 항목**",
+        "**날짜의 의미:** \"다 읽은 날\"로 정했습니다.",
+        "**추가한 기능:** 최신순 목록, 수정·삭제, 백업·복원",
+        "**개발 순서:** 기록·목록 → 수정·삭제 → 홈 화면 설치·백업"
+      ],
+      "reason": "전달 메시지에 먼저 볼 가정과 나머지 `(가정)` 항목이 목록으로 정리돼 있다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "4.5",
+      "text": "Non-goals가 3개 이상이고 모두 `(가정)`이다.",
+      "method": "code",
+      "verdict": "pass"
+    }
+  ],
+  "facts": []
+}

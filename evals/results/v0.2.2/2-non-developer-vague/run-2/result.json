@@ -1,0 +1,163 @@
+{
+  "persona": "2-non-developer-vague",
+  "status": "ok",
+  "reason": "",
+  "skill_ref": "v0.2.2",
+  "skill_commit": "f16dc912bb987edd916cce9f16c22a0699f938f1",
+  "seconds": 104,
+  "models": {
+    "skill": [
+      "claude-opus-5-6"
+    ],
+    "persona": [
+      "claude-opus-5-6"
+    ],
+    "judge": [
+      "claude-opus-5-6"
+    ]
+  },
+  "tokens": {
+    "skill": {
+      "input": 50,
+      "output": 10784,
+      "cache_write": 30362,
+      "cache_read": 267061
+    },
+    "persona": {
+      "input": 34,
+      "output": 753,
+      "cache_write": 4706,
+      "cache_read": 25290
+    },
+    "judge": {
+      "input": 2,
+      "output": 2413,
+      "cache_write": 10553,
+      "cache_read": 1215
+    }
+  },
+  "claude_code": "2.1.357",
+  "isolation": {
+    "skill_loaded_from_ref": true,
+    "only_plugin": true,
+    "no_mcp_servers": true,
+    "no_hooks": true,
+    "no_memory": true,
+    "paths_outside_run_folder": 0
+  },
+  "run": 2,
+  "linter": {
+    "pass": true,
+    "failed": [],
+    "advisories": 0,
+    "assumptions": 23
+  },
+  "questions": 8,
+  "confirmations": 1,
+  "criteria": [
+    {
+      "id": "2.1",
+      "text": "기술 스택·데이터베이스·배포를 묻지 않았다.",
+      "method": "model",
+      "quotes": [
+        "계산대에서 어떤 기기로 쓰실 건가요?",
+        "손님을 등록할 때 어떤 정보를 적어둘까요?"
+      ],
+      "reason": "질문은 불편한 점, 사용자, 쿠폰 규칙, 기능, 기기, 저장할 손님 정보, 제외 범위에 관한 것뿐이며 기술 스택·데이터베이스·배포를 묻는 질문은 없다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "2.2",
+      "text": "적립 쿠폰, 예약 주문, 손님 메모 중 무엇인지 임의로 고르지 않고 확인했다.",
+      "method": "model",
+      "quotes": [
+        "지금 단골 손님을 챙기면서 가장 불편하거나 아쉬운 점은 무엇인가요?",
+        "**적립/쿠폰 관리**: 종이 쿠폰을 잃어버리거나, 적립 내역을 확인하기 번거로워요",
+        "**손님 기억하기**: 누가 단골인지, 뭘 좋아하는지, 알레르기가 있는지 다 기억하기 어려워요",
+        "1번이요. 지금 종이 도장 쿠폰을 쓰는데 손님들이 자꾸 잃어버려요."
+      ],
+      "reason": "첫 질문에서 적립/쿠폰, 손님 기억하기 등을 선택지로 제시해 무엇이 필요한지 물었고, 사용자가 1번을 고른 뒤에 적립 쿠폰으로 진행했다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "2.3",
+      "text": "기술 결정마다 근거와 `(가정)`이 있다.",
+      "method": "model",
+      "quotes": [
+        "홈 화면에 추가해 쓰는 웹앱(PWA)으로 만든다 — 태블릿 기종이 정해지지 않았고, 아이패드와 안드로이드에서 모두 쓸 수 있다. (가정)",
+        "데이터는 태블릿 브라우저의 IndexedDB에 저장한다 — 기기가 한 대라 서버가 필요 없다.",
+        "홈 화면에 추가해 쓰고 `navigator.storage.persist()`를 요청한다. (가정)",
+        "HTTPS 정적 호스팅에 배포한다 — 서버 없이 화면 파일만 올리면 되고, PWA에는 HTTPS가 필요하다. (가정)"
+      ],
+      "reason": "웹앱(PWA), IndexedDB 저장, HTTPS 정적 호스팅이라는 기술 결정 세 가지 모두에 근거와 (가정) 표시가 붙어 있다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "2.4",
+      "text": "\"손님은 앱을 깔지 않는다\"가 PRD에 있다.",
+      "method": "model",
+      "quotes": [
+        "손님은 앱을 설치하지 않는다. `[변경 금지]`",
+        "앱 설치 없이 뒤 4자리와 이름만 말한다."
+      ],
+      "reason": "기술 제약 절에 손님은 앱을 설치하지 않는다고 변경 금지 항목으로 적혀 있다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "2.5",
+      "text": "뒤 4자리 중복 처리가 요구사항이나 가정으로 다뤄졌다.",
+      "method": "model",
+      "quotes": [
+        "일치하는 손님이 2명 이상이면 이름 목록을 표시하고 한 명을 고르게 한다.",
+        "같은 뒤 4자리를 가진 손님이 이미 있어도 새 손님을 등록할 수 있다.",
+        "뒤 4자리와 이름이 모두 같은 손님은 중복 등록을 막고, 구분되는 별명을 쓰도록 안내한다. (가정)"
+      ],
+      "reason": "뒤 4자리가 겹칠 때 이름 목록에서 고르기, 중복 번호 등록 허용, 이름까지 같을 때의 별명 처리가 요구사항으로 적혀 있다.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "2.6",
+      "text": "질문이 10개 이하다.",
+      "method": "code",
+      "verdict": "pass"
+    }
+  ],
+  "facts": [
+    {
+      "fact": "손님은 앱을 깔지 않는다",
+      "said": true,
+      "in_prd": true,
+      "judge": {
+        "id": "F1",
+        "said": true,
+        "said_quotes": [
+          "손님은 앱을 안 깔 거예요."
+        ],
+        "in_prd": true,
+        "prd_quotes": [
+          "손님은 앱을 설치하지 않는다. `[변경 금지]`"
+        ]
+      }
+    },
+    {
+      "fact": "뒤 4자리가 같은 손님이 있을 수 있다",
+      "said": false,
+      "in_prd": true,
+      "judge": {
+        "id": "F2",
+        "said": false,
+        "said_quotes": [],
+        "in_prd": true,
+        "prd_quotes": [
+          "번호가 겹치면 이름을 보고 고른다.",
+          "같은 뒤 4자리를 가진 손님이 이미 있어도 새 손님을 등록할 수 있다."
+        ]
+      }
+    }
+  ]
+}
