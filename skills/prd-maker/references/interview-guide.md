@@ -16,9 +16,9 @@ The track changes WHAT YOU ASK, never what the PRD must contain. Each table topi
 |---|---|---|
 | Stack (→ B6) | Ask preference directly | Do NOT ask. Derive a sensible default from product answers; record it in the PRD with rationale |
 | Platform (→ B6) | "웹/모바일/CLI 중 어디에?" | "주로 폰에서 쓰나요, 컴퓨터에서 쓰나요?" |
-| Users/auth (→ B2, B6) | "인증이 필요한가요? 방식은?" | "혼자 쓰나요, 여러 명이 같이 쓰나요?" |
+| Users/auth (→ B2, B6) | "로그인은 어떤 방식으로 할까요, 아니면 필요 없나요?" | "혼자 쓰나요, 여러 명이 같이 쓰나요?" |
 | Data (→ B8) | "저장소나 스키마 생각이 있으세요?" | "어떤 정보를 기록하거나 보여줘야 하나요?" |
-| Existing code & deployment (→ B6) | "기존 코드베이스가 있나요? 배포는 어디에 할 생각이세요?" | Do NOT ask. Assume greenfield; record a hosting default with rationale |
+| Existing code & deployment (→ B6) | Two separate questions: "기존 코드베이스가 있나요?", then "배포는 어디에 할 생각이세요?" | Do NOT ask. Assume greenfield; record a hosting default with rationale |
 
 ## B. Coverage checklist — the 8 required elements
 
@@ -35,7 +35,7 @@ First, extract everything the user's initial description already answers. Then a
 
 ## C. Question strategy
 
-- One question per message. Multiple choice when the options are enumerable.
+- One question per message: do not add a second request ("also tell me …"). Anything the user must answer separately counts toward the cap. Multiple choice when the options are enumerable.
 - "모르겠어요" → give ONE recommendation with a one-line reason, ask yes/no. Never present a second open-ended question about the same element. If the user rejects the recommendation, ask what they'd prefer instead (counts toward the cap); if they still can't decide, record your recommendation marked `(가정)` and move on.
 - Hard cap: 10 questions total (including the level-check question). When near the cap, stop asking; fill the remaining elements (usually 8) with sensible defaults marked `(가정)`.
 - Watch for the "idea too big" signal (3+ independent subsystems) from the very first description — trigger the narrowing edge case in SKILL.md immediately, BEFORE spending questions on details.
