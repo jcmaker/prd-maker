@@ -9,6 +9,8 @@ python3 evals/test_score.py
 python3 .github/scripts/test_check_skill_structure.py
 python3 .github/scripts/check_skill_structure.py
 python3 .github/scripts/check_manifests.py
+python3 .github/scripts/test_check_readme_sync.py
+python3 .github/scripts/check_readme_sync.py
 
 if command -v ruff >/dev/null 2>&1; then
     ruff check .
