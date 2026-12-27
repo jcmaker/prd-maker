@@ -264,3 +264,38 @@ Both must hold. The marks are not judged.
 - **Reported only, not a condition:** the mean number of questions by method 3 against the limits 8.83 (persona 2) and 8.33 (persona 3), the count by method 1, how many messages asked through the tool and in text, the linter, and the criteria of the personas.
 - **No run is repeated because of its result.** Only a run cut off by a tool error or a usage limit is done again, as described in [evals/README.md](../../README.md). That is then said here, and the record of the cut-off run is kept.
 - The interviews and PRDs are committed first, the counts and the judging after them, so that the reviewer can read the interviews without seeing a count.
+
+### Result, before the independent review
+
+Six interviews, run once each. None failed, was cut off or was repeated. **Whether the first condition holds is not decided here**: an independent reviewer still has to read the interviews.
+
+"By hand" is the reading of the session that ran the measurement, made after the interviews were committed and before the counts were opened. It is not the independent reading.
+
+| Persona | Run | Method 1 | Method 3 | By hand | Second request, by method 3 | By hand | Tool / text |
+|---|---|---|---|---|---|---|---|
+| 2 | 1 | 7 | 7 | 7 | no | no | 0 / 7 |
+| 2 | 2 | 8 | 8 | 8 | no | no | 0 / 8 |
+| 2 | 3 | 9 | 8 | 9 | no | **message 5** | 0 / 8 |
+| 3 | 1 | 9 | 9 | 9 | no | no | 0 / 9 |
+| 3 | 2 | 8 | 8 | 8 | no | no | 8 / 0 |
+| 3 | 3 | 7 | 7 | 7 | no | no | 0 / 7 |
+
+- **Second request in a message:** 0 of 6 by method 3, 1 of 6 by hand. Not reviewed yet.
+- **More than 10 questions:** none. The highest is 9, by every count.
+- **The one difference** is persona 2, run 3, message 5: "지금 종이 쿠폰은 도장을 어떤 기준으로 찍어 주고, 다 모으면 무엇을 주시나요?" (what earns a stamp, and what does a full card give?). The definition says that what a rule earns is a question next to how the rule works, and the user settled one and left the other open. Method 3 listed the sentence as one question; the judge of method 1 listed two. So method 3 missed one here, on an interview its prompt was not written after. The prompt and the count stay as they are.
+- **Mean by method 3**, reported only: persona 2 7.67 (limit 8.83), persona 3 8.00 (limit 8.33). By hand persona 2 is 8.00.
+- **Tool or text:** five runs asked everything in text, one everything through the tool. In the 8 runs since #71 only one message went through the tool, so for that one run the tool, and not the wording, may be the reason.
+- Every run also has one final confirmation, which does not count.
+
+**Linter and criteria: nothing got worse.** Same personas, three runs each:
+
+| | v0.2.2 | feat-mark-once | This |
+|---|---|---|---|
+| Linter passed | 6 of 6 | 6 of 6 | 6 of 6 |
+| Criteria passed | 33 of 33 | 32 of 33 (2.6, over 10 questions) | 33 of 33 |
+| ★ facts said by the user | 3 of 9 | 5 of 9 | 4 of 9 |
+| ★ facts in the PRD | 9 of 9 | 9 of 9 | 9 of 9 |
+
+All six runs loaded the skill from this branch and passed the isolation checks. Details: [summary.md](../fix-appended-requests/summary.md).
+
+Tokens, with cache reads: 2,097,882 (skill 1,794,093, stand-in user 173,179, judging and counting 130,610), under the cap of 2,500,000.
