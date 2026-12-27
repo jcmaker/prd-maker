@@ -34,7 +34,7 @@ CI installs exact versions of `ruff` and `@anthropic-ai/claude-code`; both are s
 
 ## Changing the wording of the skill
 
-A change to the wording of `SKILL.md` or anything in `references/` should come with a before/after run of the [eval set](evals/README.md). Run the personas against the current release and against your branch, commit the results, and put both summaries in the PR. The current release may already have a baseline in `evals/results/`. If you change the `description` in `SKILL.md`, run the trigger queries too.
+A change to the wording of `SKILL.md` or anything in `references/` should come with a before/after run of the [eval set](evals/README.md). Run the personas against the current release and against your branch, add the results to [prd-maker-evals](https://github.com/jcmaker/prd-maker-evals) with a PR there, and put both summaries and a link to that PR in your PR here. The current release may already have a baseline in its [`results/`](https://github.com/jcmaker/prd-maker-evals/tree/main/results) folder. If you change the `description` in `SKILL.md`, run the trigger queries too.
 
 If you can't run it, say so in the PR.
 

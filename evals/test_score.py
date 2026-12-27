@@ -150,8 +150,8 @@ class ScoreTest(unittest.TestCase):
 
     def test_a_result_counts_the_saved_list_of_questions(self):
         name = "2-non-developer-vague/run-2"
-        stored = score.EVALS / "results/v0.2.2" / name
-        listed = json.loads((score.EVALS / f"results/question-count/v0.2.2/{name}.json").read_text(encoding="utf-8"))
+        stored = score.EVALS / "fixtures/v0.2.2" / name
+        listed = json.loads((stored / "listed.json").read_text(encoding="utf-8"))
         with tempfile.TemporaryDirectory() as tmp:
             out = Path(tmp) / name
             out.mkdir(parents=True)
@@ -688,7 +688,7 @@ class JudgeTest(unittest.TestCase):
                                          [q for q in listed["questions"] if q["message"] == i])
 
     def test_cases(self):
-        base = score.EVALS / "results/v0.2.2"
+        base = score.EVALS / "fixtures/v0.2.2"
         dev = (base / "1-developer-greenfield/run-1/PRD.md").read_text(encoding="utf-8")
         csv = (base / "5-existing-codebase/run-1/PRD.md").read_text(encoding="utf-8")
         fast = (base / "5-existing-codebase/run-2/PRD.md").read_text(encoding="utf-8")

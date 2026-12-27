@@ -8,7 +8,8 @@ Usage:
     python3 evals/narrow.py sample --set <set> [--out DIR]   # left out and unmarked, to check by hand
 
 Only the criterion differs from decisions.py: how a yes counts, the sessions, the groups and
-what a mark reaches are the same. The method: results/mark-narrow/README.md.
+what a mark reaches are the same. The method:
+https://github.com/jcmaker/prd-maker-evals/blob/main/results/mark-narrow/README.md
 `judge` skips the sessions already saved. It starts a PRD only if the most it can cost still
 fits under --cap, together with everything already below --out, trials included.
 """
@@ -243,7 +244,7 @@ def main():
     cli.add_argument("sets", nargs="*")
     cli.add_argument("--only", default="1,2,3,4,5", help="numbers of the personas")
     cli.add_argument("--set")
-    cli.add_argument("--wide", default="after", help="the set of the same PRDs in results/mark-once")
+    cli.add_argument("--wide", default="after", help="the set of the same PRDs in evals/results/mark-once")
     cli.add_argument("--cap", type=int, default=CAP)
     cli.add_argument("--out", type=Path, default=OUT)
     given = cli.parse_args()

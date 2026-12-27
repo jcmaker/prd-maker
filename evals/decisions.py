@@ -7,7 +7,8 @@ Usage:
     python3 evals/decisions.py sample --set <set> [--only 1,2,3] [--confirmed] [--verdicts]  # unmarked, to check by hand
 
 Works like sentences.py, which it builds on, with the criterion of issue #72: a decision
-is marked once, where it first appears. The method: results/mark-once/README.md.
+is marked once, where it first appears. The method:
+https://github.com/jcmaker/prd-maker-evals/blob/main/results/mark-once/README.md
 `judge` skips the sessions already saved.
 """
 
