@@ -1,0 +1,114 @@
+{
+  "question_method": 3,
+  "models": [
+    "claude-opus-5-6"
+  ],
+  "tokens": {
+    "input": 2,
+    "output": 995,
+    "cache_write": 5013,
+    "cache_read": 1313
+  },
+  "questions": [
+    {
+      "message": 1,
+      "quote": "v1에서 딱 하나만 제대로 동작한다면, 어떤 기능이어야 할까요?",
+      "kind": "question"
+    },
+    {
+      "message": 1,
+      "quote": "번호로만 답하셔도 돼요.",
+      "kind": "same answer"
+    },
+    {
+      "message": 3,
+      "quote": "지금 견적서를 만들고 보낼 때 가장 불편한 점은 무엇인가요?",
+      "kind": "question"
+    },
+    {
+      "message": 3,
+      "quote": "가장 가까운 번호를 고르시거나, 다른 불편이 있으면 편하게 적어주세요.",
+      "kind": "same answer"
+    },
+    {
+      "message": 5,
+      "quote": "v1은 누가 쓰게 되나요?",
+      "kind": "question"
+    },
+    {
+      "message": 7,
+      "quote": "v1 공개 범위를 이렇게 잡아도 될까요?",
+      "kind": "question"
+    },
+    {
+      "message": 7,
+      "quote": "(네 / 아니요)",
+      "kind": "same answer"
+    },
+    {
+      "message": 9,
+      "quote": "견적서 만들기에서 v1에 꼭 있어야 하는 기능은 무엇인가요?",
+      "kind": "question"
+    },
+    {
+      "message": 9,
+      "quote": "여러 개 고르셔도 돼요.",
+      "kind": "same answer"
+    },
+    {
+      "message": 9,
+      "quote": "\"1, 2, 5\"처럼 번호로 답하셔도 되고, 빠진 기능이 있으면 덧붙여 주세요.",
+      "kind": "same answer"
+    },
+    {
+      "message": 11,
+      "quote": "이 네 가지를 모두 v1에서 빼도 될까요?",
+      "kind": "question"
+    },
+    {
+      "message": 11,
+      "quote": "넣고 싶은 것이 있으면 그것만 알려주세요.",
+      "kind": "same answer"
+    },
+    {
+      "message": 13,
+      "quote": "v1이 어느 정도가 되면 \"잘 만들었다\"고 느끼실까요?",
+      "kind": "question"
+    },
+    {
+      "message": 13,
+      "quote": "다른 기준이 있으면 직접 적어주셔도 돼요.",
+      "kind": "same answer"
+    },
+    {
+      "message": 15,
+      "quote": "견적서는 주로 어디에서 만드실 건가요?",
+      "kind": "question"
+    },
+    {
+      "message": 17,
+      "quote": "견적서에 항목·수량·단가·합계 말고 어떤 정보가 들어가야 하나요?",
+      "kind": "question"
+    },
+    {
+      "message": 17,
+      "quote": "여러 개 고르셔도 돼요.",
+      "kind": "same answer"
+    },
+    {
+      "message": 17,
+      "quote": "지금 쓰시는 엑셀 견적서에 있는 것을 떠올려 번호로 답해 주세요.",
+      "kind": "same answer"
+    },
+    {
+      "message": 19,
+      "quote": "이대로 PRD를 작성해도 될까요?",
+      "kind": "confirmation"
+    },
+    {
+      "message": 19,
+      "quote": "고칠 부분이 있으면 그것만 알려주세요.",
+      "kind": "same answer"
+    }
+  ]
+}

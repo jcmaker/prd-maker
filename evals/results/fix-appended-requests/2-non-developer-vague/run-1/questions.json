@@ -1,0 +1,84 @@
+{
+  "question_method": 3,
+  "models": [
+    "claude-opus-5-6"
+  ],
+  "tokens": {
+    "input": 2,
+    "output": 728,
+    "cache_write": 4864,
+    "cache_read": 0
+  },
+  "questions": [
+    {
+      "message": 1,
+      "quote": "지금 단골 손님을 관리하면서 가장 불편한 점은 무엇인가요?",
+      "kind": "question"
+    },
+    {
+      "message": 1,
+      "quote": "가장 가까운 번호를 고르시거나, 다른 불편이 있으면 편하게 적어 주세요.",
+      "kind": "same answer"
+    },
+    {
+      "message": 3,
+      "quote": "도장을 찍고 확인하는 화면은 누가 쓰게 되나요?",
+      "kind": "question"
+    },
+    {
+      "message": 5,
+      "quote": "아래 기능 중 꼭 있어야 하는 것은 무엇인가요?",
+      "kind": "question"
+    },
+    {
+      "message": 5,
+      "quote": "(여러 개 고르셔도 됩니다)",
+      "kind": "same answer"
+    },
+    {
+      "message": 5,
+      "quote": "목록에 없는 기능이 필요하시면 함께 적어 주세요.",
+      "kind": "same answer"
+    },
+    {
+      "message": 7,
+      "quote": "첫 버전에서 아래 항목은 모두 빼도 괜찮을까요?",
+      "kind": "question"
+    },
+    {
+      "message": 7,
+      "quote": "(어떤 것인지 적어 주세요)",
+      "kind": "same answer"
+    },
+    {
+      "message": 9,
+      "quote": "한 달쯤 써 보셨을 때, 무엇이 달라져 있으면 \"만들길 잘했다\"고 느끼실까요?",
+      "kind": "question"
+    },
+    {
+      "message": 9,
+      "quote": "가장 중요한 것 하나를 고르시거나, 직접 적어 주세요.",
+      "kind": "same answer"
+    },
+    {
+      "message": 11,
+      "quote": "계산대에서는 주로 어떤 기기로 쓰실 건가요?",
+      "kind": "question"
+    },
+    {
+      "message": 13,
+      "quote": "처음 온 손님을 등록할 때 어떤 정보를 받을까요?",
+      "kind": "question"
+    },
+    {
+      "message": 15,
+      "quote": "이대로 PRD를 작성해도 될까요?",
+      "kind": "confirmation"
+    },
+    {
+      "message": 15,
+      "quote": "고칠 부분이 있으면 알려 주세요.",
+      "kind": "same answer"
+    }
+  ]
+}

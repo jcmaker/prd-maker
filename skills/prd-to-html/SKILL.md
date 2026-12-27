@@ -7,7 +7,7 @@ description: Use when the user wants to read an existing PRD or markdown spec as
 
 Convert an existing markdown document into a single self-contained HTML page a human can actually read.
 
-**Announce at start** (in the user's language): "prd-to-html 스킬로 HTML 뷰를 만들겠습니다."
+**Announce at start** (in the user's language): "I'll use the prd-to-html skill to create the HTML view." / "prd-to-html 스킬로 HTML 뷰를 만들겠습니다."
 
 ## What this is for
 

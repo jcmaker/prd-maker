@@ -11,11 +11,12 @@ Usage:
 plain words. --model changes the skill session only, never the stand-in user or
 the judge.
 
-Writes PRD.md, transcript.json, judgement.json and result.json to
+Writes PRD.md, transcript.json, judgement.json, questions.json and result.json to
 <out>/<persona>/run-<N>/ (default out: evals/results/<git-ref>, with
 --<model> added when --model is given).
 A run that already has result.json is skipped. Otherwise it picks up where it
-stopped: a saved interview is not repeated, a saved judgement is not asked again.
+stopped: a saved interview is not repeated, a saved judgement or list of questions
+is not asked for again.
 Needs a logged-in `claude` CLI.
 
 Exit codes: 0 - recorded (even if the run failed), 2 - usage error,
@@ -38,7 +39,7 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from score import EVALS, load_persona, score  # noqa: E402
+from score import EVALS, QUESTION_METHOD, load_persona, score  # noqa: E402
 
 REPO = EVALS.parent
 MODEL = "claude-opus-5-6"
@@ -94,6 +95,48 @@ fact, in any wording, with prd_quotes from the PRD.
 """
 
 
+# Counting method 3, see score.py. The definition is in evals/README.md.
+QUESTION_PROMPT = """\
+You list what an interviewer asked a user. You get the messages of an interview about \
+something the user wants to build. Go through every message whose role is "skill", one by \
+one and to its last line, and list every request in it: each place that asks the user to \
+tell, choose, or agree to something, whether or not it ends in a question mark and however \
+politely or casually it is put. The last lines of a message, after a list of choices, are \
+easy to miss. Copy each request as one contiguous quote, character for character, under \
+200 characters.
+
+Then say what each request is:
+
+- "question": it asks for one thing the user has not been asked for elsewhere in the \
+message. The first request of a message is normally this. A further request is one too if \
+it asks for a different fact or decision, so that the user could settle one and leave the \
+other open. One sentence that names two such things is two entries, each with the part of \
+the sentence that names it. A general question that is then spelled out as named parts \
+counts by its parts, and the general one is "same answer". One rule with its terms (how much \
+of this for how much of that) is one thing. Being asked for in passing, or as something that \
+would be nice to have, changes nothing.
+- "condition met" or "condition not met": it asks for a different fact or decision, but \
+only in a certain case ("if you do X, also tell me Y"). It is met if the user's reply shows \
+that the case applies, or if the reply gives what was asked for. The detail that completes \
+the answer (see "same answer") is never one of these: it stays "same answer" when it is asked \
+for on a condition ("if you have a figure in mind, add it") and when the reply gives it.
+- "same answer": it asks for nothing new. This covers saying the same question again in \
+other words or more narrowly; choices and examples; how to reply (by number, with yes, in \
+any words, how many to pick); what to write if no choice fits; an open invitation to add, \
+correct or change something; and the detail that completes the answer to the question \
+itself, such as the amount, unit, name or time zone of what the user picks.
+- "confirmation": it asks whether the closing summary of everything collected is right, or \
+whether the document can be written now.
+
+A yes or no to one proposal is one question, however many points the proposal has. So is \
+picking from one list. Two examples from an interview about a dental clinic: "Which days \
+are you open? Also mention how many chairs you have." is two questions. "Which days are \
+you open? If it depends on the season, give the months." is one question and one "same \
+answer".
+"""
+QUESTION_KINDS = ["question", "condition met", "condition not met", "same answer", "confirmation"]
+
+
 def obj(**properties):
     return {"type": "object", "properties": properties, "required": list(properties),
             "additionalProperties": False}
@@ -111,6 +154,8 @@ JUDGE_SCHEMA = obj(
     facts=array(obj(id=STRING, said=BOOL, said_quotes=array(STRING),
                     in_prd=BOOL, prd_quotes=array(STRING))),
 )
+
+QUESTION_SCHEMA = obj(questions=array(obj(message={"type": "integer"}, quote=STRING, kind={"enum": QUESTION_KINDS})))
 
 
 class RunFailed(Exception):
@@ -425,6 +470,22 @@ def judge(persona, run, prd, logs, criteria):
         shutil.rmtree(folder)
 
 
+def list_questions(run, logs):
+    """Every request in the interview and what it is. Its own session, so that a stored
+    interview can be counted again without touching its judgement."""
+    folder = tempfile.mkdtemp(prefix="q-")
+    session = Session(folder, logs / "questions.jsonl", JUDGE_SECONDS, "--tools", "", "--disable-slash-commands",
+                      "--system-prompt", QUESTION_PROMPT, "--json-schema", json.dumps(QUESTION_SCHEMA))
+    try:
+        result = session.ask(json.dumps([{"index": i, "role": m["role"], "text": m["text"]}
+                                         for i, m in enumerate(run["messages"])], ensure_ascii=False, indent=1))
+        return {"question_method": QUESTION_METHOD, "models": session.models, "tokens": session.tokens,
+                **result["structured_output"]}
+    finally:
+        session.close()
+        shutil.rmtree(folder)
+
+
 def judgement(persona, run, prd, logs, path):
     """The saved judgement, after asking about any criterion it does not cover yet."""
     saved = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
@@ -489,8 +550,13 @@ def main():
         result = {k: v for k, v in run.items() if k not in ("messages", "delivery")} | {"run": args.run}
         if run["status"] == "ok":
             judged = judgement(persona, run, prd, logs, out / "judgement.json")
-            result |= score(persona, run, prd, judged["answers"])
-            result["tokens"]["judge"] = judged["tokens"]
+            listed = out / "questions.json"
+            if not listed.exists():
+                listed.write_text(dump(list_questions(run, logs)), encoding="utf-8")
+            asked = json.loads(listed.read_text(encoding="utf-8"))
+            result |= score(persona, run, prd, judged["answers"], asked["questions"])
+            result["question_method"] = asked["question_method"]  # a saved list may be older than the prompt
+            result["tokens"]["judge"] = {k: v + asked["tokens"][k] for k, v in judged["tokens"].items()}
             result["models"]["judge"] = judged["models"]
         (out / "result.json").write_text(dump(result), encoding="utf-8")
     except UsageLimit as e:

@@ -87,16 +87,15 @@ Comment example
             [],
         )
 
-    def test_extra_section_names_heading_and_files(self):
+    def test_count_mismatch_reports_counts_only(self):
         errors = check_readme_sync.compare(
             check_readme_sync.extract_headings("# English\n## Existing\n## New section\n"),
             check_readme_sync.extract_headings("# 한국어\n## 기존\n"),
         )
-        self.assertTrue(errors)
-        output = "\n".join(errors)
-        self.assertIn("README.md:3", output)
-        self.assertIn("## New section", output)
-        self.assertIn("README.ko.md", output)
+        self.assertEqual(errors, ["heading counts differ: README.md=3, README.ko.md=2"])
+
+    def test_empty_pair_fails(self):
+        self.assertTrue(check_readme_sync.compare([], []))
 
     def test_level_change_fails_even_when_count_matches(self):
         errors = check_readme_sync.compare(
@@ -128,12 +127,31 @@ Comment example
             en.write_text("# English\n## New section\n## Section\n", encoding="utf-8")
             result = run()
             self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
-            self.assertIn("FAIL -", result.stdout)
-            self.assertIn("## New section", result.stdout)
+            self.assertIn("FAIL - heading counts differ: README.md=3, README.ko.md=2", result.stdout)
+            self.assertNotIn("FAIL - heading 3:", result.stdout)
+            self.assertNotIn("missing heading", result.stdout)
+            english_outline, korean_outline = result.stdout.split("  README.ko.md outline:", 1)
+            self.assertIn("  README.md outline:", english_outline)
+            self.assertIn("README.md:2 ## New section", english_outline)
+            self.assertIn("README.md:3 ## Section", english_outline)
+            self.assertNotIn("README.ko.md:2", english_outline)
+            self.assertIn("README.ko.md:2 ## 절", korean_outline)
+            self.assertNotIn("README.md:3", korean_outline)
             en.write_text("# English\n## Section\n\nNew Setext section\n-----------\n", encoding="utf-8")
             result = run()
             self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
             self.assertIn("## New Setext section", result.stdout)
+            en.write_text("# English\n### Section\n", encoding="utf-8")
+            result = run()
+            self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+            self.assertIn("FAIL - heading 2: README.md:2 ### Section | README.ko.md:2 ## 절", result.stdout)
+            self.assertNotIn("outline:", result.stdout)
+            en.write_text("", encoding="utf-8")
+            ko.write_text("```md\n# Example\n```\n", encoding="utf-8")
+            result = run()
+            self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+            self.assertIn("FAIL -", result.stdout)
+            self.assertNotIn("PASS -", result.stdout)
             ko.unlink()
             result = run()
             self.assertEqual(result.returncode, 1, result.stdout + result.stderr)

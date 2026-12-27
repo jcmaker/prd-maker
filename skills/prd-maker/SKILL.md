@@ -7,16 +7,16 @@ description: Use when the user wants to turn a product/service/tool idea into a 
 
 Turn a product idea into a single `PRD.md` that any AI coding agent can execute, through an adaptive interview that works for non-developers and developers alike.
 
-**Announce at start** (in the user's language): "prd-maker 스킬로 PRD를 만들겠습니다."
+**Announce at start** (in the user's language): "I'll use the prd-maker skill to create your PRD." / "prd-maker 스킬로 PRD를 만들겠습니다."
 
 ## Core rules (apply throughout)
 
-- Conduct the interview in the user's language. Write `PRD.md` in that same language.
+- Conduct the interview in the user's language. Write `PRD.md` in that same language. The Korean text in this skill's files is example wording: for any other language, translate its headings and sentences. Never translate the marks, because the linter knows only two forms: `[변경 금지]` / `(가정)` in a Korean document, `[DO NOT CHANGE]` / `(assumption)` in every other language.
 - One question per message. Never batch questions.
 - Prefer multiple-choice questions when the options are enumerable.
 - Never re-ask something the user already said.
 - If the user says "I don't know", propose one sensible default with a one-line reason and ask only for agreement.
-- Anything assumed rather than heard from the user MUST be marked `(가정)` / `(assumption)` in the PRD.
+- Mark what you assumed rather than heard from the user with `(가정)` / `(assumption)` in the PRD, by the marking rule in `references/prd-template.md`.
 - Keep the total number of interview questions at 10 or fewer. Fill low-priority gaps with marked assumptions instead of asking more.
 
 ## Workflow

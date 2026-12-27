@@ -8,7 +8,6 @@ Usage: python3 .github/scripts/check_readme_sync.py
 Exit 0 when the structures match, 1 otherwise.
 """
 
-import itertools
 import pathlib
 import re
 import sys
@@ -81,17 +80,17 @@ def extract_headings(text):
 
 
 def describe(name, heading):
-    if heading is None:
-        return f"{name}: missing heading"
     return f"{name}:{heading[0]} {heading[2]}"
 
 
 def compare(english, korean):
-    errors = []
     if len(english) != len(korean):
-        errors.append(f"heading counts differ: {READMES[0]}={len(english)}, {READMES[1]}={len(korean)}")
-    for index, (en, ko) in enumerate(itertools.zip_longest(english, korean), start=1):
-        if en is None or ko is None or en[1] != ko[1]:
+        return [f"heading counts differ: {READMES[0]}={len(english)}, {READMES[1]}={len(korean)}"]
+    if not english:
+        return [f"no headings found in either {READMES[0]} or {READMES[1]}"]
+    errors = []
+    for index, (en, ko) in enumerate(zip(english, korean), start=1):
+        if en[1] != ko[1]:
             errors.append(f"heading {index}: {describe(READMES[0], en)} | {describe(READMES[1], ko)}")
     return errors
 
@@ -108,11 +107,11 @@ def main():
         for error in errors:
             print(f"FAIL - {error}")
         if len(english) != len(korean):
-            # Equal-level insertions can shift the sequence without identifying
-            # the inserted heading. Show both outlines instead of guessing at translations.
-            print("  Heading outlines (by position):")
-            for en, ko in itertools.zip_longest(english, korean):
-                print(f"  {describe(READMES[0], en)} | {describe(READMES[1], ko)}")
+            # Insertions shift later headings; report each outline independently.
+            for name, headings in zip(READMES, (english, korean)):
+                print(f"  {name} outline:")
+                for heading in headings:
+                    print(f"    {describe(name, heading)}")
         return 1
     print(f"PASS - {READMES[0]} and {READMES[1]} have matching heading levels ({len(english)} headings).")
     return 0
