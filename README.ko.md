@@ -8,7 +8,7 @@
 
 [![CI](https://github.com/jcmaker/prd-maker/actions/workflows/ci.yml/badge.svg)](https://github.com/jcmaker/prd-maker/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-5ed6c4.svg?style=flat-square)](LICENSE)
-![Version](https://img.shields.io/badge/version-0.3.0-8b7cf6.svg?style=flat-square)
+![Version](https://img.shields.io/badge/version-0.3.1-8b7cf6.svg?style=flat-square)
 ![Works with](https://img.shields.io/badge/works%20with-Claude%20Code%20%C2%B7%20Codex-d97757.svg?style=flat-square)
 ![Output](https://img.shields.io/badge/output-pure%20markdown-24292f.svg?style=flat-square)
 ![No dependencies](https://img.shields.io/badge/deps-stdlib%20only-3d4488.svg?style=flat-square)
@@ -217,6 +217,8 @@ PRD 구조를 따르지 않는 문서도 변환됩니다. 대시보드의 각 �
 
 ## 설치
 
+린터와 HTML 변환기에는 파이썬 3.10 이상만 있으면 됩니다. Windows에서 `python3`를 찾을 수 없다고 나오면 이 문서의 `python3` 자리에 `python`을 쓰세요.
+
 ### Claude Code
 
 Claude Code에서 마켓플레이스를 추가하고 설치합니다:
@@ -369,7 +371,7 @@ prd-maker는 "기능을 최대한 넣자"가 아니라 **"이득이 증명된 �
 아니요. Claude Code와 Codex 플러그인으로 패키징되어 있고(둘 다 오픈 Agent Skills 표준을 씀), Cursor 등 다른 도구에서도 스킬을 지목해 쓸 수 있습니다. 자세한 건 [다른 에이전트에서 쓰기](#다른-에이전트에서-쓰기-codex--cursor)를 보세요. 그리고 **산출되는 PRD는 순수 마크다운**이라 어떤 AI 코딩 도구에도 그대로 넣을 수 있습니다.
 
 **`(가정)` 표시는 왜 있나요?**
-사용자가 직접 확인하지 않은 내용과, 스킬이 합리적으로 추론한 기본값을 구분하기 위해서입니다. 이렇게 하면 나중에 무엇을 검토해야 하는지가 명확하고, 구현 에이전트도 어디를 재확인해야 하는지 압니다.
+사용자가 직접 확인하지 않은 내용과, 스킬이 합리적으로 추론한 기본값을 구분하기 위해서입니다. 이렇게 하면 나중에 무엇을 검토해야 하는지가 명확하고, 구현 에이전트도 어디를 재확인해야 하는지 압니다. 결정마다 한 번, 보통 처음 나오는 곳에 표시합니다. 눈에 띄지 않고 쉽게 바꿀 수 있는 세부에는 표시하지 않습니다.
 
 **질문이 너무 많거나 적으면요?**
 총 10문항을 넘지 않도록 설계돼 있습니다. 답을 짧게 하거나 지치면, 남은 빈칸을 기본값 + `(가정)`으로 채우고 "가정이 많으니 검토해달라"고 안내합니다.

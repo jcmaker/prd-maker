@@ -1,0 +1,286 @@
+{
+ "pet-hotel": {
+  "messages": [
+   {
+    "role": "user",
+    "via": "opening",
+    "text": "반려동물 호텔을 운영하는데 예약을 정리할 도구가 필요해요."
+   },
+   {
+    "role": "skill",
+    "via": "text",
+    "text": "**첫 번째 질문입니다. 지금 예약을 어떻게 받고 계신가요?**\n\n1. 전화\n2. 메신저\n3. 종이 장부\n\n번호로 답하셔도 되고, 편하게 적어 주셔도 됩니다."
+   },
+   {
+    "role": "user",
+    "via": "text",
+    "text": "1번이요."
+   },
+   {
+    "role": "skill",
+    "via": "text",
+    "text": "전화로 받으시는군요.\n\n**예약을 누가 입력하나요?**\n\n1. 저 혼자\n2. 직원도 함께\n\n하루에 예약이 몇 건쯤 들어오는지도 알려 주세요."
+   },
+   {
+    "role": "user",
+    "via": "text",
+    "text": "2번이요. 하루 열 건쯤이요."
+   },
+   {
+    "role": "skill",
+    "via": "text",
+    "text": "**방은 몇 개인가요?**\n\n크기가 여러 가지라면 크기별 개수로 적어 주세요. 예: 소형 4, 대형 2"
+   },
+   {
+    "role": "user",
+    "via": "text",
+    "text": "소형 6개, 대형 3개요."
+   },
+   {
+    "role": "skill",
+    "via": "text",
+    "text": "**보호자에게 알림을 보내야 하나요?**\n\n1. 네\n2. 아니요\n\n보내신다면 언제 보낼지도 함께 적어 주세요."
+   },
+   {
+    "role": "user",
+    "via": "text",
+    "text": "2번이요."
+   },
+   {
+    "role": "skill",
+    "via": "text",
+    "text": "**사진을 남기는 기능이 필요한가요?**\n\n1. 네\n2. 아니요\n\n필요하시면 사진을 누가 볼 수 있어야 하는지도 적어 주세요."
+   },
+   {
+    "role": "user",
+    "via": "text",
+    "text": "1번이요. 보호자만 볼 수 있으면 돼요."
+   },
+   {
+    "role": "skill",
+    "via": "text",
+    "text": "취소 규칙이 아직 없으시면 '하루 전까지 무료 취소, 그 뒤에는 절반 환불, 당일은 환불 없음'을 추천합니다.\n\n**이대로 할까요?** 바꾸고 싶은 부분이 있으면 말씀해 주세요."
+   },
+   {
+    "role": "user",
+    "via": "text",
+    "text": "네."
+   },
+   {
+    "role": "skill",
+    "via": "question tool",
+    "text": "이번 버전에서 빼도 되는 것을 모두 골라 주세요. 고르지 않은 것은 넣겠습니다.\n- 온라인 결제: 카드로 미리 받아요\n- 후기: 보호자가 글을 남겨요\n- 직접 입력: 다른 것이 있으면 적어 주세요"
+   },
+   {
+    "role": "user",
+    "via": "question tool",
+    "text": "결제랑 후기 둘 다요."
+   },
+   {
+    "role": "skill",
+    "via": "question tool",
+    "text": "예약할 때 동물에 대해 무엇을 적어 두나요? 그리고 화면은 어떤 기기에서 보실 건가요?\n- 이름과 품종\n- 이름, 품종, 먹는 약"
+   },
+   {
+    "role": "user",
+    "via": "question tool",
+    "text": "이름이랑 품종이요. 컴퓨터로 봐요."
+   },
+   {
+    "role": "skill",
+    "via": "text",
+    "text": "정리했습니다.\n\n- 직원이 함께 쓰는 예약 장부\n- 방 9개\n\n**이대로 문서를 쓸까요?** 틀린 곳이 있으면 알려 주세요."
+   },
+   {
+    "role": "user",
+    "via": "text",
+    "text": "네."
+   }
+  ],
+  "by_hand": {
+   "3": 2,
+   "9": 2,
+   "15": 2,
+   "17": 0
+  }
+ },
+ "recipe-cards": {
+  "messages": [
+   {
+    "role": "user",
+    "via": "opening",
+    "text": "I want a command-line tool that renames my scanned recipe cards."
+   },
+   {
+    "role": "skill",
+    "via": "question tool",
+    "text": "Who will run it?\n- Just me\n- My family too: needs simple install steps"
+   },
+   {
+    "role": "user",
+    "via": "question tool",
+    "text": "Just me."
+   },
+   {
+    "role": "skill",
+    "via": "text",
+    "text": "**Where do the scans live today?** A folder on your laptop, a NAS, or a cloud drive are all fine.\n\nIt would also help to know roughly how many files there are."
+   },
+   {
+    "role": "user",
+    "via": "text",
+    "text": "On my laptop. I'm not sure how many."
+   },
+   {
+    "role": "skill",
+    "via": "text",
+    "text": "**What should a file name look like?**\n\nIn other words, which parts of the card should end up in the name? For example `2019-apple-pie.jpg`."
+   },
+   {
+    "role": "user",
+    "via": "text",
+    "text": "Year and dish."
+   },
+   {
+    "role": "skill",
+    "via": "text",
+    "text": "**What should happen when two cards get the same name?**\n\n- Add a number\n- Skip the second\n\nIf you'd rather have something else, describe it. And should the originals be kept?"
+   },
+   {
+    "role": "user",
+    "via": "text",
+    "text": "Add a number. Keep the originals."
+   },
+   {
+    "role": "skill",
+    "via": "text",
+    "text": "I suggest a dry run by default, because a wrong rename is annoying to undo. **OK?** (yes / no)\n\nIf no, tell me what you'd prefer."
+   },
+   {
+    "role": "user",
+    "via": "text",
+    "text": "Yes."
+   },
+   {
+    "role": "skill",
+    "via": "question tool",
+    "text": "How fast is fast enough? Pick one, or give your own number of seconds under Other.\n- 1 second per card\n- 5 seconds per card"
+   },
+   {
+    "role": "user",
+    "via": "question tool",
+    "text": "5 seconds."
+   },
+   {
+    "role": "skill",
+    "via": "text",
+    "text": "**Tell me three things: which operating system you use, which language the cards are in, and whether any are handwritten.**"
+   },
+   {
+    "role": "user",
+    "via": "text",
+    "text": "macOS, English, and yes, some."
+   },
+   {
+    "role": "skill",
+    "via": "text",
+    "text": "**Which part should work first?** Renaming, or reading the dish name?\n\nIf you already have a favourite OCR tool, name it."
+   },
+   {
+    "role": "user",
+    "via": "text",
+    "text": "Reading the dish name."
+   },
+   {
+    "role": "skill",
+    "via": "text",
+    "text": "Here is the summary: a macOS tool, just for you, dry run by default.\n\n**Is this right?** If anything is off, say so and I'll fix it before writing."
+   },
+   {
+    "role": "user",
+    "via": "text",
+    "text": "Yes."
+   }
+  ],
+  "by_hand": {
+   "3": 2,
+   "7": 2,
+   "13": 3,
+   "17": 0
+  }
+ },
+ "plant-shop": {
+  "by_hand": {
+   "5": 2,
+   "9": 2,
+   "11": 0
+  },
+  "messages": [
+   {
+    "role": "user",
+    "via": "opening",
+    "text": "화분 가게에서 물 주는 일을 챙겨 주는 앱을 만들고 싶어요."
+   },
+   {
+    "role": "skill",
+    "via": "text",
+    "text": "**물 주는 일이 얼마나 빨라지면 좋을까요?**\n\n1. 지금보다 빨리\n2. 지금 그대로\n\n생각해 두신 시간이 있으면 몇 분인지도 남겨 주세요."
+   },
+   {
+    "role": "user",
+    "via": "text",
+    "text": "1번이요. 20분 안에요."
+   },
+   {
+    "role": "skill",
+    "via": "text",
+    "text": "**알림은 하루 중 언제 받고 싶으세요?**\n\n1. 문 열 때\n2. 문 닫을 때\n\n원하는 시각이 정해져 있으면 그 시각을 써 주셔도 좋아요."
+   },
+   {
+    "role": "user",
+    "via": "text",
+    "text": "1번, 아침 9시요."
+   },
+   {
+    "role": "skill",
+    "via": "text",
+    "text": "**화분은 어디에 두고 파시나요?**\n\n1. 실내\n2. 실외\n\n실외에도 두신다면 비 오는 날 알림을 끌지도 정해 주세요."
+   },
+   {
+    "role": "user",
+    "via": "text",
+    "text": "2번이요. 비 오면 꺼 주세요."
+   },
+   {
+    "role": "skill",
+    "via": "text",
+    "text": "**물 준 기록은 얼마나 보관할까요?**\n\n1. 한 달\n2. 더 길게\n\n더 길게 두신다면 몇 달인지도 적어 주세요."
+   },
+   {
+    "role": "user",
+    "via": "text",
+    "text": "2번이요. 여섯 달이요."
+   },
+   {
+    "role": "skill",
+    "via": "text",
+    "text": "**물은 누가 주나요?** 이름이나 역할로 적어 주세요. 그분들이 출근하는 요일도 알 수 있으면 좋겠어요."
+   },
+   {
+    "role": "user",
+    "via": "text",
+    "text": "저랑 주말 직원이요. 저는 매일, 직원은 토요일과 일요일이요."
+   },
+   {
+    "role": "skill",
+    "via": "text",
+    "text": "정리했습니다.\n\n- 아침 9시 알림\n- 비 오면 끔\n\n**이대로 문서를 쓸까요?**"
+   },
+   {
+    "role": "user",
+    "via": "text",
+    "text": "네."
+   }
+  ]
+ }
+}

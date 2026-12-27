@@ -456,6 +456,18 @@ class TestCLI(unittest.TestCase):
     def test_missing_file_exits_2(self):
         self.assertEqual(run_cli(["/no/such/PRD.md"])[0], 2)
 
+    def test_byte_order_mark_is_not_part_of_the_text(self):
+        pages = []
+        for text in (SAMPLE_PRD, "\ufeff" + SAMPLE_PRD):
+            src = self.write_tmp(text)
+            target = src.with_suffix(".html")
+            self.addCleanup(lambda path=target: path.unlink(missing_ok=True))
+            self.assertEqual(run_cli([str(src)])[0], 0)
+            pages.append(target.read_text(encoding="utf-8").replace(src.name, ""))
+        self.assertIn("<h1", pages[0])
+        self.assertEqual(pages[0].count("<h1"), pages[1].count("<h1"))
+        self.assertNotIn("\ufeff", pages[1])
+
     def test_non_utf8_exits_2(self):
         f = tempfile.NamedTemporaryFile(mode="wb", suffix=".md", delete=False)
         f.write("# 제목\n".encode("euc-kr"))

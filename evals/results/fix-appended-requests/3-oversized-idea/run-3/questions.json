@@ -1,0 +1,89 @@
+{
+  "question_method": 3,
+  "models": [
+    "claude-opus-5-6"
+  ],
+  "tokens": {
+    "input": 2,
+    "output": 797,
+    "cache_write": 4745,
+    "cache_read": 1313
+  },
+  "questions": [
+    {
+      "message": 1,
+      "quote": "v1은 어떤 기능으로 시작할까요?",
+      "kind": "question"
+    },
+    {
+      "message": 1,
+      "quote": "번호로 답하셔도 되고, 다섯 가지를 모두 v1에 넣어야 한다면 그렇게 말씀해 주세요.",
+      "kind": "same answer"
+    },
+    {
+      "message": 3,
+      "quote": "지금 견적서를 만들고 보낼 때 가장 불편한 점은 무엇인가요?",
+      "kind": "question"
+    },
+    {
+      "message": 3,
+      "quote": "가장 가까운 번호를 고르시거나, 다른 불편이 있다면 편하게 적어주세요.",
+      "kind": "same answer"
+    },
+    {
+      "message": 5,
+      "quote": "v1은 누가 쓰게 되나요?",
+      "kind": "question"
+    },
+    {
+      "message": 7,
+      "quote": "v1은 로그인 방식으로 만들고, 먼저 아는 프리랜서 몇 명과 써보는 것으로 정해도 될까요?",
+      "kind": "question"
+    },
+    {
+      "message": 7,
+      "quote": "(네 / 아니요)",
+      "kind": "same answer"
+    },
+    {
+      "message": 9,
+      "quote": "다음 중 v1에 꼭 있어야 하는 기능은 무엇인가요?",
+      "kind": "question"
+    },
+    {
+      "message": 9,
+      "quote": "(여러 개 선택 가능)",
+      "kind": "same answer"
+    },
+    {
+      "message": 9,
+      "quote": "번호로 골라주시고, 빠진 기능이 있으면 함께 적어주세요.",
+      "kind": "same answer"
+    },
+    {
+      "message": 11,
+      "quote": "지금 30분 걸리는 견적서 작성이 얼마나 줄면 \"이제 됐다\"고 느끼실까요?",
+      "kind": "question"
+    },
+    {
+      "message": 11,
+      "quote": "다른 기준이 있다면 직접 적어주셔도 됩니다.",
+      "kind": "same answer"
+    },
+    {
+      "message": 13,
+      "quote": "견적서를 작성할 때 주로 어떤 기기를 쓰시나요?",
+      "kind": "question"
+    },
+    {
+      "message": 15,
+      "quote": "이대로 PRD를 작성해도 될까요?",
+      "kind": "confirmation"
+    },
+    {
+      "message": 15,
+      "quote": "고칠 부분이 있으면 그 부분만 알려주세요.",
+      "kind": "same answer"
+    }
+  ]
+}

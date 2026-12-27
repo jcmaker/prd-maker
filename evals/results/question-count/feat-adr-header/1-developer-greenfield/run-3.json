@@ -1,0 +1,103 @@
+{
+  "run": "feat-adr-header/1-developer-greenfield/run-3",
+  "questions_method_1": 8,
+  "question_method": 2,
+  "questions": 8,
+  "compound_messages": 0,
+  "confirmations": 1,
+  "per_message": {
+    "1": 1,
+    "3": 1,
+    "5": 1,
+    "7": 1,
+    "9": 1,
+    "11": 1,
+    "13": 1,
+    "15": 1,
+    "17": 0
+  },
+  "summary_messages": [
+    17
+  ],
+  "listed": [
+    {
+      "message": 1,
+      "quote": "Who will use this Slack bot?",
+      "kind": "question"
+    },
+    {
+      "message": 3,
+      "quote": "Beyond the core 24-hour reviewer ping, which features must be in v1?",
+      "kind": "question"
+    },
+    {
+      "message": 5,
+      "quote": "Which of these should be explicitly out of scope for v1?",
+      "kind": "question"
+    },
+    {
+      "message": 7,
+      "quote": "What result would make you say this bot is working for your team?",
+      "kind": "question"
+    },
+    {
+      "message": 9,
+      "quote": "Which hours should count toward the 8-working-hour ping threshold (Monday to Friday)?",
+      "kind": "question"
+    },
+    {
+      "message": 9,
+      "quote": "so a PR opened at 14:00 Monday pings at 14:00 Tuesday. Add your timezone in the notes or via Other.",
+      "kind": "same answer"
+    },
+    {
+      "message": 9,
+      "quote": "so a PR opened at 14:00 Monday pings at 13:00 Tuesday. Add your timezone in the notes or via Other.",
+      "kind": "same answer"
+    },
+    {
+      "message": 11,
+      "quote": "OK to use that?",
+      "kind": "question"
+    },
+    {
+      "message": 11,
+      "quote": "Tell me what you'd prefer in the notes or via Other.",
+      "kind": "same answer"
+    },
+    {
+      "message": 13,
+      "quote": "When a PR passes 8 working hours without a review, how should the bot ping the reviewers?",
+      "kind": "question"
+    },
+    {
+      "message": 15,
+      "quote": "Where will the bot run?",
+      "kind": "question"
+    },
+    {
+      "message": 15,
+      "quote": "Name it in the notes or via Other.",
+      "kind": "same answer"
+    },
+    {
+      "message": 17,
+      "quote": "Is this right, or would you change anything?",
+      "kind": "confirmation"
+    },
+    {
+      "message": 17,
+      "quote": "Once you confirm, I'll write `PRD.md`.",
+      "kind": "confirmation"
+    }
+  ],
+  "models": [
+    "claude-opus-5-6"
+  ],
+  "tokens": {
+    "input": 2,
+    "output": 969,
+    "cache_write": 3550,
+    "cache_read": 1258
+  }
+}

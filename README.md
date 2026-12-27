@@ -8,7 +8,7 @@
 
 [![CI](https://github.com/jcmaker/prd-maker/actions/workflows/ci.yml/badge.svg)](https://github.com/jcmaker/prd-maker/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-5ed6c4.svg?style=flat-square)](LICENSE)
-![Version](https://img.shields.io/badge/version-0.3.0-8b7cf6.svg?style=flat-square)
+![Version](https://img.shields.io/badge/version-0.3.1-8b7cf6.svg?style=flat-square)
 ![Works with](https://img.shields.io/badge/works%20with-Claude%20Code%20%C2%B7%20Codex-d97757.svg?style=flat-square)
 ![Output](https://img.shields.io/badge/output-pure%20markdown-24292f.svg?style=flat-square)
 ![No dependencies](https://img.shields.io/badge/deps-stdlib%20only-3d4488.svg?style=flat-square)
@@ -215,6 +215,8 @@ Documents that don't follow the PRD structure still convert — each part of the
 
 ## Install
 
+The linter and the HTML converter need Python 3.10 or later, and nothing else. On Windows, type `python` where this page says `python3` if `python3` is not found.
+
 ### Claude Code
 
 Add the marketplace and install:
@@ -367,7 +369,7 @@ Yes — that's the core design goal. Technical questions only appear on the deve
 No. It's packaged as both a Claude Code and a Codex plugin (both use the open Agent Skills standard), and you can point other tools like Cursor at the skill. See [Using it in other agents](#using-it-in-other-agents-codex--cursor). And the **produced PRD is pure markdown**, so it drops into any AI coding tool as-is.
 
 **Why the `(assumption)` marks?**
-To separate what the user actually confirmed from defaults the skill reasoned out. That makes it clear what to review later, and tells the implementing agent where to double-check.
+To separate what the user actually confirmed from defaults the skill reasoned out. That makes it clear what to review later, and tells the implementing agent where to double-check. Each decision is marked once, usually where it first appears. Details you would not notice and that are cheap to change carry no mark.
 
 **What if there are too many or too few questions?**
 It's designed to stay at 10 questions max. If you answer tersely or get tired, it fills the remaining gaps with defaults marked `(assumption)` and tells you the PRD is assumption-heavy and needs review.
