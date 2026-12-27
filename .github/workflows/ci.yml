@@ -93,6 +93,7 @@ jobs:
           ruff check .
 
   script-tests:
+    # macOS runs weekly in macos.yml. Keep the steps in both files the same.
     # Branch protection uses these names, so they hold no version number.
     name: Script tests (${{ matrix.os }}, ${{ matrix.python }} Python)
     runs-on: ${{ matrix.os }}-latest
@@ -100,7 +101,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu, windows, macos]
+        os: [ubuntu, windows]
         python: [oldest, newest]
         include:
           # The minimum version in README.md, README.ko.md and CONTRIBUTING.md.
