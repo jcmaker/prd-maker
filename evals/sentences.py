@@ -25,7 +25,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from marks import ALL_RE, BELOW_RE, LIST_RE, MARK_RE, TITLE_RE, middle  # noqa: E402
 from run import STRING, RunFailed, Session, UsageLimit, array, dump, obj  # noqa: E402
-from score import EVALS, items, linter, total  # noqa: E402
+from score import EVALS, items, linter, require_results, total  # noqa: E402
 
 OUT = EVALS / "results" / "mark-criteria"
 NARROW = ("6", "7", "2", "5", "4", "3", "1", "8", "other")  # the kinds of narrow.py
@@ -307,6 +307,7 @@ def judge(folder, path):
 
 def load(out):
     """{set: {persona: [data of run 1, 2, 3]}}"""
+    require_results(out)
     sets = {}
     for path in sorted(out.glob("*/*/run-*.json")):
         data = json.loads(path.read_text(encoding="utf-8"))

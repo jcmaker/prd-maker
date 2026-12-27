@@ -383,7 +383,14 @@ def compare(columns):
     return "\n".join(out) + "\n"
 
 
+def require_results(folder):
+    if not folder.is_dir():
+        sys.exit(f"Missing results directory {folder}. Run git clone https://github.com/jcmaker/prd-maker-evals "
+                 "and point the command at the corresponding folder under results/ (see evals/README.md).")
+
+
 def load(folder):
+    require_results(folder)
     return [json.loads(p.read_text(encoding="utf-8")) for p in sorted(folder.glob("*/run-*/result.json"))]
 
 
