@@ -18,7 +18,7 @@
 
 <br/>
 
-<img src="assets/demo.gif" alt="prd-maker 인터뷰 데모 — 아이디어에서 검증된 PRD.md까지 한 흐름" width="720">
+<img src="assets/demo.gif" alt="세 장면으로 된 prd-maker 데모(영어 화면): Slack 봇 인터뷰에서 &quot;Not sure&quot;라고 답한 항목을 가정으로 표시하고, Non-Goals와 Phase 1 체크 항목이 담긴 PRD.md를 쓰고, 린터가 검사 1~6을 통과시키며 가정 목록을 줄 번호와 함께 보여 준 뒤, 새 세션에 build this PRD라고 말합니다" width="720">
 
 </div>
 

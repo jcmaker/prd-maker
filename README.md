@@ -18,7 +18,7 @@
 
 <br/>
 
-<img src="assets/demo.gif" alt="prd-maker interview demo — from an idea to a linted PRD.md in one flow" width="720">
+<img src="assets/demo.gif" alt="prd-maker demo in three scenes: an interview about a Slack bot where the answer &quot;Not sure&quot; is marked as an assumption, the PRD.md it wrote with non-goals and Phase 1 checkboxes, and the linter passing checks 1 to 6 and listing assumptions by line number before a new session is told to build this PRD" width="720">
 
 </div>
 
