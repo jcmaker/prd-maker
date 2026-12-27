@@ -18,7 +18,7 @@
 
 <br/>
 
-<img src="assets/demo.gif" alt="prd-maker interview demo — from an idea to a linted PRD.md in one flow" width="720">
+<img src="assets/demo.gif" alt="prd-maker demo as one chat: a bakery owner asks for something to keep track of regulars, prd-maker asks what the biggest problem is, the owner picks paper stamp cards, says &quot;I haven't decided that yet&quot; to one stamp for each purchase, prd-maker writes it down as (assumption), and the finished PRD.md appears as a card with a non-goal, a core feature marked (assumption), and a Phase 1 checkbox" width="720">
 
 </div>
 

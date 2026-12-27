@@ -18,7 +18,7 @@
 
 <br/>
 
-<img src="assets/demo.gif" alt="prd-maker 인터뷰 데모 — 아이디어에서 검증된 PRD.md까지 한 흐름" width="720">
+<img src="assets/demo.gif" alt="채팅 한 화면으로 된 prd-maker 데모(영어 화면): 빵집 주인이 단골을 관리할 것을 만들고 싶다고 하자 prd-maker가 가장 큰 문제를 묻고, 주인은 종이 도장 쿠폰을 고릅니다. 구매 한 번에 도장 하나는 어떠냐는 질문에 아직 못 정했다고 답하자 (assumption), 즉 가정으로 적어 두고, 마지막에 완성된 PRD.md가 카드로 나와 Non-Goals, (assumption)이 붙은 핵심 기능, Phase 1 체크 항목을 보여 줍니다" width="720">
 
 </div>
 
