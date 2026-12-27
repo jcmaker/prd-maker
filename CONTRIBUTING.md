@@ -12,7 +12,7 @@ Thanks for helping make prd-maker better! Issues, ideas, and pull requests are a
 
 This is a prompt-asset plugin: markdown instructions plus a small standard-library Python linter. There's no build step.
 
-The scripts support Python 3.10 and later, on Linux, Windows and macOS. CI runs their tests on 3.10 and on the newest stable Python. When the minimum changes, change it here, in both READMEs and in `.github/workflows/ci.yml`.
+The scripts support Python 3.10 and later, on Linux, Windows and macOS. CI runs their tests on 3.10 and on the newest stable Python, on Linux and Windows. macOS is checked once a week by `.github/workflows/macos.yml`, which maintainers can also run by hand from the Actions tab. When the minimum changes, change it here, in both READMEs, in `.github/workflows/ci.yml` and in `.github/workflows/macos.yml`.
 
 Run the same checks CI runs, from the repo root:
 
@@ -21,6 +21,8 @@ Run the same checks CI runs, from the repo root:
 ```
 
 All checks must pass. CI runs them on every pull request. `ruff` is optional locally (the script skips it if not installed) but CI always enforces it.
+
+CI installs exact versions of `ruff` and `@anthropic-ai/claude-code`; both are set in `.github/workflows/ci.yml`. Dependabot opens monthly PRs for the GitHub Actions in the workflow files, but not for these two tools, so raise them by hand: change the version there, check that `ruff check .` and `claude plugin validate .` pass with it, and open a PR.
 
 ## Conventions that keep the skill healthy
 

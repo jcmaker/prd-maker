@@ -10,24 +10,45 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-5ed6c4.svg?style=flat-square)](LICENSE)
 ![Version](https://img.shields.io/badge/version-0.3.1-8b7cf6.svg?style=flat-square)
 ![Works with](https://img.shields.io/badge/works%20with-Claude%20Code%20%C2%B7%20Codex-d97757.svg?style=flat-square)
-![Output](https://img.shields.io/badge/output-pure%20markdown-24292f.svg?style=flat-square)
 ![No dependencies](https://img.shields.io/badge/deps-stdlib%20only-3d4488.svg?style=flat-square)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](https://github.com/jcmaker/prd-maker/pulls)
+[![Stars](https://img.shields.io/github/stars/jcmaker/prd-maker?style=flat-square)](https://github.com/jcmaker/prd-maker)
 
-**Say your idea out loud, get a `PRD.md` any AI coding agent can execute — a plugin for Claude Code · Codex.**
+**Describe your idea and get a `PRD.md` that an AI coding agent can execute. A plugin for Claude Code and Codex.**
 
 <br/>
 
-<img src="assets/demo.gif" alt="prd-maker interview demo — from an idea to a linted PRD.md in one flow" width="720">
+<img src="assets/demo.gif" alt="prd-maker demo as one chat: a bakery owner asks for something to keep track of regulars, prd-maker asks what the biggest problem is, the owner picks paper stamp cards, says &quot;I haven't decided that yet&quot; to one stamp for each purchase, prd-maker writes it down as (assumption), and the finished PRD.md appears as a card with a non-goal, a core feature marked (assumption), and a Phase 1 checkbox" width="720">
 
 </div>
 
-The most important document when you build something is the one at the very start: the PRD (product requirements document). But in the age of AI coding agents, a good PRD looks different from the ones humans used to align with each other. prd-maker bakes the "how to write a PRD an agent can actually execute" know-how into an interview and a template, so that **even non-developers get a good PRD just by answering questions.**
+prd-maker interviews you, then writes a PRD (product requirements document) from a template. **You do not need to know how to code.**
+
+## Quick start
+
+Install the plugin in Claude Code:
+
+```
+/plugin marketplace add jcmaker/prd-maker
+/plugin install prd-maker@prd-maker
+```
+
+Then start Claude Code in an empty project directory and describe your idea:
+
+```
+/prd-maker I run a bakery. I want something to keep track of my regulars.
+```
+
+prd-maker asks you questions one at a time. Then it saves `PRD.md` in the current directory. To see the result, open [a full example](docs/examples/consumer-app.md).
+
+For Codex, see [Install](#codex). For Cursor and other tools, see [Using it in other agents](#using-it-in-other-agents-codex--cursor).
 
 ---
 
 ## Table of contents
 
+- [Quick start](#quick-start)
+- [What is a PRD?](#what-is-a-prd)
 - [Why it exists](#why-it-exists)
 - [What makes an agent PRD different](#what-makes-an-agent-prd-different)
 - [How it works](#how-it-works)
@@ -42,147 +63,156 @@ The most important document when you build something is the one at the very star
 - [Design philosophy](#design-philosophy)
 - [FAQ](#faq)
 - [Roadmap](#roadmap)
+- [Contributors](#contributors)
 - [License](#license)
 
 ---
 
+## What is a PRD?
+
+A PRD (product requirements document) is a short document that says what to build. It gives the answers before the work starts:
+
+- **Why:** the problem you want to solve
+- **Who:** the people who will use it
+- **What:** the features, and how to check that they are done
+- **What not:** the things this version does not include
+
+A team uses a PRD so that everyone builds the same thing. An AI coding agent uses it for the same reason. It reads the PRD to learn what to build, so it has less to guess.
+
+You do not need to know how to write a PRD. prd-maker asks you questions and writes it for you. To see one, open [a full example](docs/examples/consumer-app.md).
+
 ## Why it exists
 
-AI coding agents are powerful, but **when the instruction is vague, they fail convincingly.** Tell one "build a bookmark app" and it decides on its own whether to add auth, where to store data, and what to leave out of this version — and those guesses are usually not what you had in mind.
+**When an instruction is vague, a coding agent guesses.** Tell an agent "build a bookmark app". It then decides if the app has a login, where the data goes, and what to leave out. These guesses can be different from what you want.
 
-A good PRD removes the guessing. But writing one is itself hard:
+A good PRD prevents these guesses. But a good PRD is hard to write:
 
-- People who don't code can't answer "what's your tech stack?" or "what's your data schema?"
-- People who do code still find it hard to consistently apply agent-friendly practices — **explicit non-goals**, **machine-verifiable acceptance criteria**, **phased scope**.
-- Knowing *what to ask* is expertise in the first place.
+- People who do not code cannot answer "what is your tech stack?" or "what is your data schema?"
+- People who code can forget **explicit non-goals**, **machine-verifiable acceptance criteria**, or **phased scope**.
+- You must first know *what to ask*.
 
-prd-maker holds that expertise for you. You bring the idea; the interview draws out the rest.
+prd-maker knows what to ask. You bring the idea.
 
 ## What makes an agent PRD different
 
-Traditional PRDs were read by humans who filled in the gaps. Agents don't fill gaps — or rather, they fill them wrong. So an agent PRD must carry three things:
+A human reader can fill the gaps in a PRD. An agent can fill them incorrectly. An agent PRD thus needs three things:
 
 | Principle | Why |
 |---|---|
-| **Explicit non-goals** | An agent can't read "not mentioned" as "excluded." You have to **write** "auth is out of scope" for it to skip auth. |
-| **Machine-verifiable acceptance criteria** | "Fast" can't be judged. "First screen within 3s" passes or fails. |
-| **Phased scope** | Even frontier LLMs reliably follow only ~150–200 instructions at once. Split requirements into phases to keep quality up. |
+| **Explicit non-goals** | An agent does not read "not mentioned" as "excluded". **Write** "auth is out of scope". |
+| **Machine-verifiable acceptance criteria** | You cannot test "fast". You can test "first screen within 3s". |
+| **Phased scope** | An LLM follows instructions less reliably when it gets many at once. Phases keep each set of requirements small. |
 
-The PRD prd-maker produces enforces all three structurally. It also puts an **instruction header for agents** at the top (don't guess — ask; update this doc when a decision changes mid-build; record each significant decision as an ADR under `docs/adr/`), so the PRD works as a living source of truth.
+The template requires all three. The linter checks that non-goals, phases, and criteria checkboxes are present. It cannot prove that a criterion is verifiable.
+
+Each PRD starts with an **instruction header for agents**. The header tells the agent to do these things:
+
+- Ask, and do not guess.
+- Update the PRD when a decision changes.
+- Record each significant decision as an ADR (architecture decision record) in `docs/adr/`.
 
 ## How it works
 
-```
-your idea
-      │
-      ▼
-┌───────────────────────────────────────────────┐
-│  /prd-maker                                     │
-│                                                 │
-│  0. Listen    describe what you want to build   │
-│      │                                          │
-│  1. Interview detect skill level → fill the     │
-│      │        8-element checklist (<=10 Qs)     │
-│  2. Confirm   3–5 line summary → you confirm    │
-│      │                                          │
-│  3. Draft     generate the 7-section PRD        │
-│      │                                          │
-│  4. Verify    structure linter + semantic check │
-│      │        → deliver PRD.md                   │
-└──────┼──────────────────────────────────────────┘
-       ▼
-   PRD.md  ──►  hand to any AI coding agent: "build this"
-```
+<img src="assets/how-it-works-en.svg" alt="How prd-maker works: 0 Listen to your idea, 1 Interview you about 8 elements in 10 questions or fewer, 2 Confirm a short summary with you, 3 Draft the 7-section PRD, and 4 Verify it, then you give PRD.md to any AI coding agent" width="720">
 
-The internals follow **progressive disclosure**. A thin orchestrator (`SKILL.md`, 45 lines) runs the flow and pulls in only the reference it needs at each step:
+`SKILL.md` (45 lines) controls the steps. It loads each reference file only when a step needs it:
 
 ```
 prd-maker/
 ├── skills/prd-maker/
-│   ├── SKILL.md                  # orchestrator: 4-step workflow + edge cases
+│   ├── SKILL.md                  # controls steps 0 to 4 + edge cases
 │   ├── references/
 │   │   ├── interview-guide.md     # (step 1) level detection + 8-element coverage
 │   │   ├── prd-template.md        # (step 3) 7-section structure + rules + skeleton
-│   │   └── quality-rules.md       # (step 4) pre-delivery semantic self-review
+│   │   └── quality-rules.md       # (step 4) semantic review before delivery
 │   └── scripts/
-│       ├── validate_prd.py        # (step 4) structure linter (deterministic, language-agnostic)
-│       ├── prd_to_html.py         # PRD.md → single self-contained HTML view
-│       └── test_prd_to_html.py    # unit tests for the converter
+│       ├── validate_prd.py        # (step 4) structure linter
+│       ├── prd_to_html.py         # PRD.md → one self-contained HTML file
+│       └── test_*.py              # unit tests for the linter and the converter
 ├── skills/prd-to-html/
-│   └── SKILL.md                  # thin entry point: runs the converter above
-├── .claude-plugin/                # Claude Code plugin + self-marketplace
+│   └── SKILL.md                  # runs the converter above
+├── .claude-plugin/                # Claude Code plugin + marketplace
 ├── .codex-plugin/                 # Codex plugin manifest
 └── .agents/plugins/               # Codex marketplace
 ```
 
-There's one copy of the skill content (`skills/`); each tool's thin packaging (`.claude-plugin/`, `.codex-plugin/`) sits on top. The reason for splitting: pushing every instruction into context at once degrades performance. During the interview it only reads interview rules; while writing the PRD it only reads the template.
+There is one copy of each skill, in `skills/`. Each tool has only a small manifest. The references are separate because too many instructions at once make the result worse.
 
 ## The adaptive interview
 
-The heart of the interview is **detecting your technical level and changing the vocabulary of the questions.** No quiz — it's inferred from your first message.
+The skill finds your **technical level** from your first message and changes its questions. If the level is not clear, it asks if you usually write code.
 
-- **Developer track** — words like "in React," "crawl an API," "store in Postgres" → it asks directly about stack, deployment, and existing codebase.
-- **Non-developer track** — product-only language like "an app kind of thing" → it asks **no** technical questions. Instead it asks "phone or computer?" level questions and derives sensible technical defaults **with rationale**, recording them in the PRD as `(assumption)`.
+- **Developer track:** You name technologies, such as "in React" or "store in Postgres". The skill asks about the stack, the deployment, and existing code.
+- **Non-developer track:** You use only product words, such as "an app kind of thing". The skill asks **no** stack or deployment questions. It asks questions such as "phone or computer?" It then selects technical defaults, and records them **with a reason** as `(assumption)`.
 
-The track only changes *what it asks*. It never changes *what the PRD must contain.*
+The track changes only *what the skill asks*. It does not change *what the PRD must contain*.
 
-The interview manages these **8 required elements** as a coverage checklist. Anything your first message already answered is skipped; only the gaps are asked, one at a time, in priority order.
+The interview covers **8 required elements**. The skill skips each element that your first message answers. It asks about the others in this order:
 
-| # | Element | What it draws out |
+| # | Element | What it tells the agent |
 |---|---|---|
-| 1 | Problem | why you're building it (the agent uses this to resolve ambiguity) |
-| 2 | Target user | who uses it, in what situation |
+| 1 | Problem | why you want to build it |
+| 2 | Target user | who uses it, and in what situation |
 | 3 | Core features (3–7) | what it does |
-| 4 | Non-goals | what's **excluded** this version (if you don't raise it, it proposes candidates) |
-| 5 | Success criteria | what "done" feels like |
-| 6 | Technical constraints | stack · deployment · data (depth by track) |
-| 7 | Priority | what must work first (becomes the phase order) |
-| 8 | Data/content | what information the product handles |
+| 4 | Non-goals | what this version **excludes** (the skill proposes candidates) |
+| 5 | Success criteria | what "done" means to you |
+| 6 | Technical constraints | stack, deployment, data (the detail depends on the track) |
+| 7 | Priority | what must work first (this sets the phase order) |
+| 8 | Data/content | what information the product uses |
 
-A few rules:
+The interview has these rules:
 
-- **One question per message.** No dumping.
-- **Multiple choice when the options are enumerable.** Easy to answer.
-- **10 questions max.** Low-priority gaps get filled with defaults marked `(assumption)`.
-- **"I don't know"** gets one recommendation with a one-line reason, and only asks for a yes/no.
-- **It never re-asks what you already said.**
+- **One question per message.**
+- **Multiple choice** when the options can be listed.
+- **A limit of 10 questions.** The skill fills the other gaps with defaults marked `(assumption)`.
+- **If you say "I don't know"**, the skill recommends one option with a reason. You answer yes or no.
+- **No repeated questions** about what you already said.
 
 ## The PRD it produces
 
-The output is a **single `PRD.md`**, seven sections. It's **pure markdown** with no tool-specific syntax (no CLAUDE.md / .cursorrules conventions), so you can hand it to Claude Code, Cursor, Codex, or any agent as-is.
+The output is **one `PRD.md`** with seven sections. It is **pure markdown** with no tool-specific syntax. You can give it to Claude Code, Cursor, Codex, or a different agent.
 
 | Section | Content | Key rule |
 |---|---|---|
-| **1. Overview** | problem · goal in 2–3 sentences | must include the "why" |
-| **2. Target users & JTBD** | who / when / trying to accomplish what | — |
-| **3. Core features (scope)** | one paragraph per feature | ordered by priority |
-| **4. Non-goals** | what's not being done this version | positive statements, min. 3 |
-| **5. Technical constraints & prior decisions** | stack · deploy · data | non-dev defaults carry rationale; fixed ones tagged `[DO NOT CHANGE]` |
-| **6. Phased requirements** | goal + numbered requirements + checkbox acceptance criteria | each phase ends runnable (no dead ends) |
-| **7. Success metrics** | measurable form | `(assumption)` if undecided |
+| **1. Overview** | problem and goal in 2–3 sentences | must include the "why" |
+| **2. Target users & JTBD** | who, when, and what they want to do | — |
+| **3. Core features (scope)** | one paragraph per feature | in priority order |
+| **4. Non-goals** | what this version does not do | written as statements, minimum 3 |
+| **5. Technical constraints & prior decisions** | stack, deployment, data | non-developer defaults have a reason; fixed decisions have the tag `[DO NOT CHANGE]` |
+| **6. Phased requirements** | goal, numbered requirements, acceptance criteria as checkboxes | each phase ends with something that runs |
+| **7. Success metrics** | measurable form | `(assumption)` if you did not define one |
 
-An agent-instruction header always sits at the top:
+This header is at the top:
 
-> **For AI agents:** This document is your implementation instruction. Where it is unclear, do not guess — ask the user. When a decision changes during implementation, update this document to keep it the source of truth. Items marked `(assumption)` were not confirmed by the user — verify before relying on them.
+> **For AI agents:** This document is your implementation instruction. Where it is unclear, do not guess — ask the user. When a decision changes during implementation, update this document so it remains the source of truth (living document). Items marked `(assumption)` were not confirmed by the user — verify them before relying on them.
 >
 > **Decision records (ADRs):** From the first implementation step on, record each significant decision yourself; never ask the user to. Write one short numbered markdown file per decision in `docs/adr/` (or the project's existing ADR folder): context, decision, alternatives considered, consequences. A decision is significant if it overturns an `(assumption)` item, fills a gap here that would be costly to reverse (stack, data model, auth, hosting, external services), or departs from this document. Smaller choices get no ADR. An `(assumption)` confirmed as written gets none either; just remove its mark. If a decision changes this document, update it and link the ADR from the changed line.
 
 ## The structure linter
 
-LLM self-review is useful, but deterministic checks — "are all 7 sections present," "are there at least 3 non-goals," "are acceptance criteria in checkbox form" — need to pass identically every time to be trustworthy. So those structural checks are handled by code.
+A script checks the structure, because a script gives the same result each time. The skill runs `validate_prd.py` on the saved draft before delivery. The linter does six checks:
 
-`scripts/validate_prd.py` (Python stdlib only, language-agnostic) runs six checks on the saved draft, right before the PRD is delivered:
+1. The agent header (a blockquote) is present.
+2. Sections `## 1.` to `## 7.` are present, once each, in order, and none is empty.
+3. There are at least 3 non-goals.
+4. Each phase has acceptance criteria as checkboxes.
+5. Each phase has 1 to 50 requirements.
+6. No template slot is unfilled in its template position (`# [Product Name] PRD`).
 
-1. the agent-instruction header (blockquote) exists
-2. sections `## 1.`–`## 7.` are present, once each, in order, and none is empty
-3. there are at least 3 non-goals
-4. each phase has acceptance-criteria checkboxes
-5. each phase has between 1 and 50 requirements
-6. no template slot is left unfilled where the template puts it (`# [Product Name] PRD`)
+The linter also lists each `(가정)`/`(assumption)` item with its line number. It prints an `ADVISORY` for each of these:
 
-It also lists every `(가정)`/`(assumption)` item with its line number, and prints an `ADVISORY` for a phase with more than 30 requirements, an acceptance criterion that is only a vague word ("fast") with nothing measurable, a short slot word anywhere else (`Hi [Name],`), or a standalone `TODO` / `TBD` / `???`. The last two may be intended text, so leave them if they are. Advisories don't change the exit code. The placeholder and vague-word lists cover Korean and English. On failure the skill fixes and re-runs; if it still fails after 3 attempts, it shows you the report and asks how to proceed. Examples inside code fences are ignored so they don't cause false positives, and the final semantic judgment ("is this criterion really verifiable") stays with the human and the LLM.
+- a phase with more than 30 requirements
+- an acceptance criterion with a vague word ("fast") and nothing measurable
+- a short slot word in a different position (`Hi [Name],`)
+- a `TODO`, `TBD`, or `???` that stands alone
 
-The linter runs standalone too:
+The last two can be text that you want. If so, keep them. An advisory does not change the exit code.
+
+The structure checks work in any language. The slot and vague-word lists cover only Korean and English. The linter ignores text in code fences.
+
+If a check fails, the skill corrects the draft and runs the linter again. After 3 failed attempts, it shows you the report and asks what to do. You and the LLM must still decide if a criterion is really verifiable.
+
+You can also run the linter yourself, from the root of a clone:
 
 ```bash
 python3 skills/prd-maker/scripts/validate_prd.py PRD.md
@@ -190,50 +220,54 @@ python3 skills/prd-maker/scripts/validate_prd.py PRD.md
 
 ## Reading the PRD as a human
 
-`PRD.md` is written for coding agents, but the person who owns the project has to understand it too — what is being built, what is deliberately not, and which `(assumption)` items they need to confirm. A flat markdown file is a poor way to answer those questions.
-
-`/prd-to-html` converts it into a single self-contained HTML document:
+`PRD.md` is written for coding agents, but the project owner must understand it too. `/prd-to-html` converts it into one self-contained HTML file:
 
 ```
 /prd-to-html
 ```
 
-Or standalone, on any markdown file:
+You can also run the converter on any UTF-8 markdown file, from the root of a clone:
 
 ```bash
 python3 skills/prd-maker/scripts/prd_to_html.py PRD.md
 ```
 
-The output re-orders the same facts for a human reader: a summary dashboard at the top, an assumption panel listing every unconfirmed item with its source line, non-goals as a highlighted block, phase cards, and a requirement index with stable anchors (`#p2-r4`) you can link to from a chat or an issue. It carries no external resources, so it works offline, over email, and behind a corporate network, and it prints to PDF cleanly.
+The HTML shows the same facts in an order for human readers:
 
-Two rules govern it:
+- a summary dashboard
+- a panel of `(assumption)` items with their source lines
+- the non-goals in a highlighted block
+- one card for each phase
+- a requirement index with anchors (`#p2-r4`) that you can link to
 
-- **It is a derived view.** The converter is a deterministic script, not an LLM, so it cannot introduce a schedule, a cost, a metric, or a diagram that is not in your markdown.
-- **The markdown stays the source of truth.** The HTML holds no state and can be regenerated or deleted at any time. Edit `PRD.md`, never the HTML.
+The HTML loads no external resources, so it works offline. It has print styles, so you can print it to PDF from a browser.
 
-Documents that don't follow the PRD structure still convert — each part of the dashboard appears only when its data exists, so an arbitrary markdown file degrades into a plain readable page rather than failing.
+- **The HTML is a derived view.** The converter is a script, not an LLM. It does not add facts that are not in your markdown.
+- **The markdown is the source of truth.** Edit `PRD.md`, not the HTML. The converter overwrites the HTML each time.
+
+Other markdown files also convert. The dashboard shows only the parts that have data.
 
 ## Install
 
-The linter and the HTML converter need Python 3.10 or later, and nothing else. On Windows, type `python` where this page says `python3` if `python3` is not found.
+The linter and the HTML converter need Python 3.10 or later, and nothing else. On Windows, if `python3` is not found, type `python` instead.
 
 ### Claude Code
 
-Add the marketplace and install:
+Add the marketplace and install the plugin:
 
 ```
 /plugin marketplace add jcmaker/prd-maker
 /plugin install prd-maker@prd-maker
 ```
 
-Or from the terminal CLI:
+Or use the terminal:
 
 ```bash
 claude plugin marketplace add jcmaker/prd-maker
 claude plugin install prd-maker@prd-maker
 ```
 
-To develop against a local checkout, register the directory as a source. Edits take effect at the next session start or after `/reload-plugins`:
+To develop with a local clone, add its directory as a marketplace. Your edits apply at the next session start or after `/reload-plugins`:
 
 ```bash
 git clone https://github.com/jcmaker/prd-maker.git
@@ -241,69 +275,74 @@ claude plugin marketplace add ./prd-maker
 claude plugin install prd-maker@prd-maker
 ```
 
-Once `/prd-maker` shows up in your slash-command list, you're ready.
+The plugin is ready when `/prd-maker` is in your slash-command list. The full name, `/prd-maker:prd-maker`, also works.
 
 ### Codex
 
-This repo is also packaged as a Codex plugin (`.codex-plugin/`). Codex discovers the skill under `skills/` when you open the repo; invoke it with `$prd-maker` or `/skills`. See [Using it in other agents](#using-it-in-other-agents-codex--cursor) below.
+Add the marketplace and install the plugin:
+
+```bash
+codex plugin marketplace add jcmaker/prd-maker
+codex plugin add prd-maker@prd-maker
+```
+
+Then type `$` or `/skills` in Codex and select `prd-maker`.
 
 ## Usage
 
-Run the command in an empty project directory to start the interview:
+Run the command in an empty project directory:
 
 ```
 /prd-maker
 ```
 
-Or paste your idea to skip step 0:
+To skip step 0, add your idea:
 
 ```
 /prd-maker I want to build a bookmark-organizing app for my neighborhood running crew
 ```
 
-When the interview ends, a `PRD.md` is created in the current directory. Then:
+The skill saves `PRD.md` in the current directory. Review the `(assumption)` items first. Then give the PRD to an agent:
 
 ```
 # in a fresh Claude Code session (or any other AI coding tool)
 build this PRD
 ```
 
-The agent starts implementing in phase order without re-asking. If any `(assumption)` items remain, it verifies just those first.
+The PRD tells the agent to ask when something is unclear, and to verify `(assumption)` items.
 
-To read the result yourself, or to send it to someone who does not live in a terminal:
+To read the PRD as a web page, or to send it to a different person:
 
 ```
 /prd-to-html
 ```
 
-That writes `PRD.html` next to the markdown. See [Reading the PRD as a human](#reading-the-prd-as-a-human).
+This writes `PRD.html` next to `PRD.md`. See [Reading the PRD as a human](#reading-the-prd-as-a-human).
 
 ## Using it in other agents (Codex · Cursor)
 
-The skill content (`SKILL.md` + `references/` + `scripts/`) follows the tool-agnostic **open Agent Skills standard**, so the same interview and PRD generation work in agents beyond Claude Code.
+Both skills follow the **open Agent Skills standard**, so you can use them outside Claude Code. `prd-maker` writes a PRD. `prd-to-html` converts an existing PRD.
 
-Both skills ship this way — `prd-maker` writes the PRD, `prd-to-html` renders an existing one.
+**Codex:** [Install the plugin](#codex). Codex then uses the same skill files and the same linter. You can select a skill, or describe what you want.
 
-**Codex** — this repo is packaged as a Codex plugin (`.codex-plugin/plugin.json` + `.agents/plugins/marketplace.json`). Codex discovers everything under `skills/` when you open the repo; invoke them with `$prd-maker` / `$prd-to-html` or `/skills`, or just describe what you want and the right one activates. Output and linter are identical to Claude Code.
+**Tools that support Agent Skills (Gemini CLI, Copilot, …):** Copy both folders in `skills/` into the skills directory of the tool. Keep them next to each other, because `prd-to-html` uses a script in `prd-maker`.
 
-**Cursor and others** — tools with native Agent Skills support (Gemini CLI, Copilot, …) pick it up when placed in their skills directory. For tools without it, use the skill directly:
+**Cursor and others:** You can also point an agent at the skill file:
 
-1. Clone this repo or download it so `skills/prd-maker/SKILL.md`, `skills/prd-maker/references/`, and `skills/prd-maker/scripts/` are all available locally.
-2. Open your target project in Cursor.
+1. Clone or download this repository.
+2. Open your project in Cursor.
 3. Give Cursor this prompt: **"Read `<path-to-this-repo>/skills/prd-maker/SKILL.md` and follow it to interview me, then produce `PRD.md` in this project."**
-4. Answer the interview questions. Cursor should write the same pure-markdown PRD and run the same structure linter (`scripts/validate_prd.py`, stdlib only); only the auto-trigger is missing.
+4. Answer the interview questions.
 
-To render an existing PRD the same way, point it at the other skill: **"Read `<path-to-this-repo>/skills/prd-to-html/SKILL.md` and follow it on `PRD.md`."** Or skip the agent entirely — the converter is a plain script with no dependencies:
+To convert an existing PRD, use this prompt: **"Read `<path-to-this-repo>/skills/prd-to-html/SKILL.md` and follow it on `PRD.md`."** You can also run the converter without an agent:
 
 ```bash
 python3 <path-to-this-repo>/skills/prd-maker/scripts/prd_to_html.py PRD.md
 ```
 
-> The `PRD.md` it produces is pure markdown from the start, so it drops into **any agent, 100% as-is**. Cross-agent support applies to the *producing* side too — the *consuming* side was universal from day one.
-
 ## A real example
 
-Here's part of a PRD produced from an interview that started with "I want to build a bookmark-organizing SaaS with Next.js and Supabase — save via a Chrome extension, manage tags on the web."
+This interview started with: "I want to build a bookmark-organizing SaaS with Next.js and Supabase — save via a Chrome extension, manage tags on the web."
 
 **Interview flow (developer track, 8 questions):**
 
@@ -339,21 +378,24 @@ Q8. Let's confirm what to store per bookmark. (URL, title, description, favicon 
 - [ ] Re-saving the same URL updates the existing record instead of duplicating.
 ```
 
-If a non-developer describes the same idea, no stack question ever appears and the technical constraints get filled in automatically, each marked `(assumption)` with its rationale.
+If a non-developer describes the same idea, the skill does not ask about the stack. It selects the technical defaults and marks them `(assumption)`.
 
 ### Full example PRD files
+
+These files are complete examples. Their text is different from the excerpt above.
+
 - [Bookmark Manager SaaS PRD (Developer Track)](docs/examples/bookmark-saas.md)
 - [Habit Tracker Consumer App PRD (Non-Developer Track)](docs/examples/consumer-app.md)
 
 ## Design philosophy
 
-prd-maker was built on **"add only what's proven to help,"** not "cram in as many features as possible" — because prompt assets get worse as instructions pile up.
+prd-maker stays small, because a prompt with too many instructions gives worse results.
 
-- **Judgment in markdown, determinism in code.** Work that needs judgment (interview, PRD writing, semantic review) lives in instructions; work that must be identical every time (structure checks) lives in a script.
-- **It follows the user's language.** Interview in Korean and you get a Korean PRD. Only the skill's internal instructions are in English (public-distribution convention).
-- **It starts small.** v1 focuses on "interview → PRD generation." Pre-research and implementation automation come after real usage feedback.
+- **Judgment in markdown, determinism in code.** The interview, the writing, and the semantic review are instructions. The structure checks are a script.
+- **It follows your language.** If you answer in Korean, you get a Korean PRD. A small model can mix some Korean into an English interview. The skill instructions are in English, with Korean examples.
+- **It starts small.** prd-maker writes the PRD and converts it to HTML. It does not do research or write the code.
 
-The rationale comes from published research on agent PRDs:
+These articles give the reasons for this design:
 
 - [Addy Osmani — How to write a good spec for AI agents](https://addyosmani.com/blog/good-spec/)
 - [How to write PRDs for AI Coding Agents](https://medium.com/@haberlah/how-to-write-prds-for-ai-coding-agents-d60d72efb797)
@@ -362,32 +404,38 @@ The rationale comes from published research on agent PRDs:
 
 ## FAQ
 
-**Can non-developers really use it?**
-Yes — that's the core design goal. Technical questions only appear on the developer track; non-developers get product-level questions. Technical decisions are filled in with rationale and marked `(assumption)`, so you can review them later or let the implementing agent verify them.
+**Can non-developers use it?**
+Yes. Non-developers get product questions, not stack questions. The skill selects the technical defaults, gives a reason, and marks them `(assumption)`. You can review them later.
 
 **Is it Claude Code only?**
-No. It's packaged as both a Claude Code and a Codex plugin (both use the open Agent Skills standard), and you can point other tools like Cursor at the skill. See [Using it in other agents](#using-it-in-other-agents-codex--cursor). And the **produced PRD is pure markdown**, so it drops into any AI coding tool as-is.
+No. It is also a Codex plugin, and other tools can use the skill files. See [Using it in other agents](#using-it-in-other-agents-codex--cursor). The PRD is pure markdown, so any AI coding tool can read it.
 
 **Why the `(assumption)` marks?**
-To separate what the user actually confirmed from defaults the skill reasoned out. That makes it clear what to review later, and tells the implementing agent where to double-check. Each decision is marked once, usually where it first appears. Details you would not notice and that are cheap to change carry no mark.
+They separate what you confirmed from what the skill assumed. They show you and the agent what to check. The skill can miss a mark, so read the requirements and the acceptance criteria too. The skill marks each decision once, usually where it first appears. It does not mark details that you cannot see and that are cheap to change.
 
 **What if there are too many or too few questions?**
-It's designed to stay at 10 questions max. If you answer tersely or get tired, it fills the remaining gaps with defaults marked `(assumption)` and tells you the PRD is assumption-heavy and needs review.
+The limit is 10 questions, but a model can sometimes ask one more. If your answers are short or you seem tired, the skill fills the gaps with defaults marked `(assumption)`. It then tells you that the PRD has many assumptions and needs a review.
 
 **What if the idea is too big?**
-If there are several independent subsystems (e.g. chat + payments + analytics), it detects that early and proposes narrowing v1 to the single most essential piece. If you insist on everything, the rest is pushed into Non-goals as "future version."
+An idea can have three or more independent subsystems, such as chat, payments, and analytics. The skill then proposes to build only the most important one first. If you want them all, it lists the others in Non-goals as "future version".
 
 **Will it overwrite an existing `PRD.md`?**
-No. It asks whether to create a new file or read and update the existing one.
+No. It asks if you want a new file or an update of the existing file.
 
 ## Roadmap
 
-v1 is deliberately small. Candidates to consider based on real usage feedback:
+These are candidates, not promises. User feedback decides what comes next:
 
-- **Pre-write research** — validate similar products and technical feasibility via web search and fold it into the PRD
-- **Implementation handoff** — generate phase-by-phase task breakdowns and implementation prompts
-- **PRD update mode** — help keep the living document current during implementation
+- **Research before writing:** check similar products and technical feasibility with web search.
+- **Implementation handoff:** make task lists and implementation prompts for each phase.
+- **PRD update mode:** help to keep the PRD current during implementation.
+
+## Contributors
+
+<a href="https://github.com/jcmaker/prd-maker/graphs/contributors"><img src="https://contrib.rocks/image?repo=jcmaker/prd-maker" alt="Profile pictures of the prd-maker contributors"></a>
+
+Thank you to everyone who contributes to prd-maker.
 
 ## License
 
-MIT — use it, change it, distribute it freely.
+MIT. You can use, change, and distribute it freely.
