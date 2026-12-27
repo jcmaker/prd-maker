@@ -5,6 +5,7 @@
   "license": "MIT",
   "homepage": "https://github.com/jcmaker/prd-maker#readme",
   "repository": "https://github.com/jcmaker/prd-maker",
+  "supportUrl": "https://github.com/jcmaker/prd-maker/issues",
   "description": "Asks you about your idea one question at a time, then writes a PRD.md: a short document that tells a coding agent what to build, what to leave out, and how to check it. You don't need to know how to code.",
   "author": {
     "name": "jcmaker",
