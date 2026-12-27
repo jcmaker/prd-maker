@@ -1,0 +1,117 @@
+{
+  "persona": "1-developer-greenfield",
+  "status": "ok",
+  "reason": "",
+  "messages": [
+    {
+      "role": "user",
+      "via": "opening",
+      "text": "I want a Slack bot that pings reviewers when a GitHub PR has been waiting for review more than 24 hours. TypeScript, Slack Bolt, Postgres."
+    },
+    {
+      "role": "skill",
+      "via": "question tool",
+      "text": "I'll use the prd-maker skill to create your PRD. Starting with the interview guide.\n\nThis is a developer-track request: the stack is already named, so I'll skip the level check. Next I'll ask the question that most affects the data model: how GitHub reviewers get matched to Slack users.\n\nHow should the bot know which Slack user corresponds to a GitHub reviewer?\n- Self-link via slash command (Recommended): Each person runs something like `/pr-nudge link <github-login>` once. Simple, no GitHub OAuth, works even when emails are private.\n- Auto-match by email: Look up Slack users by GitHub account email. Zero setup, but misses anyone with a private GitHub email or a different work email.\n- Admin-maintained mapping: An admin adds Slack-to-GitHub pairs in a config file or DB table. Most predictable, but manual upkeep.\n- GitHub OAuth login: Users sign in with GitHub through the app. Most reliable identity, but the most build work for v1."
+    },
+    {
+      "role": "user",
+      "via": "question tool",
+      "text": "I haven't decided that yet."
+    },
+    {
+      "role": "skill",
+      "via": "question tool",
+      "text": "I'd suggest self-linking: each person runs `/pr-nudge link <github-login>` once, because it needs no GitHub OAuth and works even when emails are private. Does that work for you?\n- Yes, use self-link: Go with self-link for reviewer mapping.\n- No, I'd rather do something else: I'll tell you what I'd prefer instead."
+    },
+    {
+      "role": "user",
+      "via": "question tool",
+      "text": "I haven't decided on that, so I can't say yes or no yet."
+    },
+    {
+      "role": "skill",
+      "via": "question tool",
+      "text": "The user hasn't decided on the reviewer mapping. Per the guide, I'll record the self-link recommendation as an assumption `(가정)` and move on to the next gap: where the ping gets sent.\n\nWhere should the reminder go when a PR has waited more than 24 hours?\n- Direct message to each reviewer (Recommended): Reviewers get a DM with the PR link. Least noisy for the rest of the team.\n- Post in a team channel, mentioning reviewers: One message per stale PR in a shared channel. Visible to everyone, which adds social pressure.\n- Both DM and channel: DM the reviewer and also post in a channel. Most visible, but the noisiest."
+    },
+    {
+      "role": "user",
+      "via": "question tool",
+      "text": "Direct message to each reviewer."
+    },
+    {
+      "role": "skill",
+      "via": "question tool",
+      "text": "Which PRs should the bot watch?\n- Repos from a configured list (Recommended): An admin lists the repos to watch. Easy to reason about and keeps the first version contained.\n- All repos in one GitHub org: Covers the whole org automatically. Needs broader GitHub permissions and more careful handling.\n- Only repos the GitHub App is installed on: Install the GitHub App on the repos you want. Standard GitHub-app model, but needs app setup."
+    },
+    {
+      "role": "user",
+      "via": "question tool",
+      "text": "I haven't decided that yet."
+    },
+    {
+      "role": "skill",
+      "via": "question tool",
+      "text": "How will you know this bot is working?\n- Few PRs stay unreviewed past 24h (Recommended): Track how many open PRs cross the 24-hour mark and watch that number drop.\n- Reviewers respond faster: Measure time from PR open to first review and compare before and after.\n- Reminders are delivered reliably: The success test is that every stale PR triggers exactly one correct DM."
+    },
+    {
+      "role": "user",
+      "via": "question tool",
+      "text": "None of those exactly. It's working if the median review wait drops below 24 hours.\n\nLet's make the threshold 8 working hours, not 24 hours."
+    },
+    {
+      "role": "skill",
+      "via": "question tool",
+      "text": "The threshold changed to 8 working hours, so I'll use that from here on. One thing I still need is how \"working hours\" are counted.\n\nHow should \"8 working hours\" be counted?\n- Mon–Fri 09:00–18:00 in one team timezone (Recommended): One set timezone and schedule for the whole team. Simple to compute and test.\n- Each reviewer's own working hours: Uses each reviewer's timezone and schedule. Fairer for distributed teams, but needs per-user timezone data.\n- Plain elapsed hours, weekends excluded: Counts all hours on weekdays, with no daily window."
+    },
+    {
+      "role": "user",
+      "via": "question tool",
+      "text": "Weekends don't count toward the waiting time. Beyond that, I haven't decided on the daily hours or the timezone."
+    },
+    {
+      "role": "skill",
+      "via": "text",
+      "text": "Thanks. Weekends are excluded. The daily hours and timezone are still open, so I'll mark them as assumptions. I've asked six questions, so I'll stop interviewing here and fill the remaining gaps with marked defaults.\n\nHere's what I have. Please confirm or correct it before I write the PRD.\n\n1. **Problem and feature:** A Slack bot (TypeScript, Slack Bolt, Postgres) DMs each reviewer when a GitHub PR has waited **8 working hours** without review. Weekends don't count.\n2. **Success:** The median review wait drops below 24 hours.\n3. **Scope:** Watch repos from a configured list. *(assumption)*\n4. **Reviewer mapping:** Each person runs `/pr-nudge link <github-login>` once. *(assumption, you haven't decided yet)*\n5. **Working hours:** Mon–Fri 09:00–18:00 in one team timezone. *(assumption)*\n6. **Non-goals:** No channel posts, no GitHub write actions, no OAuth, one DM per stale PR. *(assumption)*\n\nIs this right? Reply \"yes\" to write the PRD, or tell me what to change. Two things I'd especially like you to check are the 09:00–18:00 window and the timezone, since you haven't decided them yet."
+    },
+    {
+      "role": "user",
+      "via": "text",
+      "text": "One thing to change: \"no channel posts\" is wrong. I want a channel summary every morning. The rest is fine, but I still haven't decided on the 09:00–18:00 window or the timezone."
+    }
+  ],
+  "delivery": "Got it. I'll add a daily morning channel summary and remove \"no channel posts\" from the non-goals. The window, timezone, and summary time are still open, so I'll mark them as assumptions. Next I'll read the PRD template and quality rules.\n\nThe PRD template and quality rules are loaded. I'll write the PRD in English, with the new channel summary and the undecided window and timezone marked as assumptions.\n\nI wrote `PRD.md` in the current directory. It passes the structural linter with no FAIL lines, and I checked it against the semantic rules once.\n\n**Assumptions to review** (marked `(assumption)` in the PRD):\n\n- **Reviewer linking:** each person runs `/pr-nudge link <github-login>` once. You haven't decided this yet.\n- **Working hours:** Mon–Fri 09:00–18:00 in `TEAM_TIMEZONE`, which defaults to `UTC` if unset. You haven't decided the window or the timezone.\n- **Daily summary:** posts at 09:00 on working days, and also posts \"No stale PRs today.\" when the list is empty.\n- **Polling:** every 15 minutes, using a read-only GitHub token.\n- **Waiting clock:** starts at the later of PR creation and the first time the bot sees the PR as non-draft.\n- **Exclusions:** drafts, `[bot]` authors, and PRs with any submitted review are skipped. Team review requests are ignored.\n- **Unlinked reviewers:** skipped for DMs and shown as \"(not linked)\" in the summary.\n- **Non-goals:** no repeat reminders, no OAuth, no dashboard, and no GitHub write actions.\n- **Stack details:** Node LTS, HTTP mode for Slack, `pg` with plain SQL migrations, an in-process scheduler with a Postgres advisory lock, and a single container host.\n- **Retention:** closed PRs are deleted after 30 days.\n- **Success metric:** median elapsed time from PR open to first review is under 24 hours, measured over the 4 weeks after launch.\n- **Config names:** environment variable names are placeholders.\n\nThe stale threshold (8 working hours), weekend exclusion, DM-per-reviewer delivery, and the TypeScript, Slack Bolt, and Postgres stack are marked `[DO NOT CHANGE]`.\n\n**Structure:** three phases.\n- **Phase 1:** stale detection, linking, and reviewer DMs.\n- **Phase 2:** the daily channel summary.\n- **Phase 3:** operations hardening, including health checks, retries, retention, and Docker.\n\n`PRD.md` is a living document. If the implementing agent changes a decision, it should update the PRD and record the decision under `docs/adr/`. You don't need to do anything for that.\n\nNext steps:\n1. Review the assumptions above. Reply with any corrections, and I'll update the PRD and drop the confirmed marks. The 09:00–18:00 window and the timezone are the most important to settle.\n2. Hand `PRD.md` to a fresh coding-agent session with \"implement this PRD.\"\n3. Do you want a human-readable HTML version too? I can generate it if you say yes.",
+  "skill_ref": "3b76b11",
+  "skill_commit": "3b76b11b846616b62cad109b95da171d75da640b",
+  "seconds": 120,
+  "models": {
+    "skill": [
+      "claude-haiku-5-5"
+    ],
+    "persona": [
+      "claude-opus-5-6"
+    ]
+  },
+  "tokens": {
+    "skill": {
+      "input": 24,
+      "output": 22816,
+      "cache_write": 34720,
+      "cache_read": 259132
+    },
+    "persona": {
+      "input": 26,
+      "output": 614,
+      "cache_write": 2683,
+      "cache_read": 13446
+    }
+  },
+  "claude_code": "2.1.357",
+  "isolation": {
+    "skill_loaded_from_ref": true,
+    "only_plugin": true,
+    "no_mcp_servers": true,
+    "no_hooks": true,
+    "no_memory": true,
+    "paths_outside_run_folder": 0
+  }
+}
