@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render assets/demo.gif: interview -> PRD.md -> check, in one 15 second loop.
+"""Render assets/demo.gif: interview -> PRD.md -> check, in one loop of at most 25 seconds.
 
 Tools: Python 3.9+ and Pillow (`pip install pillow`). Nothing else.
 
@@ -12,6 +12,7 @@ Fonts (both SIL Open Font License 1.1, not stored in this repository):
 Run: put the four font files in one folder, then
   python3 assets/generate_demo.py FONT_FOLDER [STILLS_FOLDER]
 STILLS_FOLDER, if given, gets one PNG per scene at the README's display size.
+The folder must already exist.
 
 It is a drawn demo, not a screen recording, but the words are real. They come from
 one saved English interview (RUN below), the PRD that interview produced, and the linter
@@ -170,7 +171,7 @@ def interview():
     write(d, left, 272, ask[cut + 1:])
     webhooks = [said(13, x) for x in ("No, outbound only", "Yes, it's reachable", "Not sure")]
     chips(300, webhooks)
-    show(img, 1100)
+    show(img, 3000)
     chips(300, webhooks, 2)
     who(342, "You")
     write(d, left, 342, said(14, "I haven't decided that, so go with \"Not sure\"."))
@@ -180,7 +181,7 @@ def interview():
     d.rounded_rectangle([(left - 8) * S, 380 * S, (left + STRONG.getlength(reply) / S + 8) * S, 415 * S],
                         5 * S, fill=AMBER_BG)
     write(d, left, 388, reply, STRONG, AMBER)
-    show(img, 1300)
+    show(img, 3300)
     return img
 
 
@@ -199,18 +200,18 @@ def document():
     row(120, 25, "- This version sends one DM per review request and does not repeat reminders.")
     row(145, 26, "- This version does not include a snooze button.")
     write(d, left, 165, "…", fill=MUTED)
-    show(img, 1200)
+    show(img, 2600)
     row(202, 33, "## 5. Technical Constraints & Prior Decisions", STRONG)
     row(227, 49, "- The bot polls the GitHub API every 5 minutes, because it is not known\n"
                  "whether GitHub can reach the cluster with webhooks. … (assumption)")
     write(d, left, 270, "…", fill=MUTED)
-    show(img, 1200)
+    show(img, 2800)
     row(307, 68, "### Phase 1: Overdue review DM", STRONG)
     row(332, 86, "**Acceptance criteria:**", STRONG)
     row(357, 93, "- [ ] With 2 pending reviewers on an overdue PR, each gets exactly 1 DM. …")
     row(382, 96, "- [ ] A draft PR triggers 0 DMs.")
     write(d, left, 402, "…", fill=MUTED)
-    show(img, 1900)
+    show(img, 3200)
     return img
 
 
@@ -239,13 +240,13 @@ def check():
     show(img, 700)
     write(d, MARGIN, y + 44, "In a new session", STRONG, MUTED)
     write(d, 168, y + 45, "build this PRD", MONO_BOLD, GREEN)
-    show(img, 1700)
+    show(img, 3200)
     return img
 
 
 scenes = [interview(), document(), check()]
 total = sum(ms for _, ms in frames)
-assert total <= 15000, total
+assert total <= 25000, total
 
 # One palette for every frame: each flat color, and the steps between the pairs that meet at
 # text edges and in fades. Flat areas stay exact, so nothing flickers.
