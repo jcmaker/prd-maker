@@ -66,6 +66,95 @@ class CheckHiddenCharsTest(unittest.TestCase):
                     self.errors(content=f"one\ntwo {chr(point)}x\n"), [f"a.md:2: U+{point:04X}"]
                 )
 
+    def test_new_hidden_characters_are_named_with_file_line_and_code_point(self):
+        points = [
+            *range(0xFE00, 0xFE10),
+            *range(0xE0100, 0xE01F0),
+            0x200E, 0x200F, 0x061C, 0x00AD, 0x3164,
+            *range(0x2061, 0x2065),
+        ]
+        content = "".join(f"a{chr(point)}b\n" for point in points)
+        self.assertEqual(self.errors(content=content), [
+            f"a.md:{line}: U+{point:04X}" for line, point in enumerate(points, 1)
+        ])
+
+    def test_variation_selector_run_fails_in_cli(self):
+        self.errors(content="one\na\ufe00\ufe0f\U000e0100\n")
+        code, out = self.run_script()
+        self.assertEqual(code, 1, out)
+        for point in ("U+FE00", "U+FE0F", "U+E0100"):
+            self.assertIn(f"a.md:2: {point}", out)
+
+    def test_only_one_emoji_variation_selector_passes(self):
+        for text in ("😀\ufe0f", "❤\ufe0f", "\u00a9\ufe0f",
+                     "\u2b50\ufe0f", "#\ufe0f\u20e3", "1\ufe0f\u20e3"):
+            with self.subTest(ascii(text)):
+                self.assertEqual(self.errors(content=text), [])
+        for text, expected in (
+            ("😀\ufe0f\ufe0f", ["U+FE0F"]),
+            ("😀\ufe0f\U000e01ef", ["U+E01EF"]),
+            ("😀\ufe0e\ufe0f", ["U+FE0E", "U+FE0F"]),
+            ("a\ufe0f", ["U+FE0F"]),
+            ("1\ufe0f", ["U+FE0F"]),
+            ("\u2607\ufe0f", ["U+FE0F"]),  # not an emoji
+            ("\ufe0f", ["U+FE0F"]),
+        ):
+            with self.subTest(ascii(text)):
+                self.assertEqual(self.errors(content=text),
+                                 [f"a.md:1: {point}" for point in expected])
+
+    def test_gitattributes_rejects_content_transform_attributes(self):
+        for line, attr in (
+            ("*.md filter=example", "filter"),
+            ("*.md filter", "filter"),
+            ('"a b.md" working-tree-encoding=UTF-8', "working-tree-encoding"),
+            ("[attr]transform filter=example", "filter"),
+        ):
+            with self.subTest(line):
+                self.assertEqual(self.errors(".gitattributes", "# comment\n" + line + "\n"),
+                                 [f".gitattributes:2: prohibited attribute {attr}"])
+
+    def test_git_quoted_adjacency_and_literal_whitespace_paths(self):
+        cases = (
+            ('"a.md"filter=example', "a.md", "filter", "example"),
+            ('"a b.md"filter=example', "a b.md", "filter", "example"),
+            ('"a.md"working-tree-encoding=UTF-8', "a.md", "working-tree-encoding", "UTF-8"),
+            ('\u00a0#file.md filter=example', "\u00a0#file.md", "filter", "example"),
+            ('\v#file.md filter=example', "\v#file.md", "filter", "example"),
+            ('"a.md filter=example', '"a.md', "filter", "example"),
+            ('"a\\q filter=x" text', '"aq', "filter", 'x"'),
+            ('"a\\040b.md"filter=example', "a b.md", "filter", "example"),
+        )
+        for line, path, attr, value in cases:
+            with self.subTest(ascii(line)):
+                errors = self.errors(".gitattributes", line + "\n")
+                result = subprocess.check_output(
+                    ["git", "check-attr", "-z", attr, "--", path], cwd=self.root
+                )
+                self.assertEqual(result.split(b"\0"), [path.encode(), attr.encode(), value.encode(), b""])
+                self.assertEqual(errors, [f".gitattributes:1: prohibited attribute {attr}"])
+
+    def test_gitattributes_ignores_comments_paths_and_unset_attributes(self):
+        content = ('# *.md filter=example\n'
+                   'filter=example text\n'
+                   '"working-tree-encoding=example path" text\n'
+                   '*.md text -filter !working-tree-encoding\n'
+                   '*.md custom-filter=example\n')
+        self.assertEqual(self.errors(".gitattributes", content), [])
+
+    def test_nested_gitattributes_checks_index_and_worktree(self):
+        (self.root / "docs").mkdir()
+        self.errors("docs/.gitattributes", '"*.md"filter=example\n')
+        (self.root / "docs/.gitattributes").write_text('"*.md"working-tree-encoding=UTF-8\n')
+        self.assertEqual(self.check_index(), [
+            "docs/.gitattributes:1: prohibited attribute filter",
+            "docs/.gitattributes:1: prohibited attribute working-tree-encoding",
+        ])
+
+    def test_invisible_filename_is_escaped_in_diagnostics(self):
+        self.assertEqual(self.errors("a\ufe00b.md"),
+                         ["a\\ufe00b.md (file name): U+FE00"])
+
     def test_main_exits_1_and_does_not_print_the_character(self):
         self.errors(content="x\u202ey\u200bz\U000e0041\n")
         out = io.StringIO()
@@ -102,11 +191,14 @@ class CheckHiddenCharsTest(unittest.TestCase):
             "😀\u200d",
             "😀\u200d\n😀",
             "😀\u200d\u200d😀",
-            "a\ufe0f\u200d😀",
             "─\u200d─",
         ):
             with self.subTest(ascii(text)):
                 self.assertEqual(self.errors(content=text), ["a.md:1: U+200D"])
+
+    def test_nonemoji_selector_and_joiner_both_fail(self):
+        self.assertEqual(self.errors(content="a\ufe0f\u200d😀"),
+                         ["a.md:1: U+200D", "a.md:1: U+FE0F"])
 
     def test_other_hidden_characters_between_emoji_fail(self):
         self.assertEqual(self.errors(content="😀\u200b😀"), ["a.md:1: U+200B"])
@@ -149,7 +241,10 @@ class CheckHiddenCharsTest(unittest.TestCase):
         self.git("checkout", "--", "a.md")
         # The file on disk is now plain ASCII. Only the stored bytes show the character.
         self.assertTrue((self.root / "a.md").read_bytes().isascii())
-        self.assertEqual(self.check_index(), ["a.md:1: U+202E"])
+        self.assertEqual(self.check_index(), [
+            ".gitattributes:1: prohibited attribute working-tree-encoding",
+            "a.md:1: U+202E",
+        ])
 
     def test_edit_that_is_not_staged_is_checked(self):
         self.errors(content="clean\n")
