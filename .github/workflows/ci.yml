@@ -62,8 +62,10 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
+      - name: Run check_manifests.py test suite
+        run: python3 .github/scripts/test_check_manifests.py
       # Deterministic gate: manifests parse and carry the required fields.
-      # Runs first so manifest problems fail clearly even if the CLI step is skipped.
+      # Runs before the CLI so manifest problems fail clearly even if the CLI step is skipped.
       - name: Validate manifests (deterministic)
         run: python3 .github/scripts/check_manifests.py
       # The real thing the maintainer runs locally. The CLI version is pinned
@@ -130,3 +132,6 @@ jobs:
       - name: Run check_skill_structure.py test suite
         if: ${{ !cancelled() }}
         run: python .github/scripts/test_check_skill_structure.py
+      - name: Run check_manifests.py test suite
+        if: ${{ !cancelled() }}
+        run: python .github/scripts/test_check_manifests.py

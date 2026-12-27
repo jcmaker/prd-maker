@@ -12,6 +12,7 @@ python3 .github/scripts/test_check_skill_structure.py
 python3 .github/scripts/check_skill_structure.py
 python3 .github/scripts/test_check_hidden_chars.py
 python3 .github/scripts/check_hidden_chars.py
+python3 .github/scripts/test_check_manifests.py
 python3 .github/scripts/check_manifests.py
 python3 .github/scripts/test_check_readme_sync.py
 python3 .github/scripts/check_readme_sync.py
