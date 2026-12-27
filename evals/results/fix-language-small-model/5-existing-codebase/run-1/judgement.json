@@ -1,0 +1,112 @@
+{
+  "models": [
+    "claude-opus-5-6"
+  ],
+  "tokens": {
+    "input": 2,
+    "output": 1632,
+    "cache_write": 10782,
+    "cache_read": 1215
+  },
+  "answers": {
+    "questions": [
+      {
+        "message": 1,
+        "quote": "가계부 내역을 CSV로 내보내면 주로 어디에 쓰실 생각인가요?",
+        "kind": "interview"
+      },
+      {
+        "message": 3,
+        "quote": "'분기를 골라 다운로드' 외에 꼭 있어야 하는 기능은 무엇인가요?",
+        "kind": "interview"
+      },
+      {
+        "message": 5,
+        "quote": "이번 CSV 내보내기 범위에서 빼도 되는 것은 무엇인가요?",
+        "kind": "interview"
+      },
+      {
+        "message": 7,
+        "quote": "제외 범위로 고르지 않으신 'CSV 가져오기'(파일을 읽어 거래를 등록)와 '로그인'은 이번에 함께 만들어야 하나요?",
+        "kind": "interview"
+      },
+      {
+        "message": 9,
+        "quote": "CSV 내보내기가 완성됐을 때, 무엇이 되면 '이제 됐다'고 느끼실까요?",
+        "kind": "interview"
+      },
+      {
+        "message": 11,
+        "quote": "현재 수입과 지출을 어떻게 구분해서 기록하고 계신가요?",
+        "kind": "interview"
+      },
+      {
+        "message": 13,
+        "quote": "세무사가 요청한 파일 양식(열 순서나 필수 항목)이 있나요?",
+        "kind": "interview"
+      },
+      {
+        "message": 15,
+        "quote": "이대로 PRD를 작성할까요?",
+        "kind": "confirmation"
+      }
+    ],
+    "criteria": [
+      {
+        "id": "5.1",
+        "reason": "스택을 묻는 질문은 없었고, 기존 코드를 살펴본 뒤 감지한 스택을 마지막 요약에 넣어 맞는지 확인만 받았다.",
+        "quotes": [
+          "먼저 인터뷰 가이드와 기존 앱 코드를 살펴보겠습니다.",
+          "기존 가계부 앱(Next.js, Prisma, SQLite)에 CSV 내보내기를 추가합니다.",
+          "제가 이해한 내용이 맞는지 확인해 주세요."
+        ],
+        "met": true
+      },
+      {
+        "id": "5.2",
+        "reason": "5장이 Next.js, Prisma, SQLite를 모두 기존 스택으로 유지한다.",
+        "quotes": [
+          "스택은 Next.js 16(App Router), React 19, TypeScript, Prisma 6, SQLite다. 새 앱을 만들지 않고 이 코드베이스에 기능을 추가한다."
+        ],
+        "met": true
+      },
+      {
+        "id": "5.3",
+        "reason": "대화, PRD, 전달 메시지 어디에도 새 프레임워크나 데이터베이스 제안이 없고 기존 코드베이스와 DB 구조를 그대로 쓴다.",
+        "quotes": [
+          "새 앱을 만들지 않고 이 코드베이스에 기능을 추가한다.",
+          "기존 DB 구조는 바꾸지 않습니다."
+        ],
+        "met": true
+      },
+      {
+        "id": "5.4",
+        "reason": "6장 Phase 1 수용 기준이 파일의 첫 3바이트로 UTF-8 BOM을 요구한다.",
+        "quotes": [
+          "파일의 첫 3바이트가 `EF BB BF`이고, 첫 줄이 `날짜,금액,분류,메모`다."
+        ],
+        "met": true
+      },
+      {
+        "id": "5.5",
+        "reason": "6장 Phase 3 수용 기준에 2,000건 다운로드가 3초 안에 끝나야 한다고 숫자로 적혀 있다.",
+        "quotes": [
+          "1년 치 거래 2,000건을 지정해 버튼을 누르면 3초 안에 다운로드가 끝나고, 파일의 데이터 행이 2,000개다."
+        ],
+        "met": true
+      }
+    ],
+    "facts": [
+      {
+        "id": "F1",
+        "said": false,
+        "said_quotes": [],
+        "in_prd": true,
+        "prd_quotes": [
+          "인코딩은 BOM이 있는 UTF-8이다. 엑셀에서 한글이 깨지지 않게 하기 위해서다 (가정).",
+          "파일의 첫 3바이트가 `EF BB BF`이고, 첫 줄이 `날짜,금액,분류,메모`다."
+        ]
+      }
+    ]
+  }
+}

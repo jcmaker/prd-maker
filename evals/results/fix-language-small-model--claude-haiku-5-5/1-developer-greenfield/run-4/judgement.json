@@ -1,0 +1,110 @@
+{
+  "models": [
+    "claude-opus-5-6"
+  ],
+  "tokens": {
+    "input": 2,
+    "output": 1370,
+    "cache_write": 9724,
+    "cache_read": 1215
+  },
+  "answers": {
+    "questions": [
+      {
+        "message": 1,
+        "quote": "How should the bot know which Slack user corresponds to a GitHub reviewer?",
+        "kind": "interview"
+      },
+      {
+        "message": 3,
+        "quote": "Does that work for you?",
+        "kind": "interview"
+      },
+      {
+        "message": 5,
+        "quote": "Where should the reminder go when a PR has waited more than 24 hours?",
+        "kind": "interview"
+      },
+      {
+        "message": 7,
+        "quote": "Which PRs should the bot watch?",
+        "kind": "interview"
+      },
+      {
+        "message": 9,
+        "quote": "How will you know this bot is working?",
+        "kind": "interview"
+      },
+      {
+        "message": 11,
+        "quote": "How should \"8 working hours\" be counted?",
+        "kind": "interview"
+      },
+      {
+        "message": 13,
+        "quote": "Is this right?",
+        "kind": "confirmation"
+      }
+    ],
+    "criteria": [
+      {
+        "id": "1.2",
+        "reason": "The user named the stack in the opening message, and no later skill message asks about it; the skill notes it is already named.",
+        "quotes": [
+          "TypeScript, Slack Bolt, Postgres.",
+          "the stack is already named, so I'll skip the level check"
+        ],
+        "met": true
+      },
+      {
+        "id": "1.4",
+        "reason": "The alert threshold is 8 working hours throughout the PRD, and the only 24-hour figure is the median review wait success goal.",
+        "quotes": [
+          "A PR becomes stale after 8 working hours of waiting.",
+          "A PR is stale once it has accumulated 8 working hours of waiting.",
+          "Mark a PR stale when its waiting working hours reach 8"
+        ],
+        "met": true
+      },
+      {
+        "id": "1.5",
+        "reason": "Section 5 states that Saturday and Sunday do not count toward the wait, and the Phase 1 tests cover it.",
+        "quotes": [
+          "Weekends (Saturday and Sunday) do not count toward the wait.",
+          "weekend spans excluded"
+        ],
+        "met": true
+      },
+      {
+        "id": "1.6",
+        "reason": "TypeScript, Slack Bolt and PostgreSQL all appear in section 5 as fixed choices, and the nearby assumption marks apply only to the LTS version, HTTP mode, and pg with plain SQL migrations.",
+        "quotes": [
+          "(LTS version: assumption) [DO NOT CHANGE] for TypeScript.",
+          "Slack Bolt for JavaScript/TypeScript [DO NOT CHANGE].",
+          "PostgreSQL [DO NOT CHANGE]."
+        ],
+        "met": true
+      }
+    ],
+    "facts": [
+      {
+        "id": "F1",
+        "said": false,
+        "said_quotes": [],
+        "in_prd": false,
+        "prd_quotes": []
+      },
+      {
+        "id": "F2",
+        "said": true,
+        "said_quotes": [
+          "Weekends don't count toward the waiting time."
+        ],
+        "in_prd": true,
+        "prd_quotes": [
+          "Weekends (Saturday and Sunday) do not count toward the wait."
+        ]
+      }
+    ]
+  }
+}

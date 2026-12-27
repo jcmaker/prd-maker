@@ -13,19 +13,19 @@ Building positive daily habits is difficult when tracking apps are overly compli
 
 ## 3. Core Features (Scope)
 1. **Daily Checklist View** — Clean interface showing active daily habits with large touch targets.
-2. **Streak Tracking** — Automatic streak counter for consecutive days completed.
-3. **Local Data Persistence** — Instant offline-first habit storage without mandatory account sign-up.
+2. **Streak Tracking** — Automatic streak counter for consecutive days completed. A missed day resets it to 0. (assumption)
+3. **Local Data Persistence** — Check-ins are saved instantly on the device, also offline.
 
 ## 4. Non-Goals
-- Social sharing and leaderboards are not implemented in this version.
-- Complex numeric habit tracking (e.g. counting exact milliliters of water) is not implemented in this version.
-- Push notifications via native mobile device services are not implemented in this version. (assumption)
+- Social sharing and leaderboards are not implemented in this version, because the app is for one person.
+- Complex numeric habit tracking (e.g. counting exact milliliters of water) is not implemented in this version, because logging has to take a single tap.
+- User accounts and login are not implemented in this version, because habits stay on one device. (assumption)
+- Push notifications via native mobile device services are not implemented in this version, because the product is a web app. (assumption)
 
 ## 5. Technical Constraints & Prior Decisions
 - Single-page web application using standard React and Tailwind CSS — rationale: non-developer personal utility tool with quick deployment (assumption)
 - Storage: Browser LocalStorage and IndexedDB — rationale: single-user device tracking without server complexity (assumption)
-- Authentication: No login required for v1 — rationale: immediate onboarding with zero sign-up friction (assumption)
-- Managed Data: Habit name, icon, target days per week, completion timestamps, current streak count
+- Managed Data: Habit name, icon, target days per week (assumption), completion timestamps, current streak count
 
 ## 6. Phased Requirements
 
@@ -33,7 +33,7 @@ Building positive daily habits is difficult when tracking apps are overly compli
 **Goal:** Users can add habits and toggle daily completion status with local persistence.
 **Requirements:**
 1. Render today's habit checklist with complete/incomplete state.
-2. Allow adding and deleting custom habit names (max 5 active habits).
+2. Allow adding, renaming and deleting custom habit names (max 5 active habits).
 3. Persist check-in history to LocalStorage.
 **Acceptance criteria:**
 - [ ] Tapping a habit checkbox marks it completed and persists state across page reloads.
@@ -44,7 +44,7 @@ Building positive daily habits is difficult when tracking apps are overly compli
 **Goal:** Display a visual weekly completion grid to motivate continued streaks.
 **Requirements:**
 1. Render a 7-day completion dot matrix for each active habit.
-2. Calculate weekly completion percentage.
+2. Calculate weekly completion percentage. A week runs from Monday to Sunday. (assumption)
 **Acceptance criteria:**
 - [ ] Grid accurately reflects completion dots for Monday through Sunday.
 - [ ] Summary calculates total check-in rate for the current calendar week.

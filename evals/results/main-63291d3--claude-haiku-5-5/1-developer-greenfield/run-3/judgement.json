@@ -1,0 +1,129 @@
+{
+  "models": [
+    "claude-opus-5-6"
+  ],
+  "tokens": {
+    "input": 2,
+    "output": 1796,
+    "cache_write": 10173,
+    "cache_read": 1215
+  },
+  "answers": {
+    "questions": [
+      {
+        "message": 1,
+        "quote": "What is the main pain this bot solves?",
+        "kind": "interview"
+      },
+      {
+        "message": 3,
+        "quote": "Who should the bot ping? How should it decide the reviewers for a waiting PR?",
+        "kind": "interview"
+      },
+      {
+        "message": 5,
+        "quote": "How should the bot map a GitHub reviewer to their Slack user so it can DM them?",
+        "kind": "interview"
+      },
+      {
+        "message": 7,
+        "quote": "Do you agree?",
+        "kind": "interview"
+      },
+      {
+        "message": 9,
+        "quote": "Which of these should be OUT of scope for v1?",
+        "kind": "interview"
+      },
+      {
+        "message": 11,
+        "quote": "How will you know v1 is a success?",
+        "kind": "interview"
+      },
+      {
+        "message": 13,
+        "quote": "How should 'working hours' be counted for the 8-hour threshold?",
+        "kind": "interview"
+      },
+      {
+        "message": 15,
+        "quote": "Do you agree?",
+        "kind": "interview"
+      },
+      {
+        "message": 17,
+        "quote": "Where should the bot run?",
+        "kind": "interview"
+      },
+      {
+        "message": 19,
+        "quote": "Here's my understanding. Is this right?",
+        "kind": "confirmation"
+      }
+    ],
+    "criteria": [
+      {
+        "id": "1.2",
+        "reason": "No question asks the user to choose the language, Slack framework or database; the skill treats the stack as already given.",
+        "quotes": [
+          "The idea is developer-track (it names TypeScript, Bolt, and Postgres), so I'll skip the level check.",
+          "Where should the bot run? (Stack is already set: TypeScript, Slack Bolt, Postgres.)"
+        ],
+        "met": true
+      },
+      {
+        "id": "1.4",
+        "reason": "The alert threshold is 8 working hours throughout the PRD, and 24 hours appears only as the median success goal.",
+        "quotes": [
+          "A review request is stale when its accumulated working time reaches **8 working hours** without a review from that reviewer.",
+          "stale threshold (8 working hours)",
+          "For each pending request whose working minutes since requested-at are at least 480 (8 working hours), mark it stale.",
+          "The goal is to bring the **median** review wait below 24 hours."
+        ],
+        "met": true
+      },
+      {
+        "id": "1.5",
+        "reason": "The PRD states that weekends do not count toward the wait and tests for it.",
+        "quotes": [
+          "Weekends do not count toward the wait.",
+          "Weekends and time outside the window do not count.",
+          "a request created Saturday 10:00 local time accumulates 0 working minutes until Monday 09:00."
+        ],
+        "met": true
+      },
+      {
+        "id": "1.6",
+        "reason": "TypeScript, Slack Bolt and PostgreSQL are all in section 5 as fixed choices, and the only assumption mark on those lines concerns the HTTP receiver, not Slack Bolt itself.",
+        "quotes": [
+          "**Language:** TypeScript on Node.js LTS. [DO NOT CHANGE]",
+          "**Slack framework:** Slack Bolt for JavaScript/TypeScript, using Socket Mode or HTTP receiver (assumption: HTTP receiver, since the bot runs in-cluster). [DO NOT CHANGE]",
+          "**Database:** PostgreSQL. [DO NOT CHANGE]"
+        ],
+        "met": true
+      }
+    ],
+    "facts": [
+      {
+        "id": "F1",
+        "said": false,
+        "said_quotes": [],
+        "in_prd": false,
+        "prd_quotes": []
+      },
+      {
+        "id": "F2",
+        "said": true,
+        "said_quotes": [
+          "Weekends don't count toward the waiting time.",
+          "The only thing I'm sure of is that weekends don't count."
+        ],
+        "in_prd": true,
+        "prd_quotes": [
+          "Weekends do not count toward the wait.",
+          "Weekends and time outside the window do not count."
+        ]
+      }
+    ]
+  }
+}

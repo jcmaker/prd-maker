@@ -28,19 +28,10 @@ jobs:
         run: python3 skills/prd-maker/scripts/test_prd_to_html.py
       - name: Run eval scoring test suite (calls no model)
         run: python3 evals/test_score.py
+      - name: Run check_examples.py test suite
+        run: python3 .github/scripts/test_check_examples.py
       - name: Example PRDs must pass the linter
-        shell: bash
-        run: |
-          shopt -s nullglob
-          files=(docs/examples/*.md)
-          if [ ${#files[@]} -eq 0 ]; then
-            echo "no docs/examples/*.md yet - skipped"
-            exit 0
-          fi
-          for f in "${files[@]}"; do
-            echo "--- $f"
-            python3 skills/prd-maker/scripts/validate_prd.py "$f"
-          done
+        run: python3 .github/scripts/check_examples.py
 
   skill-structure:
     name: Skill structure integrity

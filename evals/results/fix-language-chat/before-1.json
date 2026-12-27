@@ -1,0 +1,50 @@
+{
+  "kind": "before",
+  "run": 1,
+  "status": "ok",
+  "model": [
+    "claude-haiku-5-5"
+  ],
+  "skill_commit": "dd9806ee1f15577fd80e83f757a3fe4db0d90313",
+  "claude_code": "2.1.357",
+  "tokens": {
+    "input": 8,
+    "output": 2618,
+    "cache_write": 13160,
+    "cache_read": 66914
+  },
+  "messages": [
+    {
+      "role": "user",
+      "text": "I want a Slack bot that pings reviewers when a GitHub PR has been waiting for review more than 24 hours. TypeScript, Slack Bolt, Postgres."
+    },
+    {
+      "role": "skill",
+      "text": "I'll run the interview one question at a time. You've already named the stack (TypeScript, Slack Bolt, Postgres), so I won't ask about it again.\n\nWhen should the 24-hour clock start for a PR that is waiting for review?\n- When review is requested (Recommended): Starts when a reviewer is assigned or review is requested. Avoids pinging for PRs where no one was asked to review.\n- When the PR is opened: Starts at PR creation. Simpler, but counts time before the author asked for review.\n- When marked ready for review: Starts when a draft PR leaves draft state. Ignores time spent in draft."
+    },
+    {
+      "role": "user",
+      "text": "I haven't decided that yet."
+    },
+    {
+      "role": "skill",
+      "text": "I'll use 'review requested' as the clock start: the 24 hours count from when a reviewer was requested, so PRs nobody was asked to review don't generate pings. Do you agree?\n- Yes, agreed: Use review-requested time as the clock start.\n- No, use PR opened time: Count from PR creation instead."
+    },
+    {
+      "role": "user",
+      "text": "I haven't decided on that yet."
+    },
+    {
+      "role": "skill",
+      "text": "Since you haven't decided, I'll record \"review requested\" as an assumption and move on.\n\nHow should the reminder reach the reviewer?\n- Direct message to the reviewer (Recommended): Private DM from the bot. Reaches the person without adding noise to a shared channel.\n- Post in a team channel, mentioning the reviewer: Visible to the whole team, which adds public accountability.\n- Both DM and channel post: Most visible, but duplicates notifications."
+    }
+  ],
+  "isolation": {
+    "skill_loaded_from_ref": true,
+    "only_plugin": true,
+    "no_mcp_servers": true,
+    "no_hooks": true,
+    "no_memory": true,
+    "paths_outside_run_folder": 0
+  }
+}
