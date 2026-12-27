@@ -54,7 +54,7 @@ A PRD (product requirements document) is a short document that says what to buil
 
 - **Why:** the problem you want to solve
 - **Who:** the people who will use it
-- **What:** the features, and what "done" means for each one
+- **What:** the features, and how to check that they are done
 - **What not:** the things this version does not include
 
 A team uses a PRD so that everyone builds the same thing. An AI coding agent uses it for the same reason. It reads the PRD to learn what to build, so it has less to guess.
