@@ -18,8 +18,8 @@ jobs:
     name: PRD linter unit tests
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
       - name: Run validate_prd.py test suite
@@ -37,8 +37,8 @@ jobs:
     name: Skill structure integrity
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
       - name: Run check_hidden_chars.py test suite
@@ -49,44 +49,47 @@ jobs:
         run: python3 .github/scripts/test_check_skill_structure.py
       - name: Check SKILL.md constraints and reference integrity
         run: python3 .github/scripts/check_skill_structure.py
+      - name: Run check_readme_sync.py test suite
+        run: python3 .github/scripts/test_check_readme_sync.py
+      - name: Check localized README heading structure
+        run: python3 .github/scripts/check_readme_sync.py
 
   plugin-manifest:
     name: Plugin manifest validation
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
       # Deterministic gate: manifests parse and carry the required fields.
       # Runs first so manifest problems fail clearly even if the CLI step is skipped.
       - name: Validate manifests (deterministic)
         run: python3 .github/scripts/check_manifests.py
-      # The real thing the maintainer runs locally. Best-effort: the CLI is
-      # installed fresh in the runner; if a future CLI change breaks headless
-      # invocation, the deterministic check above still gates the job.
+      # The real thing the maintainer runs locally. The CLI version is pinned
+      # below and raised by hand; see CONTRIBUTING.md.
       - name: Set up Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "24"
       - name: claude plugin validate
         run: |
-          npm install -g @anthropic-ai/claude-code
+          npm install -g @anthropic-ai/claude-code@2.1.352
           claude plugin validate .
 
   lint:
     name: Python lint
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
       # Plain pip instead of ruff-action: one less third-party action, and the
       # action still targets Node 20. Rules live in ruff.toml either way.
       - name: Run ruff
         run: |
-          pip install ruff
+          pip install ruff==0.17.8
           ruff check .
 
   script-tests:
@@ -106,8 +109,8 @@ jobs:
           - python: newest
             version: "3.x"
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ matrix.version }}
           check-latest: true

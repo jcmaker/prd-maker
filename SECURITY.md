@@ -4,7 +4,7 @@ prd-maker is a prompt-asset plugin plus a small standard-library Python linter, 
 
 ## Reporting a vulnerability
 
-Please **do not open a public issue** for security problems. Email **jcmaker0627@gmail.com** with:
+Please **do not open a public issue** for security problems. Report it privately on GitHub: open the [Security tab](https://github.com/jcmaker/prd-maker/security) of this repository and click **Report a vulnerability**. Include:
 
 - a description of the issue and its impact,
 - steps to reproduce,
