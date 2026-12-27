@@ -22,12 +22,13 @@
 
 </div>
 
-A PRD (product requirements document) tells a coding agent what to build. prd-maker interviews you, then writes the PRD from a template. **You do not need to know how to code.**
+prd-maker interviews you, then writes a PRD (product requirements document) from a template. **You do not need to know how to code.**
 
 ---
 
 ## Table of contents
 
+- [What is a PRD?](#what-is-a-prd)
 - [Why it exists](#why-it-exists)
 - [What makes an agent PRD different](#what-makes-an-agent-prd-different)
 - [How it works](#how-it-works)
@@ -46,6 +47,19 @@ A PRD (product requirements document) tells a coding agent what to build. prd-ma
 - [License](#license)
 
 ---
+
+## What is a PRD?
+
+A PRD (product requirements document) is a short document that says what to build. It gives the answers before the work starts:
+
+- **Why:** the problem you want to solve
+- **Who:** the people who will use it
+- **What:** the features, and what "done" means for each one
+- **What not:** the things this version does not include
+
+A team uses a PRD so that everyone builds the same thing. An AI coding agent uses it for the same reason. It reads the PRD to learn what to build, so it has less to guess.
+
+You do not need to know how to write a PRD. prd-maker asks you questions and writes it for you. To see one, open [a full example](docs/examples/consumer-app.md).
 
 ## Why it exists
 
