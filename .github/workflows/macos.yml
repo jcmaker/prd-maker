@@ -49,3 +49,6 @@ jobs:
       - name: Run check_skill_structure.py test suite
         if: ${{ !cancelled() }}
         run: python .github/scripts/test_check_skill_structure.py
+      - name: Run check_manifests.py test suite
+        if: ${{ !cancelled() }}
+        run: python .github/scripts/test_check_manifests.py
