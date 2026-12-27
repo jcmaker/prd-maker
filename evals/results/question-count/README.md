@@ -237,3 +237,30 @@ The four other runs:
 | feat-mark-once | 1 | 3 | 8 | 8 | 8 | 8 | no | 8 / 0 |
 
 Tokens, with cache reads: 245,667 (211,489 for the 32 runs, 22,857 for the four others, 11,321 for the made-up interviews).
+
+---
+
+## The measurement of the wording
+
+Written and pushed before the first interview. The conditions, the wording of the skill, the counting prompt and the definition are not changed, now or after the result.
+
+**What is different from the plan above.** No other measurement of the marks is coming, so persona 1 is not run. Only the six runs of personas 2 and 3 are, three each. They are the ones that were to decide from the start, and the conditions are the same:
+
+- at most 1 of the 6 runs has a message with a second request, read by an independent reviewer as described in [How the measurement is judged](#how-the-measurement-is-judged), and
+- no run has more than 10 questions, by method 3.
+
+Both must hold. The marks are not judged.
+
+| | |
+|---|---|
+| Skill | 31e0a6b: main at 2f37b05 plus the change to `interview-guide.md` in this pull request, and nothing else under `skills/`. Later commits on the branch do not touch `skills/` |
+| Model | `claude-opus-5-6` for the skill, the stand-in user, the judge and the count |
+| Claude Code | 2.1.357, as in the earlier runs |
+| Runs | `evals/run.py <persona> fix/appended-requests --run <N>`, for `2-non-developer-vague` and `3-oversized-idea`, N = 1 to 3 |
+| Results | `evals/results/fix-appended-requests/` |
+| Token cap | 2,500,000 for everything together: interviews, judging, counting and cache reads. If it looks like being passed, the runs stop before that |
+
+- **Why this cap:** it was first set at 1,900,000 and raised before any interview was run. Without persona 1, whose runs use fewer tokens, the average run costs more. The same six runs took 1,984,629 (feat-mark-once), 2,184,469 (feat-adr-header), 2,414,837 (v0.2.2) and 2,418,667 (main-96569e2), and counting adds about 40,000.
+- **Reported only, not a condition:** the mean number of questions by method 3 against the limits 8.83 (persona 2) and 8.33 (persona 3), the count by method 1, how many messages asked through the tool and in text, the linter, and the criteria of the personas.
+- **No run is repeated because of its result.** Only a run cut off by a tool error or a usage limit is done again, as described in [evals/README.md](../../README.md). That is then said here, and the record of the cut-off run is kept.
+- The interviews and PRDs are committed first, the counts and the judging after them, so that the reviewer can read the interviews without seeing a count.
