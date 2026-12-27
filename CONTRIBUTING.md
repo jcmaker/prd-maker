@@ -22,6 +22,8 @@ Run the same checks CI runs, from the repo root:
 
 All checks must pass. CI runs them on every pull request. `ruff` is optional locally (the script skips it if not installed) but CI always enforces it.
 
+CI installs exact versions of `ruff` and `@anthropic-ai/claude-code`; both are set in `.github/workflows/ci.yml`. Dependabot opens monthly PRs for the GitHub Actions in that file, but not for these two tools, so raise them by hand: change the version there, check that `ruff check .` and `claude plugin validate .` pass with it, and open a PR.
+
 ## Conventions that keep the skill healthy
 
 - **Edit both READMEs together** — keep the top-level heading levels and order of `README.md` and `README.ko.md` in sync; the check recognizes ATX and conventional Setext headings, not translated wording or nested Markdown markup.
