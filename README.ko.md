@@ -12,7 +12,7 @@
 ![Works with](https://img.shields.io/badge/works%20with-Claude%20Code%20%C2%B7%20Codex-d97757.svg?style=flat-square)
 ![No dependencies](https://img.shields.io/badge/deps-stdlib%20only-3d4488.svg?style=flat-square)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](https://github.com/jcmaker/prd-maker/pulls)
-[![Stars](https://img.shields.io/github/stars/jcmaker/prd-maker?style=flat-square)](https://github.com/jcmaker/prd-maker/stargazers)
+[![Stars](https://img.shields.io/github/stars/jcmaker/prd-maker?style=flat-square)](https://github.com/jcmaker/prd-maker)
 
 **아이디어를 말하면 AI 코딩 에이전트가 실행할 수 있는 `PRD.md`를 만들어 줍니다. Claude Code와 Codex용 플러그인입니다.**
 
@@ -67,7 +67,7 @@ PRD(제품 요구사항 문서)는 코딩 에이전트에게 무엇을 만들지
 |---|---|
 | **명시적 Non-Goals** | 에이전트는 "언급 안 함"을 "제외"로 읽지 않습니다. "인증은 구현하지 않는다"라고 **적으세요.** |
 | **기계 검증 가능한 수용 기준** | "빠르게"는 검사할 수 없지만 "첫 화면 3초 이내"는 검사할 수 있습니다. |
-| **페이즈 분할** | 프론티어 LLM도 한 번에 따를 수 있는 지시는 150~200개 수준입니다. 페이즈로 나누면 한 번에 다룰 요구사항이 줄어듭니다. |
+| **페이즈 분할** | LLM은 지시를 한꺼번에 많이 받으면 덜 정확하게 따릅니다. 페이즈로 나누면 한 번에 다룰 요구사항이 줄어듭니다. |
 
 템플릿은 이 세 가지를 모두 요구합니다. 린터는 Non-Goals, 페이즈, 수용 기준 체크박스가 있는지 검사합니다. 기준이 정말 검증 가능한지까지는 알 수 없습니다.
 
@@ -168,7 +168,7 @@ prd-maker/
 | **6. 페이즈별 요구사항** | 목표, 번호 붙은 요구사항, 체크박스 수용 기준 | 페이즈마다 실행되는 결과로 끝남 |
 | **7. 성공 지표** | 측정 가능한 형태 | 정하지 않았으면 `(가정)` |
 
-맨 위에는 항상 이 헤더가 붙습니다:
+맨 위에는 이 헤더가 붙습니다:
 
 > **AI 에이전트에게:** 이 문서는 구현 지침입니다. 불명확한 부분은 추측하지 말고 사용자에게 질문하세요. 구현 중 결정이 바뀌면 이 문서를 갱신해 source of truth로 유지하세요. `(가정)` 표시 항목은 사용자가 확인하지 않은 내용이니, 의존하기 전에 사용자에게 확인하세요.
 >
