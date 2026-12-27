@@ -142,6 +142,11 @@ class CheckHiddenCharsTest(unittest.TestCase):
                    '*.md custom-filter=example\n')
         self.assertEqual(self.errors(".gitattributes", content), [])
 
+    def test_gitattributes_name_in_any_case(self):
+        # Git reads the file under any case when the file system ignores case (macOS, Windows).
+        self.assertEqual(self.errors(".GitAttributes", "*.md filter=example\n"),
+                         [".GitAttributes:1: prohibited attribute filter"])
+
     def test_nested_gitattributes_checks_index_and_worktree(self):
         (self.root / "docs").mkdir()
         self.errors("docs/.gitattributes", '"*.md"filter=example\n')

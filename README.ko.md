@@ -2,7 +2,7 @@
 
 **한국어** · [English](README.md)
 
-<img src="assets/banner.svg" alt="prd-maker — 아이디어를 말하면, AI 에이전트가 실행할 수 있는 PRD를 만들어줍니다" width="100%">
+![prd-maker — 아이디어를 말하면, AI 에이전트가 실행할 수 있는 PRD를 만들어줍니다](assets/banner.svg)
 
 <br/>
 
@@ -18,7 +18,7 @@
 
 <br/>
 
-<img src="assets/demo.gif" alt="채팅 한 화면으로 된 prd-maker 데모(영어 화면): 빵집 주인이 단골을 관리할 것을 만들고 싶다고 하자 prd-maker가 가장 큰 문제를 묻고, 주인은 종이 도장 쿠폰을 고릅니다. 구매 한 번에 도장 하나는 어떠냐는 질문에 아직 못 정했다고 답하자 (assumption), 즉 가정으로 적어 두고, 마지막에 완성된 PRD.md가 카드로 나와 Non-Goals, (assumption)이 붙은 핵심 기능, Phase 1 체크 항목을 보여 줍니다" width="720">
+![채팅 한 화면으로 된 prd-maker 데모(영어 화면): 빵집 주인이 단골을 관리할 것을 만들고 싶다고 하자 prd-maker가 가장 큰 문제를 묻고, 주인은 종이 도장 쿠폰을 고릅니다. 구매 한 번에 도장 하나는 어떠냐는 질문에 아직 못 정했다고 답하자 (assumption), 즉 가정으로 적어 두고, 마지막에 완성된 PRD.md가 카드로 나와 Non-Goals, (assumption)이 붙은 핵심 기능, Phase 1 체크 항목을 보여 줍니다](assets/demo.gif)
 
 </div>
 
@@ -113,7 +113,7 @@ PRD 쓰는 법을 몰라도 됩니다. prd-maker가 질문하고 대신 써 줍�
 
 ## 작동 방식
 
-<img src="assets/how-it-works.svg" alt="prd-maker 작동 방식: 0 듣기에서 아이디어를 듣고, 1 인터뷰에서 8가지 요소를 10문항 이내로 묻고, 2 확인에서 요약이 맞는지 확인받고, 3 작성에서 7개 섹션으로 된 PRD를 쓰고, 4 검증에서 검토를 마치면 PRD.md를 AI 코딩 에이전트에게 줍니다" width="720">
+![prd-maker 작동 방식: 0 듣기에서 아이디어를 듣고, 1 인터뷰에서 8가지 요소를 10문항 이내로 묻고, 2 확인에서 요약이 맞는지 확인받고, 3 작성에서 7개 섹션으로 된 PRD를 쓰고, 4 검증에서 검토를 마치면 PRD.md를 AI 코딩 에이전트에게 줍니다](assets/how-it-works.svg)
 
 `SKILL.md`(45줄)가 단계를 이끌고, 참조 문서는 필요한 단계에서만 불러옵니다:
 
@@ -302,6 +302,12 @@ codex plugin add prd-maker@prd-maker
 /prd-maker 동네 러닝 크루 모임 앱을 만들고 싶어
 ```
 
+지금 겪는 불편을 그대로 적어도 됩니다:
+
+```
+/prd-maker 피아노 학원을 하는데요, 이번 달 수강료를 누가 냈는지 보고 싶어요
+```
+
 스킬은 현재 폴더에 `PRD.md`를 저장합니다. 먼저 `(가정)` 항목을 검토하세요. 그다음 에이전트에게 PRD를 주세요:
 
 ```
@@ -421,6 +427,9 @@ prd-maker는 작게 유지합니다. 프롬프트에 지시가 너무 많으면 
 
 **이미 `PRD.md`가 있으면 덮어쓰나요?**
 아니요. 새 파일을 만들지, 기존 파일을 고칠지 물어봅니다.
+
+**도움은 어디서 받나요?**
+[GitHub Issues](https://github.com/jcmaker/prd-maker/issues)에 궁금한 점이나 문제를 남겨 주세요.
 
 ## 로드맵
 

@@ -159,7 +159,7 @@ def check(root, allowed=ALLOWED):
                 continue
             for number, line in enumerate(text.split("\n"), 1):
                 report(line, f":{number}")
-                if path.name == ".gitattributes" and not line.lstrip(" \t\r").startswith("#"):
+                if path.name.lower() == ".gitattributes" and not line.lstrip(" \t\r").startswith("#"):
                     match = ATTRIBUTE_LINE.match(line)
                     if match:
                         for token in re.split(r"[ \t\r]+", match[1]):

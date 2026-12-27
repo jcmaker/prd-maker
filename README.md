@@ -2,7 +2,7 @@
 
 [한국어](README.ko.md) · **English**
 
-<img src="assets/banner-en.svg" alt="prd-maker — say your idea, get a PRD any AI coding agent can execute" width="100%">
+![prd-maker — say your idea, get a PRD any AI coding agent can execute](assets/banner-en.svg)
 
 <br/>
 
@@ -18,7 +18,7 @@
 
 <br/>
 
-<img src="assets/demo.gif" alt="prd-maker demo as one chat: a bakery owner asks for something to keep track of regulars, prd-maker asks what the biggest problem is, the owner picks paper stamp cards, says &quot;I haven't decided that yet&quot; to one stamp for each purchase, prd-maker writes it down as (assumption), and the finished PRD.md appears as a card with a non-goal, a core feature marked (assumption), and a Phase 1 checkbox" width="720">
+![prd-maker demo as one chat: a bakery owner asks for something to keep track of regulars, prd-maker asks what the biggest problem is, the owner picks paper stamp cards, says &quot;I haven't decided that yet&quot; to one stamp for each purchase, prd-maker writes it down as (assumption), and the finished PRD.md appears as a card with a non-goal, a core feature marked (assumption), and a Phase 1 checkbox](assets/demo.gif)
 
 </div>
 
@@ -113,7 +113,7 @@ Each PRD starts with an **instruction header for agents**. The header tells the 
 
 ## How it works
 
-<img src="assets/how-it-works-en.svg" alt="How prd-maker works: 0 Listen to your idea, 1 Interview you about 8 elements in 10 questions or fewer, 2 Confirm a short summary with you, 3 Draft the 7-section PRD, and 4 Verify it, then you give PRD.md to any AI coding agent" width="720">
+![How prd-maker works: 0 Listen to your idea, 1 Interview you about 8 elements in 10 questions or fewer, 2 Confirm a short summary with you, 3 Draft the 7-section PRD, and 4 Verify it, then you give PRD.md to any AI coding agent](assets/how-it-works-en.svg)
 
 `SKILL.md` (45 lines) controls the steps. It loads each reference file only when a step needs it:
 
@@ -302,6 +302,12 @@ To skip step 0, add your idea:
 /prd-maker I want to build a bookmark-organizing app for my neighborhood running crew
 ```
 
+You can also start with a problem you have:
+
+```
+/prd-maker I run a piano school. I want to see who has paid for lessons this month.
+```
+
 The skill saves `PRD.md` in the current directory. Review the `(assumption)` items first. Then give the PRD to an agent:
 
 ```
@@ -421,6 +427,9 @@ An idea can have three or more independent subsystems, such as chat, payments, a
 
 **Will it overwrite an existing `PRD.md`?**
 No. It asks if you want a new file or an update of the existing file.
+
+**Where can I get help?**
+Ask your question or report a problem on [GitHub Issues](https://github.com/jcmaker/prd-maker/issues).
 
 ## Roadmap
 
