@@ -24,10 +24,30 @@
 
 prd-maker는 당신을 인터뷰한 뒤 템플릿에 맞춰 PRD(제품 요구사항 문서)를 씁니다. **코딩을 몰라도 됩니다.**
 
+## 빠른 시작
+
+Claude Code에서 플러그인을 설치합니다:
+
+```
+/plugin marketplace add jcmaker/prd-maker
+/plugin install prd-maker@prd-maker
+```
+
+빈 프로젝트 폴더를 열고 아이디어를 말합니다:
+
+```
+/prd-maker 빵집을 하는데요, 단골 손님을 관리하는 걸 만들고 싶어요
+```
+
+prd-maker가 한 번에 하나씩 질문한 뒤, 현재 폴더에 `PRD.md`를 저장합니다. 결과물은 [전체 예시(영어)](docs/examples/consumer-app.md)에서 볼 수 있습니다.
+
+Codex는 [설치](#codex)를, Cursor와 다른 도구는 [다른 에이전트에서 쓰기](#다른-에이전트에서-쓰기-codex--cursor)를 보세요.
+
 ---
 
 ## 목차
 
+- [빠른 시작](#빠른-시작)
 - [PRD가 뭔가요?](#prd가-뭔가요)
 - [왜 필요한가](#왜-필요한가)
 - [에이전트용 PRD는 뭐가 다른가](#에이전트용-prd는-뭐가-다른가)
