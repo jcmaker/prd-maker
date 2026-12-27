@@ -18,7 +18,7 @@
 
 <br/>
 
-<img src="assets/demo.gif" alt="prd-maker demo in three scenes: an interview about a Slack bot where the answer &quot;Not sure&quot; is marked as an assumption, the PRD.md it wrote with non-goals and Phase 1 checkboxes, and the linter passing checks 1 to 6 and listing assumptions by line number before a new session is told to build this PRD" width="720">
+<img src="assets/demo.gif" alt="prd-maker demo as one chat: a bakery owner asks for something to keep track of regulars, prd-maker asks what the biggest problem is, the owner picks paper stamp cards, says &quot;I haven't decided that yet&quot; to one stamp for each purchase, prd-maker writes it down as (assumption), and PRD.md is ready" width="720">
 
 </div>
 
