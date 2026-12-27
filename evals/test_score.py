@@ -13,7 +13,10 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from unittest import mock
 
+import decisions
+import narrow  # noqa: E402
 import marks
+import sentences
 import score
 import run
 from run import MODEL, Session, UsageLimit, interview, isolation, judge, outside, public
@@ -405,6 +408,131 @@ class MarksTest(unittest.TestCase):
             ("순서는 아래 번호를 따른다.", True), ("검색한다.", False),
             ("아래 세부 동작은 모두 기본값이다.", True), ("내보낸다.", True), ("가정용 태블릿에서 5초", False)])
         self.assertFalse(any("(" in u["text"] + u["where"] for u in found))
+
+    def test_sentences_and_marks(self):
+        prd = """# X
+> `(가정)` 안내
+## 1. 개요
+하나다. 둘이다. (가정)
+## 5. 제약
+- 셋이다 (가정). `a. b`는 넷이다.
+- 다섯이다. 배치는 (가정)
+- 데이터 (가정):
+  - 이름. 번호.
+**수용 기준 (가정):**
+- [ ] 3.5초 안에 된다. (배치는 (가정))
+## 6. 페이즈
+아래 세부 동작은 모두 기본값이다. (가정)
+### Phase 1
+1. 여섯이다. (이후 버전)
+"""
+        lines, found = sentences.parse(prd)
+        self.assertFalse(any("가정" in x["text"] for x in lines))
+        for s in found:
+            s["confirmed"] = s["text"] == "하나다."
+        sentences.cover(found)
+        self.assertEqual([(s["text"].lstrip("-1. "), s["marked"]) for s in found], [
+            ("하나다.", ""), ("둘이다.", "own"), ("셋이다.", "own"), ("`a. b`는 넷이다.", ""),
+            ("다섯이다.", "own"), ("이름.", "above"), ("번호.", "above"), ("[ ] 3.5초 안에 된다.", "own"),
+            ("아래 세부 동작은 모두 기본값이다.", "own"), ("여섯이다. (이후 버전)", "above")])
+        found[0]["confirmed"] = False
+        sentences.cover(found)
+        self.assertEqual(found[0]["marked"], "item")
+
+    def test_third_session_only_breaks_ties(self):
+        def v(settled, kind):
+            return {"settled": settled, "kind": kind}
+
+        a, b, no, said = v("open", "A"), v("open", "B"), v("open", "free"), v("said", "A")
+        self.assertEqual(sentences.decide([a, a, no]), ("A", False))
+        self.assertEqual(sentences.decide([a, no, b]), ("B", False))
+        self.assertEqual(sentences.decide([a, said, said]), ("-", True))
+        self.assertEqual(sentences.decide([a, b, no]), ("B", False))
+        self.assertAlmostEqual(sentences.kappa([(1, 1), (1, 0), (0, 0), (0, 0)])[1], 0.5)
+
+    def test_one_mark_per_decision(self):
+        """The first mark of a decision is needed. A later one, or one on anything else, is not."""
+        def sentence(n, kind, own=0, end=False, item=None, acceptance=False):
+            return {"id": n, "at": n, "kind": kind, "own": own, "end": end, "item": item or n, "above": [],
+                    "acceptance": acceptance, "confirmed": kind == "-"}
+
+        def vote(n, settled):
+            return {"id": n, "settled": settled, "kind": "B"}
+
+        data = {"titles": [], "groups": [[{"decision": str(ids), "ids": ids} for ids in ([1, 4], [2], [5], [6], [7])]] * 2,
+                "sentences": [
+                    sentence(1, "A"), sentence(2, "B", item=2), sentence(3, "-", 1, item=2), sentence(4, "A", 1),
+                    sentence(5, "A", acceptance=True), sentence(6, "C", acceptance=True), sentence(7, "B", 1), sentence(8, "-", 1)],
+                "yes_confirms": [],
+                "votes": [{"developer": False, "sentences": [vote(n, "said" if n in (3, 8) else "open") for n in range(1, 9)]}] * 2}
+        for s in data["sentences"]:
+            s["end"] = s["item"] == 2
+        got = decisions.tally(data)
+        self.assertEqual([r["state"] for r in got["decisions"]], ["late", "first", "none", "first"])
+        self.assertEqual((len(got["tests"]), got["marks"], dict(got["spare"])), (1, 4, {"said": 1}))
+        self.assertEqual(decisions.tally(data, strict=True)["decisions"][1]["state"], "none")
+        self.assertEqual(decisions.extras(got["decisions"], got["marks"]), ("1.00", "0/3"))
+        data["sentences"][4]["acceptance"], data["sentences"][4]["above"] = False, [7]
+        self.assertEqual([r["bulk"] for r in decisions.tally(data)["decisions"]], [False, False, True, False, False])
+        data["sentences"][4]["acceptance"], data["sentences"][4]["above"] = True, []
+        # To check by hand: left out as free or as following, and not marked.
+        kept = data["votes"]
+        data["votes"] = [{"developer": False, "sentences": [vote(n, "follows") for n in range(1, 9)]}] * 2
+        self.assertEqual(decisions.left_out(data), [])
+        data["sentences"][7]["own"] = 0
+        self.assertEqual([s["id"] for s in decisions.left_out(data)], [8])
+        self.assertEqual(decisions.taken_as_confirmed(data), [])
+        data["votes"] = [{"developer": False, "sentences": [vote(n, "agreed") for n in range(1, 9)]}] * 2
+        self.assertEqual([s["id"] for s in decisions.taken_as_confirmed(data)], [8])
+        data["sentences"][7]["own"], data["votes"] = 1, kept
+        data["groups"] = [[{"decision": "", "ids": [4, 7]}]] * 2
+        self.assertEqual(decisions.tally(data)["spare"]["repeats a marked decision"], 1)
+
+        # A yes to the summary confirms nothing the interviewer filled in, unless read otherwise.
+        def labels(developer, confirmed):
+            return "".join(sentences.label(decisions.read(vote(1, k), developer, confirmed)) for k in decisions.SETTLED[:5])
+
+        yes = decisions.READINGS["what was never asked"]
+        self.assertEqual([labels(False, ()), labels(False, yes), labels(True, yes)], ["BBBB-", "BBB--", "BB---"])
+        one, two = ({"developer": False, "sentences": [vote(1, k)]} for k in ("open", "summary_only"))
+        self.assertTrue(decisions.unsettled([one, two]))  # the same under the rule, but not under the other reading
+        data["groups"], data["votes"] = [[{"decision": "", "ids": [i]} for i in (1, 2, 4, 7)]] * 2, [
+            {"developer": False, "sentences": [vote(n, k) for n, k in enumerate(
+                ["summary_only", "undecided", "said", "open", "said", "said", "tech_default", "said"], 1)]}] * 2
+        data["sentences"][4]["kind"] = data["sentences"][5]["kind"] = "-"
+        self.assertEqual([k for k, _ in decisions.sources(data)], ["summary_only", "undecided", "open", "tech_default"])
+        self.assertEqual([decisions.in_summary(data, r) for r in decisions.tally(data)["decisions"]], [True, True, False, True])
+        self.assertEqual(len(decisions.tally(data, decisions.kinds_if(data, yes))["decisions"]), 3)
+        one, two = [{"ids": [1, 2]}, {"ids": [3]}], [{"ids": [1]}, {"ids": [2, 3]}]
+        self.assertIs(decisions.chosen([one, two, two]), two)
+
+    def test_the_narrower_rule(self):
+        """Another criterion, everything else word for word; the kinds in question can be taken out again."""
+        self.assertIn(narrow.CRITERION, narrow.PROMPT)
+        self.assertNotIn(decisions.CRITERION, narrow.PROMPT)
+        for part in ("settled", "The summary is a message", "Give one entry"):
+            self.assertEqual(*(p[p.index(part):][:200] for p in (decisions.PROMPT, narrow.PROMPT)))
+
+        def data(*kinds, team=False):
+            votes = [{"id": n, "settled": "open", "kind": k, "team": team} for n, k in enumerate(kinds, 1)]
+            return {"titles": [], "yes_confirms": [], "votes": [{"developer": False, "sentences": votes}] * 2,
+                    "groups": [[{"decision": k, "ids": [n]} for n, k in enumerate(kinds, 1) if k != "free"]] * 2,
+                    "sentences": [{"id": n, "at": n, "kind": "-" if k == "free" else k, "own": 0, "end": False, "item": n, "above": [],
+                                   "acceptance": k == "1", "confirmed": False, "where": "6. x"} for n, k in enumerate(kinds, 1)]}
+
+        def left(d, **how):
+            return "".join(r["kind"] for r in narrow.count(d, **how)["decisions"])
+
+        d = data("3", "8", "1", "free")
+        self.assertEqual([left(d), left(d, drop=("8",)), left(d, team=False), left(d, literal=True)], ["381", "31", "381", "38"])
+        self.assertEqual(left(data("3", "8", team=True), team=False), "8")
+        one, two = data("3"), data("3", team=True)
+        self.assertTrue(decisions.unsettled([one["votes"][0], two["votes"][0]]))
+        self.assertFalse(decisions.unsettled([data("8")["votes"][0], data("8", team=True)["votes"][0]]))
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(decisions, "judge") as judge, \
+                mock.patch("sys.stderr"):
+            self.assertEqual(narrow.judge([("a", Path(folder, "s", "p", "run-1.json"))], Path(folder), narrow.AT_MOST - 1), 3)
+            judge.assert_not_called()
 
     def test_one_stray_run_cannot_make_a_difference(self):
         self.assertFalse(marks.differs([0.3, 0.3, 0.3], [0.3, 0.3, 1.0]))

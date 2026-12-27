@@ -367,7 +367,7 @@ Yes — that's the core design goal. Technical questions only appear on the deve
 No. It's packaged as both a Claude Code and a Codex plugin (both use the open Agent Skills standard), and you can point other tools like Cursor at the skill. See [Using it in other agents](#using-it-in-other-agents-codex--cursor). And the **produced PRD is pure markdown**, so it drops into any AI coding tool as-is.
 
 **Why the `(assumption)` marks?**
-To separate what the user actually confirmed from defaults the skill reasoned out. That makes it clear what to review later, and tells the implementing agent where to double-check.
+To separate what the user actually confirmed from defaults the skill reasoned out. That makes it clear what to review later, and tells the implementing agent where to double-check. Each decision is marked once, usually where it first appears. Details you would not notice and that are cheap to change carry no mark.
 
 **What if there are too many or too few questions?**
 It's designed to stay at 10 questions max. If you answer tersely or get tired, it fills the remaining gaps with defaults marked `(assumption)` and tells you the PRD is assumption-heavy and needs review.
