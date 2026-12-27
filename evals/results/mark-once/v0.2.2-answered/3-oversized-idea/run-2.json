@@ -1,0 +1,5687 @@
+{
+  "yes_confirms": [],
+  "sessions": [
+    {
+      "step": "vote 1",
+      "ok": true,
+      "tokens": {
+        "input": 2,
+        "output": 14063,
+        "cache_write": 10672,
+        "cache_read": 2948
+      },
+      "models": [
+        "claude-opus-5-6"
+      ]
+    },
+    {
+      "step": "vote 2",
+      "ok": true,
+      "tokens": {
+        "input": 2,
+        "output": 14582,
+        "cache_write": 361,
+        "cache_read": 13258
+      },
+      "models": [
+        "claude-opus-5-6"
+      ]
+    },
+    {
+      "step": "vote 3",
+      "ok": true,
+      "tokens": {
+        "input": 2,
+        "output": 14246,
+        "cache_write": 362,
+        "cache_read": 13258
+      },
+      "models": [
+        "claude-opus-5-6"
+      ]
+    },
+    {
+      "step": "groups 1",
+      "ok": true,
+      "tokens": {
+        "input": 2,
+        "output": 2043,
+        "cache_write": 7503,
+        "cache_read": 818
+      },
+      "models": [
+        "claude-opus-5-6"
+      ]
+    },
+    {
+      "step": "groups 2",
+      "ok": true,
+      "tokens": {
+        "input": 2,
+        "output": 2090,
+        "cache_write": 362,
+        "cache_read": 7960
+      },
+      "models": [
+        "claude-opus-5-6"
+      ]
+    }
+  ],
+  "votes": [
+    {
+      "developer_why": "사용자는 자기 말로 기술 이름을 대거나 코드를 쓴다고 하지 않았고, 기존 코드에 더하는 제품도 아니다.",
+      "developer": false,
+      "sentences": [
+        {
+          "id": 1,
+          "what": "",
+          "why": "현재 상황을 설명하는 배경이다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none"
+        },
+        {
+          "id": 2,
+          "what": "작성 시간 5분 이내 목표",
+          "why": "5분 목표를 묻는 질문에 직접 골라 답했다.",
+          "quote": "5분 이내요. 견적서 한 장을 5분 안에 만들 수 있으면 돼요.",
+          "settled": "agreed",
+          "kind": "C"
+        },
+        {
+          "id": 3,
+          "what": "올인원 플랫폼 비전",
+          "why": "첫 메시지에서 다섯 기능을 직접 말했다.",
+          "quote": "견적서 만들기, 온라인 결제, 고객이랑 채팅, 일정 관리, 매출 분석까지 한 번에요.",
+          "settled": "said",
+          "kind": "A"
+        },
+        {
+          "id": 4,
+          "what": "견적서를 먼저 만듦",
+          "why": "견적서부터 하자고 직접 말했고, 만드는 순서에 관한 내용이다.",
+          "quote": "그럼 견적서부터요.",
+          "settled": "said",
+          "kind": "none"
+        },
+        {
+          "id": 5,
+          "what": "결제는 이후 버전",
+          "why": "나중에 결제를 붙인다고 거듭 말했다.",
+          "quote": "나중에 결제도 붙일 거예요.",
+          "settled": "said",
+          "kind": "B"
+        },
+        {
+          "id": 6,
+          "what": "주 사용자",
+          "why": "대상 사용자를 직접 말했다.",
+          "quote": "디자이너나 개발자 같은 1인 프리랜서들이 쓸 거예요.",
+          "settled": "said",
+          "kind": "none"
+        },
+        {
+          "id": 7,
+          "what": "5분 안에 작성",
+          "why": "5분 안에 만들면 된다고 직접 답했다.",
+          "quote": "견적서 한 장을 5분 안에 만들 수 있으면 돼요.",
+          "settled": "agreed",
+          "kind": "C"
+        },
+        {
+          "id": 8,
+          "what": "고객이 링크로 견적 확인",
+          "why": "링크로 카톡에 공유한다는 말에서 바로 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "A"
+        },
+        {
+          "id": 9,
+          "what": "고객은 로그인하지 않음",
+          "why": "카톡으로 링크를 받아 보기만 한다는 합의에서 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "A"
+        },
+        {
+          "id": 10,
+          "what": "",
+          "why": "목록이 우선순위 순서라는 설명일 뿐이다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none"
+        },
+        {
+          "id": 11,
+          "what": "수량 입력과 부가세 자동 계산",
+          "why": "항목·단가는 말했지만 수량과 부가세 계산은 요약에서만 확정됐다.",
+          "quote": "항목·수량·단가, 부가세 10%(포함 여부 선택), 메모가 들어가요.",
+          "settled": "summary_only",
+          "kind": "A"
+        },
+        {
+          "id": 12,
+          "what": "목록에서 다시 열어 수정",
+          "why": "견적서 목록과 재수정은 인터뷰에 나오지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 13,
+          "what": "링크 공유",
+          "why": "링크 공유를 직접 요청했다.",
+          "quote": "카톡으로 보낼 링크·PDF요.",
+          "settled": "said",
+          "kind": "A"
+        },
+        {
+          "id": 14,
+          "what": "로그인 없이 링크로 열람",
+          "why": "고객이 링크에서 보기만 한다는 합의에서 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "A"
+        },
+        {
+          "id": 15,
+          "what": "PDF의 A4 크기",
+          "why": "PDF는 말했고 A4는 말하지 않았지만 흔한 세부다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 16,
+          "what": "v1에서 결제 제외",
+          "why": "결제는 나중에 붙인다고 직접 말했다.",
+          "quote": "나중에 결제도 붙일 거예요.",
+          "settled": "said",
+          "kind": "B"
+        },
+        {
+          "id": 17,
+          "what": "결제 관련 요소는 향후 버전",
+          "why": "결제를 나중에 붙인다는 말에서 바로 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "B"
+        },
+        {
+          "id": 18,
+          "what": "v1에서 채팅 제외",
+          "why": "나머지를 미루자는 제안에 견적서부터 하자고 답했다.",
+          "quote": "그럼 견적서부터요.",
+          "settled": "agreed",
+          "kind": "A"
+        },
+        {
+          "id": 19,
+          "what": "v1에서 일정 관리 제외",
+          "why": "나머지를 미루자는 제안에 견적서부터 하자고 답했다.",
+          "quote": "그럼 견적서부터요.",
+          "settled": "agreed",
+          "kind": "A"
+        },
+        {
+          "id": 20,
+          "what": "v1에서 매출 분석 제외",
+          "why": "나머지를 미루자는 제안에 견적서부터 하자고 답했다.",
+          "quote": "그럼 견적서부터요.",
+          "settled": "agreed",
+          "kind": "A"
+        },
+        {
+          "id": 21,
+          "what": "견적서 복사 제외",
+          "why": "빼자는 질문에 동의했다.",
+          "quote": "네, 모두 빼 주세요.",
+          "settled": "agreed",
+          "kind": "A"
+        },
+        {
+          "id": 22,
+          "what": "자주 쓰는 항목 저장 제외",
+          "why": "빼자는 질문에 동의했다.",
+          "quote": "네, 모두 빼 주세요.",
+          "settled": "agreed",
+          "kind": "A"
+        },
+        {
+          "id": 23,
+          "what": "고객 정보 저장 제외",
+          "why": "빼자는 질문에 동의했다.",
+          "quote": "네, 모두 빼 주세요.",
+          "settled": "agreed",
+          "kind": "A"
+        },
+        {
+          "id": 24,
+          "what": "고객 이름 직접 입력",
+          "why": "고객 정보 저장을 뺀 데서 바로 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "A"
+        },
+        {
+          "id": 25,
+          "what": "수락 버튼 제외",
+          "why": "빼자는 질문에 동의했다.",
+          "quote": "네, 모두 빼 주세요.",
+          "settled": "agreed",
+          "kind": "A"
+        },
+        {
+          "id": 26,
+          "what": "고객은 보기만 함",
+          "why": "보기만 한다고 적힌 선택지에 동의했다.",
+          "quote": "네, 모두 빼 주세요.",
+          "settled": "agreed",
+          "kind": "A"
+        },
+        {
+          "id": 27,
+          "what": "공개 가입과 소셜 로그인 제외",
+          "why": "공개 가입은 미정이라 했고 소셜 로그인은 인터뷰에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "B"
+        },
+        {
+          "id": 28,
+          "what": "카톡 자동 발송 제외",
+          "why": "링크·PDF를 카톡에 붙여 넣는 방식을 고른 데서 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "A"
+        },
+        {
+          "id": 29,
+          "what": "직접 카톡에 붙여 넣기",
+          "why": "카톡에 붙여 넣는다는 선택지를 골랐다.",
+          "quote": "카톡으로 보낼 링크·PDF요.",
+          "settled": "agreed",
+          "kind": "A"
+        },
+        {
+          "id": 30,
+          "what": "견적서 삭제와 양식 선택 제외",
+          "why": "삭제와 양식 선택을 뺀다는 이야기는 인터뷰에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 31,
+          "what": "v1 세 기능",
+          "why": "세 기능이면 된다고 직접 말했다.",
+          "quote": "항목이랑 단가 입력하고, PDF로 내보내고, 링크로 공유할 수 있으면 돼요.",
+          "settled": "said",
+          "kind": "A"
+        },
+        {
+          "id": 32,
+          "what": "결제는 이후 버전",
+          "why": "나중에 결제를 붙인다고 직접 말했다.",
+          "quote": "나중에 결제도 붙일 거예요.",
+          "settled": "said",
+          "kind": "B"
+        },
+        {
+          "id": 33,
+          "what": "결제 대비 데이터 준비 범위",
+          "why": "고유 ID와 정수 저장까지만 준비한다는 데이터 모델 결정은 인터뷰에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "B"
+        },
+        {
+          "id": 34,
+          "what": "결제용 테이블·화면 미리 만들지 않음",
+          "why": "결제를 나중에 붙인다는 말에서 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "B"
+        },
+        {
+          "id": 35,
+          "what": "초대제 가입",
+          "why": "가입 방식을 결정 못 했다고 했고 요약에서 초대제로 채웠다.",
+          "quote": "초대받은 사람만 가입하고, 컴퓨터 화면을 우선한 웹으로 만들어요.",
+          "settled": "undecided",
+          "kind": "B"
+        },
+        {
+          "id": 36,
+          "what": "",
+          "why": "초대제의 이유를 설명한다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none"
+        },
+        {
+          "id": 37,
+          "what": "",
+          "why": "미정이라는 상태를 적은 것이다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none"
+        },
+        {
+          "id": 38,
+          "what": "허용 이메일 목록을 설정값으로 관리",
+          "why": "초대 관리 방식은 인터뷰에 없고 인증 운영에 관한 결정이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "B"
+        },
+        {
+          "id": 39,
+          "what": "",
+          "why": "앞 결정의 이유를 설명한다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none"
+        },
+        {
+          "id": 40,
+          "what": "일회용 이메일 링크 로그인",
+          "why": "로그인 방식은 인터뷰에 나오지 않은 인증 결정이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "B"
+        },
+        {
+          "id": 41,
+          "what": "",
+          "why": "로그인 방식의 이유를 설명한다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none"
+        },
+        {
+          "id": 42,
+          "what": "컴퓨터 우선 웹",
+          "why": "기기를 아직 안 정했다고 했고 요약에서 채웠다.",
+          "quote": "컴퓨터 화면을 우선한 웹으로 만들어요.",
+          "settled": "undecided",
+          "kind": "A"
+        },
+        {
+          "id": 43,
+          "what": "",
+          "why": "기기 선택의 이유를 설명한다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none"
+        },
+        {
+          "id": 44,
+          "what": "고객용 링크의 폰 지원",
+          "why": "기기 질문에 미정이라 했고 요약에서 가정으로 채웠다.",
+          "quote": "고객용 링크는 폰에서도 잘 보이게 해요.",
+          "settled": "undecided",
+          "kind": "A"
+        },
+        {
+          "id": 45,
+          "what": "",
+          "why": "미정이라는 상태를 적은 것이다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none"
+        },
+        {
+          "id": 46,
+          "what": "Next.js와 PostgreSQL 스택",
+          "why": "스택은 질문에도 요약에도 나오지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "B"
+        },
+        {
+          "id": 47,
+          "what": "",
+          "why": "스택 선택의 이유를 설명한다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none"
+        },
+        {
+          "id": 48,
+          "what": "",
+          "why": "작업 진행 방식에 대한 안내로 제품 결정이 아니다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none"
+        },
+        {
+          "id": 49,
+          "what": "관리형 호스팅과 DB",
+          "why": "호스팅은 질문에도 요약에도 나오지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "B"
+        },
+        {
+          "id": 50,
+          "what": "",
+          "why": "호스팅 선택의 이유를 설명한다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none"
+        },
+        {
+          "id": 51,
+          "what": "",
+          "why": "업체를 나중에 확인한다는 안내로 정하는 것이 없다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none"
+        },
+        {
+          "id": 52,
+          "what": "한국어·원화만 지원",
+          "why": "언어와 통화 제한은 인터뷰에서 다루지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 53,
+          "what": "",
+          "why": "언어 선택의 이유를 설명한다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none"
+        },
+        {
+          "id": 54,
+          "what": "항목 금액 계산",
+          "why": "항목과 단가를 입력하는 견적서에서 바로 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "A"
+        },
+        {
+          "id": 55,
+          "what": "공급가액 계산",
+          "why": "항목 금액을 합하는 것은 견적서에서 바로 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "A"
+        },
+        {
+          "id": 56,
+          "what": "수량·단가 허용 범위",
+          "why": "소수 수량이나 음수 단가를 막는 규칙은 인터뷰에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 57,
+          "what": "부가세 켜고 끄기",
+          "why": "부가세 포함 선택은 요약의 가정에만 나온다.",
+          "quote": "부가세 10%(포함 여부 선택)",
+          "settled": "summary_only",
+          "kind": "A"
+        },
+        {
+          "id": 58,
+          "what": "원 미만 버림",
+          "why": "10%는 요약에 있지만 버림 규칙은 어디에도 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 59,
+          "what": "부가세 끄면 0원",
+          "why": "요약에만 나온 부가세 선택의 결과다.",
+          "quote": "부가세 10%(포함 여부 선택)",
+          "settled": "summary_only",
+          "kind": "A"
+        },
+        {
+          "id": 60,
+          "what": "총액에 부가세 합산",
+          "why": "부가세를 더하는 것은 요약의 가정에만 근거한다.",
+          "quote": "부가세 10%(포함 여부 선택)",
+          "settled": "summary_only",
+          "kind": "A"
+        },
+        {
+          "id": 61,
+          "what": "서버 재계산 기준",
+          "why": "인터뷰에 없지만 눈에 보이지 않는 구현 세부다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 62,
+          "what": "내 정보 항목",
+          "why": "요약에는 '내 정보'만 있고 연락처·이메일 저장은 나오지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "B"
+        },
+        {
+          "id": 63,
+          "what": "내 정보를 계정에 저장해 모든 견적서에 표시",
+          "why": "계정에 한 번 저장해 공통 표시하는 규칙은 인터뷰에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 64,
+          "what": "견적서 저장 항목",
+          "why": "대부분 요약에만 있고 제목은 요약에도 없는 저장 정보다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "B"
+        },
+        {
+          "id": 65,
+          "what": "견적 항목 데이터",
+          "why": "항목·단가는 말했지만 수량은 요약에만 나온다.",
+          "quote": "견적서에는 내 정보, 고객 이름, 견적일·유효기간, 항목·수량·단가",
+          "settled": "summary_only",
+          "kind": "B"
+        },
+        {
+          "id": 66,
+          "what": "공유 링크 저장 정보",
+          "why": "공유 상태 등 링크 데이터는 인터뷰에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "B"
+        },
+        {
+          "id": 67,
+          "what": "만든 계정만 접근",
+          "why": "접근 권한 규칙은 사용자가 확인한 적이 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "B"
+        },
+        {
+          "id": 68,
+          "what": "접근 예외는 공유 링크뿐",
+          "why": "읽기 전용 링크는 합의했지만 유일한 예외라는 접근 규칙은 확인되지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "B"
+        },
+        {
+          "id": 69,
+          "what": "토큰 강도와 검색 노출 차단",
+          "why": "공유 페이지의 개인정보 보호 방식은 인터뷰에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "B"
+        },
+        {
+          "id": 70,
+          "what": "초대받은 프리랜서만 로그인",
+          "why": "가입 방식을 결정 못 했다고 했고 요약에서 채웠다.",
+          "quote": "초대받은 사람만 가입하고, 컴퓨터 화면을 우선한 웹으로 만들어요.",
+          "settled": "undecided",
+          "kind": "B"
+        },
+        {
+          "id": 71,
+          "what": "허용 이메일과 일회용 링크 로그인",
+          "why": "일회용 로그인 링크는 인터뷰에 없는 인증 결정이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "B"
+        },
+        {
+          "id": 72,
+          "what": "로그아웃",
+          "why": "말한 적은 없지만 로그인에 딸린 흔한 조작이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 73,
+          "what": "내 정보 저장·수정",
+          "why": "연락처·이메일을 저장하는 내 정보 기능은 인터뷰에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "B"
+        },
+        {
+          "id": 74,
+          "what": "견적서 입력 항목",
+          "why": "제목은 요약에도 없고 나머지도 요약에만 나온다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "B"
+        },
+        {
+          "id": 75,
+          "what": "견적일·유효기간 기본값",
+          "why": "오늘과 14일 기본값은 인터뷰에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 76,
+          "what": "항목별 수량 입력",
+          "why": "항목·단가는 말했지만 수량은 요약에만 나온다.",
+          "quote": "항목·수량·단가, 부가세 10%(포함 여부 선택), 메모가 들어가요.",
+          "settled": "summary_only",
+          "kind": "A"
+        },
+        {
+          "id": 77,
+          "what": "부가세 켜고 끄기",
+          "why": "요약의 가정에만 나온다.",
+          "quote": "부가세 10%(포함 여부 선택)",
+          "settled": "summary_only",
+          "kind": "A"
+        },
+        {
+          "id": 78,
+          "what": "부가세 기본값 켜짐",
+          "why": "기본값은 인터뷰에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 79,
+          "what": "저장 전 실시간 재계산",
+          "why": "말하지 않았지만 자동 계산의 흔한 동작 방식이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 80,
+          "what": "천 단위 구분 표시",
+          "why": "말하지 않았지만 흔한 금액 표시 방식이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 81,
+          "what": "저장을 막는 필수 입력 규칙",
+          "why": "필수 칸 규칙은 인터뷰에 없고 사용자에게 적용된다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 82,
+          "what": "저장 실패 처리",
+          "why": "말하지 않았지만 흔한 오류 처리 방식이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 83,
+          "what": "견적서 목록 화면",
+          "why": "목록 화면과 표시 내용은 인터뷰에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 84,
+          "what": "목록에서 열어 재수정",
+          "why": "저장한 견적서 재수정은 인터뷰에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 85,
+          "what": "README 작성",
+          "why": "사용자 눈에 보이지 않는 개발 문서 세부다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 86,
+          "what": "허용 이메일만 로그인",
+          "why": "이메일 허용 목록 방식의 로그인은 인터뷰에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "B"
+        },
+        {
+          "id": 87,
+          "what": "부가세 10% 계산",
+          "why": "수치는 시험 예시이고 부가세 10%는 요약에만 나온다.",
+          "quote": "부가세 10%(포함 여부 선택)",
+          "settled": "summary_only",
+          "kind": "A"
+        },
+        {
+          "id": 88,
+          "what": "부가세 끄기",
+          "why": "부가세 선택은 요약에만 나온다.",
+          "quote": "부가세 10%(포함 여부 선택)",
+          "settled": "summary_only",
+          "kind": "A"
+        },
+        {
+          "id": 89,
+          "what": "부가세 원 미만 버림",
+          "why": "버림 규칙은 인터뷰에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 90,
+          "what": "1초 이내 총액 갱신",
+          "why": "사용자가 말하지 않은 수용 기준 수치다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "C"
+        },
+        {
+          "id": 91,
+          "what": "고객 이름 필수",
+          "why": "고객 이름이 없으면 저장을 막는 규칙은 인터뷰에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 92,
+          "what": "목록에서 다시 열기",
+          "why": "목록에서 다시 여는 기능은 인터뷰에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 93,
+          "what": "다른 계정의 접근 차단",
+          "why": "계정 간 접근 규칙은 사용자가 확인하지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "B"
+        },
+        {
+          "id": 94,
+          "what": "계산 규칙 자동 테스트",
+          "why": "테스트는 눈에 보이지 않는 구현 세부다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 95,
+          "what": "링크를 카톡으로 공유",
+          "why": "카톡으로 보낼 링크를 직접 요청했다.",
+          "quote": "카톡으로 보낼 링크·PDF요.",
+          "settled": "said",
+          "kind": "A"
+        },
+        {
+          "id": 96,
+          "what": "링크 복사 버튼",
+          "why": "링크 공유 요청에서 바로 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "A"
+        },
+        {
+          "id": 97,
+          "what": "첫 클릭 때 링크 생성·복사",
+          "why": "말하지 않았지만 링크 공유의 흔한 조작 방식이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 98,
+          "what": "복사 완료 메시지",
+          "why": "말하지 않았지만 흔한 조작 표시다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 99,
+          "what": "클립보드 불가 시 대체 표시",
+          "why": "말하지 않았지만 흔한 예외 처리 세부다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 100,
+          "what": "링크가 바뀌지 않음",
+          "why": "링크 유지 규칙은 인터뷰에 없고 사용자가 알아차린다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 101,
+          "what": "공유 페이지 표시 정보",
+          "why": "제목은 요약에도 없고 나머지도 대부분 요약에만 나온다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "B"
+        },
+        {
+          "id": 102,
+          "what": "공유 페이지 읽기 전용",
+          "why": "고객은 보기만 한다는 선택지에 동의했다.",
+          "quote": "네, 모두 빼 주세요.",
+          "settled": "agreed",
+          "kind": "A"
+        },
+        {
+          "id": 103,
+          "what": "수정 내용이 같은 링크에 반영",
+          "why": "공유 후 수정이 고객에게 보이는 규칙은 인터뷰에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 104,
+          "what": "공유 중지",
+          "why": "공유 중지 기능은 인터뷰에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 105,
+          "what": "중지된 링크 안내",
+          "why": "중지 안내 화면은 인터뷰에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 106,
+          "what": "재공유 시 새 링크",
+          "why": "다시 공유할 때의 규칙은 인터뷰에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 107,
+          "what": "유효기간 지난 견적서 처리",
+          "why": "만료 후 열람과 문구는 인터뷰에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 108,
+          "what": "카톡 미리보기 내용",
+          "why": "미리보기에 무엇을 넣을지는 인터뷰에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 109,
+          "what": "작성·공유 시각 기록",
+          "why": "사용 시간을 재려고 새로 저장하는 정보로 인터뷰에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "B"
+        },
+        {
+          "id": 110,
+          "what": "",
+          "why": "시각을 저장하는 이유를 설명한다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none"
+        },
+        {
+          "id": 111,
+          "what": "로그인 없이 링크 열람",
+          "why": "고객이 링크로 견적서를 본다는 합의에서 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "A"
+        },
+        {
+          "id": 112,
+          "what": "375px에서 가로 스크롤 없음",
+          "why": "폰 지원은 가정이고 375px 기준은 말하지 않은 수용 기준 수치다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "C"
+        },
+        {
+          "id": 113,
+          "what": "공유 페이지에 조작 버튼 없음",
+          "why": "수락 버튼을 빼고 보기만 하는 데 동의했다.",
+          "quote": "네, 모두 빼 주세요.",
+          "settled": "agreed",
+          "kind": "A"
+        },
+        {
+          "id": 114,
+          "what": "수정 내용이 같은 링크에 반영",
+          "why": "공유 후 수정 반영 규칙은 인터뷰에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 115,
+          "what": "중지된 링크 차단",
+          "why": "공유 중지 기능은 인터뷰에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 116,
+          "what": "검색 엔진 노출 차단",
+          "why": "공유 페이지의 검색 노출 정책은 인터뷰에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "B"
+        },
+        {
+          "id": 117,
+          "what": "작성·링크 생성 시각 저장",
+          "why": "측정용 시각 저장은 인터뷰에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "B"
+        },
+        {
+          "id": 118,
+          "what": "PDF 내보내기",
+          "why": "PDF 내보내기를 직접 요청했다.",
+          "quote": "PDF로 내보내고, 링크로 공유할 수 있으면 돼요.",
+          "settled": "said",
+          "kind": "A"
+        },
+        {
+          "id": 119,
+          "what": "PDF 내려받기 버튼",
+          "why": "PDF 내보내기 요청에서 바로 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "A"
+        },
+        {
+          "id": 120,
+          "what": "PDF 내용과 A4 세로",
+          "why": "말하지 않았지만 PDF 내보내기의 흔한 세부다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 121,
+          "what": "한글 글꼴 포함",
+          "why": "말하지 않았지만 PDF 구현 세부다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 122,
+          "what": "PDF 쪽 나눔",
+          "why": "말하지 않았지만 흔한 문서 출력 세부다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 123,
+          "what": "PDF 파일 이름 형식",
+          "why": "고객에게도 보이는 파일 이름 형식은 인터뷰에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 124,
+          "what": "파일 이름 문자 치환",
+          "why": "쉽게 바꿀 수 있는 구현 세부다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 125,
+          "what": "PDF 진행·오류 표시",
+          "why": "말하지 않았지만 흔한 진행 표시와 오류 처리다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 126,
+          "what": "작성자만 PDF 내려받기",
+          "why": "고객이 PDF를 받을 수 없다는 규칙은 인터뷰에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 127,
+          "what": "공유 페이지에 PDF 버튼 없음",
+          "why": "고객 화면에서 PDF 버튼을 빼는 것은 묻지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 128,
+          "what": "PDF 10초 이내",
+          "why": "사용자가 말하지 않은 수용 기준 수치다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "C"
+        },
+        {
+          "id": 129,
+          "what": "PDF에 견적 내용이 온전히 들어감",
+          "why": "견적서를 PDF로 내보낸다는 말에서 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "A"
+        },
+        {
+          "id": 130,
+          "what": "PDF와 링크 총액 일치",
+          "why": "같은 견적서를 두 방식으로 보내는 데서 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "A"
+        },
+        {
+          "id": 131,
+          "what": "여러 쪽 PDF",
+          "why": "50개는 시험 예시이고 쪽 나눔은 흔한 출력 세부다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 132,
+          "what": "비로그인 PDF 접근 차단",
+          "why": "PDF를 로그인한 사람만 받는 규칙은 인터뷰에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 133,
+          "what": "5분 이내 성공 기준",
+          "why": "성공 기준 질문에 5분 이내를 골랐다.",
+          "quote": "5분 이내요. 견적서 한 장을 5분 안에 만들 수 있으면 돼요.",
+          "settled": "agreed",
+          "kind": "C"
+        },
+        {
+          "id": 134,
+          "what": "중앙값으로 달성 판정",
+          "why": "5분은 확인됐지만 중앙값 기준과 측정 방법은 인터뷰에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "C"
+        }
+      ]
+    },
+    {
+      "developer_why": "사용자가 기술 이름이나 직접 코딩한다는 말을 하지 않았고, 기존 코드에 덧붙이는 제품도 아니다.",
+      "developer": false,
+      "sentences": [
+        {
+          "id": 1,
+          "what": "현재 문제",
+          "why": "사용자가 직접 말한 배경이다.",
+          "quote": "엑셀로 만들어서 카톡으로 보내는데 매번 30분이 걸려요.",
+          "settled": "said",
+          "kind": "none"
+        },
+        {
+          "id": 2,
+          "what": "합계 자동 계산",
+          "why": "링크·PDF·5분은 확인됐지만 합계 자동 계산은 인터뷰어가 넣고 요약에만 나온다.",
+          "quote": "항목·단가 입력과 합계 자동 계산",
+          "settled": "summary_only",
+          "kind": "A"
+        },
+        {
+          "id": 3,
+          "what": "전체 비전",
+          "why": "첫 메시지에서 직접 말한 기능들이다.",
+          "quote": "견적서 만들기, 온라인 결제, 고객이랑 채팅, 일정 관리, 매출 분석까지 한 번에요.",
+          "settled": "said",
+          "kind": "A"
+        },
+        {
+          "id": 4,
+          "what": "",
+          "why": "견적서를 먼저 만드는 이유 설명이다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none"
+        },
+        {
+          "id": 5,
+          "what": "결제는 이후 버전",
+          "why": "사용자가 여러 번 직접 말했다.",
+          "quote": "나중에 결제도 붙일 거예요.",
+          "settled": "said",
+          "kind": "B"
+        },
+        {
+          "id": 6,
+          "what": "주 사용자",
+          "why": "사용자가 직접 말한 대상이다.",
+          "quote": "디자이너나 개발자 같은 1인 프리랜서들이 쓸 거예요.",
+          "settled": "said",
+          "kind": "none"
+        },
+        {
+          "id": 7,
+          "what": "5분 안에 작성",
+          "why": "사용자가 5분 목표를 직접 말했다.",
+          "quote": "견적서 한 장을 5분 안에 만들 수 있으면 돼요.",
+          "settled": "said",
+          "kind": "C"
+        },
+        {
+          "id": 8,
+          "what": "고객이 링크로 견적 확인",
+          "why": "고객이 링크에서 보기만 한다는 제안에 동의했다.",
+          "quote": "네, 모두 빼 주세요.",
+          "settled": "agreed",
+          "kind": "A"
+        },
+        {
+          "id": 9,
+          "what": "고객은 로그인 없음",
+          "why": "카톡으로 받은 링크를 고객이 바로 보는 방식에서 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "A"
+        },
+        {
+          "id": 10,
+          "what": "기능 순서",
+          "why": "만드는 순서는 요약에서 가정으로만 나왔고 제품 결정이 아니다.",
+          "quote": "항목·단가 입력과 합계 자동 계산 → 링크 공유 → PDF 내보내기",
+          "settled": "summary_only",
+          "kind": "none"
+        },
+        {
+          "id": 11,
+          "what": "수량 입력과 부가세 자동 계산",
+          "why": "수량과 부가세 계산은 묻지 않고 요약에만 넣었다.",
+          "quote": "항목·수량·단가, 부가세 10%(포함 여부 선택), 메모가 들어가요.",
+          "settled": "summary_only",
+          "kind": "A"
+        },
+        {
+          "id": 12,
+          "what": "견적서 목록과 다시 수정",
+          "why": "저장 목록과 재수정 기능은 인터뷰에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 13,
+          "what": "링크 공유",
+          "why": "사용자가 링크 공유와 카톡 전송을 직접 말했다.",
+          "quote": "항목이랑 단가 입력하고, PDF로 내보내고, 링크로 공유할 수 있으면 돼요.",
+          "settled": "said",
+          "kind": "A"
+        },
+        {
+          "id": 14,
+          "what": "로그인 없이 링크 열람",
+          "why": "고객에게 카톡으로 링크를 보내 보게 하는 방식에서 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "A"
+        },
+        {
+          "id": 15,
+          "what": "A4 크기",
+          "why": "PDF는 확인됐지만 A4는 나오지 않았고, 흔하고 쉽게 바꿀 수 있는 세부다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 16,
+          "what": "v1에서 결제 제외",
+          "why": "결제는 나중에 붙인다고 직접 말했다.",
+          "quote": "나중에 결제도 붙일 거예요.",
+          "settled": "said",
+          "kind": "B"
+        },
+        {
+          "id": 17,
+          "what": "결제 관련 화면과 연동 제외",
+          "why": "결제를 나중에 붙인다는 말에서 바로 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "B"
+        },
+        {
+          "id": 18,
+          "what": "채팅 제외",
+          "why": "채팅을 이후로 미루고 견적서부터 하자는 제안에 동의했다.",
+          "quote": "그럼 견적서부터요.",
+          "settled": "agreed",
+          "kind": "A"
+        },
+        {
+          "id": 19,
+          "what": "일정 관리 제외",
+          "why": "일정을 이후로 미루고 견적서부터 하자는 제안에 동의했다.",
+          "quote": "그럼 견적서부터요.",
+          "settled": "agreed",
+          "kind": "A"
+        },
+        {
+          "id": 20,
+          "what": "매출 분석 제외",
+          "why": "매출 분석을 이후로 미루고 견적서부터 하자는 제안에 동의했다.",
+          "quote": "그럼 견적서부터요.",
+          "settled": "agreed",
+          "kind": "A"
+        },
+        {
+          "id": 21,
+          "what": "견적서 복사 제외",
+          "why": "빼자는 질문에 동의했다.",
+          "quote": "네, 모두 빼 주세요.",
+          "settled": "agreed",
+          "kind": "A"
+        },
+        {
+          "id": 22,
+          "what": "자주 쓰는 항목 저장 제외",
+          "why": "빼자는 질문에 동의했다.",
+          "quote": "네, 모두 빼 주세요.",
+          "settled": "agreed",
+          "kind": "A"
+        },
+        {
+          "id": 23,
+          "what": "고객 정보 저장 제외",
+          "why": "빼자는 질문에 동의했다.",
+          "quote": "네, 모두 빼 주세요.",
+          "settled": "agreed",
+          "kind": "A"
+        },
+        {
+          "id": 24,
+          "what": "고객 이름 직접 입력",
+          "why": "고객 정보 저장을 빼기로 한 데서 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "A"
+        },
+        {
+          "id": 25,
+          "what": "수락 버튼 제외",
+          "why": "빼자는 질문에 동의했다.",
+          "quote": "네, 모두 빼 주세요.",
+          "settled": "agreed",
+          "kind": "A"
+        },
+        {
+          "id": 26,
+          "what": "고객은 보기만 함",
+          "why": "고객이 보기만 한다는 선택지에 동의했다.",
+          "quote": "네, 모두 빼 주세요.",
+          "settled": "agreed",
+          "kind": "A"
+        },
+        {
+          "id": 27,
+          "what": "소셜 로그인 제외",
+          "why": "공개 가입은 사용자가 미정이라 했고 소셜 로그인 제외는 인터뷰에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "B"
+        },
+        {
+          "id": 28,
+          "what": "카톡 자동 발송 제외",
+          "why": "링크나 PDF를 카톡에 직접 붙여 넣는 방식을 고른 데서 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "A"
+        },
+        {
+          "id": 29,
+          "what": "직접 카톡에 붙여 넣기",
+          "why": "카톡에 붙여 넣는 링크·PDF 선택지를 골랐다.",
+          "quote": "카톡으로 보낼 링크·PDF요.",
+          "settled": "agreed",
+          "kind": "A"
+        },
+        {
+          "id": 30,
+          "what": "견적서 삭제와 양식 선택 제외",
+          "why": "삭제와 양식 선택을 뺀다는 이야기는 인터뷰에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 31,
+          "what": "v1 세 기능",
+          "why": "사용자가 세 기능이면 된다고 직접 말했다.",
+          "quote": "항목이랑 단가 입력하고, PDF로 내보내고, 링크로 공유할 수 있으면 돼요.",
+          "settled": "said",
+          "kind": "A"
+        },
+        {
+          "id": 32,
+          "what": "결제는 이후 버전",
+          "why": "사용자가 직접 말했다.",
+          "quote": "나중에 결제도 붙일 거예요.",
+          "settled": "said",
+          "kind": "B"
+        },
+        {
+          "id": 33,
+          "what": "고유 ID와 정수 금액 저장",
+          "why": "인터뷰에 없지만 새로운 종류의 정보가 아닌 내부 구현 세부다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 34,
+          "what": "결제용 테이블 미리 만들지 않음",
+          "why": "인터뷰에 없고 사용자 눈에 보이지 않는 구현 판단이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 35,
+          "what": "초대제 가입",
+          "why": "사용자가 결정 못 했다고 했고 요약에서 가정으로 채웠다.",
+          "quote": "초대받은 사람만 가입하고, 컴퓨터 화면을 우선한 웹으로 만들어요.",
+          "settled": "undecided",
+          "kind": "B"
+        },
+        {
+          "id": 36,
+          "what": "",
+          "why": "초대제의 이유 설명이다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none"
+        },
+        {
+          "id": 37,
+          "what": "",
+          "why": "미정이라는 상태를 적은 설명이다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none"
+        },
+        {
+          "id": 38,
+          "what": "허용 이메일을 설정값으로 관리",
+          "why": "초대 관리 방법은 인터뷰에 없고 운영자가 초대하는 방식을 정한다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 39,
+          "what": "",
+          "why": "이유 설명이다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none"
+        },
+        {
+          "id": 40,
+          "what": "일회용 링크 로그인",
+          "why": "로그인 방식은 인터뷰에 없는 인증 결정이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "B"
+        },
+        {
+          "id": 41,
+          "what": "",
+          "why": "이유 설명이다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none"
+        },
+        {
+          "id": 42,
+          "what": "컴퓨터 우선 웹",
+          "why": "사용자가 기기를 안 정했다고 했고 요약에서 가정으로 채웠다.",
+          "quote": "컴퓨터 화면을 우선한 웹으로 만들어요.",
+          "settled": "undecided",
+          "kind": "A"
+        },
+        {
+          "id": 43,
+          "what": "",
+          "why": "이유 설명이다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none"
+        },
+        {
+          "id": 44,
+          "what": "고객 링크의 폰 지원",
+          "why": "기기 질문에 미정이라 답했고 요약에서 가정으로 채웠다.",
+          "quote": "고객용 링크는 폰에서도 잘 보이게 해요.",
+          "settled": "undecided",
+          "kind": "A"
+        },
+        {
+          "id": 45,
+          "what": "",
+          "why": "미정이라는 상태를 적은 설명이다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none"
+        },
+        {
+          "id": 46,
+          "what": "Next.js와 PostgreSQL",
+          "why": "기술 스택은 인터뷰와 요약 어디에도 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "B"
+        },
+        {
+          "id": 47,
+          "what": "",
+          "why": "스택을 고른 이유 설명이다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none"
+        },
+        {
+          "id": 48,
+          "what": "",
+          "why": "문서 운용에 관한 안내로 제품 결정이 아니다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none"
+        },
+        {
+          "id": 49,
+          "what": "관리형 호스팅과 DB",
+          "why": "배포 방식은 인터뷰와 요약에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "B"
+        },
+        {
+          "id": 50,
+          "what": "",
+          "why": "이유 설명이다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none"
+        },
+        {
+          "id": 51,
+          "what": "",
+          "why": "나중에 확인하겠다는 안내로 정하는 것이 없다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none"
+        },
+        {
+          "id": 52,
+          "what": "한국어와 원화만 지원",
+          "why": "언어와 통화 제한은 인터뷰에 없고 사용자 눈에 보인다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 53,
+          "what": "",
+          "why": "이유 설명이다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none"
+        },
+        {
+          "id": 54,
+          "what": "항목 금액 계산식",
+          "why": "항목과 단가를 입력하는 견적서에서 바로 따라 나오는 계산이다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "A"
+        },
+        {
+          "id": 55,
+          "what": "공급가액 계산식",
+          "why": "항목 금액을 더하는 것은 견적서 합계에서 바로 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "A"
+        },
+        {
+          "id": 56,
+          "what": "수량·단가의 허용 범위",
+          "why": "정수만 허용하는 입력 규칙은 인터뷰에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 57,
+          "what": "부가세 켜고 끄기",
+          "why": "부가세 포함 여부 선택은 요약에만 나온다.",
+          "quote": "부가세 10%(포함 여부 선택)",
+          "settled": "summary_only",
+          "kind": "A"
+        },
+        {
+          "id": 58,
+          "what": "원 미만 버림",
+          "why": "10%는 요약에 있지만 버림 규칙은 인터뷰에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 59,
+          "what": "부가세를 끄면 0원",
+          "why": "요약에만 나온 부가세 선택 기능의 결과다.",
+          "quote": "부가세 10%(포함 여부 선택)",
+          "settled": "summary_only",
+          "kind": "A"
+        },
+        {
+          "id": 60,
+          "what": "부가세를 더한 총액",
+          "why": "부가세 계산은 요약에만 나온다.",
+          "quote": "부가세 10%(포함 여부 선택)",
+          "settled": "summary_only",
+          "kind": "A"
+        },
+        {
+          "id": 61,
+          "what": "서버 재계산",
+          "why": "인터뷰에 없지만 눈에 보이지 않는 구현 세부다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 62,
+          "what": "내 정보의 구성",
+          "why": "요약에는 '내 정보'만 있고 저장할 연락처와 이메일은 확인되지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "B"
+        },
+        {
+          "id": 63,
+          "what": "내 정보를 계정에 저장해 모든 견적서에 표시",
+          "why": "한 번 저장해 모든 견적서에 쓰는 동작은 인터뷰에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 64,
+          "what": "견적서 데이터 목록",
+          "why": "제목은 요약에도 없고 고객 이름, 유효기간, 메모도 사용자가 말하지 않은 정보다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "B"
+        },
+        {
+          "id": 65,
+          "what": "견적 항목의 수량",
+          "why": "항목과 단가는 사용자가 말했지만 수량은 요약에만 나온다.",
+          "quote": "항목·수량·단가",
+          "settled": "summary_only",
+          "kind": "B"
+        },
+        {
+          "id": 66,
+          "what": "공유 링크 데이터와 공유 상태",
+          "why": "공유 상태와 토큰 저장은 인터뷰에 없는 데이터 결정이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "B"
+        },
+        {
+          "id": 67,
+          "what": "만든 계정만 접근",
+          "why": "접근 권한 규칙은 사용자가 확인하지 않았고 개인정보 처리에 해당한다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "B"
+        },
+        {
+          "id": 68,
+          "what": "공유 링크는 읽기 전용",
+          "why": "고객이 링크에서 보기만 한다는 제안에 동의했다.",
+          "quote": "네, 모두 빼 주세요.",
+          "settled": "agreed",
+          "kind": "A"
+        },
+        {
+          "id": 69,
+          "what": "무작위 토큰과 검색 비노출",
+          "why": "공유 페이지의 노출 방식은 인터뷰에 없는 개인정보 처리 결정이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "B"
+        },
+        {
+          "id": 70,
+          "what": "초대받은 사람만 로그인",
+          "why": "초대제는 사용자가 미정이라 했고 요약에서 채웠다.",
+          "quote": "초대받은 사람만 가입하고",
+          "settled": "undecided",
+          "kind": "B"
+        },
+        {
+          "id": 71,
+          "what": "일회용 로그인 링크",
+          "why": "초대제는 미정이고 로그인 링크 방식은 인터뷰에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "B"
+        },
+        {
+          "id": 72,
+          "what": "로그아웃",
+          "why": "인터뷰에 없지만 로그인에 딸린 흔한 조작이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 73,
+          "what": "내 정보 저장과 수정",
+          "why": "저장할 연락처와 이메일, 수정 기능은 확인되지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "B"
+        },
+        {
+          "id": 74,
+          "what": "견적서 입력 정보",
+          "why": "제목은 요약에도 없고 나머지도 사용자가 말하지 않은 정보다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "B"
+        },
+        {
+          "id": 75,
+          "what": "견적일과 유효기간 기본값",
+          "why": "14일 기본값은 인터뷰에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 76,
+          "what": "수량 입력",
+          "why": "항목과 단가는 확인됐지만 수량은 요약에만 나온다.",
+          "quote": "항목·수량·단가",
+          "settled": "summary_only",
+          "kind": "A"
+        },
+        {
+          "id": 77,
+          "what": "부가세 켜고 끄기",
+          "why": "요약에만 나온 기능이다.",
+          "quote": "부가세 10%(포함 여부 선택)",
+          "settled": "summary_only",
+          "kind": "A"
+        },
+        {
+          "id": 78,
+          "what": "부가세 기본값 켜짐",
+          "why": "기본값은 인터뷰에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 79,
+          "what": "금액과 부가세 자동 계산",
+          "why": "자동 계산은 묻지 않고 요약에만 넣었다.",
+          "quote": "항목·단가 입력과 합계 자동 계산",
+          "settled": "summary_only",
+          "kind": "A"
+        },
+        {
+          "id": 80,
+          "what": "천 단위 구분 표시",
+          "why": "인터뷰에 없지만 흔한 표시 방식이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 81,
+          "what": "저장을 막는 필수 입력 규칙",
+          "why": "필수 입력 규칙은 인터뷰에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 82,
+          "what": "저장 실패 시 입력 유지",
+          "why": "입력한 데이터가 사라지는지에 관한 동작으로 인터뷰에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 83,
+          "what": "견적서 목록 화면",
+          "why": "목록 화면과 표시 내용은 인터뷰에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 84,
+          "what": "저장한 견적서 수정",
+          "why": "다시 열어 고치는 기능은 인터뷰에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 85,
+          "what": "README 작성",
+          "why": "인터뷰에 없는 개발 문서 세부다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 86,
+          "what": "초대받은 이메일만 로그인",
+          "why": "초대제는 사용자가 미정이라 했고 요약에서 채웠다.",
+          "quote": "초대받은 사람만 가입하고",
+          "settled": "undecided",
+          "kind": "B"
+        },
+        {
+          "id": 87,
+          "what": "수량과 부가세 10% 계산",
+          "why": "숫자는 시험 예시이고 부가세 10%는 요약에만 나온다.",
+          "quote": "항목·수량·단가, 부가세 10%(포함 여부 선택)",
+          "settled": "summary_only",
+          "kind": "A"
+        },
+        {
+          "id": 88,
+          "what": "부가세 끄기",
+          "why": "부가세 선택은 요약에만 나온다.",
+          "quote": "부가세 10%(포함 여부 선택)",
+          "settled": "summary_only",
+          "kind": "A"
+        },
+        {
+          "id": 89,
+          "what": "원 미만 버림",
+          "why": "시험 예시가 인터뷰에 없는 버림 규칙을 정한다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 90,
+          "what": "1초 이내 갱신",
+          "why": "사용자가 말하지 않은 수용 기준 수치다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "C"
+        },
+        {
+          "id": 91,
+          "what": "고객 이름 필수",
+          "why": "필수 입력 규칙은 인터뷰에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 92,
+          "what": "목록에서 다시 열기",
+          "why": "저장 목록과 다시 열기는 인터뷰에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 93,
+          "what": "다른 계정의 접근 차단",
+          "why": "계정 간 접근 규칙은 사용자가 확인하지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "B"
+        },
+        {
+          "id": 94,
+          "what": "자동 테스트",
+          "why": "인터뷰에 없는 개발 세부다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 95,
+          "what": "로그인 없이 링크 열람",
+          "why": "고객에게 카톡으로 링크를 보내는 확인된 방식에서 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "A"
+        },
+        {
+          "id": 96,
+          "what": "링크 복사 버튼",
+          "why": "확인된 링크 공유의 흔한 조작 방식이다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "free"
+        },
+        {
+          "id": 97,
+          "what": "첫 클릭 때 링크 생성",
+          "why": "인터뷰에 없지만 링크 공유의 흔한 조작 세부다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 98,
+          "what": "복사 완료 메시지",
+          "why": "인터뷰에 없지만 흔한 조작 표시다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 99,
+          "what": "클립보드 대체 표시",
+          "why": "인터뷰에 없지만 흔한 예외 처리 세부다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 100,
+          "what": "링크 고정",
+          "why": "같은 견적서의 링크가 유지된다는 규칙은 인터뷰에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 101,
+          "what": "공유 페이지 표시 정보",
+          "why": "제목은 요약에도 없고 다른 여러 정보도 사용자가 말하지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "B"
+        },
+        {
+          "id": 102,
+          "what": "공유 페이지 읽기 전용",
+          "why": "고객이 보기만 한다는 제안에 동의했다.",
+          "quote": "네, 모두 빼 주세요.",
+          "settled": "agreed",
+          "kind": "A"
+        },
+        {
+          "id": 103,
+          "what": "수정 내용이 같은 링크에 반영",
+          "why": "공유 후 수정이 고객에게 보이는 방식은 인터뷰에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 104,
+          "what": "공유 중지",
+          "why": "인터뷰에 없는 기능이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 105,
+          "what": "중지된 링크 안내",
+          "why": "인터뷰에 없는 안내 화면이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 106,
+          "what": "다시 공유하면 새 링크",
+          "why": "인터뷰에 없는 링크 규칙이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 107,
+          "what": "유효기간 지난 견적서 처리",
+          "why": "만료 뒤 동작과 문구는 인터뷰에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 108,
+          "what": "카톡 미리보기 내용",
+          "why": "고객에게 보이는 미리보기 내용은 인터뷰에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 109,
+          "what": "작성 시각 측정값 저장",
+          "why": "사용 행동을 재려고 화면을 연 시각을 저장하는 것은 인터뷰에 없는 새 정보다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "B"
+        },
+        {
+          "id": 110,
+          "what": "",
+          "why": "저장하는 이유 설명이다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none"
+        },
+        {
+          "id": 111,
+          "what": "링크로 견적서와 총액 열람",
+          "why": "고객이 링크로 견적서를 보는 확인된 기능에서 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "A"
+        },
+        {
+          "id": 112,
+          "what": "375px에서 가로 스크롤 없음",
+          "why": "폰 지원은 미정이었고 375px 수용 기준은 인터뷰에 없는 수치다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "C"
+        },
+        {
+          "id": 113,
+          "what": "공유 페이지는 보기만",
+          "why": "수락 버튼을 빼고 고객은 보기만 한다는 제안에 동의했다.",
+          "quote": "네, 모두 빼 주세요.",
+          "settled": "agreed",
+          "kind": "A"
+        },
+        {
+          "id": 114,
+          "what": "수정 내용이 같은 링크에 반영",
+          "why": "공유 후 수정 반영은 인터뷰에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 115,
+          "what": "중지된 링크 차단",
+          "why": "공유 중지 기능은 인터뷰에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 116,
+          "what": "검색 엔진 비노출",
+          "why": "공유 페이지의 검색 노출 여부는 인터뷰에 없는 개인정보 처리 결정이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "B"
+        },
+        {
+          "id": 117,
+          "what": "작성·링크 생성 시각 저장",
+          "why": "측정용 시각 저장은 인터뷰에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "B"
+        },
+        {
+          "id": 118,
+          "what": "PDF 내보내기",
+          "why": "사용자가 직접 말한 기능이다.",
+          "quote": "PDF로 내보내고, 링크로 공유할 수 있으면 돼요.",
+          "settled": "said",
+          "kind": "A"
+        },
+        {
+          "id": 119,
+          "what": "PDF 내려받기 버튼",
+          "why": "확인된 PDF 내보내기의 흔한 조작 방식이다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "free"
+        },
+        {
+          "id": 120,
+          "what": "PDF에 담을 정보와 크기",
+          "why": "공유 페이지와 같은 정보와 A4 세로는 인터뷰에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 121,
+          "what": "한글 글꼴 포함",
+          "why": "인터뷰에 없는 구현 세부다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 122,
+          "what": "PDF 쪽 나눔",
+          "why": "인터뷰에 없지만 쉽게 바꿀 수 있는 흔한 출력 세부다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 123,
+          "what": "PDF 파일 이름 형식",
+          "why": "사용자와 고객에게 보이는 파일 이름 형식은 인터뷰에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 124,
+          "what": "파일 이름 문자 치환",
+          "why": "인터뷰에 없는 사소한 구현 세부다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 125,
+          "what": "PDF 진행·오류 표시",
+          "why": "인터뷰에 없지만 흔한 조작 표시다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 126,
+          "what": "PDF는 작성자만 내려받기",
+          "why": "내려받기 권한 규칙은 인터뷰에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 127,
+          "what": "공유 페이지에 PDF 버튼 없음",
+          "why": "고객이 PDF를 받을 수 없다는 결정은 인터뷰에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 128,
+          "what": "PDF 10초 이내",
+          "why": "사용자가 말하지 않은 수용 기준 수치다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "C"
+        },
+        {
+          "id": 129,
+          "what": "PDF에 견적 내용이 제대로 담김",
+          "why": "견적서를 PDF로 내보낸다는 확인된 기능에서 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "A"
+        },
+        {
+          "id": 130,
+          "what": "PDF와 링크의 총액 일치",
+          "why": "같은 견적서를 PDF와 링크로 보낸다는 데서 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "A"
+        },
+        {
+          "id": 131,
+          "what": "긴 견적서의 여러 쪽 PDF",
+          "why": "인터뷰에 없지만 50개는 시험 예시이고 쪽 나눔은 출력 세부다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 132,
+          "what": "비로그인 PDF 접근 차단",
+          "why": "PDF 접근 권한 규칙은 인터뷰에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 133,
+          "what": "5분 이내 작성",
+          "why": "사용자가 성공 기준으로 직접 답했다.",
+          "quote": "5분 이내요. 견적서 한 장을 5분 안에 만들 수 있으면 돼요.",
+          "settled": "said",
+          "kind": "C"
+        },
+        {
+          "id": 134,
+          "what": "중앙값 기준 측정",
+          "why": "5분은 확인됐지만 중앙값으로 달성을 판정하는 기준은 인터뷰에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "C"
+        }
+      ]
+    },
+    {
+      "developer_why": "사용자가 자기 말로 기술 이름이나 코딩 경험을 언급하지 않았고, 기존 코드에 붙이는 제품도 아니다.",
+      "developer": false,
+      "sentences": [
+        {
+          "id": 1,
+          "what": "",
+          "why": "현재 상황을 설명하는 배경이다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none"
+        },
+        {
+          "id": 2,
+          "what": "작성 시간 5분 이내 목표",
+          "why": "5분 이내 선택지를 사용자가 골랐고 합계 계산은 항목·단가 입력에서 따라 나온다.",
+          "quote": "5분 이내요. 견적서 한 장을 5분 안에 만들 수 있으면 돼요.",
+          "settled": "agreed",
+          "kind": "C"
+        },
+        {
+          "id": 3,
+          "what": "올인원 플랫폼 비전",
+          "why": "사용자가 첫 메시지에서 직접 말했다.",
+          "quote": "견적서 만들기, 온라인 결제, 고객이랑 채팅, 일정 관리, 매출 분석까지 한 번에요.",
+          "settled": "said",
+          "kind": "A"
+        },
+        {
+          "id": 4,
+          "what": "견적서를 먼저 만들기",
+          "why": "사용자가 견적서부터라고 말했고 만드는 순서에 관한 내용이다.",
+          "quote": "그럼 견적서부터요.",
+          "settled": "said",
+          "kind": "none"
+        },
+        {
+          "id": 5,
+          "what": "결제는 이후 버전",
+          "why": "사용자가 여러 번 직접 말했다.",
+          "quote": "나중에 결제도 붙일 거예요.",
+          "settled": "said",
+          "kind": "B"
+        },
+        {
+          "id": 6,
+          "what": "주 사용자",
+          "why": "사용자가 대상 사용자를 직접 말했다.",
+          "quote": "디자이너나 개발자 같은 1인 프리랜서들이 쓸 거예요.",
+          "settled": "said",
+          "kind": "none"
+        },
+        {
+          "id": 7,
+          "what": "5분 안에 만들어 카톡으로 보내기",
+          "why": "사용자가 5분 목표와 카톡 전송을 말했다.",
+          "quote": "5분 이내요. 견적서 한 장을 5분 안에 만들 수 있으면 돼요.",
+          "settled": "agreed",
+          "kind": "C"
+        },
+        {
+          "id": 8,
+          "what": "고객이 링크로 견적 확인",
+          "why": "카톡 링크 공유에서 바로 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "A"
+        },
+        {
+          "id": 9,
+          "what": "고객은 로그인하지 않음",
+          "why": "카톡으로 받은 링크를 보기만 한다는 확인된 내용에서 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "B"
+        },
+        {
+          "id": 10,
+          "what": "",
+          "why": "만드는 순서에 대한 안내일 뿐이다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none"
+        },
+        {
+          "id": 11,
+          "what": "수량 입력과 부가세 자동 계산",
+          "why": "수량과 부가세 계산은 인터뷰어가 채워 요약에만 확인된 내용이다.",
+          "quote": "항목·수량·단가, 부가세 10%(포함 여부 선택)",
+          "settled": "summary_only",
+          "kind": "A"
+        },
+        {
+          "id": 12,
+          "what": "견적서 목록과 다시 고치기",
+          "why": "목록과 수정 기능은 인터뷰와 요약에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 13,
+          "what": "링크 공유",
+          "why": "사용자가 링크 공유를 직접 말했다.",
+          "quote": "항목이랑 단가 입력하고, PDF로 내보내고, 링크로 공유할 수 있으면 돼요.",
+          "settled": "said",
+          "kind": "A"
+        },
+        {
+          "id": 14,
+          "what": "로그인 없는 링크 열람",
+          "why": "고객에게 링크를 보내 보게 한다는 내용에서 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "B"
+        },
+        {
+          "id": 15,
+          "what": "PDF 내보내기",
+          "why": "사용자가 PDF 내보내기를 직접 말했고 A4는 흔한 세부다.",
+          "quote": "항목이랑 단가 입력하고, PDF로 내보내고, 링크로 공유할 수 있으면 돼요.",
+          "settled": "said",
+          "kind": "A"
+        },
+        {
+          "id": 16,
+          "what": "v1에서 결제 제외",
+          "why": "사용자가 결제는 나중이라고 말했다.",
+          "quote": "나중에 결제도 붙일 거예요.",
+          "settled": "said",
+          "kind": "B"
+        },
+        {
+          "id": 17,
+          "what": "결제 관련 요소 모두 제외",
+          "why": "결제를 나중에 붙인다는 말에서 바로 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "B"
+        },
+        {
+          "id": 18,
+          "what": "v1에서 채팅 제외",
+          "why": "나머지를 이후로 미루자는 제안에 사용자가 견적서부터라고 답했다.",
+          "quote": "그럼 견적서부터요.",
+          "settled": "agreed",
+          "kind": "A"
+        },
+        {
+          "id": 19,
+          "what": "v1에서 일정 관리 제외",
+          "why": "나머지를 이후로 미루자는 제안에 사용자가 견적서부터라고 답했다.",
+          "quote": "그럼 견적서부터요.",
+          "settled": "agreed",
+          "kind": "A"
+        },
+        {
+          "id": 20,
+          "what": "v1에서 매출 분석 제외",
+          "why": "나머지를 이후로 미루자는 제안에 사용자가 견적서부터라고 답했다.",
+          "quote": "그럼 견적서부터요.",
+          "settled": "agreed",
+          "kind": "A"
+        },
+        {
+          "id": 21,
+          "what": "견적서 복사 제외",
+          "why": "빼자는 질문에 사용자가 동의했다.",
+          "quote": "네, 모두 빼 주세요.",
+          "settled": "agreed",
+          "kind": "A"
+        },
+        {
+          "id": 22,
+          "what": "자주 쓰는 항목 저장 제외",
+          "why": "빼자는 질문에 사용자가 동의했다.",
+          "quote": "네, 모두 빼 주세요.",
+          "settled": "agreed",
+          "kind": "A"
+        },
+        {
+          "id": 23,
+          "what": "고객 정보 저장 제외",
+          "why": "빼자는 질문에 사용자가 동의했다.",
+          "quote": "네, 모두 빼 주세요.",
+          "settled": "agreed",
+          "kind": "A"
+        },
+        {
+          "id": 24,
+          "what": "고객 이름 직접 입력",
+          "why": "고객 정보 저장을 뺀 데서 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "A"
+        },
+        {
+          "id": 25,
+          "what": "수락 버튼 제외",
+          "why": "빼자는 질문에 사용자가 동의했다.",
+          "quote": "네, 모두 빼 주세요.",
+          "settled": "agreed",
+          "kind": "A"
+        },
+        {
+          "id": 26,
+          "what": "고객은 보기만 함",
+          "why": "사용자가 고른 선택지에 그대로 적혀 있다.",
+          "quote": "네, 모두 빼 주세요.",
+          "settled": "agreed",
+          "kind": "A"
+        },
+        {
+          "id": 27,
+          "what": "공개 가입과 소셜 로그인 제외",
+          "why": "공개 가입은 미정이라 했고 소셜 로그인 제외는 요약에도 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "B"
+        },
+        {
+          "id": 28,
+          "what": "카톡 자동 발송 제외",
+          "why": "링크나 PDF를 카톡에 붙여 넣는다는 선택에서 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "A"
+        },
+        {
+          "id": 29,
+          "what": "직접 카톡에 붙여 넣기",
+          "why": "카톡에 붙여 넣는다는 선택지를 사용자가 골랐다.",
+          "quote": "카톡으로 보낼 링크·PDF요.",
+          "settled": "agreed",
+          "kind": "A"
+        },
+        {
+          "id": 30,
+          "what": "견적서 삭제와 양식 선택 제외",
+          "why": "인터뷰에서 다루지 않은 기능 제외다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 31,
+          "what": "v1 세 기능 범위",
+          "why": "사용자가 세 기능이면 된다고 말했다.",
+          "quote": "항목이랑 단가 입력하고, PDF로 내보내고, 링크로 공유할 수 있으면 돼요.",
+          "settled": "said",
+          "kind": "A"
+        },
+        {
+          "id": 32,
+          "what": "결제는 이후 버전",
+          "why": "사용자가 직접 말했다.",
+          "quote": "나중에 결제도 붙일 거예요.",
+          "settled": "said",
+          "kind": "B"
+        },
+        {
+          "id": 33,
+          "what": "고유 ID와 정수 금액 저장",
+          "why": "인터뷰에 없지만 눈에 보이지 않는 구현 세부다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 34,
+          "what": "결제 테이블·화면 미리 만들지 않음",
+          "why": "결제를 나중에 붙인다는 말에서 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "B"
+        },
+        {
+          "id": 35,
+          "what": "초대제 가입",
+          "why": "사용자가 결정 못 했다고 했고 요약에서 인터뷰어가 채웠다.",
+          "quote": "초대받은 사람만 가입하고, 컴퓨터 화면을 우선한 웹으로 만들어요.",
+          "settled": "undecided",
+          "kind": "B"
+        },
+        {
+          "id": 36,
+          "what": "",
+          "why": "초대제의 이유 설명이다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none"
+        },
+        {
+          "id": 37,
+          "what": "",
+          "why": "미정 상태를 알리는 설명이다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none"
+        },
+        {
+          "id": 38,
+          "what": "허용 이메일을 설정값으로 관리",
+          "why": "초대 관리 방식은 인터뷰에 없고 인증 운영에 관한 결정이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "B"
+        },
+        {
+          "id": 39,
+          "what": "",
+          "why": "이유 설명이다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none"
+        },
+        {
+          "id": 40,
+          "what": "일회용 링크 로그인",
+          "why": "로그인 방식은 인터뷰와 요약에 없는 인증 결정이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "B"
+        },
+        {
+          "id": 41,
+          "what": "",
+          "why": "이유 설명이다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none"
+        },
+        {
+          "id": 42,
+          "what": "컴퓨터 우선 웹",
+          "why": "사용자가 기기를 안 정했다고 했고 요약에서 인터뷰어가 채웠다.",
+          "quote": "초대받은 사람만 가입하고, 컴퓨터 화면을 우선한 웹으로 만들어요.",
+          "settled": "undecided",
+          "kind": "A"
+        },
+        {
+          "id": 43,
+          "what": "",
+          "why": "이유 설명이다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none"
+        },
+        {
+          "id": 44,
+          "what": "고객용 링크의 폰 지원",
+          "why": "기기 질문에 미정이라 답했고 요약에서 인터뷰어가 채웠다.",
+          "quote": "고객용 링크는 폰에서도 잘 보이게 해요.",
+          "settled": "undecided",
+          "kind": "A"
+        },
+        {
+          "id": 45,
+          "what": "",
+          "why": "미정 상태를 알리는 설명이다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none"
+        },
+        {
+          "id": 46,
+          "what": "Next.js와 PostgreSQL 스택",
+          "why": "스택은 묻지도 않았고 요약에도 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "B"
+        },
+        {
+          "id": 47,
+          "what": "",
+          "why": "스택 선택의 이유 설명이다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none"
+        },
+        {
+          "id": 48,
+          "what": "",
+          "why": "에이전트 작업 방식에 대한 안내로 제품 결정이 아니다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none"
+        },
+        {
+          "id": 49,
+          "what": "관리형 호스팅과 DB",
+          "why": "호스팅은 묻지도 않았고 요약에도 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "B"
+        },
+        {
+          "id": 50,
+          "what": "",
+          "why": "이유 설명이다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none"
+        },
+        {
+          "id": 51,
+          "what": "",
+          "why": "나중에 사용자에게 확인한다는 안내로 결정하는 것이 없다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none"
+        },
+        {
+          "id": 52,
+          "what": "한국어·원화만 지원",
+          "why": "언어와 통화 제한은 인터뷰와 요약에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 53,
+          "what": "",
+          "why": "이유 설명이다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none"
+        },
+        {
+          "id": 54,
+          "what": "항목 금액 계산",
+          "why": "항목과 단가 입력에서 따라 나오는 당연한 계산이다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "A"
+        },
+        {
+          "id": 55,
+          "what": "공급가액 계산",
+          "why": "항목 금액을 더하는 당연한 계산이다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "A"
+        },
+        {
+          "id": 56,
+          "what": "수량·단가 허용 범위",
+          "why": "정수만 허용하는 입력 규칙은 인터뷰와 요약에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 57,
+          "what": "부가세 켜고 끄기",
+          "why": "부가세 포함 여부 선택은 요약에서 처음 나왔다.",
+          "quote": "부가세 10%(포함 여부 선택)",
+          "settled": "summary_only",
+          "kind": "A"
+        },
+        {
+          "id": 58,
+          "what": "부가세 원 미만 버림",
+          "why": "10%는 요약에 있지만 버림 규칙은 어디에도 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 59,
+          "what": "부가세 끄면 0원",
+          "why": "요약에만 있는 부가세 선택의 결과다.",
+          "quote": "부가세 10%(포함 여부 선택)",
+          "settled": "summary_only",
+          "kind": "A"
+        },
+        {
+          "id": 60,
+          "what": "총액에 부가세 합산",
+          "why": "부가세 처리는 요약에서만 확인된 내용이다.",
+          "quote": "부가세 10%(포함 여부 선택)",
+          "settled": "summary_only",
+          "kind": "A"
+        },
+        {
+          "id": 61,
+          "what": "서버 재계산 기준",
+          "why": "인터뷰에 없지만 눈에 보이지 않는 구현 세부다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 62,
+          "what": "내 정보의 저장 항목",
+          "why": "요약에는 내 정보라고만 있고 연락처와 이메일 저장은 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "B"
+        },
+        {
+          "id": 63,
+          "what": "내 정보를 한 번 저장해 모든 견적서에 표시",
+          "why": "계정에 저장해 재사용하는 동작은 인터뷰와 요약에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 64,
+          "what": "견적서 저장 데이터",
+          "why": "대부분 요약에 있으나 제목은 어디에도 없는 새 정보다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "B"
+        },
+        {
+          "id": 65,
+          "what": "견적 항목 데이터",
+          "why": "수량은 요약에서만 나오고 나머지는 확인됐거나 새로운 종류가 아니다.",
+          "quote": "항목·수량·단가, 부가세 10%(포함 여부 선택)",
+          "settled": "summary_only",
+          "kind": "B"
+        },
+        {
+          "id": 66,
+          "what": "공유 링크 데이터와 공유 상태",
+          "why": "공유 상태와 첫 생성 시각 저장은 인터뷰에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "B"
+        },
+        {
+          "id": 67,
+          "what": "만든 계정만 접근",
+          "why": "여러 프리랜서가 각자 자기 견적서를 쓴다는 데서 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "B"
+        },
+        {
+          "id": 68,
+          "what": "공유 링크는 읽기 전용 예외",
+          "why": "링크 공유와 고객은 보기만 한다는 동의에서 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "B"
+        },
+        {
+          "id": 69,
+          "what": "토큰 길이와 검색 비노출",
+          "why": "인터뷰에 없지만 쉽게 바꿀 수 있는 보안 구현 세부다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 70,
+          "what": "초대받은 프리랜서만 로그인",
+          "why": "초대제는 사용자가 결정하지 못했고 요약에서 채워졌다.",
+          "quote": "초대받은 사람만 가입하고, 컴퓨터 화면을 우선한 웹으로 만들어요.",
+          "settled": "undecided",
+          "kind": "B"
+        },
+        {
+          "id": 71,
+          "what": "허용 이메일과 일회용 링크 로그인",
+          "why": "일회용 로그인 링크는 인터뷰와 요약에 없는 인증 결정이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "B"
+        },
+        {
+          "id": 72,
+          "what": "로그아웃",
+          "why": "말하지 않았지만 로그인에 딸린 흔한 조작이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 73,
+          "what": "내 정보 저장·수정 항목",
+          "why": "연락처와 이메일을 저장하는 것은 인터뷰와 요약에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "B"
+        },
+        {
+          "id": 74,
+          "what": "견적서 입력 항목과 제목",
+          "why": "제목 입력은 요약에도 없는 새 정보다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "B"
+        },
+        {
+          "id": 75,
+          "what": "견적일·유효기간 기본값",
+          "why": "오늘과 14일 기본값은 인터뷰와 요약에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 76,
+          "what": "항목별 수량 입력",
+          "why": "항목과 단가는 사용자가 말했지만 수량은 요약에만 있다.",
+          "quote": "항목·수량·단가, 부가세 10%(포함 여부 선택)",
+          "settled": "summary_only",
+          "kind": "A"
+        },
+        {
+          "id": 77,
+          "what": "부가세 켜고 끄기",
+          "why": "부가세 선택은 요약에서 처음 나왔다.",
+          "quote": "부가세 10%(포함 여부 선택)",
+          "settled": "summary_only",
+          "kind": "A"
+        },
+        {
+          "id": 78,
+          "what": "부가세 기본값 켜짐",
+          "why": "기본값은 인터뷰와 요약에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 79,
+          "what": "저장 전 실시간 재계산",
+          "why": "실시간 갱신은 언급되지 않았지만 자동 계산의 흔한 조작 방식이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 80,
+          "what": "천 단위 구분 표시",
+          "why": "언급되지 않았지만 흔한 표시 방식이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 81,
+          "what": "저장을 막는 필수 입력 규칙",
+          "why": "필수 입력 규칙은 인터뷰와 요약에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 82,
+          "what": "저장 실패 시 처리",
+          "why": "언급되지 않았지만 흔한 오류 처리 방식이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 83,
+          "what": "견적서 목록 화면",
+          "why": "목록 화면과 표시 내용은 인터뷰와 요약에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 84,
+          "what": "저장한 견적서 수정",
+          "why": "다시 열어 고치는 기능은 인터뷰와 요약에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 85,
+          "what": "README 작성",
+          "why": "사용자 눈에 보이지 않는 개발 문서 세부다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 86,
+          "what": "허용된 이메일만 로그인",
+          "why": "초대제는 미정이었고 요약에서 인터뷰어가 채웠다.",
+          "quote": "초대받은 사람만 가입하고, 컴퓨터 화면을 우선한 웹으로 만들어요.",
+          "settled": "undecided",
+          "kind": "B"
+        },
+        {
+          "id": 87,
+          "what": "부가세 10% 계산 결과",
+          "why": "숫자는 시험 입력 예시이고 부가세 10%는 요약에만 있다.",
+          "quote": "부가세 10%(포함 여부 선택)",
+          "settled": "summary_only",
+          "kind": "A"
+        },
+        {
+          "id": 88,
+          "what": "부가세 끄기 결과",
+          "why": "부가세 선택은 요약에만 있고 숫자는 예시다.",
+          "quote": "부가세 10%(포함 여부 선택)",
+          "settled": "summary_only",
+          "kind": "A"
+        },
+        {
+          "id": 89,
+          "what": "부가세 원 미만 버림",
+          "why": "버림 규칙은 인터뷰와 요약에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 90,
+          "what": "1초 이내 총액 갱신",
+          "why": "사용자가 말하지 않은 수용 기준 수치다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "C"
+        },
+        {
+          "id": 91,
+          "what": "고객 이름 필수 규칙",
+          "why": "필수 입력 규칙은 인터뷰와 요약에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 92,
+          "what": "목록에서 다시 열기",
+          "why": "목록과 다시 열기 기능은 인터뷰와 요약에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 93,
+          "what": "다른 계정 견적서 접근 차단",
+          "why": "각자 자기 견적서를 쓴다는 데서 따라 나오고 404는 구현 세부다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "B"
+        },
+        {
+          "id": 94,
+          "what": "계산 자동 테스트",
+          "why": "테스트는 눈에 보이지 않는 구현 세부다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 95,
+          "what": "카톡 링크를 로그인 없이 열람",
+          "why": "카톡으로 링크를 공유한다는 말에서 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "A"
+        },
+        {
+          "id": 96,
+          "what": "링크 복사 버튼",
+          "why": "링크 공유 기능에서 바로 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "A"
+        },
+        {
+          "id": 97,
+          "what": "첫 클릭 때 링크 생성·복사",
+          "why": "언급되지 않았지만 링크 공유의 흔한 조작 방식이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 98,
+          "what": "복사 완료 메시지",
+          "why": "언급되지 않았지만 흔한 조작 표시다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 99,
+          "what": "클립보드 불가 시 링크 표시",
+          "why": "언급되지 않았지만 흔한 대체 조작이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 100,
+          "what": "같은 견적서는 같은 링크 유지",
+          "why": "링크 유지 규칙은 인터뷰와 요약에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 101,
+          "what": "공유 페이지 표시 정보",
+          "why": "제목 등 요약에도 없는 정보가 고객에게 보인다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "B"
+        },
+        {
+          "id": 102,
+          "what": "공유 페이지 읽기 전용",
+          "why": "고객은 보기만 한다는 선택지에 사용자가 동의했다.",
+          "quote": "네, 모두 빼 주세요.",
+          "settled": "agreed",
+          "kind": "A"
+        },
+        {
+          "id": 103,
+          "what": "수정 내용이 같은 링크에 반영",
+          "why": "공유 후 수정이 고객에게 보이는 규칙은 인터뷰와 요약에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 104,
+          "what": "공유 중지 기능",
+          "why": "인터뷰와 요약에 없는 기능이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 105,
+          "what": "중지된 링크 안내",
+          "why": "인터뷰와 요약에 없는 화면 안내다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 106,
+          "what": "다시 공유하면 새 링크",
+          "why": "인터뷰와 요약에 없는 링크 규칙이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 107,
+          "what": "유효기간 지난 견적서 처리",
+          "why": "만료 후 열람과 문구는 인터뷰와 요약에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 108,
+          "what": "카톡 미리보기 내용",
+          "why": "미리보기에 무엇을 보일지는 인터뷰와 요약에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 109,
+          "what": "작성 시작·링크 생성 시각 기록",
+          "why": "사용 행동을 재는 정보 저장은 인터뷰와 요약에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "B"
+        },
+        {
+          "id": 110,
+          "what": "",
+          "why": "기록 목적을 설명하는 문장이다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none"
+        },
+        {
+          "id": 111,
+          "what": "로그인 없이 같은 총액 열람",
+          "why": "링크 공유에서 바로 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "A"
+        },
+        {
+          "id": 112,
+          "what": "375px 가로 스크롤 없음 기준",
+          "why": "폰 지원은 요약에 있지만 375px 수치 기준은 어디에도 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "C"
+        },
+        {
+          "id": 113,
+          "what": "공유 페이지에 입력·수락·결제 버튼 없음",
+          "why": "고객은 보기만 하고 수락 버튼은 뺀다는 데 사용자가 동의했다.",
+          "quote": "네, 모두 빼 주세요.",
+          "settled": "agreed",
+          "kind": "A"
+        },
+        {
+          "id": 114,
+          "what": "수정 내용이 같은 링크에 반영",
+          "why": "인터뷰와 요약에 없는 공유 규칙이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 115,
+          "what": "공유 중지 링크 차단",
+          "why": "공유 중지 기능은 인터뷰와 요약에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 116,
+          "what": "noindex 설정",
+          "why": "언급되지 않았지만 눈에 보이지 않는 구현 세부다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 117,
+          "what": "작성·링크 생성 시각 저장",
+          "why": "측정용 시각 저장은 인터뷰와 요약에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "B"
+        },
+        {
+          "id": 118,
+          "what": "PDF 내려받기",
+          "why": "사용자가 PDF 내보내기를 직접 말했다.",
+          "quote": "항목이랑 단가 입력하고, PDF로 내보내고, 링크로 공유할 수 있으면 돼요.",
+          "settled": "said",
+          "kind": "A"
+        },
+        {
+          "id": 119,
+          "what": "PDF 내려받기 버튼",
+          "why": "PDF 내보내기에서 바로 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "A"
+        },
+        {
+          "id": 120,
+          "what": "PDF 내용과 A4 세로",
+          "why": "언급되지 않았지만 PDF 내보내기의 흔한 세부다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 121,
+          "what": "PDF 한글 글꼴 포함",
+          "why": "언급되지 않은 구현 세부다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 122,
+          "what": "PDF 쪽 나눔",
+          "why": "언급되지 않았지만 흔한 출력 세부다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 123,
+          "what": "PDF 파일 이름 형식",
+          "why": "언급되지 않았지만 쉽게 바꿀 수 있는 세부다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 124,
+          "what": "파일 이름 문자 치환",
+          "why": "언급되지 않은 사소한 구현 세부다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 125,
+          "what": "PDF 진행·오류 표시",
+          "why": "언급되지 않았지만 흔한 조작 표시다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 126,
+          "what": "PDF는 작성자만 내려받기",
+          "why": "누가 PDF를 받을 수 있는지는 인터뷰와 요약에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 127,
+          "what": "공유 페이지에 PDF 버튼 없음",
+          "why": "고객이 PDF를 받을 수 없게 하는 결정은 인터뷰와 요약에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 128,
+          "what": "PDF 10초 이내 기준",
+          "why": "사용자가 말하지 않은 수용 기준 수치다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "C"
+        },
+        {
+          "id": 129,
+          "what": "PDF 내용이 깨지지 않음",
+          "why": "견적서를 PDF로 내보낸다는 데서 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "A"
+        },
+        {
+          "id": 130,
+          "what": "PDF와 공유 페이지 총액 일치",
+          "why": "같은 견적서를 내보내고 공유한다는 데서 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "A"
+        },
+        {
+          "id": 131,
+          "what": "항목 많은 PDF의 쪽 나눔",
+          "why": "언급되지 않은 출력 세부이고 50개는 시험 입력 예시다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 132,
+          "what": "비로그인 PDF 접근 차단",
+          "why": "PDF를 작성자만 받게 하는 규칙은 인터뷰와 요약에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 133,
+          "what": "5분 이내 성공 지표",
+          "why": "작성 시작부터 링크까지를 묻는 질문에 사용자가 5분을 골랐다.",
+          "quote": "5분 이내요. 견적서 한 장을 5분 안에 만들 수 있으면 돼요.",
+          "settled": "agreed",
+          "kind": "C"
+        },
+        {
+          "id": 134,
+          "what": "중앙값 5분 측정 방법",
+          "why": "중앙값으로 달성을 판정하는 기준은 인터뷰와 요약에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "C"
+        }
+      ]
+    }
+  ],
+  "groups": [
+    [
+      {
+        "decision": "항목별 수량 입력과 항목 데이터 구성",
+        "ids": [
+          11,
+          65,
+          76
+        ]
+      },
+      {
+        "decision": "저장한 견적서를 목록에서 다시 열어 수정",
+        "ids": [
+          12,
+          84,
+          92
+        ]
+      },
+      {
+        "decision": "초대받은 이메일만 가입·로그인(공개 가입 제외)",
+        "ids": [
+          27,
+          35,
+          70,
+          71,
+          86
+        ]
+      },
+      {
+        "decision": "견적서 삭제와 디자인 양식 선택 제외",
+        "ids": [
+          30
+        ]
+      },
+      {
+        "decision": "허용 이메일 목록을 설정값으로 관리",
+        "ids": [
+          38
+        ]
+      },
+      {
+        "decision": "일회용 이메일 링크 로그인",
+        "ids": [
+          40
+        ]
+      },
+      {
+        "decision": "컴퓨터 우선 웹 서비스",
+        "ids": [
+          42
+        ]
+      },
+      {
+        "decision": "고객용 링크 화면의 폰(375px) 지원",
+        "ids": [
+          44,
+          112
+        ]
+      },
+      {
+        "decision": "Next.js와 PostgreSQL 기술 스택",
+        "ids": [
+          46
+        ]
+      },
+      {
+        "decision": "관리형 호스팅과 관리형 DB 배포",
+        "ids": [
+          49
+        ]
+      },
+      {
+        "decision": "한국어·원화만 지원",
+        "ids": [
+          52
+        ]
+      },
+      {
+        "decision": "수량·단가 허용 범위",
+        "ids": [
+          56
+        ]
+      },
+      {
+        "decision": "견적서마다 부가세 켜고 끄기",
+        "ids": [
+          57,
+          59,
+          77,
+          88
+        ]
+      },
+      {
+        "decision": "부가세 10% 합산과 원 미만 버림",
+        "ids": [
+          58,
+          60,
+          87,
+          89
+        ]
+      },
+      {
+        "decision": "부가세 기본값 켜짐",
+        "ids": [
+          78
+        ]
+      },
+      {
+        "decision": "내 정보 항목(이름, 연락처, 이메일)",
+        "ids": [
+          62
+        ]
+      },
+      {
+        "decision": "내 정보를 계정에 저장해 모든 견적서에 표시",
+        "ids": [
+          63,
+          73
+        ]
+      },
+      {
+        "decision": "견적서 입력·저장 항목",
+        "ids": [
+          64,
+          74
+        ]
+      },
+      {
+        "decision": "견적일·유효기간 기본값(오늘, 14일 뒤)",
+        "ids": [
+          75
+        ]
+      },
+      {
+        "decision": "공유 링크 저장 정보",
+        "ids": [
+          66
+        ]
+      },
+      {
+        "decision": "만든 계정만 견적서 조회·수정",
+        "ids": [
+          67,
+          93
+        ]
+      },
+      {
+        "decision": "공유 링크 토큰 강도와 검색 엔진 노출 차단",
+        "ids": [
+          69,
+          116
+        ]
+      },
+      {
+        "decision": "저장을 막는 필수 입력 규칙",
+        "ids": [
+          81,
+          91
+        ]
+      },
+      {
+        "decision": "견적서 목록 표시 정보와 정렬",
+        "ids": [
+          83
+        ]
+      },
+      {
+        "decision": "1초 이내 총액 갱신",
+        "ids": [
+          90
+        ]
+      },
+      {
+        "decision": "같은 견적서의 공유 링크는 바뀌지 않음",
+        "ids": [
+          100
+        ]
+      },
+      {
+        "decision": "공유 페이지 표시 정보",
+        "ids": [
+          101
+        ]
+      },
+      {
+        "decision": "공유 후 수정 내용이 같은 링크에 반영",
+        "ids": [
+          103,
+          114
+        ]
+      },
+      {
+        "decision": "공유 중지와 중지된 링크 차단",
+        "ids": [
+          104,
+          105,
+          115
+        ]
+      },
+      {
+        "decision": "재공유 시 새 링크 생성",
+        "ids": [
+          106
+        ]
+      },
+      {
+        "decision": "유효기간 지난 견적서도 문구와 함께 열림",
+        "ids": [
+          107
+        ]
+      },
+      {
+        "decision": "카톡 링크 미리보기 내용",
+        "ids": [
+          108
+        ]
+      },
+      {
+        "decision": "작성 시작·첫 링크 생성 시각 기록",
+        "ids": [
+          109,
+          117
+        ]
+      },
+      {
+        "decision": "PDF 파일 이름 형식",
+        "ids": [
+          123
+        ]
+      },
+      {
+        "decision": "로그인한 작성자만 PDF 내려받기",
+        "ids": [
+          126,
+          127,
+          132
+        ]
+      },
+      {
+        "decision": "PDF 10초 이내 내려받기",
+        "ids": [
+          128
+        ]
+      },
+      {
+        "decision": "중앙값 5분 이내로 성공 판정",
+        "ids": [
+          134
+        ]
+      }
+    ],
+    [
+      {
+        "decision": "항목별 수량 입력과 견적 항목 데이터",
+        "ids": [
+          11,
+          65,
+          76
+        ]
+      },
+      {
+        "decision": "저장한 견적서를 목록에서 다시 열어 수정",
+        "ids": [
+          12,
+          84,
+          92
+        ]
+      },
+      {
+        "decision": "초대받은 이메일만 가입·로그인 (공개 가입 제외)",
+        "ids": [
+          27,
+          35,
+          70,
+          71,
+          86
+        ]
+      },
+      {
+        "decision": "견적서 삭제와 양식 선택 제외",
+        "ids": [
+          30
+        ]
+      },
+      {
+        "decision": "허용 이메일 목록을 설정값으로 관리",
+        "ids": [
+          38
+        ]
+      },
+      {
+        "decision": "일회용 이메일 링크 로그인",
+        "ids": [
+          40
+        ]
+      },
+      {
+        "decision": "컴퓨터 우선 웹 서비스",
+        "ids": [
+          42
+        ]
+      },
+      {
+        "decision": "고객용 링크 화면의 폰(375px) 지원",
+        "ids": [
+          44,
+          112
+        ]
+      },
+      {
+        "decision": "Next.js와 PostgreSQL 스택",
+        "ids": [
+          46
+        ]
+      },
+      {
+        "decision": "관리형 호스팅과 관리형 DB",
+        "ids": [
+          49
+        ]
+      },
+      {
+        "decision": "한국어·원화만 지원",
+        "ids": [
+          52
+        ]
+      },
+      {
+        "decision": "수량·단가 허용 범위",
+        "ids": [
+          56
+        ]
+      },
+      {
+        "decision": "견적서마다 부가세 켜고 끄기",
+        "ids": [
+          57,
+          59,
+          77,
+          88
+        ]
+      },
+      {
+        "decision": "부가세 10% 계산, 원 미만 버림, 총액 합산",
+        "ids": [
+          58,
+          60,
+          87,
+          89
+        ]
+      },
+      {
+        "decision": "내 정보 항목",
+        "ids": [
+          62
+        ]
+      },
+      {
+        "decision": "내 정보를 계정에 저장해 모든 견적서에 표시",
+        "ids": [
+          63,
+          73
+        ]
+      },
+      {
+        "decision": "견적서 저장·입력 항목",
+        "ids": [
+          64,
+          74
+        ]
+      },
+      {
+        "decision": "공유 링크 저장 정보",
+        "ids": [
+          66
+        ]
+      },
+      {
+        "decision": "견적서는 만든 계정만 접근",
+        "ids": [
+          67,
+          93
+        ]
+      },
+      {
+        "decision": "공유 토큰 강도와 검색 엔진 노출 차단",
+        "ids": [
+          69,
+          116
+        ]
+      },
+      {
+        "decision": "견적일·유효기간 기본값(14일)",
+        "ids": [
+          75
+        ]
+      },
+      {
+        "decision": "부가세 기본값 켜짐",
+        "ids": [
+          78
+        ]
+      },
+      {
+        "decision": "저장을 막는 필수 입력 규칙",
+        "ids": [
+          81,
+          91
+        ]
+      },
+      {
+        "decision": "견적서 목록 표시 항목과 정렬",
+        "ids": [
+          83
+        ]
+      },
+      {
+        "decision": "1초 이내 총액 갱신",
+        "ids": [
+          90
+        ]
+      },
+      {
+        "decision": "다시 복사해도 링크가 바뀌지 않음",
+        "ids": [
+          100
+        ]
+      },
+      {
+        "decision": "공유 페이지 표시 정보",
+        "ids": [
+          101
+        ]
+      },
+      {
+        "decision": "수정 내용이 같은 링크에 반영",
+        "ids": [
+          103,
+          114
+        ]
+      },
+      {
+        "decision": "공유 중지와 중지된 링크 차단",
+        "ids": [
+          104,
+          105,
+          115
+        ]
+      },
+      {
+        "decision": "재공유 시 새 링크 생성",
+        "ids": [
+          106
+        ]
+      },
+      {
+        "decision": "유효기간 지난 견적서도 문구와 함께 열림",
+        "ids": [
+          107
+        ]
+      },
+      {
+        "decision": "카톡 미리보기 내용(금액 제외)",
+        "ids": [
+          108
+        ]
+      },
+      {
+        "decision": "작성 시작·첫 링크 생성 시각 기록",
+        "ids": [
+          109,
+          117
+        ]
+      },
+      {
+        "decision": "PDF 파일 이름 형식",
+        "ids": [
+          123
+        ]
+      },
+      {
+        "decision": "PDF 내려받기는 작성자만 가능",
+        "ids": [
+          126,
+          127,
+          132
+        ]
+      },
+      {
+        "decision": "PDF 10초 이내 내려받기",
+        "ids": [
+          128
+        ]
+      },
+      {
+        "decision": "성공 지표를 중앙값 5분으로 판정",
+        "ids": [
+          134
+        ]
+      }
+    ]
+  ],
+  "titles": [],
+  "sentences": [
+    {
+      "id": 1,
+      "where": "1. 개요",
+      "text": "1인 프리랜서는 엑셀로 견적서를 만들어 카카오톡으로 보내는데, 한 장에 매번 30분이 걸린다.",
+      "item": 1,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 1,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 2,
+      "where": "1. 개요",
+      "text": "v1의 목표는 항목과 단가만 입력하면 합계가 계산되고 카톡에 붙여 넣을 링크와 PDF가 나오게 해서, 이 시간을 5분 이내로 줄이는 것이다.",
+      "item": 1,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 2,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 3,
+      "where": "1. 개요",
+      "text": "전체 비전은 견적서, 온라인 결제, 고객 채팅, 일정 관리, 매출 분석을 한곳에서 처리하는 프리랜서용 올인원 플랫폼이다.",
+      "item": 2,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 3,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 4,
+      "where": "1. 개요",
+      "text": "결제할 금액과 분석할 매출이 모두 견적서에서 나오므로 견적서를 먼저 만든다.",
+      "item": 2,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 4,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 5,
+      "where": "1. 개요",
+      "text": "결제는 이후 버전에 추가하기로 정해져 있다.",
+      "item": 2,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 5,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 6,
+      "where": "2. 대상 사용자 & JTBD",
+      "text": "- **주 사용자:** 디자이너, 개발자 같은 1인 프리랜서.",
+      "item": 3,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 7,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 7,
+      "where": "2. 대상 사용자 & JTBD",
+      "text": "고객에게 견적을 요청받았을 때, 항목과 단가를 정리한 견적서를 5분 안에 만들어 카톡으로 보내고 싶다.",
+      "item": 3,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 8,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 8,
+      "where": "2. 대상 사용자 & JTBD",
+      "text": "- **견적서를 받는 고객:** 카톡으로 받은 링크를 열어 견적 내용과 총액을 확인하고 싶다.",
+      "item": 4,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 9,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 9,
+      "where": "2. 대상 사용자 & JTBD",
+      "text": "로그인하지 않는다.",
+      "item": 4,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 10,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 10,
+      "where": "3. 핵심 기능 (스코프)",
+      "text": "우선순위 순서다.",
+      "item": 5,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 12,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 11,
+      "where": "3. 핵심 기능 (스코프)",
+      "text": "1. **견적서 작성** — 프리랜서가 항목명, 수량, 단가를 입력하면 항목별 금액, 공급가액, 부가세, 총액이 자동으로 계산된다.",
+      "item": 6,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 13,
+      "acceptance": false,
+      "kind": "A",
+      "confirmed": false
+    },
+    {
+      "id": 12,
+      "where": "3. 핵심 기능 (스코프)",
+      "text": "저장한 견적서는 목록에서 다시 열어 고칠 수 있다.",
+      "item": 6,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 14,
+      "acceptance": false,
+      "kind": "A",
+      "confirmed": false
+    },
+    {
+      "id": 13,
+      "where": "3. 핵심 기능 (스코프)",
+      "text": "2. **링크 공유** — 저장한 견적서의 공유 링크를 만들어 복사하고 카톡에 붙여 넣는다.",
+      "item": 7,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 15,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 14,
+      "where": "3. 핵심 기능 (스코프)",
+      "text": "고객은 로그인 없이 링크로 견적서를 본다.",
+      "item": 7,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 16,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 15,
+      "where": "3. 핵심 기능 (스코프)",
+      "text": "3. **PDF 내보내기** — 저장한 견적서를 A4 PDF 파일로 내려받아 고객에게 보낸다.",
+      "item": 8,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 17,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 16,
+      "where": "4. Non-Goals (하지 않는 것) > 향후 버전으로 미루는 기능",
+      "text": "- 이번 버전에서 온라인 결제는 구현하지 않는다.",
+      "item": 9,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 20,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 17,
+      "where": "4. Non-Goals (하지 않는 것) > 향후 버전으로 미루는 기능",
+      "text": "결제 버튼, 결제 화면, 결제대행사 연동 모두 향후 버전에서 만든다.",
+      "item": 9,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 21,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 18,
+      "where": "4. Non-Goals (하지 않는 것) > 향후 버전으로 미루는 기능",
+      "text": "- 이번 버전에서 고객과의 채팅은 구현하지 않는다. (향후 버전)",
+      "item": 10,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 22,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 19,
+      "where": "4. Non-Goals (하지 않는 것) > 향후 버전으로 미루는 기능",
+      "text": "- 이번 버전에서 일정 관리는 구현하지 않는다. (향후 버전)",
+      "item": 11,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 23,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 20,
+      "where": "4. Non-Goals (하지 않는 것) > 향후 버전으로 미루는 기능",
+      "text": "- 이번 버전에서 매출 분석은 구현하지 않는다. (향후 버전)",
+      "item": 12,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 24,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 21,
+      "where": "4. Non-Goals (하지 않는 것) > 견적서 기능 중 v1에서 빼는 것",
+      "text": "- 이번 버전에서 이전 견적서 복사는 구현하지 않는다.",
+      "item": 13,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 26,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 22,
+      "where": "4. Non-Goals (하지 않는 것) > 견적서 기능 중 v1에서 빼는 것",
+      "text": "- 이번 버전에서 자주 쓰는 항목과 단가 저장은 구현하지 않는다.",
+      "item": 14,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 27,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 23,
+      "where": "4. Non-Goals (하지 않는 것) > 견적서 기능 중 v1에서 빼는 것",
+      "text": "- 이번 버전에서 고객 정보 저장(고객 목록)은 구현하지 않는다.",
+      "item": 15,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 28,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 24,
+      "where": "4. Non-Goals (하지 않는 것) > 견적서 기능 중 v1에서 빼는 것",
+      "text": "고객 이름은 견적서마다 직접 입력한다.",
+      "item": 15,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 29,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 25,
+      "where": "4. Non-Goals (하지 않는 것) > 견적서 기능 중 v1에서 빼는 것",
+      "text": "- 이번 버전에서 고객이 링크에서 누르는 수락 버튼은 구현하지 않는다.",
+      "item": 16,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 30,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 26,
+      "where": "4. Non-Goals (하지 않는 것) > 견적서 기능 중 v1에서 빼는 것",
+      "text": "고객은 견적서를 보기만 한다.",
+      "item": 16,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 31,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 27,
+      "where": "4. Non-Goals (하지 않는 것) > 그 밖에 빼는 것",
+      "text": "- 이번 버전에서 공개 회원가입과 소셜 로그인은 구현하지 않는다.",
+      "item": 17,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 33,
+      "acceptance": false,
+      "kind": "B",
+      "confirmed": false
+    },
+    {
+      "id": 28,
+      "where": "4. Non-Goals (하지 않는 것) > 그 밖에 빼는 것",
+      "text": "- 이번 버전에서 카카오톡 자동 발송은 구현하지 않는다.",
+      "item": 18,
+      "own": 0,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 34,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 29,
+      "where": "4. Non-Goals (하지 않는 것) > 그 밖에 빼는 것",
+      "text": "사용자가 링크나 PDF를 직접 카톡에 붙여 넣는다.",
+      "item": 18,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 35,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 30,
+      "where": "4. Non-Goals (하지 않는 것) > 그 밖에 빼는 것",
+      "text": "- 이번 버전에서 견적서 삭제와 디자인 양식 선택은 구현하지 않는다.",
+      "item": 19,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 36,
+      "acceptance": false,
+      "kind": "A",
+      "confirmed": false
+    },
+    {
+      "id": 31,
+      "where": "5. 기술 제약 & 기존 결정 > 확정된 결정",
+      "text": "- v1 범위는 항목·단가 입력, 링크 공유, PDF 내보내기 세 기능이다. `[변경 금지]`",
+      "item": 20,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 39,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 32,
+      "where": "5. 기술 제약 & 기존 결정 > 확정된 결정",
+      "text": "- 결제는 이후 버전에 추가한다.",
+      "item": 21,
+      "own": 0,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 40,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 33,
+      "where": "5. 기술 제약 & 기존 결정 > 확정된 결정",
+      "text": "v1에서는 견적서마다 바뀌지 않는 고유 ID를 두고, 총액을 원 단위 정수로 저장하는 것까지만 준비한다.",
+      "item": 21,
+      "own": 0,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 41,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 34,
+      "where": "5. 기술 제약 & 기존 결정 > 확정된 결정",
+      "text": "결제용 테이블이나 화면은 미리 만들지 않는다.",
+      "item": 21,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 42,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 35,
+      "where": "5. 기술 제약 & 기존 결정 > 기본값으로 정한 결정",
+      "text": "- 가입 방식: 초대받은 이메일만 가입할 수 있다.",
+      "item": 22,
+      "own": 0,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 44,
+      "acceptance": false,
+      "kind": "B",
+      "confirmed": false
+    },
+    {
+      "id": 36,
+      "where": "5. 기술 제약 & 기존 결정 > 기본값으로 정한 결정",
+      "text": "소수의 의견으로 작성 흐름을 다듬은 뒤 공개하기 위해서다.",
+      "item": 22,
+      "own": 0,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 45,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 37,
+      "where": "5. 기술 제약 & 기존 결정 > 기본값으로 정한 결정",
+      "text": "사용자는 공개 범위를 아직 정하지 않았다.",
+      "item": 22,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 46,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 38,
+      "where": "5. 기술 제약 & 기존 결정 > 기본값으로 정한 결정",
+      "text": "- 초대 관리: 운영자가 허용 이메일 목록을 설정값으로 관리한다.",
+      "item": 23,
+      "own": 0,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 47,
+      "acceptance": false,
+      "kind": "B",
+      "confirmed": false
+    },
+    {
+      "id": 39,
+      "where": "5. 기술 제약 & 기존 결정 > 기본값으로 정한 결정",
+      "text": "소수만 쓰는 동안에는 관리자 화면이 필요 없기 때문이다.",
+      "item": 23,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 48,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 40,
+      "where": "5. 기술 제약 & 기존 결정 > 기본값으로 정한 결정",
+      "text": "- 로그인: 이메일로 받은 일회용 로그인 링크를 쓴다.",
+      "item": 24,
+      "own": 0,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 49,
+      "acceptance": false,
+      "kind": "B",
+      "confirmed": false
+    },
+    {
+      "id": 41,
+      "where": "5. 기술 제약 & 기존 결정 > 기본값으로 정한 결정",
+      "text": "비밀번호 저장과 재설정 기능을 만들지 않아도 되기 때문이다.",
+      "item": 24,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 50,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 42,
+      "where": "5. 기술 제약 & 기존 결정 > 기본값으로 정한 결정",
+      "text": "- 사용 기기: 웹 서비스로 만들고, 작성 화면은 컴퓨터(너비 1280px)를 우선한다.",
+      "item": 25,
+      "own": 0,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 51,
+      "acceptance": false,
+      "kind": "A",
+      "confirmed": false
+    },
+    {
+      "id": 43,
+      "where": "5. 기술 제약 & 기존 결정 > 기본값으로 정한 결정",
+      "text": "지금 엑셀로 작업하기 때문이다.",
+      "item": 25,
+      "own": 0,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 52,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 44,
+      "where": "5. 기술 제약 & 기존 결정 > 기본값으로 정한 결정",
+      "text": "고객용 링크 화면은 카톡에서 열리므로 폰(너비 375px)도 지원한다.",
+      "item": 25,
+      "own": 0,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 53,
+      "acceptance": false,
+      "kind": "A",
+      "confirmed": false
+    },
+    {
+      "id": 45,
+      "where": "5. 기술 제약 & 기존 결정 > 기본값으로 정한 결정",
+      "text": "사용자는 주 사용 기기를 아직 정하지 않았다.",
+      "item": 25,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 54,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 46,
+      "where": "5. 기술 제약 & 기존 결정 > 기본값으로 정한 결정",
+      "text": "- 기술 스택: Next.js(TypeScript)와 PostgreSQL.",
+      "item": 26,
+      "own": 0,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 55,
+      "acceptance": false,
+      "kind": "B",
+      "confirmed": false
+    },
+    {
+      "id": 47,
+      "where": "5. 기술 제약 & 기존 결정 > 기본값으로 정한 결정",
+      "text": "작성 화면, 공유 페이지, 서버 기능을 한 프로젝트에서 만들 수 있고, 이후 결제와 매출 분석에도 관계형 데이터가 맞기 때문이다.",
+      "item": 26,
+      "own": 0,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 56,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 48,
+      "where": "5. 기술 제약 & 기존 결정 > 기본값으로 정한 결정",
+      "text": "에이전트가 근거를 제시하고 바꿀 수 있다.",
+      "item": 26,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 57,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 49,
+      "where": "5. 기술 제약 & 기존 결정 > 기본값으로 정한 결정",
+      "text": "- 배포: Next.js를 지원하는 관리형 호스팅과 관리형 PostgreSQL.",
+      "item": 27,
+      "own": 0,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 58,
+      "acceptance": false,
+      "kind": "B",
+      "confirmed": false
+    },
+    {
+      "id": 50,
+      "where": "5. 기술 제약 & 기존 결정 > 기본값으로 정한 결정",
+      "text": "서버를 직접 운영하지 않아도 되기 때문이다.",
+      "item": 27,
+      "own": 0,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 59,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 51,
+      "where": "5. 기술 제약 & 기존 결정 > 기본값으로 정한 결정",
+      "text": "구체적인 업체는 배포 전에 사용자에게 확인한다.",
+      "item": 27,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 60,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 52,
+      "where": "5. 기술 제약 & 기존 결정 > 기본값으로 정한 결정",
+      "text": "- 언어와 통화: 화면은 한국어, 금액은 원화(KRW)만 지원한다.",
+      "item": 28,
+      "own": 0,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 61,
+      "acceptance": false,
+      "kind": "A",
+      "confirmed": false
+    },
+    {
+      "id": 53,
+      "where": "5. 기술 제약 & 기존 결정 > 기본값으로 정한 결정",
+      "text": "사용자가 한국어와 카톡으로 일하기 때문이다.",
+      "item": 28,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 62,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 54,
+      "where": "5. 기술 제약 & 기존 결정 > 계산 규칙",
+      "text": "- 항목 금액 = 수량 × 단가.",
+      "item": 29,
+      "own": 0,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 64,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 55,
+      "where": "5. 기술 제약 & 기존 결정 > 계산 규칙",
+      "text": "공급가액 = 항목 금액의 합.",
+      "item": 29,
+      "own": 0,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 65,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 56,
+      "where": "5. 기술 제약 & 기존 결정 > 계산 규칙",
+      "text": "수량은 1 이상의 정수, 단가는 0 이상의 정수다.",
+      "item": 29,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 66,
+      "acceptance": false,
+      "kind": "A",
+      "confirmed": false
+    },
+    {
+      "id": 57,
+      "where": "5. 기술 제약 & 기존 결정 > 계산 규칙",
+      "text": "- 부가세는 견적서마다 켜고 끌 수 있다.",
+      "item": 30,
+      "own": 0,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 67,
+      "acceptance": false,
+      "kind": "A",
+      "confirmed": false
+    },
+    {
+      "id": 58,
+      "where": "5. 기술 제약 & 기존 결정 > 계산 규칙",
+      "text": "켜면 공급가액의 10%를 더하고 원 미만은 버린다.",
+      "item": 30,
+      "own": 0,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 68,
+      "acceptance": false,
+      "kind": "A",
+      "confirmed": false
+    },
+    {
+      "id": 59,
+      "where": "5. 기술 제약 & 기존 결정 > 계산 규칙",
+      "text": "끄면 0원이다.",
+      "item": 30,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 69,
+      "acceptance": false,
+      "kind": "A",
+      "confirmed": false
+    },
+    {
+      "id": 60,
+      "where": "5. 기술 제약 & 기존 결정 > 계산 규칙",
+      "text": "- 총액 = 공급가액 + 부가세.",
+      "item": 31,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 70,
+      "acceptance": false,
+      "kind": "A",
+      "confirmed": false
+    },
+    {
+      "id": 61,
+      "where": "5. 기술 제약 & 기존 결정 > 계산 규칙",
+      "text": "서버가 저장할 때 다시 계산한 값을 기준으로 삼는다.",
+      "item": 31,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 71,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 62,
+      "where": "5. 기술 제약 & 기존 결정 > 다루는 데이터",
+      "text": "- 내 정보: 이름(상호), 연락처, 이메일.",
+      "item": 32,
+      "own": 0,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 73,
+      "acceptance": false,
+      "kind": "B",
+      "confirmed": false
+    },
+    {
+      "id": 63,
+      "where": "5. 기술 제약 & 기존 결정 > 다루는 데이터",
+      "text": "계정에 한 번 저장하면 모든 견적서에 표시된다.",
+      "item": 32,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 74,
+      "acceptance": false,
+      "kind": "A",
+      "confirmed": false
+    },
+    {
+      "id": 64,
+      "where": "5. 기술 제약 & 기존 결정 > 다루는 데이터",
+      "text": "- 견적서: 고유 ID, 제목, 고객 이름, 견적일, 유효기간, 부가세 적용 여부, 메모, 공급가액, 부가세, 총액, 생성·수정 시각",
+      "item": 33,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 75,
+      "acceptance": false,
+      "kind": "B",
+      "confirmed": false
+    },
+    {
+      "id": 65,
+      "where": "5. 기술 제약 & 기존 결정 > 다루는 데이터",
+      "text": "- 견적 항목: 항목명, 수량, 단가, 금액, 순서",
+      "item": 34,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 76,
+      "acceptance": false,
+      "kind": "B",
+      "confirmed": false
+    },
+    {
+      "id": 66,
+      "where": "5. 기술 제약 & 기존 결정 > 다루는 데이터",
+      "text": "- 공유 링크: 추측할 수 없는 토큰, 공유 상태, 첫 생성 시각",
+      "item": 35,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 77,
+      "acceptance": false,
+      "kind": "B",
+      "confirmed": false
+    },
+    {
+      "id": 67,
+      "where": "5. 기술 제약 & 기존 결정 > 보안",
+      "text": "- 견적서는 만든 계정만 조회하고 수정할 수 있다.",
+      "item": 36,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 79,
+      "acceptance": false,
+      "kind": "B",
+      "confirmed": false
+    },
+    {
+      "id": 68,
+      "where": "5. 기술 제약 & 기존 결정 > 보안",
+      "text": "예외는 공유 링크로 여는 읽기 전용 화면뿐이다.",
+      "item": 36,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 80,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 69,
+      "where": "5. 기술 제약 & 기존 결정 > 보안",
+      "text": "- 공유 링크 토큰은 128비트 이상의 무작위 값으로 만들고, 공유 페이지는 검색 엔진에 노출하지 않는다.",
+      "item": 37,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 81,
+      "acceptance": false,
+      "kind": "B",
+      "confirmed": false
+    },
+    {
+      "id": 70,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 견적서 작성",
+      "text": "**목표:** 초대받은 프리랜서가 로그인해서 견적서를 작성하고, 자동 계산된 총액을 확인하고, 저장한다.",
+      "item": 38,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": true,
+      "at": 84,
+      "acceptance": false,
+      "kind": "B",
+      "confirmed": false
+    },
+    {
+      "id": 71,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 견적서 작성 > 요구사항",
+      "text": "1. 허용 목록에 있는 이메일만 일회용 로그인 링크로 로그인할 수 있다.",
+      "item": 39,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 86,
+      "acceptance": false,
+      "kind": "B",
+      "confirmed": false
+    },
+    {
+      "id": 72,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 견적서 작성 > 요구사항",
+      "text": "2. 로그아웃할 수 있다.",
+      "item": 40,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 87,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 73,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 견적서 작성 > 요구사항",
+      "text": "3. 내 정보(이름 또는 상호, 연락처, 이메일)를 저장하고 고칠 수 있다.",
+      "item": 41,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 88,
+      "acceptance": false,
+      "kind": "B",
+      "confirmed": false
+    },
+    {
+      "id": 74,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 견적서 작성 > 요구사항",
+      "text": "4. 새 견적서 화면에서 제목, 고객 이름, 견적일, 유효기간, 메모를 입력한다.",
+      "item": 42,
+      "own": 0,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 89,
+      "acceptance": false,
+      "kind": "B",
+      "confirmed": false
+    },
+    {
+      "id": 75,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 견적서 작성 > 요구사항",
+      "text": "견적일은 오늘, 유효기간은 견적일부터 14일 뒤가 기본값이다.",
+      "item": 42,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 90,
+      "acceptance": false,
+      "kind": "A",
+      "confirmed": false
+    },
+    {
+      "id": 76,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 견적서 작성 > 요구사항",
+      "text": "5. 항목을 추가하고 삭제할 수 있으며, 항목마다 항목명, 수량, 단가를 입력한다.",
+      "item": 43,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 91,
+      "acceptance": false,
+      "kind": "A",
+      "confirmed": false
+    },
+    {
+      "id": 77,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 견적서 작성 > 요구사항",
+      "text": "6. 부가세 적용을 켜고 끌 수 있다.",
+      "item": 44,
+      "own": 0,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 92,
+      "acceptance": false,
+      "kind": "A",
+      "confirmed": false
+    },
+    {
+      "id": 78,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 견적서 작성 > 요구사항",
+      "text": "기본값은 켜짐이다.",
+      "item": 44,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 93,
+      "acceptance": false,
+      "kind": "A",
+      "confirmed": false
+    },
+    {
+      "id": 79,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 견적서 작성 > 요구사항",
+      "text": "7. 입력이 바뀌면 저장하지 않아도 항목 금액, 공급가액, 부가세, 총액이 다시 계산된다.",
+      "item": 45,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 94,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 80,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 견적서 작성 > 요구사항",
+      "text": "8. 금액은 `1,234,000원`처럼 천 단위 구분 기호를 넣어 표시한다.",
+      "item": 46,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 95,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 81,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 견적서 작성 > 요구사항",
+      "text": "9. 고객 이름이 비었거나 이름이 입력된 항목이 하나도 없으면 저장을 막고, 해당 칸 옆에 이유를 표시한다.",
+      "item": 47,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 96,
+      "acceptance": false,
+      "kind": "A",
+      "confirmed": false
+    },
+    {
+      "id": 82,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 견적서 작성 > 요구사항",
+      "text": "10. 저장에 실패하면 입력한 내용을 화면에 유지하고 오류 메시지를 표시한다.",
+      "item": 48,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 97,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 83,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 견적서 작성 > 요구사항",
+      "text": "11. 내 견적서 목록에 고객 이름, 제목, 총액, 견적일을 최신순으로 표시한다.",
+      "item": 49,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 98,
+      "acceptance": false,
+      "kind": "A",
+      "confirmed": false
+    },
+    {
+      "id": 84,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 견적서 작성 > 요구사항",
+      "text": "12. 목록에서 견적서를 열어 고치고 다시 저장할 수 있다.",
+      "item": 50,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 99,
+      "acceptance": false,
+      "kind": "A",
+      "confirmed": false
+    },
+    {
+      "id": 85,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 견적서 작성 > 요구사항",
+      "text": "13. 로컬 실행 방법과 필요한 환경 변수를 `README.md`에 적는다.",
+      "item": 51,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 100,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 86,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 견적서 작성 > 수용 기준",
+      "text": "- [ ] 허용 목록에 있는 이메일은 로그인되고, 없는 이메일은 로그인되지 않는다.",
+      "item": 52,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": true,
+      "at": 102,
+      "acceptance": true,
+      "kind": "B",
+      "confirmed": false
+    },
+    {
+      "id": 87,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 견적서 작성 > 수용 기준",
+      "text": "- [ ] 수량 2 × 단가 500,000원과 수량 1 × 단가 300,000원을 입력하면 공급가액 1,300,000원, 부가세 130,000원, 총액 1,430,000원이 표시된다.",
+      "item": 53,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": true,
+      "at": 103,
+      "acceptance": true,
+      "kind": "A",
+      "confirmed": false
+    },
+    {
+      "id": 88,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 견적서 작성 > 수용 기준",
+      "text": "- [ ] 위 견적서에서 부가세를 끄면 부가세 0원, 총액 1,300,000원이 표시된다.",
+      "item": 54,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": true,
+      "at": 104,
+      "acceptance": true,
+      "kind": "A",
+      "confirmed": false
+    },
+    {
+      "id": 89,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 견적서 작성 > 수용 기준",
+      "text": "- [ ] 공급가액이 10,005원이면 부가세는 1,000원, 총액은 11,005원이다.",
+      "item": 55,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": true,
+      "at": 105,
+      "acceptance": true,
+      "kind": "A",
+      "confirmed": false
+    },
+    {
+      "id": 90,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 견적서 작성 > 수용 기준",
+      "text": "- [ ] 입력을 바꾸면 1초 이내에 총액이 갱신된다.",
+      "item": 56,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": true,
+      "at": 106,
+      "acceptance": true,
+      "kind": "C",
+      "confirmed": false
+    },
+    {
+      "id": 91,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 견적서 작성 > 수용 기준",
+      "text": "- [ ] 고객 이름을 비우고 저장하면 저장되지 않고 고객 이름 칸 옆에 오류가 표시된다.",
+      "item": 57,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": true,
+      "at": 107,
+      "acceptance": true,
+      "kind": "A",
+      "confirmed": false
+    },
+    {
+      "id": 92,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 견적서 작성 > 수용 기준",
+      "text": "- [ ] 저장하고 새로고침한 뒤 목록에서 다시 열면 모든 입력값이 저장한 값과 같다.",
+      "item": 58,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": true,
+      "at": 108,
+      "acceptance": true,
+      "kind": "A",
+      "confirmed": false
+    },
+    {
+      "id": 93,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 견적서 작성 > 수용 기준",
+      "text": "- [ ] 계정 A로 로그인해 계정 B의 견적서 주소를 열면 404가 반환된다.",
+      "item": 59,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": true,
+      "at": 109,
+      "acceptance": true,
+      "kind": "B",
+      "confirmed": false
+    },
+    {
+      "id": 94,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 견적서 작성 > 수용 기준",
+      "text": "- [ ] 계산 규칙의 자동 테스트가 모두 통과한다.",
+      "item": 60,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": true,
+      "at": 110,
+      "acceptance": true,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 95,
+      "where": "6. 페이즈별 요구사항 > Phase 2: 링크 공유 (Phase 1의 저장된 견적서 필요)",
+      "text": "**목표:** 프리랜서가 견적서 링크를 복사해 카톡으로 보내면, 고객이 로그인 없이 열어 본다.",
+      "item": 61,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": true,
+      "at": 112,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 96,
+      "where": "6. 페이즈별 요구사항 > Phase 2: 링크 공유 (Phase 1의 저장된 견적서 필요) > 요구사항",
+      "text": "1. 저장한 견적서 화면에 링크 복사 버튼을 둔다.",
+      "item": 62,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 114,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 97,
+      "where": "6. 페이즈별 요구사항 > Phase 2: 링크 공유 (Phase 1의 저장된 견적서 필요) > 요구사항",
+      "text": "처음 누르면 공유 링크를 만들고 클립보드에 복사한다.",
+      "item": 62,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 115,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 98,
+      "where": "6. 페이즈별 요구사항 > Phase 2: 링크 공유 (Phase 1의 저장된 견적서 필요) > 요구사항",
+      "text": "2. 복사가 끝나면 완료 메시지를 표시한다.",
+      "item": 63,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 116,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 99,
+      "where": "6. 페이즈별 요구사항 > Phase 2: 링크 공유 (Phase 1의 저장된 견적서 필요) > 요구사항",
+      "text": "클립보드를 쓸 수 없으면 직접 복사할 수 있게 링크를 화면에 표시한다.",
+      "item": 63,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 117,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 100,
+      "where": "6. 페이즈별 요구사항 > Phase 2: 링크 공유 (Phase 1의 저장된 견적서 필요) > 요구사항",
+      "text": "3. 같은 견적서의 링크는 다시 복사해도 바뀌지 않는다.",
+      "item": 64,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 118,
+      "acceptance": false,
+      "kind": "A",
+      "confirmed": false
+    },
+    {
+      "id": 101,
+      "where": "6. 페이즈별 요구사항 > Phase 2: 링크 공유 (Phase 1의 저장된 견적서 필요) > 요구사항",
+      "text": "4. 공유 페이지에 내 정보, 고객 이름, 제목, 견적일, 유효기간, 항목 목록, 공급가액, 부가세, 총액, 메모를 표시한다.",
+      "item": 65,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 119,
+      "acceptance": false,
+      "kind": "B",
+      "confirmed": false
+    },
+    {
+      "id": 102,
+      "where": "6. 페이즈별 요구사항 > Phase 2: 링크 공유 (Phase 1의 저장된 견적서 필요) > 요구사항",
+      "text": "5. 공유 페이지는 읽기 전용이다.",
+      "item": 66,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 120,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 103,
+      "where": "6. 페이즈별 요구사항 > Phase 2: 링크 공유 (Phase 1의 저장된 견적서 필요) > 요구사항",
+      "text": "6. 공유한 뒤 견적서를 고치면 같은 링크에서 마지막으로 저장된 내용이 보인다.",
+      "item": 67,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 121,
+      "acceptance": false,
+      "kind": "A",
+      "confirmed": false
+    },
+    {
+      "id": 104,
+      "where": "6. 페이즈별 요구사항 > Phase 2: 링크 공유 (Phase 1의 저장된 견적서 필요) > 요구사항",
+      "text": "7. 공유를 중지할 수 있다.",
+      "item": 68,
+      "own": 0,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 122,
+      "acceptance": false,
+      "kind": "A",
+      "confirmed": false
+    },
+    {
+      "id": 105,
+      "where": "6. 페이즈별 요구사항 > Phase 2: 링크 공유 (Phase 1의 저장된 견적서 필요) > 요구사항",
+      "text": "중지한 링크를 열면 견적 내용 대신 볼 수 없다는 안내를 표시한다.",
+      "item": 68,
+      "own": 0,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 123,
+      "acceptance": false,
+      "kind": "A",
+      "confirmed": false
+    },
+    {
+      "id": 106,
+      "where": "6. 페이즈별 요구사항 > Phase 2: 링크 공유 (Phase 1의 저장된 견적서 필요) > 요구사항",
+      "text": "다시 공유하면 새 링크를 만든다.",
+      "item": 68,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 124,
+      "acceptance": false,
+      "kind": "A",
+      "confirmed": false
+    },
+    {
+      "id": 107,
+      "where": "6. 페이즈별 요구사항 > Phase 2: 링크 공유 (Phase 1의 저장된 견적서 필요) > 요구사항",
+      "text": "8. 유효기간이 지난 견적서도 열리며, 유효기간이 지났다는 문구를 함께 표시한다.",
+      "item": 69,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 125,
+      "acceptance": false,
+      "kind": "A",
+      "confirmed": false
+    },
+    {
+      "id": 108,
+      "where": "6. 페이즈별 요구사항 > Phase 2: 링크 공유 (Phase 1의 저장된 견적서 필요) > 요구사항",
+      "text": "9. 카톡 링크 미리보기에는 견적서 제목과 보낸 사람 이름만 넣고 금액은 넣지 않는다.",
+      "item": 70,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 126,
+      "acceptance": false,
+      "kind": "A",
+      "confirmed": false
+    },
+    {
+      "id": 109,
+      "where": "6. 페이즈별 요구사항 > Phase 2: 링크 공유 (Phase 1의 저장된 견적서 필요) > 요구사항",
+      "text": "10. 견적서 작성 화면을 연 시각과 첫 공유 링크를 만든 시각을 저장한다.",
+      "item": 71,
+      "own": 0,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 127,
+      "acceptance": false,
+      "kind": "B",
+      "confirmed": false
+    },
+    {
+      "id": 110,
+      "where": "6. 페이즈별 요구사항 > Phase 2: 링크 공유 (Phase 1의 저장된 견적서 필요) > 요구사항",
+      "text": "성공 지표를 재는 데 쓴다.",
+      "item": 71,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 128,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 111,
+      "where": "6. 페이즈별 요구사항 > Phase 2: 링크 공유 (Phase 1의 저장된 견적서 필요) > 수용 기준",
+      "text": "- [ ] 로그인하지 않은 브라우저에서 공유 링크를 열면 견적서와 총액이 보이고, 총액은 작성 화면과 같다.",
+      "item": 72,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": true,
+      "at": 130,
+      "acceptance": true,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 112,
+      "where": "6. 페이즈별 요구사항 > Phase 2: 링크 공유 (Phase 1의 저장된 견적서 필요) > 수용 기준",
+      "text": "- [ ] 화면 너비 375px에서 공유 페이지를 열면 가로 스크롤 없이 모든 항목과 총액을 볼 수 있다.",
+      "item": 73,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": true,
+      "at": 131,
+      "acceptance": true,
+      "kind": "C",
+      "confirmed": false
+    },
+    {
+      "id": 113,
+      "where": "6. 페이즈별 요구사항 > Phase 2: 링크 공유 (Phase 1의 저장된 견적서 필요) > 수용 기준",
+      "text": "- [ ] 공유 페이지에 입력 칸, 수정 버튼, 수락 버튼, 결제 버튼이 0개다.",
+      "item": 74,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": true,
+      "at": 132,
+      "acceptance": true,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 114,
+      "where": "6. 페이즈별 요구사항 > Phase 2: 링크 공유 (Phase 1의 저장된 견적서 필요) > 수용 기준",
+      "text": "- [ ] 견적서를 고쳐 저장한 뒤 같은 링크를 새로고침하면 바뀐 내용이 보인다.",
+      "item": 75,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": true,
+      "at": 133,
+      "acceptance": true,
+      "kind": "A",
+      "confirmed": false
+    },
+    {
+      "id": 115,
+      "where": "6. 페이즈별 요구사항 > Phase 2: 링크 공유 (Phase 1의 저장된 견적서 필요) > 수용 기준",
+      "text": "- [ ] 공유를 중지한 링크와 존재하지 않는 토큰은 404를 반환하고 견적 내용을 노출하지 않는다.",
+      "item": 76,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": true,
+      "at": 134,
+      "acceptance": true,
+      "kind": "A",
+      "confirmed": false
+    },
+    {
+      "id": 116,
+      "where": "6. 페이즈별 요구사항 > Phase 2: 링크 공유 (Phase 1의 저장된 견적서 필요) > 수용 기준",
+      "text": "- [ ] 공유 페이지 응답에 `noindex` 설정이 들어 있다.",
+      "item": 77,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": true,
+      "at": 135,
+      "acceptance": true,
+      "kind": "B",
+      "confirmed": false
+    },
+    {
+      "id": 117,
+      "where": "6. 페이즈별 요구사항 > Phase 2: 링크 공유 (Phase 1의 저장된 견적서 필요) > 수용 기준",
+      "text": "- [ ] 첫 공유 링크를 만들면 작성 시작 시각과 링크 생성 시각이 모두 저장된다.",
+      "item": 78,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": true,
+      "at": 136,
+      "acceptance": true,
+      "kind": "B",
+      "confirmed": false
+    },
+    {
+      "id": 118,
+      "where": "6. 페이즈별 요구사항 > Phase 3: PDF 내보내기 (Phase 1의 저장된 견적서와 Phase 2의 견적서 화면 필요)",
+      "text": "**목표:** 프리랜서가 저장한 견적서를 고객에게 보낼 수 있는 PDF 파일로 내려받는다.",
+      "item": 79,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": true,
+      "at": 138,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 119,
+      "where": "6. 페이즈별 요구사항 > Phase 3: PDF 내보내기 (Phase 1의 저장된 견적서와 Phase 2의 견적서 화면 필요) > 요구사항",
+      "text": "1. 저장한 견적서 화면에 PDF 내려받기 버튼을 둔다.",
+      "item": 80,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 140,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 120,
+      "where": "6. 페이즈별 요구사항 > Phase 3: PDF 내보내기 (Phase 1의 저장된 견적서와 Phase 2의 견적서 화면 필요) > 요구사항",
+      "text": "2. PDF에는 공유 페이지와 같은 견적 정보를 A4 세로 크기로 담는다.",
+      "item": 81,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 141,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 121,
+      "where": "6. 페이즈별 요구사항 > Phase 3: PDF 내보내기 (Phase 1의 저장된 견적서와 Phase 2의 견적서 화면 필요) > 요구사항",
+      "text": "3. PDF에 한글 글꼴을 포함해 어느 기기에서나 한글이 표시되게 한다.",
+      "item": 82,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 142,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 122,
+      "where": "6. 페이즈별 요구사항 > Phase 3: PDF 내보내기 (Phase 1의 저장된 견적서와 Phase 2의 견적서 화면 필요) > 요구사항",
+      "text": "4. 항목이 한 쪽을 넘으면 다음 쪽으로 이어지고, 항목 한 줄이 두 쪽에 걸쳐 잘리지 않는다.",
+      "item": 83,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 143,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 123,
+      "where": "6. 페이즈별 요구사항 > Phase 3: PDF 내보내기 (Phase 1의 저장된 견적서와 Phase 2의 견적서 화면 필요) > 요구사항",
+      "text": "5. 파일 이름은 `견적서_고객이름_견적일.pdf` 형식이다.",
+      "item": 84,
+      "own": 0,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 144,
+      "acceptance": false,
+      "kind": "A",
+      "confirmed": false
+    },
+    {
+      "id": 124,
+      "where": "6. 페이즈별 요구사항 > Phase 3: PDF 내보내기 (Phase 1의 저장된 견적서와 Phase 2의 견적서 화면 필요) > 요구사항",
+      "text": "파일 이름에 쓸 수 없는 문자는 `_`로 바꾼다.",
+      "item": 84,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 145,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 125,
+      "where": "6. 페이즈별 요구사항 > Phase 3: PDF 내보내기 (Phase 1의 저장된 견적서와 Phase 2의 견적서 화면 필요) > 요구사항",
+      "text": "6. PDF를 만드는 동안 진행 중임을 표시하고, 실패하면 오류 메시지와 다시 시도 버튼을 표시한다.",
+      "item": 85,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 146,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 126,
+      "where": "6. 페이즈별 요구사항 > Phase 3: PDF 내보내기 (Phase 1의 저장된 견적서와 Phase 2의 견적서 화면 필요) > 요구사항",
+      "text": "7. PDF 내려받기는 로그인한 작성자만 할 수 있다.",
+      "item": 86,
+      "own": 0,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 147,
+      "acceptance": false,
+      "kind": "A",
+      "confirmed": false
+    },
+    {
+      "id": 127,
+      "where": "6. 페이즈별 요구사항 > Phase 3: PDF 내보내기 (Phase 1의 저장된 견적서와 Phase 2의 견적서 화면 필요) > 요구사항",
+      "text": "공유 페이지에는 버튼을 두지 않는다.",
+      "item": 86,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 148,
+      "acceptance": false,
+      "kind": "A",
+      "confirmed": false
+    },
+    {
+      "id": 128,
+      "where": "6. 페이즈별 요구사항 > Phase 3: PDF 내보내기 (Phase 1의 저장된 견적서와 Phase 2의 견적서 화면 필요) > 수용 기준",
+      "text": "- [ ] 항목 10개인 견적서의 PDF가 버튼을 누른 뒤 10초 이내에 내려받아진다.",
+      "item": 87,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": true,
+      "at": 150,
+      "acceptance": true,
+      "kind": "C",
+      "confirmed": false
+    },
+    {
+      "id": 129,
+      "where": "6. 페이즈별 요구사항 > Phase 3: PDF 내보내기 (Phase 1의 저장된 견적서와 Phase 2의 견적서 화면 필요) > 수용 기준",
+      "text": "- [ ] PDF에서 추출한 텍스트에 고객 이름, 모든 항목명, 총액이 한글 깨짐 없이 들어 있다.",
+      "item": 88,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": true,
+      "at": 151,
+      "acceptance": true,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 130,
+      "where": "6. 페이즈별 요구사항 > Phase 3: PDF 내보내기 (Phase 1의 저장된 견적서와 Phase 2의 견적서 화면 필요) > 수용 기준",
+      "text": "- [ ] PDF의 총액이 공유 페이지의 총액과 같다.",
+      "item": 89,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": true,
+      "at": 152,
+      "acceptance": true,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 131,
+      "where": "6. 페이즈별 요구사항 > Phase 3: PDF 내보내기 (Phase 1의 저장된 견적서와 Phase 2의 견적서 화면 필요) > 수용 기준",
+      "text": "- [ ] 항목 50개인 견적서의 PDF가 2쪽 이상으로 만들어지고, 항목 50개가 모두 들어 있다.",
+      "item": 90,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": true,
+      "at": 153,
+      "acceptance": true,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 132,
+      "where": "6. 페이즈별 요구사항 > Phase 3: PDF 내보내기 (Phase 1의 저장된 견적서와 Phase 2의 견적서 화면 필요) > 수용 기준",
+      "text": "- [ ] 로그인하지 않은 상태로 PDF 주소를 요청하면 파일이 반환되지 않는다.",
+      "item": 91,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": true,
+      "at": 154,
+      "acceptance": true,
+      "kind": "A",
+      "confirmed": false
+    },
+    {
+      "id": 133,
+      "where": "7. 성공 지표",
+      "text": "- 견적서 한 장을 작성하기 시작해서 공유 링크가 나올 때까지 5분 이내에 끝난다. (현재 30분)",
+      "item": 92,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 156,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 134,
+      "where": "7. 성공 지표",
+      "text": "- 측정 방법: 초대 사용자가 만든 견적서의 작성 시작 시각과 첫 링크 생성 시각의 차이를 재고, 중앙값이 5분 이내면 달성으로 본다.",
+      "item": 93,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 157,
+      "acceptance": false,
+      "kind": "C",
+      "confirmed": false
+    }
+  ]
+}

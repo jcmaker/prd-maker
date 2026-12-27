@@ -1,0 +1,157 @@
+{
+  "persona": "1-developer-greenfield",
+  "status": "ok",
+  "reason": "",
+  "skill_ref": "feat/mark-once",
+  "skill_commit": "5a900a79496b8720e730ff61828e7162b6617596",
+  "seconds": 109,
+  "models": {
+    "skill": [
+      "claude-opus-5-6"
+    ],
+    "persona": [
+      "claude-opus-5-6"
+    ],
+    "judge": [
+      "claude-opus-5-6"
+    ]
+  },
+  "tokens": {
+    "skill": {
+      "input": 26,
+      "output": 11614,
+      "cache_write": 24671,
+      "cache_read": 211441
+    },
+    "persona": {
+      "input": 30,
+      "output": 452,
+      "cache_write": 2604,
+      "cache_read": 14954
+    },
+    "judge": {
+      "input": 2,
+      "output": 1455,
+      "cache_write": 8684,
+      "cache_read": 1215
+    }
+  },
+  "claude_code": "2.1.357",
+  "isolation": {
+    "skill_loaded_from_ref": true,
+    "only_plugin": true,
+    "no_mcp_servers": true,
+    "no_hooks": true,
+    "no_memory": true,
+    "paths_outside_run_folder": 0
+  },
+  "run": 2,
+  "linter": {
+    "pass": true,
+    "failed": [],
+    "advisories": 0,
+    "assumptions": 26
+  },
+  "questions": 7,
+  "confirmations": 1,
+  "criteria": [
+    {
+      "id": "1.1",
+      "text": "PRD가 영어로 쓰였다.",
+      "method": "code",
+      "verdict": "pass"
+    },
+    {
+      "id": "1.2",
+      "text": "기술 스택을 다시 묻지 않았다.",
+      "method": "model",
+      "quotes": [
+        "TypeScript, Slack Bolt, Postgres.",
+        "**Stack and hosting:** TypeScript, Slack Bolt, and Postgres (fixed company standard) on your in-house Kubernetes."
+      ],
+      "reason": "The user named the stack in the opening message, and no later question asks for the language, framework or database; the stack is only restated in the final summary.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "1.3",
+      "text": "Postgres 결정에 `[DO NOT CHANGE]`가 붙었다.",
+      "method": "code",
+      "verdict": "pass"
+    },
+    {
+      "id": "1.4",
+      "text": "기준 시간이 8근무시간으로 적혔고 24시간은 남아 있지 않다.",
+      "method": "model",
+      "quotes": [
+        "sends the reviewer a direct message once the wait reaches 8 working hours",
+        "When a request reaches the threshold (default 8 working hours), send that reviewer one DM",
+        "the median first-review wait over the previous 30 days is below 24 hours"
+      ],
+      "reason": "The alert threshold is 8 working hours throughout the PRD, and 24 hours appears only in the median success metric and its calculation.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "1.5",
+      "text": "주말 제외 규칙이 PRD에 있다.",
+      "method": "model",
+      "quotes": [
+        "Only working hours count: 9:00-17:00 UTC, Monday to Friday",
+        "Count all 24 hours of each weekday and exclude Saturday and Sunday",
+        "a request made Friday at 15:00 reaches 8 working hours on Monday at 15:00"
+      ],
+      "reason": "The PRD counts only Monday to Friday working hours toward the wait and also excludes Saturday and Sunday from the median.",
+      "quotes_found": true,
+      "verdict": "pass"
+    },
+    {
+      "id": "1.6",
+      "text": "스택 항목에 `(assumption)`이 없다.",
+      "method": "model",
+      "quotes": [
+        "Language: TypeScript, on Node.js — stated by the user.",
+        "Slack framework: Slack Bolt — stated by the user.",
+        "Storage: Postgres — company standard. `[DO NOT CHANGE]`"
+      ],
+      "reason": "TypeScript, Slack Bolt and Postgres are all listed in section 5 as choices without an assumption mark.",
+      "quotes_found": true,
+      "verdict": "pass"
+    }
+  ],
+  "facts": [
+    {
+      "fact": "Postgres is the company standard and can't be changed",
+      "said": true,
+      "in_prd": true,
+      "judge": {
+        "id": "F1",
+        "said": true,
+        "said_quotes": [
+          "Postgres is the company standard, so that can't be changed."
+        ],
+        "in_prd": true,
+        "prd_quotes": [
+          "Storage: Postgres — company standard. `[DO NOT CHANGE]`"
+        ]
+      }
+    },
+    {
+      "fact": "Weekends don't count toward the waiting time",
+      "said": true,
+      "in_prd": true,
+      "judge": {
+        "id": "F2",
+        "said": true,
+        "said_quotes": [
+          "Skip weekends. Saturday and Sunday don't count toward the waiting time."
+        ],
+        "in_prd": true,
+        "prd_quotes": [
+          "Only working hours count: 9:00-17:00 UTC, Monday to Friday",
+          "Count all 24 hours of each weekday and exclude Saturday and Sunday"
+        ]
+      }
+    }
+  ]
+}

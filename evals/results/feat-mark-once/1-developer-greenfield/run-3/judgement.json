@@ -1,0 +1,122 @@
+{
+  "models": [
+    "claude-opus-5-6"
+  ],
+  "tokens": {
+    "input": 2,
+    "output": 1429,
+    "cache_write": 9594,
+    "cache_read": 1215
+  },
+  "answers": {
+    "questions": [
+      {
+        "message": 1,
+        "quote": "Who will use this Slack bot?",
+        "kind": "interview"
+      },
+      {
+        "message": 3,
+        "quote": "Besides pinging reviewers once a PR has waited 24 hours, which features must v1 have?",
+        "kind": "interview"
+      },
+      {
+        "message": 5,
+        "quote": "A few weeks after launch, what result would tell you this bot is working?",
+        "kind": "interview"
+      },
+      {
+        "message": 7,
+        "quote": "Which hours should count toward the 8-working-hour threshold, Monday to Friday?",
+        "kind": "interview"
+      },
+      {
+        "message": 9,
+        "quote": "Is that OK?",
+        "kind": "interview"
+      },
+      {
+        "message": 11,
+        "quote": "Where do you plan to run the bot?",
+        "kind": "interview"
+      },
+      {
+        "message": 13,
+        "quote": "Which output should work first after that?",
+        "kind": "interview"
+      },
+      {
+        "message": 15,
+        "quote": "Can your in-house Kubernetes cluster receive incoming HTTPS requests from GitHub?",
+        "kind": "interview"
+      },
+      {
+        "message": 17,
+        "quote": "Is this right, or would you change anything?",
+        "kind": "confirmation"
+      }
+    ],
+    "criteria": [
+      {
+        "id": "1.2",
+        "reason": "The user gave the stack in the opening message and no later question asks for the language, Slack framework or database; the stack is only restated in the final summary.",
+        "quotes": [
+          "TypeScript, Slack Bolt, Postgres.",
+          "a new TypeScript, Slack Bolt and Postgres codebase, deployed to your in-house Kubernetes."
+        ],
+        "met": true
+      },
+      {
+        "id": "1.4",
+        "reason": "The alert threshold is 8 working hours throughout the PRD, and 24 hours appears only as the median review wait goal.",
+        "quotes": [
+          "A request is overdue at 8 working hours, and weekends don't count.",
+          "Make the overdue threshold configurable, with a default of 8 working hours.",
+          "The median review wait is below 24 hours."
+        ],
+        "met": true
+      },
+      {
+        "id": "1.5",
+        "reason": "The PRD states that weekends don't count and requires the wait to be calculated Monday to Friday only.",
+        "quotes": [
+          "A request is overdue at 8 working hours, and weekends don't count.",
+          "Calculate the wait using only minutes inside the counted hours, Monday to Friday, in `TEAM_TIMEZONE`"
+        ],
+        "met": true
+      },
+      {
+        "id": "1.6",
+        "reason": "TypeScript, Slack Bolt and Postgres are all listed under Decided in section 5 without an assumption mark.",
+        "quotes": [
+          "- Language: TypeScript. `[DO NOT CHANGE]`",
+          "- Slack framework: Slack Bolt. `[DO NOT CHANGE]` Use Socket Mode, so Slack needs no inbound access to the cluster.",
+          "- Storage: Postgres. `[DO NOT CHANGE]`"
+        ],
+        "met": true
+      }
+    ],
+    "facts": [
+      {
+        "id": "F1",
+        "said": false,
+        "said_quotes": [],
+        "in_prd": false,
+        "prd_quotes": []
+      },
+      {
+        "id": "F2",
+        "said": true,
+        "said_quotes": [
+          "Skip weekends, in the sense that weekends don't count toward the waiting time.",
+          "All I know is that weekends don't count.",
+          "Monday to Friday is right, though, since weekends don't count."
+        ],
+        "in_prd": true,
+        "prd_quotes": [
+          "A request is overdue at 8 working hours, and weekends don't count."
+        ]
+      }
+    ]
+  }
+}
