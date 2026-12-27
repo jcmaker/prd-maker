@@ -71,7 +71,8 @@ EMOJI_SELECTOR = rf"(?:(?<={EMOJI_SELECTOR_BASE})|(?<=[#*0-9])(?=\ufe0f\u20e3))\
 HIDDEN = re.compile(
     rf"(?!{EMOJI_JOINER}|{EMOJI_SELECTOR})"
     "[\u202a-\u202e\u2066-\u2069\u200b-\u200f\u2060\ufeff\U000e0000-\U000e007f"
-    "\ufe00-\ufe0f\U000e0100-\U000e01ef\u061c\u00ad\u3164\u2061-\u2064]"
+    "\ufe00-\ufe0f\U000e0100-\U000e01ef\u061c\u00ad\u3164\u2061-\u2064"
+    "\u034f\u180b-\u180f\u206a-\u206f\uffa0\U000e0080-\U000e00ff\U000e01f0-\U000e0fff]"
 )
 # Git's attr.c uses ASCII separators and allows attributes immediately after
 # a quoted path. Its quote.c accepts C-style escapes; an invalid or unterminated
