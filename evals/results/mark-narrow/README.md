@@ -2,6 +2,8 @@
 
 For [#72](https://github.com/jcmaker/prd-maker/issues/72). This file fixes the method. It was committed before any PRD was judged by it. Results go below the line at the end.
 
+**Status, added on 2026-12-27 after the result:** the maintainer merges [#74](https://github.com/jcmaker/prd-maker/pull/74) with the wording as measured, knowing that two of its four targets are missed. That decision does not rest on the values here. The next measurement this file was meant to prepare is not planned; see [what comes next](#what-comes-next). The method below is left as it was fixed.
+
 ## How to read this
 
 - **This does not make [#74](https://github.com/jcmaker/prd-maker/pull/74) pass.** The rule was chosen after its result was known, and with the kinds of missing marks in view that the [review](../mark-once/README.md#independent-review) had listed. The targets of that measurement stay missed.
@@ -222,14 +224,17 @@ Done after the result, by a reviewer who did not run this measurement. **No judg
 - The wording of #74 never named kinds 3 and 4. Without the 6 wrong ones, these two kinds miss 20 of 44 marks in section 6, all others 7 of 41. This can be read as room to improve by wording.
 - But this comparison was made after seeing the result, and the numbers are small.
 
-**What to test next is not decided yet.**
+### What comes next
 
-**To make clear before the next measurement:**
+**Nothing more is tested now.** Two ways that were not tried are kept in [#72](https://github.com/jcmaker/prd-maker/issues/72): wording that names kinds 3 and 4, and one line per phase that lists what is not confirmed. This is taken up again if real users complain. Showing that either one works would need a new measurement, with its targets fixed before the runs.
+
+**Decided by the maintainer on 2026-12-27: what only teammates see is left to the agent.** A teammate who gets no alert at all is still a silent failure (kind 4). This applies from the next time this rule is used. The saved judgements and all values here stay as they are. The skill's wording does not follow it.
+
+**Still to make clear before this rule is used again:**
 
 - trying again after an error: which kind is it, or is it left to the agent?
 - keeping a page out of search engines
 - how a success metric is measured
-- what teammates see
 - how to group a sentence in section 6 that spells out a decision marked in section 5
 
 ### Run and tokens

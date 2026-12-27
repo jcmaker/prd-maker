@@ -176,7 +176,9 @@ python3 evals/decisions.py report --set after --only 1,2,3
 
 ## Result: nine interviews with the new wording
 
-**The change does not reach its goal.** Two of the four targets are missed, and all four had to be met. The share of decisions without a mark is about where it was. An [independent review](#independent-review) confirmed the numbers and the conclusion. The change is not merged; its pull request stays a draft. The same PRDs were judged once more by a narrower rule, to prepare the next measurement: [mark-narrow](../mark-narrow/). That changes nothing here.
+**The change does not reach its goal.** Two of the four targets are missed, and all four had to be met. The share of decisions without a mark is about where it was. An [independent review](#independent-review) confirmed the numbers and the conclusion. The same PRDs were judged once more by a narrower rule: [mark-narrow](../mark-narrow/). That changes nothing here.
+
+**Decided on 2026-12-27, after the result:** the maintainer merges the wording as measured, knowing that the two targets are missed. They stay missed. Nothing more is tested now. Two ways that were not tried are kept in [#72](https://github.com/jcmaker/prd-maker/issues/72), which stays open. This is taken up again if real users complain.
 
 Personas 1, 2 and 3, three runs each, with the skill at `5a900a7`. That commit was pushed and had passed CI before the first interview. Same model (`claude-opus-5-6`), stand-in user, scoring and CLI version (2.1.357) as for v0.2.2. Exactly nine interviews were run: all nine finished, none was repeated, and nothing was changed on the way. The runs are in [feat-mark-once](../feat-mark-once/), the judgements in `after/`.
 
