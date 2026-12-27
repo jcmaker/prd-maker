@@ -12,7 +12,7 @@ Run: put the two font files in one folder, then
 
 It is a drawn demo, not a screen recording. The words are a real Korean test run,
 translated and shortened, with some questions skipped:
-  evals/results/feat-mark-once/2-non-developer-vague/run-1/transcript.json
+  https://github.com/jcmaker/prd-maker-evals/blob/main/results/feat-mark-once/2-non-developer-vague/run-1/transcript.json
 A model played the user in that run. The "message" numbers below count from 0 in its
 "messages" list, and the "line" numbers count from 1 in the PRD.md that the run wrote, in the
 same folder. "/prd-maker" and "PRD.md is ready." were added for the demo.

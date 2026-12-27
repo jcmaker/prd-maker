@@ -9,7 +9,8 @@ Code splits the PRD into items and decides which of them a mark covers. Three
 separate judge sessions decide, for every item, whether the user settled what it
 says. They get the interview and the items with every mark taken out, and are not
 told which version wrote the PRD. The full method, with the rule for calling a
-difference: results/adr-marks/README.md.
+difference:
+https://github.com/jcmaker/prd-maker-evals/blob/main/results/adr-marks/README.md
 """
 
 import json

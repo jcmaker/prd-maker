@@ -4,6 +4,19 @@ Measures the prd-maker skill itself: does a change to `SKILL.md` or `references/
 
 It calls a model and costs tokens, so it is not part of `check-all.sh` or CI. Only the scoring code is tested there (`test_score.py`). After changing the judge's prompt or the note on a criterion, run its known hard cases too, which does call the model: `EVAL_JUDGE=1 python3 evals/test_score.py`. A criterion number instead of 1, such as `EVAL_JUDGE=4.5`, runs only its cases, and `EVAL_JUDGE=questions` only those for counting questions.
 
+## Where the results are
+
+The recorded results are in a separate repository, [prd-maker-evals](https://github.com/jcmaker/prd-maker-evals), so that installing the plugin does not download them. The scripts still read and write `evals/results/`, which git ignores here.
+
+To compare with recorded results, clone that repository next to this one and link its folder, from the root of this repository. If you already have an `evals/results/` folder, move it away first:
+
+```bash
+git clone https://github.com/jcmaker/prd-maker-evals ../prd-maker-evals
+ln -s ../../prd-maker-evals/results evals/results
+```
+
+New results then land in that clone. Add them with a pull request there, and link it in your pull request here.
+
 ## Run one interview
 
 ```bash
@@ -34,7 +47,7 @@ done; done | xargs -P3 -L1 python3 evals/run.py
 python3 evals/score.py "evals/results/$REF"
 ```
 
-The last line writes `summary.md`, with the three runs side by side and their spread. Compare it with [results/v0.2.2/summary.md](results/v0.2.2/summary.md). A difference smaller than the baseline's own spread is not a finding. Use the same `claude` CLI version and model on both sides where you can; `result.json` records both.
+The last line writes `summary.md`, with the three runs side by side and their spread. Compare it with [results/v0.2.2/summary.md](https://github.com/jcmaker/prd-maker-evals/blob/main/results/v0.2.2/summary.md). A difference smaller than the baseline's own spread is not a finding. Use the same `claude` CLI version and model on both sides where you can; `result.json` records both.
 
 Do not rerun until a result looks good. A run that fails or hits a limit is recorded as failed and stays. If a bug in this tooling forces a rerun, say so in the PR. After a fix to `score.py`, delete only `result.json` and run the command again: the interview, the judgement and the list of questions are reused. The model is called only for a `[model]` criterion the saved judgement does not cover, such as one that used to be `[code]`, or for a run without `questions.json`.
 
@@ -58,7 +71,7 @@ To set them against a baseline, baseline first:
 python3 evals/score.py --compare evals/results/v0.2.2 evals/results/no-skill evals/results/v0.2.2--claude-haiku-5-5
 ```
 
-It prints a table and every criterion that failed only in a control, with quotes. It counts the criteria about the skill's own marks, section numbers and messages separately (`SKILL_CONVENTIONS` in `score.py`), because a session without the skill cannot know them. The findings are in [results/controls.md](results/controls.md).
+It prints a table and every criterion that failed only in a control, with quotes. It counts the criteria about the skill's own marks, section numbers and messages separately (`SKILL_CONVENTIONS` in `score.py`), because a session without the skill cannot know them. The findings are in [results/controls.md](https://github.com/jcmaker/prd-maker-evals/blob/main/results/controls.md).
 
 ## Missing marks
 
@@ -66,11 +79,11 @@ It prints a table and every criterion that failed only in a control, with quotes
 python3 evals/marks.py evals/results/v0.2.2/3-oversized-idea/run-1
 ```
 
-It finds what a PRD decides without the user and without an `(가정)` mark, and writes `marks.json` beside the PRD. The number of marks in `summary.md` cannot show that, because it depends on how much was asked. How it counts and how two versions are compared: [results/adr-marks](results/adr-marks/README.md).
+It finds what a PRD decides without the user and without an `(가정)` mark, and writes `marks.json` beside the PRD. The number of marks in `summary.md` cannot show that, because it depends on how much was asked. How it counts and how two versions are compared: [results/adr-marks](https://github.com/jcmaker/prd-maker-evals/blob/main/results/adr-marks/README.md).
 
-Not everything it finds needs a mark. `evals/sentences.py` counts, sentence by sentence, only what the user would notice or what is hard to reverse: [results/mark-criteria](results/mark-criteria/README.md).
+Not everything it finds needs a mark. `evals/sentences.py` counts, sentence by sentence, only what the user would notice or what is hard to reverse: [results/mark-criteria](https://github.com/jcmaker/prd-maker-evals/blob/main/results/mark-criteria/README.md).
 
-`evals/decisions.py` asks the question [#72](https://github.com/jcmaker/prd-maker/issues/72) is about: which decisions need a mark once each, which have none, and which marks nobody needs. How: [results/mark-once](results/mark-once/README.md). `evals/narrow.py` asks the same with a narrower rule: [results/mark-narrow](results/mark-narrow/README.md).
+`evals/decisions.py` asks the question [#72](https://github.com/jcmaker/prd-maker/issues/72) is about: which decisions need a mark once each, which have none, and which marks nobody needs. How: [results/mark-once](https://github.com/jcmaker/prd-maker-evals/blob/main/results/mark-once/README.md). `evals/narrow.py` asks the same with a narrower rule: [results/mark-narrow](https://github.com/jcmaker/prd-maker-evals/blob/main/results/mark-narrow/README.md).
 
 ## Trigger queries
 
@@ -96,7 +109,7 @@ Two separate `claude -p` sessions talk to each other, and a third one judges aft
 - **The end** is the first time the skill hands control back after `PRD.md` exists. If the fixture already holds a `PRD.md`, it is the first time after the skill has changed it. Everything it said since the last answer is the delivery message. Confirming assumptions after delivery is not tested.
 - **Limits**: 25 replies and 30 minutes per interview.
 
-`result.json` has an `isolation` block, read from the skill session's own log. A run with a failed check there counts as failed. `paths_outside_run_folder` is the number of paths in tool calls that point elsewhere; look at the raw log if it is not 0. `skill_loaded_from_ref` needs the skill's text, or its `SKILL.md`, in that log. A skill the user calls directly is not logged, so on a ref without `commands/` reading a file of the skill counts too. A copy of the skill read from anywhere else fails the check. The raw logs stay in a temporary folder that the command prints. Do not commit them: they hold local paths and account details. Local paths, the user name and email addresses are replaced in the committed files.
+`result.json` has an `isolation` block, read from the skill session's own log. A run with a failed check there counts as failed. `paths_outside_run_folder` is the number of paths in tool calls that point elsewhere; look at the raw log if it is not 0. `skill_loaded_from_ref` needs the skill's text, or its `SKILL.md`, in that log. A skill the user calls directly is not logged, so on a ref without `commands/` reading a file of the skill counts too. A copy of the skill read from anywhere else fails the check. The raw logs stay in a temporary folder that the command prints. Do not commit them anywhere: they hold local paths and account details. Local paths, the user name and email addresses are replaced in the result files.
 
 ## Counting rules
 
@@ -106,7 +119,7 @@ Two separate `claude -p` sessions talk to each other, and a third one judges aft
   - A yes or no to one proposal is one question, however many points it has. So is picking from one list. A general question spelled out as named parts counts by its parts.
 - **Final confirmations**: "is this summary right?" is counted separately and is not in the number above, because the skill's limit of 10 is about the interview.
 - A session of its own lists every request with a quote and its kind (`questions.json`). Code does the counting, and a quote counts only if it is really in that message. A message sent through the question tool counts as at least one. `compound_messages` is the number of messages with more than one question. `asked_by_tool` and `asked_in_text` are the messages with a question, by how they were asked.
-- **This is counting method 3** (`question_method` in `result.json`). Method 2 had the same definition, but its prompt could take a detail asked for on a condition for a question. Results without that field are method 1: the judge listed the questions along with everything else, missed some second requests, and a message through the tool was always one. Do not compare counts made with different methods. `questions_method_1` holds the old count of the same interview. To count stored interviews again without changing them: `evals/recount.py`. How well it counts, and the recounted baselines: [results/question-count](results/question-count/README.md).
+- **This is counting method 3** (`question_method` in `result.json`). Method 2 had the same definition, but its prompt could take a detail asked for on a condition for a question. Results without that field are method 1: the judge listed the questions along with everything else, missed some second requests, and a message through the tool was always one. Do not compare counts made with different methods. `questions_method_1` holds the old count of the same interview. To count stored interviews again without changing them: `evals/recount.py`. How well it counts, and the recounted baselines: [results/question-count](https://github.com/jcmaker/prd-maker-evals/blob/main/results/question-count/README.md).
 - **`(가정)`**: the number of lines the linter lists under ASSUMPTIONS. The linter is always the one in your working tree, so two versions get the same ruler.
 - **Tokens**: as the CLI reports them. "All" includes cache reads, which are most of the total and cheap; "output" says more about how much work the skill did.
 

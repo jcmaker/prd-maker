@@ -7,7 +7,8 @@ Usage:
     python3 evals/sentences.py sample [--out DIR] [--verdicts]           # the sentences to check by hand
 
 What needs a mark, how sentences are split, what a mark covers and how the
-sessions are combined: results/mark-criteria/README.md. Code decides what is
+sessions are combined:
+https://github.com/jcmaker/prd-maker-evals/blob/main/results/mark-criteria/README.md. Code decides what is
 marked; the judges never see a mark. `judge` skips the sessions already saved.
 """
 
