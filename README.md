@@ -79,27 +79,7 @@ Each PRD starts with an **instruction header for agents**. The header tells the 
 
 ## How it works
 
-```
-your idea
-      │
-      ▼
-┌───────────────────────────────────────────────┐
-│  /prd-maker                                     │
-│                                                 │
-│  0. Listen    describe what you want to build   │
-│      │                                          │
-│  1. Interview detect skill level → fill the     │
-│      │        8-element checklist (<=10 Qs)     │
-│  2. Confirm   3–5 line summary → you confirm    │
-│      │                                          │
-│  3. Draft     generate the 7-section PRD        │
-│      │                                          │
-│  4. Verify    structure linter + semantic check │
-│      │        → deliver PRD.md                   │
-└──────┼──────────────────────────────────────────┘
-       ▼
-   PRD.md  ──►  hand to any AI coding agent: "build this"
-```
+<img src="assets/how-it-works-en.svg" alt="How prd-maker works: 0 Listen to your idea, 1 Interview you about 8 elements in 10 questions or fewer, 2 Confirm a short summary with you, 3 Draft the 7-section PRD, and 4 Verify it, then you give PRD.md to any AI coding agent" width="720">
 
 `SKILL.md` (45 lines) controls the steps. It loads each reference file only when a step needs it:
 
