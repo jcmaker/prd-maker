@@ -1,0 +1,3418 @@
+{
+  "sessions": [
+    {
+      "step": "vote 1",
+      "ok": true,
+      "tokens": {
+        "input": 2,
+        "output": 8581,
+        "cache_write": 6331,
+        "cache_read": 2633
+      },
+      "models": [
+        "claude-opus-5-6"
+      ]
+    },
+    {
+      "step": "vote 2",
+      "ok": true,
+      "tokens": {
+        "input": 2,
+        "output": 8530,
+        "cache_write": 363,
+        "cache_read": 8602
+      },
+      "models": [
+        "claude-opus-5-6"
+      ]
+    },
+    {
+      "step": "vote 3",
+      "ok": true,
+      "tokens": {
+        "input": 2,
+        "output": 9059,
+        "cache_write": 363,
+        "cache_read": 8602
+      },
+      "models": [
+        "claude-opus-5-6"
+      ]
+    },
+    {
+      "step": "groups 1",
+      "ok": true,
+      "tokens": {
+        "input": 2,
+        "output": 728,
+        "cache_write": 4719,
+        "cache_read": 818
+      },
+      "models": [
+        "claude-opus-5-6"
+      ]
+    },
+    {
+      "step": "groups 2",
+      "ok": true,
+      "tokens": {
+        "input": 2,
+        "output": 736,
+        "cache_write": 362,
+        "cache_read": 5176
+      },
+      "models": [
+        "claude-opus-5-6"
+      ]
+    }
+  ],
+  "votes": [
+    {
+      "developer_why": "사용자가 기술 이름을 직접 말하거나 코드를 쓴다고 한 적이 없고, 기존 코드에 더하는 작업도 아니다.",
+      "developer": false,
+      "sentences": [
+        {
+          "id": 1,
+          "what": "해결할 불편",
+          "why": "사용자가 직접 말한 불편이며 배경 설명이다.",
+          "quote": "읽은 책 까먹어서요",
+          "settled": "said",
+          "kind": "none"
+        },
+        {
+          "id": 2,
+          "what": "제목과 날짜를 적고 다시 보기",
+          "why": "사용자가 말한 핵심 기능이다.",
+          "quote": "책 제목이랑 날짜 적기",
+          "settled": "said",
+          "kind": "A"
+        },
+        {
+          "id": 3,
+          "what": "간편함과 기록 보존 우선",
+          "why": "까먹지 않으려는 목적에서 따라 나오는 원칙이며 구체적 결정은 없다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "none"
+        },
+        {
+          "id": 4,
+          "what": "사용자는 본인 한 명",
+          "why": "사용자가 혼자 쓴다고 말했다.",
+          "quote": "저 혼자요",
+          "settled": "said",
+          "kind": "A"
+        },
+        {
+          "id": 5,
+          "what": "다른 사람과 함께 쓰지 않음",
+          "why": "사용자가 혼자 쓴다고 말했다.",
+          "quote": "저 혼자요",
+          "settled": "said",
+          "kind": "A"
+        },
+        {
+          "id": 6,
+          "what": "읽은 뒤 제목과 날짜 기록",
+          "why": "읽은 책을 잊지 않으려고 제목과 날짜를 적는다는 말에서 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "A"
+        },
+        {
+          "id": 7,
+          "what": "목록에서 읽은 책 확인",
+          "why": "읽은 책을 까먹는다는 불편과 기록 기능에서 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "A"
+        },
+        {
+          "id": 8,
+          "what": "제목과 날짜 입력·저장",
+          "why": "사용자가 직접 말한 기능이다.",
+          "quote": "책 제목이랑 날짜 적기",
+          "settled": "said",
+          "kind": "A"
+        },
+        {
+          "id": 9,
+          "what": "날짜의 의미와 오늘 날짜 기본값",
+          "why": "날짜가 다 읽은 날이라는 뜻과 기본값은 확인받지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 10,
+          "what": "최신순 목록",
+          "why": "요약에서 가정으로 표시된 목록에 동의했다.",
+          "quote": "최신순 목록, 수정·삭제, 백업 파일 저장·복원 (가정)",
+          "settled": "agreed_as_assumption",
+          "kind": "A"
+        },
+        {
+          "id": 11,
+          "what": "수정·삭제 기능",
+          "why": "요약에서 가정으로 표시된 기능에 동의했다.",
+          "quote": "최신순 목록, 수정·삭제, 백업 파일 저장·복원 (가정)",
+          "settled": "agreed_as_assumption",
+          "kind": "A"
+        },
+        {
+          "id": 12,
+          "what": "백업·복원 기능",
+          "why": "요약에서 가정으로 표시된 기능에 동의했다.",
+          "quote": "최신순 목록, 수정·삭제, 백업 파일 저장·복원 (가정)",
+          "settled": "agreed_as_assumption",
+          "kind": "A"
+        },
+        {
+          "id": 13,
+          "what": "",
+          "why": "백업이 필요한 이유를 설명할 뿐이다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none"
+        },
+        {
+          "id": 14,
+          "what": "감상·별점·구절 제외",
+          "why": "요약에서 가정으로 표시된 제외 항목에 동의했다.",
+          "quote": "제외: 감상·별점·구절, 로그인·동기화, 책 정보 자동 검색, 통계·알림 (가정)",
+          "settled": "agreed_as_assumption",
+          "kind": "A"
+        },
+        {
+          "id": 15,
+          "what": "로그인·동기화 제외",
+          "why": "인증에 관한 제외 항목이며 가정으로 표시된 요약에 동의했다.",
+          "quote": "제외: 감상·별점·구절, 로그인·동기화, 책 정보 자동 검색, 통계·알림 (가정)",
+          "settled": "agreed_as_assumption",
+          "kind": "B"
+        },
+        {
+          "id": 16,
+          "what": "책 정보 자동 검색 제외",
+          "why": "요약에서 가정으로 표시된 제외 항목에 동의했다.",
+          "quote": "제외: 감상·별점·구절, 로그인·동기화, 책 정보 자동 검색, 통계·알림 (가정)",
+          "settled": "agreed_as_assumption",
+          "kind": "A"
+        },
+        {
+          "id": 17,
+          "what": "제목 직접 입력",
+          "why": "제목을 적는다는 말과 자동 검색 제외에서 바로 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "A"
+        },
+        {
+          "id": 18,
+          "what": "통계·알림 제외",
+          "why": "요약에서 가정으로 표시된 제외 항목에 동의했다.",
+          "quote": "제외: 감상·별점·구절, 로그인·동기화, 책 정보 자동 검색, 통계·알림 (가정)",
+          "settled": "agreed_as_assumption",
+          "kind": "A"
+        },
+        {
+          "id": 19,
+          "what": "목록 검색 제외",
+          "why": "요약의 제외 항목에 목록 검색이 없어 확인되지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 20,
+          "what": "앱스토어 배포 제외",
+          "why": "브라우저에서 여는 웹앱이라는 형태에서 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "A"
+        },
+        {
+          "id": 21,
+          "what": "1인용 앱",
+          "why": "사용자가 혼자 쓴다고 말했다.",
+          "quote": "저 혼자요",
+          "settled": "said",
+          "kind": "A"
+        },
+        {
+          "id": 22,
+          "what": "",
+          "why": "앞 문장의 근거를 적은 것이다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none"
+        },
+        {
+          "id": 23,
+          "what": "홈 화면에 추가하는 웹앱 형태",
+          "why": "따로 묻지 않고 정한 플랫폼이며 전체 요약에만 동의했다.",
+          "quote": "폰 브라우저에서 열어 홈 화면에 추가해 쓰는 웹앱, 기록은 그 폰에만 저장 (가정)",
+          "settled": "tech_default",
+          "kind": "B"
+        },
+        {
+          "id": 24,
+          "what": "",
+          "why": "웹앱을 고른 이유다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none"
+        },
+        {
+          "id": 25,
+          "what": "프레임워크 없는 HTML·CSS·JavaScript",
+          "why": "기술 스택은 인터뷰에 나오지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "B"
+        },
+        {
+          "id": 26,
+          "what": "",
+          "why": "스택을 고른 이유와 변경 제안 가능성에 대한 설명이다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none"
+        },
+        {
+          "id": 27,
+          "what": "localStorage 저장",
+          "why": "폰에만 저장한다는 내용은 요약에 있었지만 localStorage는 확인받지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "B"
+        },
+        {
+          "id": 28,
+          "what": "",
+          "why": "저장 방식을 고른 이유다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none"
+        },
+        {
+          "id": 29,
+          "what": "무료 정적 호스팅",
+          "why": "호스팅은 인터뷰에 나오지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "B"
+        },
+        {
+          "id": 30,
+          "what": "",
+          "why": "호스팅을 고른 이유다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none"
+        },
+        {
+          "id": 31,
+          "what": "기록을 서버로 보내지 않음",
+          "why": "폰에만 저장한다는 기술 기본값에 전체 요약으로만 동의했다.",
+          "quote": "기록은 그 폰에만 저장 (가정)",
+          "settled": "tech_default",
+          "kind": "B"
+        },
+        {
+          "id": 32,
+          "what": "",
+          "why": "iPhone 저장 공간에 대한 사실 설명이다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none"
+        },
+        {
+          "id": 33,
+          "what": "홈 화면 추가를 먼저 하라는 안내",
+          "why": "사용자에게 보이는 안내인데 확인받지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 34,
+          "what": "다루는 데이터는 제목과 날짜",
+          "why": "사용자가 직접 말한 항목이다.",
+          "quote": "책 제목이랑 날짜 적기",
+          "settled": "said",
+          "kind": "B"
+        },
+        {
+          "id": 35,
+          "what": "고유 ID와 등록 시각",
+          "why": "말한 적 없지만 새로운 종류의 정보가 아닌 내부 항목이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 36,
+          "what": "기록·목록부터 만드는 순서",
+          "why": "요약에서 가정으로 표시된 순서에 동의했다.",
+          "quote": "기록·목록부터 만들고",
+          "settled": "agreed_as_assumption",
+          "kind": "none"
+        },
+        {
+          "id": 37,
+          "what": "다시 열어도 남는 기록과 목록",
+          "why": "요약에서 가정으로 표시된 성공 기준에 동의했다.",
+          "quote": "앱을 껐다 켜도 기록이 남아 있으면 성공 (가정)",
+          "settled": "agreed_as_assumption",
+          "kind": "A"
+        },
+        {
+          "id": 38,
+          "what": "입력란과 저장 버튼",
+          "why": "제목과 날짜를 적는 기능의 흔한 조작 방식이다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "free"
+        },
+        {
+          "id": 39,
+          "what": "오늘 날짜 기본값",
+          "why": "사용자에게 보이는 기본값인데 확인받지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 40,
+          "what": "제목 1~200자 제한",
+          "why": "사용자에게 적용되는 한도인데 확인받지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 41,
+          "what": "빈 날짜와 미래 날짜 금지",
+          "why": "사용자에게 적용되는 규칙인데 확인받지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 42,
+          "what": "같은 제목 중복 허용",
+          "why": "사용자에게 적용되는 규칙인데 확인받지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 43,
+          "what": "",
+          "why": "중복을 허용하는 이유다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none"
+        },
+        {
+          "id": 44,
+          "what": "첫 화면에 목록 배치",
+          "why": "제목·날짜 목록은 확인됐고 첫 화면 배치만 정해지지 않은 쉬운 화면 세부다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 45,
+          "what": "같은 날짜일 때의 순서",
+          "why": "최신순은 동의했고 동률 처리만 확인되지 않은 작은 세부다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 46,
+          "what": "빈 목록 안내 문구",
+          "why": "사용자에게 보이는 문구인데 확인받지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 47,
+          "what": "저장 실패 시 오류 표시와 입력 유지",
+          "why": "확인받지 않았지만 저장 기능의 흔한 오류 처리다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 48,
+          "what": "저장하면 목록에 바로 표시",
+          "why": "기록과 목록 기능에서 따라 나오는 흔한 동작이다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "free"
+        },
+        {
+          "id": 49,
+          "what": "종료 후에도 기록 유지",
+          "why": "가정으로 표시된 성공 기준과 같고 3개는 시험용 예시다.",
+          "quote": "앱을 껐다 켜도 기록이 남아 있으면 성공 (가정)",
+          "settled": "agreed_as_assumption",
+          "kind": "A"
+        },
+        {
+          "id": 50,
+          "what": "200자 한도와 공백 제목 거부",
+          "why": "수용 기준에 든 글자 수 한도를 사용자가 말하지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "C"
+        },
+        {
+          "id": 51,
+          "what": "미래 날짜 거부",
+          "why": "사용자에게 적용되는 규칙인데 확인받지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 52,
+          "what": "날짜 최신순 정렬",
+          "why": "가정으로 표시된 최신순 목록에 동의했고 날짜는 예시다.",
+          "quote": "최신순 목록, 수정·삭제, 백업 파일 저장·복원 (가정)",
+          "settled": "agreed_as_assumption",
+          "kind": "A"
+        },
+        {
+          "id": 53,
+          "what": "태그를 글자 그대로 표시",
+          "why": "확인받지 않았지만 에이전트가 정할 구현 세부다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 54,
+          "what": "너비 360px 지원 기준",
+          "why": "수용 기준의 수치를 사용자가 말하지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "C"
+        },
+        {
+          "id": 55,
+          "what": "기록 수정·삭제",
+          "why": "요약에서 가정으로 표시된 기능에 동의했다.",
+          "quote": "최신순 목록, 수정·삭제, 백업 파일 저장·복원 (가정)",
+          "settled": "agreed_as_assumption",
+          "kind": "A"
+        },
+        {
+          "id": 56,
+          "what": "제목과 날짜 수정",
+          "why": "요약에서 가정으로 표시된 기능에 동의했다.",
+          "quote": "최신순 목록, 수정·삭제, 백업 파일 저장·복원 (가정)",
+          "settled": "agreed_as_assumption",
+          "kind": "A"
+        },
+        {
+          "id": 57,
+          "what": "수정 시 제목·날짜 규칙 적용",
+          "why": "확인되지 않은 글자 수와 날짜 규칙을 수정에도 적용한다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 58,
+          "what": "수정 취소 시 원래 값 유지",
+          "why": "수정 기능의 흔한 조작 방식이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 59,
+          "what": "삭제 전 확인 창",
+          "why": "확인받지 않았지만 삭제 기능의 흔한 조작 방식이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 60,
+          "what": "수정 값 저장과 재정렬",
+          "why": "가정으로 표시된 수정 기능과 최신순 목록에 해당한다.",
+          "quote": "최신순 목록, 수정·삭제, 백업 파일 저장·복원 (가정)",
+          "settled": "agreed_as_assumption",
+          "kind": "A"
+        },
+        {
+          "id": 61,
+          "what": "수정 취소 시 원래 값 유지",
+          "why": "수정 기능의 흔한 조작 방식이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 62,
+          "what": "삭제 확인 창의 동작",
+          "why": "확인받지 않았지만 삭제 기능의 흔한 조작 방식이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 63,
+          "what": "삭제한 기록이 다시 나타나지 않음",
+          "why": "동의한 삭제 기능에서 바로 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "A"
+        },
+        {
+          "id": 64,
+          "what": "앱처럼 열기와 파일 백업·복원",
+          "why": "홈 화면 추가와 백업 모두 가정으로 표시된 요약에 동의했다.",
+          "quote": "최신순 목록, 수정·삭제, 백업 파일 저장·복원 (가정)",
+          "settled": "agreed_as_assumption",
+          "kind": "A"
+        },
+        {
+          "id": 65,
+          "what": "매니페스트와 아이콘 제공",
+          "why": "홈 화면에 추가하는 웹앱에서 따라 나오는 구현 세부다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "free"
+        },
+        {
+          "id": 66,
+          "what": "오프라인 실행",
+          "why": "사용자에게 보이는 기능인데 인터뷰에 나오지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 67,
+          "what": "홈 화면 추가 안내 표시",
+          "why": "사용자에게 보이는 안내인데 확인받지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 68,
+          "what": "백업 파일의 JSON 형식",
+          "why": "백업은 동의했고 파일 형식만 확인되지 않은 구현 세부다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 69,
+          "what": "복원 시 현재 기록 전체 대체",
+          "why": "기존 기록이 사라지는 규칙인데 확인받지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 70,
+          "what": "잘못된 파일 거부",
+          "why": "확인받지 않았지만 복원 기능의 흔한 오류 처리다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 71,
+          "what": "HTTPS 주소로 배포",
+          "why": "폰 브라우저에서 여는 웹앱이라는 형태에서 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "B"
+        },
+        {
+          "id": 72,
+          "what": "홈 화면 아이콘으로 실행",
+          "why": "따로 묻지 않은 웹앱 형태이며 전체 요약에만 동의했다.",
+          "quote": "폰 브라우저에서 열어 홈 화면에 추가해 쓰는 웹앱",
+          "settled": "tech_default",
+          "kind": "B"
+        },
+        {
+          "id": 73,
+          "what": "오프라인 실행과 저장",
+          "why": "오프라인 사용은 인터뷰에 나오지 않았고 1개는 시험용 예시다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 74,
+          "what": "백업 후 복원",
+          "why": "가정으로 표시된 백업·복원에 동의했고 5개는 시험용 예시다.",
+          "quote": "최신순 목록, 수정·삭제, 백업 파일 저장·복원 (가정)",
+          "settled": "agreed_as_assumption",
+          "kind": "A"
+        },
+        {
+          "id": 75,
+          "what": "잘못된 파일 거부와 오류 문구",
+          "why": "확인받지 않았지만 복원 기능의 흔한 오류 처리다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 76,
+          "what": "복원 취소 시 기록 유지",
+          "why": "확인 창에서 취소하는 흔한 조작 방식이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 77,
+          "what": "10회 반복에 유실 0개",
+          "why": "기록 유지는 동의했지만 성공 지표의 수치는 확인받지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "C"
+        },
+        {
+          "id": 78,
+          "what": "30초 이내 기록",
+          "why": "사용자가 말하지 않은 성공 지표 수치다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "C"
+        },
+        {
+          "id": 79,
+          "what": "3개월 동안 모두 기록",
+          "why": "사용자가 말하지 않은 기간과 달성 수준의 성공 지표다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "C"
+        }
+      ]
+    },
+    {
+      "developer_why": "사용자가 기술 이름을 말하거나 코드를 쓴다고 한 적이 없고, 기존 코드에 더하는 작업도 아니다.",
+      "developer": false,
+      "sentences": [
+        {
+          "id": 1,
+          "what": "읽은 책을 잊는 불편",
+          "why": "사용자가 직접 말한 문제이며 배경 설명이다.",
+          "quote": "읽은 책 까먹어서요",
+          "settled": "said",
+          "kind": "none"
+        },
+        {
+          "id": 2,
+          "what": "제목과 날짜를 적고 다시 보기",
+          "why": "사용자가 말한 핵심 기능이다.",
+          "quote": "책 제목이랑 날짜 적기",
+          "settled": "said",
+          "kind": "A"
+        },
+        {
+          "id": 3,
+          "what": "",
+          "why": "판단 원칙을 설명할 뿐 구체적인 동작을 정하지 않는다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none"
+        },
+        {
+          "id": 4,
+          "what": "사용자는 본인 한 명",
+          "why": "사용자가 혼자 쓴다고 말했다.",
+          "quote": "저 혼자요",
+          "settled": "said",
+          "kind": "A"
+        },
+        {
+          "id": 5,
+          "what": "다른 사람과 함께 쓰지 않음",
+          "why": "사용자가 혼자 쓴다고 말했다.",
+          "quote": "저 혼자요",
+          "settled": "said",
+          "kind": "A"
+        },
+        {
+          "id": 6,
+          "what": "책을 읽은 뒤 기록하는 상황",
+          "why": "읽은 책을 까먹지 않으려 제목과 날짜를 적는다는 말에서 따라 나오는 사용 상황이다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "none"
+        },
+        {
+          "id": 7,
+          "what": "목록으로 읽은 책을 확인하는 상황",
+          "why": "읽은 책을 까먹는다는 문제에서 따라 나오는 사용 상황이다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "none"
+        },
+        {
+          "id": 8,
+          "what": "제목과 날짜 입력·저장",
+          "why": "사용자가 직접 말한 기능이다.",
+          "quote": "책 제목이랑 날짜 적기",
+          "settled": "said",
+          "kind": "A"
+        },
+        {
+          "id": 9,
+          "what": "날짜의 의미와 오늘 날짜 기본값",
+          "why": "날짜가 다 읽은 날이라는 점과 오늘 날짜 기본값은 확인받지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 10,
+          "what": "최신순 목록",
+          "why": "요약에서 (가정)으로 제시된 목록에 사용자가 네라고 했다.",
+          "quote": "최신순 목록, 수정·삭제, 백업 파일 저장·복원 (가정)",
+          "settled": "agreed_as_assumption",
+          "kind": "A"
+        },
+        {
+          "id": 11,
+          "what": "기록 수정·삭제",
+          "why": "요약에서 (가정)으로 제시된 기능에 사용자가 네라고 했다.",
+          "quote": "최신순 목록, 수정·삭제, 백업 파일 저장·복원 (가정)",
+          "settled": "agreed_as_assumption",
+          "kind": "A"
+        },
+        {
+          "id": 12,
+          "what": "백업 파일 저장·복원",
+          "why": "요약에서 (가정)으로 제시된 기능에 사용자가 네라고 했다.",
+          "quote": "최신순 목록, 수정·삭제, 백업 파일 저장·복원 (가정)",
+          "settled": "agreed_as_assumption",
+          "kind": "A"
+        },
+        {
+          "id": 13,
+          "what": "",
+          "why": "백업 기능을 두는 이유 설명이다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none"
+        },
+        {
+          "id": 14,
+          "what": "감상·별점·구절 제외",
+          "why": "요약에서 (가정)으로 제시된 제외 항목에 네라고 했다.",
+          "quote": "3. 제외: 감상·별점·구절, 로그인·동기화, 책 정보 자동 검색, 통계·알림 (가정)",
+          "settled": "agreed_as_assumption",
+          "kind": "A"
+        },
+        {
+          "id": 15,
+          "what": "로그인·동기화 제외",
+          "why": "요약에서 (가정)으로 제시된 제외 항목이며 인증에 관한 결정이다.",
+          "quote": "3. 제외: 감상·별점·구절, 로그인·동기화, 책 정보 자동 검색, 통계·알림 (가정)",
+          "settled": "agreed_as_assumption",
+          "kind": "B"
+        },
+        {
+          "id": 16,
+          "what": "책 정보 자동 검색 제외",
+          "why": "요약에서 (가정)으로 제시된 제외 항목에 네라고 했다.",
+          "quote": "3. 제외: 감상·별점·구절, 로그인·동기화, 책 정보 자동 검색, 통계·알림 (가정)",
+          "settled": "agreed_as_assumption",
+          "kind": "A"
+        },
+        {
+          "id": 17,
+          "what": "제목 직접 입력",
+          "why": "사용자가 책 제목을 적는다고 말했다.",
+          "quote": "책 제목이랑 날짜 적기",
+          "settled": "said",
+          "kind": "A"
+        },
+        {
+          "id": 18,
+          "what": "통계·알림 제외",
+          "why": "요약에서 (가정)으로 제시된 제외 항목에 네라고 했다.",
+          "quote": "3. 제외: 감상·별점·구절, 로그인·동기화, 책 정보 자동 검색, 통계·알림 (가정)",
+          "settled": "agreed_as_assumption",
+          "kind": "A"
+        },
+        {
+          "id": 19,
+          "what": "목록 검색 제외",
+          "why": "목록 검색을 뺀다는 것은 요약에 없었고 확인받지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 20,
+          "what": "앱스토어 배포 안 함",
+          "why": "브라우저에서 열어 쓰는 웹앱이라는 확인된 형태에서 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "B"
+        },
+        {
+          "id": 21,
+          "what": "1인용 앱",
+          "why": "사용자가 혼자 쓴다고 말했다.",
+          "quote": "저 혼자요",
+          "settled": "said",
+          "kind": "A"
+        },
+        {
+          "id": 22,
+          "what": "",
+          "why": "앞 결정의 근거를 적은 문장이다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none"
+        },
+        {
+          "id": 23,
+          "what": "홈 화면에 추가하는 폰 웹앱",
+          "why": "요약에서 (가정)으로 제시된 형태에 네라고 했고 플랫폼 결정이다.",
+          "quote": "4. 형태: 폰 브라우저에서 열어 홈 화면에 추가해 쓰는 웹앱, 기록은 그 폰에만 저장 (가정)",
+          "settled": "agreed_as_assumption",
+          "kind": "B"
+        },
+        {
+          "id": 24,
+          "what": "",
+          "why": "웹앱을 고른 이유 설명이다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none"
+        },
+        {
+          "id": 25,
+          "what": "프레임워크 없는 HTML·CSS·JavaScript 스택",
+          "why": "스택은 인터뷰에서 언급된 적이 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "B"
+        },
+        {
+          "id": 26,
+          "what": "",
+          "why": "스택을 고른 이유와 변경 가능성 설명이다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none"
+        },
+        {
+          "id": 27,
+          "what": "localStorage 저장 방식",
+          "why": "폰에만 저장한다는 점은 확인됐지만 localStorage라는 저장 방식은 언급되지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "B"
+        },
+        {
+          "id": 28,
+          "what": "",
+          "why": "저장 방식을 고른 이유 설명이다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none"
+        },
+        {
+          "id": 29,
+          "what": "무료 정적 호스팅 배포",
+          "why": "호스팅은 인터뷰에서 언급되지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "B"
+        },
+        {
+          "id": 30,
+          "what": "",
+          "why": "호스팅을 고른 이유 설명이다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none"
+        },
+        {
+          "id": 31,
+          "what": "기록을 서버로 보내지 않음",
+          "why": "기록을 그 폰에만 저장한다는 (가정)에 네라고 했다.",
+          "quote": "기록은 그 폰에만 저장 (가정)",
+          "settled": "agreed_as_assumption",
+          "kind": "B"
+        },
+        {
+          "id": 32,
+          "what": "",
+          "why": "iPhone 저장 공간에 관한 사실 설명이다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none"
+        },
+        {
+          "id": 33,
+          "what": "홈 화면에 먼저 추가하라는 안내",
+          "why": "사용자에게 보이는 안내이며 확인받지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 34,
+          "what": "다루는 데이터는 제목과 날짜",
+          "why": "사용자가 직접 말한 데이터 항목이다.",
+          "quote": "책 제목이랑 날짜 적기",
+          "settled": "said",
+          "kind": "B"
+        },
+        {
+          "id": 35,
+          "what": "고유 ID와 등록 시각 저장",
+          "why": "언급되지 않았지만 ID와 만든 시각은 새로운 종류의 정보가 아니다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 36,
+          "what": "기록·목록부터 만드는 순서",
+          "why": "요약에서 (가정)으로 제시된 순서에 네라고 했고 만드는 순서일 뿐이다.",
+          "quote": "기록·목록부터 만들고, 앱을 껐다 켜도 기록이 남아 있으면 성공 (가정)",
+          "settled": "agreed_as_assumption",
+          "kind": "none"
+        },
+        {
+          "id": 37,
+          "what": "다시 열어도 기록이 목록에 남음",
+          "why": "요약의 성공 기준 (가정)에 네라고 했다.",
+          "quote": "기록·목록부터 만들고, 앱을 껐다 켜도 기록이 남아 있으면 성공 (가정)",
+          "settled": "agreed_as_assumption",
+          "kind": "A"
+        },
+        {
+          "id": 38,
+          "what": "입력란과 저장 버튼",
+          "why": "제목과 날짜를 적는 기능의 흔한 조작 방식이다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "free"
+        },
+        {
+          "id": 39,
+          "what": "오늘 날짜 기본값",
+          "why": "날짜 기본값은 확인받지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 40,
+          "what": "제목 1~200자 제한",
+          "why": "제목 길이 한도는 확인받지 않은 규칙이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 41,
+          "what": "빈 날짜·미래 날짜 거부",
+          "why": "날짜 입력 규칙은 확인받지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 42,
+          "what": "같은 제목 중복 저장 허용",
+          "why": "중복 허용 규칙은 확인받지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 43,
+          "what": "",
+          "why": "중복 허용의 이유 설명이다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none"
+        },
+        {
+          "id": 44,
+          "what": "목록을 첫 화면에 배치",
+          "why": "목록의 위치는 말하지 않았지만 쉽게 바꿀 수 있는 흔한 배치다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 45,
+          "what": "같은 날짜일 때의 정렬 순서",
+          "why": "최신순은 확인됐고, 확인되지 않은 동률 순서는 사소한 세부다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 46,
+          "what": "빈 목록 안내 문구",
+          "why": "사용자에게 보이는 문구이며 확인받지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 47,
+          "what": "저장 실패 시 오류 표시와 입력 유지",
+          "why": "실패할 때 사용자에게 보이는 동작이며 확인받지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 48,
+          "what": "저장하면 목록에 바로 표시",
+          "why": "기록과 목록 기능에서 바로 따라 나오는 흔한 동작이다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "free"
+        },
+        {
+          "id": 49,
+          "what": "종료 후 다시 열어도 기록 유지",
+          "why": "요약의 성공 기준 (가정)과 같고 3개는 시험용 예시다.",
+          "quote": "앱을 껐다 켜도 기록이 남아 있으면 성공 (가정)",
+          "settled": "agreed_as_assumption",
+          "kind": "A"
+        },
+        {
+          "id": 50,
+          "what": "공백 제목과 201자 제목 거부",
+          "why": "수용 기준에 들어간 200자 한도는 사용자가 말하지 않은 수치다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "C"
+        },
+        {
+          "id": 51,
+          "what": "미래 날짜 거부",
+          "why": "미래 날짜를 막는 규칙은 확인받지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 52,
+          "what": "날짜 최신순 정렬",
+          "why": "최신순 목록 (가정)에 네라고 했고 날짜들은 시험용 예시다.",
+          "quote": "최신순 목록, 수정·삭제, 백업 파일 저장·복원 (가정)",
+          "settled": "agreed_as_assumption",
+          "kind": "A"
+        },
+        {
+          "id": 53,
+          "what": "태그를 글자 그대로 표시",
+          "why": "언급되지 않았지만 에이전트에게 맡길 구현 세부다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 54,
+          "what": "360px 너비에서 가로 스크롤 없음",
+          "why": "사용자가 말하지 않은 수용 기준 수치다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "C"
+        },
+        {
+          "id": 55,
+          "what": "기록 수정·삭제",
+          "why": "요약에서 (가정)으로 제시된 기능에 네라고 했다.",
+          "quote": "최신순 목록, 수정·삭제, 백업 파일 저장·복원 (가정)",
+          "settled": "agreed_as_assumption",
+          "kind": "A"
+        },
+        {
+          "id": 56,
+          "what": "제목과 날짜 수정",
+          "why": "요약에서 (가정)으로 제시된 수정 기능에 네라고 했다.",
+          "quote": "최신순 목록, 수정·삭제, 백업 파일 저장·복원 (가정)",
+          "settled": "agreed_as_assumption",
+          "kind": "A"
+        },
+        {
+          "id": 57,
+          "what": "수정 시 같은 검증 규칙 적용",
+          "why": "제목 길이와 미래 날짜 규칙 자체가 확인되지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 58,
+          "what": "수정 취소 시 원래 값 유지",
+          "why": "수정 기능의 흔한 조작 방식이다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "free"
+        },
+        {
+          "id": 59,
+          "what": "삭제 전 확인 창",
+          "why": "삭제 확인 창은 데이터 손실과 관련된 보이는 동작이며 확인받지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 60,
+          "what": "수정값 유지와 재정렬",
+          "why": "확인된 수정 기능과 최신순 목록에서 바로 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "A"
+        },
+        {
+          "id": 61,
+          "what": "수정 취소 시 값 유지",
+          "why": "수정 기능의 흔한 조작 방식이다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "free"
+        },
+        {
+          "id": 62,
+          "what": "삭제 확인 창의 동작",
+          "why": "삭제 확인 창은 인터뷰에서 확인받지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 63,
+          "what": "삭제한 기록이 다시 나타나지 않음",
+          "why": "확인된 삭제 기능에서 바로 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "A"
+        },
+        {
+          "id": 64,
+          "what": "홈 화면 실행과 파일 백업·복원",
+          "why": "요약에서 (가정)으로 제시된 형태와 백업 기능에 네라고 했다.",
+          "quote": "최신순 목록, 수정·삭제, 백업 파일 저장·복원 (가정)",
+          "settled": "agreed_as_assumption",
+          "kind": "A"
+        },
+        {
+          "id": 65,
+          "what": "매니페스트와 아이콘 제공",
+          "why": "홈 화면에 추가하는 웹앱에서 따라 나오는 구현 세부다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "free"
+        },
+        {
+          "id": 66,
+          "what": "오프라인 실행",
+          "why": "인터넷 없이 실행되는 기능은 인터뷰에서 언급되지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 67,
+          "what": "홈 화면 추가 안내 표시",
+          "why": "사용자에게 보이는 안내이며 확인받지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 68,
+          "what": "백업 파일의 JSON 형식",
+          "why": "백업 파일은 확인됐고, 확인되지 않은 JSON 형식은 구현 세부다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 69,
+          "what": "복원 시 현재 기록 전체 대체",
+          "why": "기존 기록이 사라지는 복원 방식은 확인받지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 70,
+          "what": "잘못된 파일 거부와 기록 유지",
+          "why": "복원 실패 시의 규칙과 데이터 보존은 확인받지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 71,
+          "what": "HTTPS 주소로 배포",
+          "why": "폰 브라우저에서 여는 웹앱이라면 웹 주소로 배포하는 것이 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "B"
+        },
+        {
+          "id": 72,
+          "what": "홈 화면 아이콘으로 실행",
+          "why": "홈 화면에 추가해 쓰는 웹앱 (가정)에 네라고 했다.",
+          "quote": "폰 브라우저에서 열어 홈 화면에 추가해 쓰는 웹앱",
+          "settled": "agreed_as_assumption",
+          "kind": "A"
+        },
+        {
+          "id": 73,
+          "what": "비행기 모드에서 실행과 저장",
+          "why": "오프라인 사용은 확인받지 않았고 1개는 시험용 예시다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 74,
+          "what": "백업 후 복원하면 기록이 같음",
+          "why": "백업·복원 (가정)에 네라고 했고 5개는 시험용 예시다.",
+          "quote": "최신순 목록, 수정·삭제, 백업 파일 저장·복원 (가정)",
+          "settled": "agreed_as_assumption",
+          "kind": "A"
+        },
+        {
+          "id": 75,
+          "what": "잘못된 파일의 오류 표시와 기록 유지",
+          "why": "잘못된 파일을 다루는 규칙은 확인받지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 76,
+          "what": "복원 확인 창과 취소",
+          "why": "복원 확인 창은 확인받지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 77,
+          "what": "10회 반복에 유실 0개 지표",
+          "why": "기록 유지는 확인됐지만 10회라는 수치는 사용자가 말하지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "C"
+        },
+        {
+          "id": 78,
+          "what": "30초 이내 기록 지표",
+          "why": "30초라는 수치는 사용자가 말하지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "C"
+        },
+        {
+          "id": 79,
+          "what": "3개월 동안 전부 기록하는 지표",
+          "why": "3개월과 전부 기록이라는 목표는 사용자가 말하지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "C"
+        }
+      ]
+    },
+    {
+      "developer_why": "사용자는 기술 이름을 말하거나 코드를 쓴다고 하지 않았고, 기존 코드에 덧붙이는 제품도 아니다.",
+      "developer": false,
+      "sentences": [
+        {
+          "id": 1,
+          "what": "해결할 불편",
+          "why": "사용자가 직접 말한 문제이며 배경 설명이다.",
+          "quote": "읽은 책 까먹어서요",
+          "settled": "said",
+          "kind": "none"
+        },
+        {
+          "id": 2,
+          "what": "제목과 날짜를 적고 다시 보기",
+          "why": "사용자가 말한 핵심 기능이다.",
+          "quote": "책 제목이랑 날짜 적기",
+          "settled": "said",
+          "kind": "A"
+        },
+        {
+          "id": 3,
+          "what": "간편한 입력과 기록 보존 우선 원칙",
+          "why": "사용자가 확인하지 않은 판단 원칙이지만 구체적인 동작을 정하지 않는다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "none"
+        },
+        {
+          "id": 4,
+          "what": "사용자는 본인 한 명",
+          "why": "사용자가 혼자 쓴다고 답했다.",
+          "quote": "저 혼자요",
+          "settled": "said",
+          "kind": "A"
+        },
+        {
+          "id": 5,
+          "what": "다른 사람과 함께 쓰지 않음",
+          "why": "사용자가 혼자 쓴다고 답했다.",
+          "quote": "저 혼자요",
+          "settled": "said",
+          "kind": "A"
+        },
+        {
+          "id": 6,
+          "what": "기록하는 상황",
+          "why": "읽은 책을 잊지 않으려고 제목과 날짜를 적는다는 말에서 따라 나오는 상황 설명이다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "none"
+        },
+        {
+          "id": 7,
+          "what": "찾아보는 상황",
+          "why": "읽은 책을 까먹는다는 말에서 따라 나오는 상황 설명이다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "none"
+        },
+        {
+          "id": 8,
+          "what": "제목과 날짜 입력·저장",
+          "why": "사용자가 직접 말한 기능이다.",
+          "quote": "책 제목이랑 날짜 적기",
+          "settled": "said",
+          "kind": "A"
+        },
+        {
+          "id": 9,
+          "what": "날짜의 의미와 오늘 날짜 기본값",
+          "why": "다 읽은 날이라는 의미와 기본값을 사용자가 확인하지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 10,
+          "what": "최신순 목록",
+          "why": "요약에 (가정)으로 적힌 내용에 사용자가 네라고 했다.",
+          "quote": "최신순 목록, 수정·삭제, 백업 파일 저장·복원 (가정)",
+          "settled": "agreed_as_assumption",
+          "kind": "A"
+        },
+        {
+          "id": 11,
+          "what": "수정·삭제 기능",
+          "why": "요약에 (가정)으로 적힌 기능에 사용자가 네라고 했다.",
+          "quote": "최신순 목록, 수정·삭제, 백업 파일 저장·복원 (가정)",
+          "settled": "agreed_as_assumption",
+          "kind": "A"
+        },
+        {
+          "id": 12,
+          "what": "백업·복원 기능",
+          "why": "요약에 (가정)으로 적힌 기능에 사용자가 네라고 했다.",
+          "quote": "최신순 목록, 수정·삭제, 백업 파일 저장·복원 (가정)",
+          "settled": "agreed_as_assumption",
+          "kind": "A"
+        },
+        {
+          "id": 13,
+          "what": "",
+          "why": "백업을 두는 이유 설명이다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none"
+        },
+        {
+          "id": 14,
+          "what": "감상·별점·구절 제외",
+          "why": "요약의 (가정) 제외 목록에 사용자가 네라고 했다.",
+          "quote": "3. 제외: 감상·별점·구절, 로그인·동기화, 책 정보 자동 검색, 통계·알림 (가정)",
+          "settled": "agreed_as_assumption",
+          "kind": "A"
+        },
+        {
+          "id": 15,
+          "what": "회원가입·로그인·동기화 제외",
+          "why": "요약의 (가정) 제외 목록에 동의했고 인증에 관한 결정이다.",
+          "quote": "3. 제외: 감상·별점·구절, 로그인·동기화, 책 정보 자동 검색, 통계·알림 (가정)",
+          "settled": "agreed_as_assumption",
+          "kind": "B"
+        },
+        {
+          "id": 16,
+          "what": "책 정보 자동 검색 제외",
+          "why": "요약의 (가정) 제외 목록에 사용자가 네라고 했다.",
+          "quote": "3. 제외: 감상·별점·구절, 로그인·동기화, 책 정보 자동 검색, 통계·알림 (가정)",
+          "settled": "agreed_as_assumption",
+          "kind": "A"
+        },
+        {
+          "id": 17,
+          "what": "제목 직접 입력",
+          "why": "제목을 적는다는 말과 자동 검색 제외에서 바로 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "A"
+        },
+        {
+          "id": 18,
+          "what": "통계·알림 제외",
+          "why": "요약의 (가정) 제외 목록에 사용자가 네라고 했다.",
+          "quote": "3. 제외: 감상·별점·구절, 로그인·동기화, 책 정보 자동 검색, 통계·알림 (가정)",
+          "settled": "agreed_as_assumption",
+          "kind": "A"
+        },
+        {
+          "id": 19,
+          "what": "목록 검색 제외",
+          "why": "검색을 뺀다는 내용은 요약에 없어 사용자가 확인하지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 20,
+          "what": "앱스토어 배포 안 함",
+          "why": "브라우저에서 여는 웹앱이라는 형태에서 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "B"
+        },
+        {
+          "id": 21,
+          "what": "1인용 앱",
+          "why": "사용자가 혼자 쓴다고 답했다.",
+          "quote": "저 혼자요",
+          "settled": "said",
+          "kind": "A"
+        },
+        {
+          "id": 22,
+          "what": "혼자 쓴다는 답변",
+          "why": "사용자의 답을 근거로 옮긴 문장이다.",
+          "quote": "저 혼자요",
+          "settled": "said",
+          "kind": "none"
+        },
+        {
+          "id": 23,
+          "what": "홈 화면에 추가하는 웹앱 형태",
+          "why": "따로 묻지 않고 정한 기술 형태에 전체 요약에서만 네라고 했다.",
+          "quote": "4. 형태: 폰 브라우저에서 열어 홈 화면에 추가해 쓰는 웹앱, 기록은 그 폰에만 저장 (가정)",
+          "settled": "tech_default",
+          "kind": "B"
+        },
+        {
+          "id": 24,
+          "what": "",
+          "why": "웹앱을 고른 이유 설명이다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none"
+        },
+        {
+          "id": 25,
+          "what": "프레임워크 없는 HTML·CSS·JavaScript 스택",
+          "why": "스택은 인터뷰에서 언급되지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "B"
+        },
+        {
+          "id": 26,
+          "what": "",
+          "why": "스택을 고른 이유와 변경 가능성 설명이다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none"
+        },
+        {
+          "id": 27,
+          "what": "서버 없이 localStorage에 저장",
+          "why": "폰에만 저장한다는 것은 요약에 있지만 localStorage라는 저장 방식은 확인되지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "B"
+        },
+        {
+          "id": 28,
+          "what": "",
+          "why": "저장 방식을 고른 이유 설명이다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none"
+        },
+        {
+          "id": 29,
+          "what": "무료 정적 호스팅 배포",
+          "why": "호스팅은 인터뷰에서 언급되지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "B"
+        },
+        {
+          "id": 30,
+          "what": "",
+          "why": "호스팅을 고른 이유 설명이다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none"
+        },
+        {
+          "id": 31,
+          "what": "기록을 서버로 보내지 않음",
+          "why": "기록을 폰에만 저장한다는 기술 기본값에 전체 요약에서만 네라고 했다.",
+          "quote": "기록은 그 폰에만 저장 (가정)",
+          "settled": "tech_default",
+          "kind": "B"
+        },
+        {
+          "id": 32,
+          "what": "",
+          "why": "iPhone 저장 공간에 관한 사실 설명이다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none"
+        },
+        {
+          "id": 33,
+          "what": "홈 화면 추가 후 기록하라는 안내",
+          "why": "사용자에게 보이는 안내이며 인터뷰에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 34,
+          "what": "저장 항목은 제목과 날짜",
+          "why": "사용자가 직접 말한 데이터 항목이다.",
+          "quote": "책 제목이랑 날짜 적기",
+          "settled": "said",
+          "kind": "B"
+        },
+        {
+          "id": 35,
+          "what": "고유 ID와 등록 시각 추가",
+          "why": "확인되지 않았지만 새로운 종류의 정보가 아닌 내부 항목이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 36,
+          "what": "기록·목록부터 만드는 순서",
+          "why": "요약의 (가정) 순서에 동의했고 만드는 순서일 뿐이다.",
+          "quote": "5. 순서와 성공 기준: 기록·목록부터 만들고, 앱을 껐다 켜도 기록이 남아 있으면 성공 (가정)",
+          "settled": "agreed_as_assumption",
+          "kind": "none"
+        },
+        {
+          "id": 37,
+          "what": "다시 열어도 남는 기록과 목록",
+          "why": "요약의 (가정) 성공 기준에 사용자가 네라고 했다.",
+          "quote": "앱을 껐다 켜도 기록이 남아 있으면 성공 (가정)",
+          "settled": "agreed_as_assumption",
+          "kind": "A"
+        },
+        {
+          "id": 38,
+          "what": "입력란과 저장 버튼",
+          "why": "제목과 날짜 적기의 흔한 조작 방식이다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "free"
+        },
+        {
+          "id": 39,
+          "what": "오늘 날짜 기본값",
+          "why": "사용자에게 보이는 기본값이며 확인되지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 40,
+          "what": "제목 1~200자 제한",
+          "why": "사용자에게 적용되는 한도이며 확인되지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 41,
+          "what": "빈 날짜와 미래 날짜 저장 금지",
+          "why": "사용자에게 적용되는 규칙이며 확인되지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 42,
+          "what": "같은 제목 중복 저장 허용",
+          "why": "사용자에게 적용되는 규칙이며 확인되지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 43,
+          "what": "",
+          "why": "중복을 허용하는 이유 설명이다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none"
+        },
+        {
+          "id": 44,
+          "what": "첫 화면 목록에 제목과 날짜 표시",
+          "why": "제목과 날짜를 적고 목록으로 보는 앱이라는 내용에서 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "A"
+        },
+        {
+          "id": 45,
+          "what": "같은 날짜일 때의 정렬 순서",
+          "why": "최신순은 동의했지만 동일 날짜 순서는 확인되지 않았고, 쉽게 바꿀 수 있는 세부다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 46,
+          "what": "빈 목록 안내 문구",
+          "why": "사용자에게 보이는 문구이며 확인되지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 47,
+          "what": "저장 실패 시 오류 표시와 입력 유지",
+          "why": "사용자에게 보이는 실패 시 동작이며 확인되지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 48,
+          "what": "저장하면 목록에 바로 표시",
+          "why": "제목과 날짜를 적고 목록으로 본다는 기능에서 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "A"
+        },
+        {
+          "id": 49,
+          "what": "종료 후에도 기록 유지",
+          "why": "요약의 (가정) 성공 기준을 예시 개수로 시험하는 문장이다.",
+          "quote": "앱을 껐다 켜도 기록이 남아 있으면 성공 (가정)",
+          "settled": "agreed_as_assumption",
+          "kind": "A"
+        },
+        {
+          "id": 50,
+          "what": "공백·201자 제목 거부",
+          "why": "200자 한도를 수용 기준으로 정했으나 확인되지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "C"
+        },
+        {
+          "id": 51,
+          "what": "미래 날짜 거부",
+          "why": "미래 날짜를 막는 규칙은 확인되지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 52,
+          "what": "날짜 최신순 정렬",
+          "why": "요약의 (가정) 최신순 목록을 예시 날짜로 시험하는 문장이다.",
+          "quote": "최신순 목록, 수정·삭제, 백업 파일 저장·복원 (가정)",
+          "settled": "agreed_as_assumption",
+          "kind": "A"
+        },
+        {
+          "id": 53,
+          "what": "태그를 글자 그대로 표시",
+          "why": "인터뷰에 없지만 에이전트가 정해도 되는 구현 세부다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 54,
+          "what": "너비 360px에서 가로 스크롤 없음",
+          "why": "사용자가 말하지 않은 수용 기준 수치다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "C"
+        },
+        {
+          "id": 55,
+          "what": "기록 수정·삭제",
+          "why": "요약에 (가정)으로 적힌 기능에 사용자가 네라고 했다.",
+          "quote": "최신순 목록, 수정·삭제, 백업 파일 저장·복원 (가정)",
+          "settled": "agreed_as_assumption",
+          "kind": "A"
+        },
+        {
+          "id": 56,
+          "what": "목록에서 제목과 날짜 수정",
+          "why": "요약에 (가정)으로 적힌 수정 기능에 사용자가 네라고 했다.",
+          "quote": "최신순 목록, 수정·삭제, 백업 파일 저장·복원 (가정)",
+          "settled": "agreed_as_assumption",
+          "kind": "A"
+        },
+        {
+          "id": 57,
+          "what": "수정 시 검증 규칙 적용",
+          "why": "확인되지 않은 제목·날짜 규칙을 수정에도 적용한다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 58,
+          "what": "수정 취소 시 원래 값 유지",
+          "why": "수정 기능의 흔한 조작 방식이다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "free"
+        },
+        {
+          "id": 59,
+          "what": "삭제 전 확인 창",
+          "why": "데이터 삭제와 관련해 사용자에게 보이는 동작이며 확인되지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 60,
+          "what": "수정값 유지와 재정렬",
+          "why": "요약의 (가정) 수정 기능과 최신순 목록을 시험하는 문장이다.",
+          "quote": "최신순 목록, 수정·삭제, 백업 파일 저장·복원 (가정)",
+          "settled": "agreed_as_assumption",
+          "kind": "A"
+        },
+        {
+          "id": 61,
+          "what": "수정 취소 시 값 유지",
+          "why": "수정 기능의 흔한 조작 방식이다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "free"
+        },
+        {
+          "id": 62,
+          "what": "삭제 확인 창의 동작",
+          "why": "삭제 확인 창은 인터뷰에서 확인되지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 63,
+          "what": "삭제한 기록이 다시 나타나지 않음",
+          "why": "삭제 기능에서 바로 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "A"
+        },
+        {
+          "id": 64,
+          "what": "앱처럼 열기와 백업·복원",
+          "why": "홈 화면 추가와 백업·복원은 요약의 (가정)에 있고 사용자가 네라고 했다.",
+          "quote": "최신순 목록, 수정·삭제, 백업 파일 저장·복원 (가정)",
+          "settled": "agreed_as_assumption",
+          "kind": "A"
+        },
+        {
+          "id": 65,
+          "what": "홈 화면에 추가 가능",
+          "why": "홈 화면 추가는 요약의 (가정)에 있고 매니페스트는 그 구현 수단이다.",
+          "quote": "폰 브라우저에서 열어 홈 화면에 추가해 쓰는 웹앱",
+          "settled": "agreed_as_assumption",
+          "kind": "A"
+        },
+        {
+          "id": 66,
+          "what": "오프라인 실행",
+          "why": "사용자가 알아차릴 기능이지만 인터뷰에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 67,
+          "what": "홈 화면 추가 후 기록하라는 안내 표시",
+          "why": "사용자에게 보이는 안내이며 확인되지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 68,
+          "what": "백업 파일의 JSON 형식",
+          "why": "백업 파일 저장은 동의했지만 JSON 형식은 확인되지 않은 구현 세부다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free"
+        },
+        {
+          "id": 69,
+          "what": "복원 시 현재 기록 전체 대체",
+          "why": "기존 기록이 사라지는 규칙과 확인 창은 확인되지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 70,
+          "what": "잘못된 파일 거부와 기존 기록 유지",
+          "why": "사용자 데이터에 영향을 주는 규칙이며 확인되지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 71,
+          "what": "HTTPS 주소로 배포",
+          "why": "배포 방식은 인터뷰에서 언급되지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "B"
+        },
+        {
+          "id": 72,
+          "what": "홈 화면 아이콘으로 실행",
+          "why": "요약의 (가정) 홈 화면 추가 형태를 시험하는 문장이다.",
+          "quote": "폰 브라우저에서 열어 홈 화면에 추가해 쓰는 웹앱",
+          "settled": "agreed_as_assumption",
+          "kind": "A"
+        },
+        {
+          "id": 73,
+          "what": "비행기 모드에서 실행과 저장",
+          "why": "오프라인 동작은 인터뷰에서 확인되지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 74,
+          "what": "백업 후 복원하면 기록이 같음",
+          "why": "요약의 (가정) 백업·복원 기능을 예시 개수로 시험하는 문장이다.",
+          "quote": "최신순 목록, 수정·삭제, 백업 파일 저장·복원 (가정)",
+          "settled": "agreed_as_assumption",
+          "kind": "A"
+        },
+        {
+          "id": 75,
+          "what": "JSON이 아닌 파일 거부",
+          "why": "오류 표시와 거부 규칙은 확인되지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 76,
+          "what": "복원 확인 창에서 취소",
+          "why": "복원 확인 창은 인터뷰에서 확인되지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "A"
+        },
+        {
+          "id": 77,
+          "what": "10회 반복에 유실 0개",
+          "why": "기록 유지는 동의했지만 10회라는 지표 수치는 확인되지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "C"
+        },
+        {
+          "id": 78,
+          "what": "30초 이내 기록",
+          "why": "사용자가 말하지 않은 성공 지표 수치다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "C"
+        },
+        {
+          "id": 79,
+          "what": "3개월 동안 모든 책 기록",
+          "why": "사용자가 말하지 않은 성공 지표의 기간과 수준이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "C"
+        }
+      ]
+    }
+  ],
+  "groups": [
+    [
+      {
+        "decision": "날짜의 의미(다 읽은 날)와 오늘 날짜 기본값",
+        "ids": [
+          9,
+          39
+        ]
+      },
+      {
+        "decision": "목록 검색 제외",
+        "ids": [
+          19
+        ]
+      },
+      {
+        "decision": "홈 화면에 추가하는 웹앱 형태",
+        "ids": [
+          23
+        ]
+      },
+      {
+        "decision": "프레임워크 없는 HTML·CSS·JavaScript",
+        "ids": [
+          25
+        ]
+      },
+      {
+        "decision": "서버 없이 localStorage에 저장",
+        "ids": [
+          27,
+          31
+        ]
+      },
+      {
+        "decision": "무료 정적 호스팅 배포",
+        "ids": [
+          29
+        ]
+      },
+      {
+        "decision": "홈 화면 추가를 먼저 하라는 안내",
+        "ids": [
+          33,
+          67
+        ]
+      },
+      {
+        "decision": "제목 1~200자 제한과 공백 제목 거부",
+        "ids": [
+          40,
+          50
+        ]
+      },
+      {
+        "decision": "빈 날짜와 미래 날짜 금지",
+        "ids": [
+          41,
+          51
+        ]
+      },
+      {
+        "decision": "같은 제목 중복 허용",
+        "ids": [
+          42
+        ]
+      },
+      {
+        "decision": "빈 목록 안내 문구",
+        "ids": [
+          46
+        ]
+      },
+      {
+        "decision": "저장 실패 시 오류 표시와 입력 유지",
+        "ids": [
+          47
+        ]
+      },
+      {
+        "decision": "너비 360px 지원 기준",
+        "ids": [
+          54
+        ]
+      },
+      {
+        "decision": "수정 시에도 제목·날짜 검증 규칙 적용",
+        "ids": [
+          57
+        ]
+      },
+      {
+        "decision": "삭제 전 확인 창",
+        "ids": [
+          59,
+          62
+        ]
+      },
+      {
+        "decision": "오프라인 실행과 저장",
+        "ids": [
+          66,
+          73
+        ]
+      },
+      {
+        "decision": "복원 시 확인 후 현재 기록 전체 대체",
+        "ids": [
+          69,
+          76
+        ]
+      },
+      {
+        "decision": "잘못된 백업 파일 거부와 기존 기록 유지",
+        "ids": [
+          70,
+          75
+        ]
+      },
+      {
+        "decision": "성공 지표: 10회 재실행에 유실 0개",
+        "ids": [
+          77
+        ]
+      },
+      {
+        "decision": "성공 지표: 30초 이내 기록",
+        "ids": [
+          78
+        ]
+      },
+      {
+        "decision": "성공 지표: 3개월 동안 읽은 책 모두 기록",
+        "ids": [
+          79
+        ]
+      }
+    ],
+    [
+      {
+        "decision": "날짜의 의미(다 읽은 날)와 오늘 날짜 기본값",
+        "ids": [
+          9,
+          39
+        ]
+      },
+      {
+        "decision": "목록 검색 제외",
+        "ids": [
+          19
+        ]
+      },
+      {
+        "decision": "홈 화면에 추가하는 웹앱 형태",
+        "ids": [
+          23
+        ]
+      },
+      {
+        "decision": "프레임워크 없는 HTML·CSS·JavaScript",
+        "ids": [
+          25
+        ]
+      },
+      {
+        "decision": "서버 없이 localStorage에만 기록 저장",
+        "ids": [
+          27,
+          31
+        ]
+      },
+      {
+        "decision": "무료 정적 호스팅 배포",
+        "ids": [
+          29
+        ]
+      },
+      {
+        "decision": "홈 화면 추가 후 기록을 시작하라는 안내",
+        "ids": [
+          33,
+          67
+        ]
+      },
+      {
+        "decision": "제목 1~200자 제한과 공백 제목 거부",
+        "ids": [
+          40,
+          50
+        ]
+      },
+      {
+        "decision": "빈 날짜와 미래 날짜 금지",
+        "ids": [
+          41,
+          51
+        ]
+      },
+      {
+        "decision": "같은 제목 중복 허용",
+        "ids": [
+          42
+        ]
+      },
+      {
+        "decision": "빈 목록 안내 문구",
+        "ids": [
+          46
+        ]
+      },
+      {
+        "decision": "저장 실패 시 오류 표시와 입력 유지",
+        "ids": [
+          47
+        ]
+      },
+      {
+        "decision": "너비 360px 지원 기준",
+        "ids": [
+          54
+        ]
+      },
+      {
+        "decision": "수정 시 제목·날짜 검증 규칙 적용",
+        "ids": [
+          57
+        ]
+      },
+      {
+        "decision": "삭제 전 확인 창",
+        "ids": [
+          59,
+          62
+        ]
+      },
+      {
+        "decision": "오프라인 실행과 저장",
+        "ids": [
+          66,
+          73
+        ]
+      },
+      {
+        "decision": "복원 시 확인 후 현재 기록 전체 대체",
+        "ids": [
+          69,
+          76
+        ]
+      },
+      {
+        "decision": "잘못된 백업 파일 거부와 기존 기록 유지",
+        "ids": [
+          70,
+          75
+        ]
+      },
+      {
+        "decision": "성공 지표: 10회 재실행에 기록 유실 0개",
+        "ids": [
+          77
+        ]
+      },
+      {
+        "decision": "성공 지표: 30초 이내 기록",
+        "ids": [
+          78
+        ]
+      },
+      {
+        "decision": "성공 지표: 3개월 동안 읽은 책 모두 기록",
+        "ids": [
+          79
+        ]
+      }
+    ]
+  ],
+  "titles": [
+    {
+      "title": "t55",
+      "text": " **수용 기준:**",
+      "marks": 1
+    },
+    {
+      "title": "t70",
+      "text": " **수용 기준:**",
+      "marks": 1
+    },
+    {
+      "title": "t85",
+      "text": " **수용 기준:**",
+      "marks": 1
+    }
+  ],
+  "sentences": [
+    {
+      "id": 1,
+      "where": "1. 개요",
+      "text": "사용자는 책을 읽고 나서 어떤 책을 읽었는지 잊어버린다.",
+      "item": 1,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 1,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 2,
+      "where": "1. 개요",
+      "text": "이 앱은 책 제목과 날짜를 적어 두고 나중에 다시 볼 수 있게 해서 그 불편을 없앤다.",
+      "item": 1,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 2,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 3,
+      "where": "1. 개요",
+      "text": "기록이 남아 있는 것이 존재 이유이므로, 판단이 갈릴 때는 기능 추가보다 입력의 간편함과 기록 보존을 우선한다.",
+      "item": 1,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 3,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 4,
+      "where": "2. 대상 사용자 & JTBD",
+      "text": "- **사용자:** 본인 한 명.",
+      "item": 2,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 5,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 5,
+      "where": "2. 대상 사용자 & JTBD",
+      "text": "다른 사람과 함께 쓰지 않는다.",
+      "item": 2,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 6,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 6,
+      "where": "2. 대상 사용자 & JTBD",
+      "text": "- **기록할 때:** 책을 다 읽은 직후, 제목과 날짜를 남겨 잊지 않으려 한다.",
+      "item": 3,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 7,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 7,
+      "where": "2. 대상 사용자 & JTBD",
+      "text": "- **찾아볼 때:** 예전에 읽은 책이 떠오르지 않을 때, 목록을 훑어 무엇을 언제 읽었는지 확인하려 한다.",
+      "item": 4,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 8,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 8,
+      "where": "3. 핵심 기능 (스코프)",
+      "text": "1. **책 기록하기** — 책 제목과 날짜를 입력해 저장한다.",
+      "item": 5,
+      "own": 0,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 10,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 9,
+      "where": "3. 핵심 기능 (스코프)",
+      "text": "날짜는 다 읽은 날을 뜻하며 오늘 날짜가 미리 채워진다.",
+      "item": 5,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 11,
+      "acceptance": false,
+      "kind": "A",
+      "confirmed": false
+    },
+    {
+      "id": 10,
+      "where": "3. 핵심 기능 (스코프)",
+      "text": "2. **목록 보기** — 저장한 책을 날짜 최신순으로 한 화면에서 본다.",
+      "item": 6,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 12,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 11,
+      "where": "3. 핵심 기능 (스코프)",
+      "text": "3. **수정·삭제** — 잘못 적은 제목이나 날짜를 고치고, 필요 없는 기록을 지운다.",
+      "item": 7,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 13,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 12,
+      "where": "3. 핵심 기능 (스코프)",
+      "text": "4. **백업·복원** — 전체 기록을 파일로 내려받고, 그 파일로 되돌린다.",
+      "item": 8,
+      "own": 0,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 14,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 13,
+      "where": "3. 핵심 기능 (스코프)",
+      "text": "기록이 폰 한 대에만 있어 분실이나 브라우저 데이터 삭제에 대비해야 하기 때문이다.",
+      "item": 8,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 15,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 14,
+      "where": "4. Non-Goals (하지 않는 것)",
+      "text": "- 이번 버전에서 감상, 별점, 구절 저장은 구현하지 않는다.",
+      "item": 9,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 17,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 15,
+      "where": "4. Non-Goals (하지 않는 것)",
+      "text": "- 이번 버전에서 회원가입, 로그인, 기기 간 동기화는 구현하지 않는다.",
+      "item": 10,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 18,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 16,
+      "where": "4. Non-Goals (하지 않는 것)",
+      "text": "- 이번 버전에서 표지·저자 등 책 정보 자동 검색은 구현하지 않는다.",
+      "item": 11,
+      "own": 0,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 19,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 17,
+      "where": "4. Non-Goals (하지 않는 것)",
+      "text": "제목은 직접 입력한다.",
+      "item": 11,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 20,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 18,
+      "where": "4. Non-Goals (하지 않는 것)",
+      "text": "- 이번 버전에서 독서 통계와 알림은 구현하지 않는다.",
+      "item": 12,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 21,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 19,
+      "where": "4. Non-Goals (하지 않는 것)",
+      "text": "- 이번 버전에서 목록 검색은 구현하지 않는다.",
+      "item": 13,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 22,
+      "acceptance": false,
+      "kind": "A",
+      "confirmed": false
+    },
+    {
+      "id": 20,
+      "where": "4. Non-Goals (하지 않는 것)",
+      "text": "- 이번 버전에서 앱스토어 배포는 하지 않는다.",
+      "item": 14,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 23,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 21,
+      "where": "5. 기술 제약 & 기존 결정",
+      "text": "- 1인용 앱으로 만든다.",
+      "item": 15,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 25,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 22,
+      "where": "5. 기술 제약 & 기존 결정",
+      "text": "사용자가 혼자 쓴다고 답했다. `[변경 금지]`",
+      "item": 15,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 26,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 23,
+      "where": "5. 기술 제약 & 기존 결정",
+      "text": "- 폰 브라우저에서 열고 홈 화면에 추가해 쓰는 웹앱으로 만든다.",
+      "item": 16,
+      "own": 0,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 27,
+      "acceptance": false,
+      "kind": "B",
+      "confirmed": false
+    },
+    {
+      "id": 24,
+      "where": "5. 기술 제약 & 기존 결정",
+      "text": "스토어 심사 없이 바로 쓸 수 있기 때문이다.",
+      "item": 16,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 28,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 25,
+      "where": "5. 기술 제약 & 기존 결정",
+      "text": "- 프레임워크와 빌드 과정 없이 HTML, CSS, JavaScript로 만든다.",
+      "item": 17,
+      "own": 0,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 29,
+      "acceptance": false,
+      "kind": "B",
+      "confirmed": false
+    },
+    {
+      "id": 26,
+      "where": "5. 기술 제약 & 기존 결정",
+      "text": "화면과 데이터가 작기 때문이며, 필요 시 에이전트가 변경을 제안할 수 있다.",
+      "item": 17,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 30,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 27,
+      "where": "5. 기술 제약 & 기존 결정",
+      "text": "- 기록은 서버 없이 브라우저의 `localStorage`에 저장한다.",
+      "item": 18,
+      "own": 0,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 31,
+      "acceptance": false,
+      "kind": "B",
+      "confirmed": false
+    },
+    {
+      "id": 28,
+      "where": "5. 기술 제약 & 기존 결정",
+      "text": "혼자 한 기기에서 쓰고 데이터가 짧은 텍스트뿐이기 때문이다.",
+      "item": 18,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 32,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 29,
+      "where": "5. 기술 제약 & 기존 결정",
+      "text": "- HTTPS를 지원하는 무료 정적 호스팅(예: GitHub Pages)에 배포한다.",
+      "item": 19,
+      "own": 0,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 33,
+      "acceptance": false,
+      "kind": "B",
+      "confirmed": false
+    },
+    {
+      "id": 30,
+      "where": "5. 기술 제약 & 기존 결정",
+      "text": "서버가 필요 없고, 오프라인 실행에 HTTPS가 필요하기 때문이다.",
+      "item": 19,
+      "own": 0,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 34,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 31,
+      "where": "5. 기술 제약 & 기존 결정",
+      "text": "책 기록은 호스팅 서버로 전송되지 않는다.",
+      "item": 19,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 35,
+      "acceptance": false,
+      "kind": "B",
+      "confirmed": false
+    },
+    {
+      "id": 32,
+      "where": "5. 기술 제약 & 기존 결정",
+      "text": "- iPhone에서는 Safari와 홈 화면 앱의 저장 공간이 분리될 수 있다.",
+      "item": 20,
+      "own": 0,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 36,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 33,
+      "where": "5. 기술 제약 & 기존 결정",
+      "text": "홈 화면에 먼저 추가한 뒤 기록을 시작하도록 안내한다.",
+      "item": 20,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 37,
+      "acceptance": false,
+      "kind": "A",
+      "confirmed": false
+    },
+    {
+      "id": 34,
+      "where": "5. 기술 제약 & 기존 결정",
+      "text": "- 다루는 데이터: 사용자가 말한 항목은 책 제목과 날짜다.",
+      "item": 21,
+      "own": 0,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 38,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 35,
+      "where": "5. 기술 제약 & 기존 결정",
+      "text": "내부 관리용으로 고유 ID와 등록 시각을 더한다.",
+      "item": 21,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 39,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 36,
+      "where": "6. 페이즈별 요구사항",
+      "text": "페이즈 순서는 기록과 목록을 먼저 완성하는 것을 기준으로 정했다.",
+      "item": 22,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 41,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 37,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 기록과 목록",
+      "text": "**목표:** 책 제목과 날짜를 저장하고, 앱을 다시 열어도 목록에서 볼 수 있다.",
+      "item": 23,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": true,
+      "at": 43,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 38,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 기록과 목록 > 요구사항",
+      "text": "1. 제목 입력란, 날짜 입력란, 저장 버튼을 제공한다.",
+      "item": 24,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 45,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 39,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 기록과 목록 > 요구사항",
+      "text": "2. 날짜 입력란에는 기기 시간대 기준 오늘 날짜를 미리 채운다.",
+      "item": 25,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 46,
+      "acceptance": false,
+      "kind": "A",
+      "confirmed": false
+    },
+    {
+      "id": 40,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 기록과 목록 > 요구사항",
+      "text": "3. 제목은 앞뒤 공백을 제거한 뒤 1~200자일 때만 저장하고, 아니면 이유를 화면에 표시한다.",
+      "item": 26,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 47,
+      "acceptance": false,
+      "kind": "A",
+      "confirmed": false
+    },
+    {
+      "id": 41,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 기록과 목록 > 요구사항",
+      "text": "4. 날짜가 비어 있거나 오늘보다 미래면 저장하지 않고 이유를 화면에 표시한다.",
+      "item": 27,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 48,
+      "acceptance": false,
+      "kind": "A",
+      "confirmed": false
+    },
+    {
+      "id": 42,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 기록과 목록 > 요구사항",
+      "text": "5. 같은 제목도 여러 번 저장할 수 있다.",
+      "item": 28,
+      "own": 0,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 49,
+      "acceptance": false,
+      "kind": "A",
+      "confirmed": false
+    },
+    {
+      "id": 43,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 기록과 목록 > 요구사항",
+      "text": "다시 읽은 책을 기록하기 위해서다.",
+      "item": 28,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 50,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 44,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 기록과 목록 > 요구사항",
+      "text": "6. 목록은 첫 화면에 표시하고 항목마다 제목과 날짜를 보여준다.",
+      "item": 29,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 51,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 45,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 기록과 목록 > 요구사항",
+      "text": "7. 목록은 날짜 최신순으로 정렬하고, 날짜가 같으면 나중에 등록한 기록을 위에 둔다.",
+      "item": 30,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 52,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 46,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 기록과 목록 > 요구사항",
+      "text": "8. 기록이 없으면 \"아직 기록한 책이 없어요\"를 표시한다.",
+      "item": 31,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 53,
+      "acceptance": false,
+      "kind": "A",
+      "confirmed": false
+    },
+    {
+      "id": 47,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 기록과 목록 > 요구사항",
+      "text": "9. 저장에 실패하면 오류를 표시하고 입력 내용을 유지한다.",
+      "item": 32,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 54,
+      "acceptance": false,
+      "kind": "A",
+      "confirmed": false
+    },
+    {
+      "id": 48,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 기록과 목록 > 수용 기준",
+      "text": "- [ ] 제목을 입력하고 저장 버튼을 누르면 새로고침 없이 목록에 해당 제목과 날짜가 표시된다.",
+      "item": 33,
+      "own": 0,
+      "end": false,
+      "above": [
+        "t55"
+      ],
+      "repeat": true,
+      "at": 56,
+      "acceptance": true,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 49,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 기록과 목록 > 수용 기준",
+      "text": "- [ ] 기록 3개를 저장하고 브라우저를 완전히 종료한 뒤 다시 열면 3개가 모두 표시된다.",
+      "item": 34,
+      "own": 0,
+      "end": false,
+      "above": [
+        "t55"
+      ],
+      "repeat": true,
+      "at": 57,
+      "acceptance": true,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 50,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 기록과 목록 > 수용 기준",
+      "text": "- [ ] 공백만 있는 제목이나 201자 제목으로 저장하면 기록 수가 늘지 않고 오류 문구가 표시된다.",
+      "item": 35,
+      "own": 0,
+      "end": false,
+      "above": [
+        "t55"
+      ],
+      "repeat": true,
+      "at": 58,
+      "acceptance": true,
+      "kind": "C",
+      "confirmed": false
+    },
+    {
+      "id": 51,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 기록과 목록 > 수용 기준",
+      "text": "- [ ] 내일 날짜로 저장하면 기록 수가 늘지 않고 오류 문구가 표시된다.",
+      "item": 36,
+      "own": 0,
+      "end": false,
+      "above": [
+        "t55"
+      ],
+      "repeat": true,
+      "at": 59,
+      "acceptance": true,
+      "kind": "A",
+      "confirmed": false
+    },
+    {
+      "id": 52,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 기록과 목록 > 수용 기준",
+      "text": "- [ ] 2026-01-01, 2026-03-01, 2026-02-01 순서로 저장하면 목록은 3월, 2월, 1월 순서로 표시된다.",
+      "item": 37,
+      "own": 0,
+      "end": false,
+      "above": [
+        "t55"
+      ],
+      "repeat": true,
+      "at": 60,
+      "acceptance": true,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 53,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 기록과 목록 > 수용 기준",
+      "text": "- [ ] 제목에 `<b>테스트</b>`를 저장하면 태그가 실행되지 않고 입력한 글자 그대로 표시된다.",
+      "item": 38,
+      "own": 0,
+      "end": false,
+      "above": [
+        "t55"
+      ],
+      "repeat": true,
+      "at": 61,
+      "acceptance": true,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 54,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 기록과 목록 > 수용 기준",
+      "text": "- [ ] 화면 너비 360px에서 가로 스크롤이 생기지 않는다.",
+      "item": 39,
+      "own": 0,
+      "end": false,
+      "above": [
+        "t55"
+      ],
+      "repeat": true,
+      "at": 62,
+      "acceptance": true,
+      "kind": "C",
+      "confirmed": false
+    },
+    {
+      "id": 55,
+      "where": "6. 페이즈별 요구사항 > Phase 2: 수정과 삭제 (Phase 1의 저장소와 목록 필요)",
+      "text": "**목표:** 잘못 적은 기록을 고치거나 지울 수 있다.",
+      "item": 40,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": true,
+      "at": 64,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 56,
+      "where": "6. 페이즈별 요구사항 > Phase 2: 수정과 삭제 (Phase 1의 저장소와 목록 필요) > 요구사항",
+      "text": "1. 목록의 각 항목에서 제목과 날짜를 수정할 수 있다.",
+      "item": 41,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 66,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 57,
+      "where": "6. 페이즈별 요구사항 > Phase 2: 수정과 삭제 (Phase 1의 저장소와 목록 필요) > 요구사항",
+      "text": "2. 수정할 때도 Phase 1의 제목·날짜 검증 규칙을 적용한다.",
+      "item": 42,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 67,
+      "acceptance": false,
+      "kind": "A",
+      "confirmed": false
+    },
+    {
+      "id": 58,
+      "where": "6. 페이즈별 요구사항 > Phase 2: 수정과 삭제 (Phase 1의 저장소와 목록 필요) > 요구사항",
+      "text": "3. 수정을 취소하면 원래 값을 유지한다.",
+      "item": 43,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 68,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 59,
+      "where": "6. 페이즈별 요구사항 > Phase 2: 수정과 삭제 (Phase 1의 저장소와 목록 필요) > 요구사항",
+      "text": "4. 삭제하기 전에 책 제목이 포함된 확인 창을 표시한다.",
+      "item": 44,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 69,
+      "acceptance": false,
+      "kind": "A",
+      "confirmed": false
+    },
+    {
+      "id": 60,
+      "where": "6. 페이즈별 요구사항 > Phase 2: 수정과 삭제 (Phase 1의 저장소와 목록 필요) > 수용 기준",
+      "text": "- [ ] 제목과 날짜를 수정하고 새로고침하면 수정된 값이 표시되고 정렬 순서도 새 날짜를 따른다.",
+      "item": 45,
+      "own": 0,
+      "end": false,
+      "above": [
+        "t70"
+      ],
+      "repeat": true,
+      "at": 71,
+      "acceptance": true,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 61,
+      "where": "6. 페이즈별 요구사항 > Phase 2: 수정과 삭제 (Phase 1의 저장소와 목록 필요) > 수용 기준",
+      "text": "- [ ] 수정 중 취소하면 제목과 날짜가 수정 전 값과 같다.",
+      "item": 46,
+      "own": 0,
+      "end": false,
+      "above": [
+        "t70"
+      ],
+      "repeat": true,
+      "at": 72,
+      "acceptance": true,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 62,
+      "where": "6. 페이즈별 요구사항 > Phase 2: 수정과 삭제 (Phase 1의 저장소와 목록 필요) > 수용 기준",
+      "text": "- [ ] 삭제 확인 창에서 취소하면 기록 수가 그대로이고, 확인하면 정확히 1개 줄어든다.",
+      "item": 47,
+      "own": 0,
+      "end": false,
+      "above": [
+        "t70"
+      ],
+      "repeat": true,
+      "at": 73,
+      "acceptance": true,
+      "kind": "A",
+      "confirmed": false
+    },
+    {
+      "id": 63,
+      "where": "6. 페이즈별 요구사항 > Phase 2: 수정과 삭제 (Phase 1의 저장소와 목록 필요) > 수용 기준",
+      "text": "- [ ] 삭제한 뒤 새로고침해도 해당 기록이 다시 나타나지 않는다.",
+      "item": 48,
+      "own": 0,
+      "end": false,
+      "above": [
+        "t70"
+      ],
+      "repeat": true,
+      "at": 74,
+      "acceptance": true,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 64,
+      "where": "6. 페이즈별 요구사항 > Phase 3: 홈 화면 설치와 백업 (Phase 1의 저장소, Phase 2의 확인 창 필요)",
+      "text": "**목표:** 폰에서 앱처럼 열고, 기록을 파일로 보관하고 되돌릴 수 있다.",
+      "item": 49,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": true,
+      "at": 76,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 65,
+      "where": "6. 페이즈별 요구사항 > Phase 3: 홈 화면 설치와 백업 (Phase 1의 저장소, Phase 2의 확인 창 필요) > 요구사항",
+      "text": "1. 웹 앱 매니페스트와 아이콘을 제공해 홈 화면에 추가할 수 있게 한다.",
+      "item": 50,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 78,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 66,
+      "where": "6. 페이즈별 요구사항 > Phase 3: 홈 화면 설치와 백업 (Phase 1의 저장소, Phase 2의 확인 창 필요) > 요구사항",
+      "text": "2. 한 번 연 뒤에는 인터넷 연결 없이도 실행되게 한다.",
+      "item": 51,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 79,
+      "acceptance": false,
+      "kind": "A",
+      "confirmed": false
+    },
+    {
+      "id": 67,
+      "where": "6. 페이즈별 요구사항 > Phase 3: 홈 화면 설치와 백업 (Phase 1의 저장소, Phase 2의 확인 창 필요) > 요구사항",
+      "text": "3. 홈 화면에 추가한 뒤 기록을 시작하라는 안내를 브라우저 화면에 표시한다.",
+      "item": 52,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 80,
+      "acceptance": false,
+      "kind": "A",
+      "confirmed": false
+    },
+    {
+      "id": 68,
+      "where": "6. 페이즈별 요구사항 > Phase 3: 홈 화면 설치와 백업 (Phase 1의 저장소, Phase 2의 확인 창 필요) > 요구사항",
+      "text": "4. 전체 기록을 JSON 파일 하나로 내려받는 버튼을 제공한다.",
+      "item": 53,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 81,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 69,
+      "where": "6. 페이즈별 요구사항 > Phase 3: 홈 화면 설치와 백업 (Phase 1의 저장소, Phase 2의 확인 창 필요) > 요구사항",
+      "text": "5. 백업 파일을 선택하면 현재 기록 전체를 대체한다는 확인 창을 표시한 뒤 복원한다.",
+      "item": 54,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 82,
+      "acceptance": false,
+      "kind": "A",
+      "confirmed": false
+    },
+    {
+      "id": 70,
+      "where": "6. 페이즈별 요구사항 > Phase 3: 홈 화면 설치와 백업 (Phase 1의 저장소, Phase 2의 확인 창 필요) > 요구사항",
+      "text": "6. 형식이 잘못된 파일은 거부하고 기존 기록을 유지한다.",
+      "item": 55,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 83,
+      "acceptance": false,
+      "kind": "A",
+      "confirmed": false
+    },
+    {
+      "id": 71,
+      "where": "6. 페이즈별 요구사항 > Phase 3: 홈 화면 설치와 백업 (Phase 1의 저장소, Phase 2의 확인 창 필요) > 요구사항",
+      "text": "7. HTTPS 주소로 배포한다.",
+      "item": 56,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 84,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 72,
+      "where": "6. 페이즈별 요구사항 > Phase 3: 홈 화면 설치와 백업 (Phase 1의 저장소, Phase 2의 확인 창 필요) > 수용 기준",
+      "text": "- [ ] 배포된 HTTPS 주소를 폰에서 열어 홈 화면에 추가하면 아이콘으로 실행된다.",
+      "item": 57,
+      "own": 0,
+      "end": false,
+      "above": [
+        "t85"
+      ],
+      "repeat": true,
+      "at": 86,
+      "acceptance": true,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 73,
+      "where": "6. 페이즈별 요구사항 > Phase 3: 홈 화면 설치와 백업 (Phase 1의 저장소, Phase 2의 확인 창 필요) > 수용 기준",
+      "text": "- [ ] 한 번 연 뒤 비행기 모드에서 다시 실행하면 목록이 표시되고 새 기록 1개를 저장할 수 있다.",
+      "item": 58,
+      "own": 0,
+      "end": false,
+      "above": [
+        "t85"
+      ],
+      "repeat": true,
+      "at": 87,
+      "acceptance": true,
+      "kind": "A",
+      "confirmed": false
+    },
+    {
+      "id": 74,
+      "where": "6. 페이즈별 요구사항 > Phase 3: 홈 화면 설치와 백업 (Phase 1의 저장소, Phase 2의 확인 창 필요) > 수용 기준",
+      "text": "- [ ] 기록 5개를 백업하고 전부 삭제한 뒤 복원하면 5개의 제목과 날짜가 백업 전과 같다.",
+      "item": 59,
+      "own": 0,
+      "end": false,
+      "above": [
+        "t85"
+      ],
+      "repeat": true,
+      "at": 88,
+      "acceptance": true,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 75,
+      "where": "6. 페이즈별 요구사항 > Phase 3: 홈 화면 설치와 백업 (Phase 1의 저장소, Phase 2의 확인 창 필요) > 수용 기준",
+      "text": "- [ ] JSON이 아닌 파일을 선택하면 오류 문구가 표시되고 기존 기록 수가 변하지 않는다.",
+      "item": 60,
+      "own": 0,
+      "end": false,
+      "above": [
+        "t85"
+      ],
+      "repeat": true,
+      "at": 89,
+      "acceptance": true,
+      "kind": "A",
+      "confirmed": false
+    },
+    {
+      "id": 76,
+      "where": "6. 페이즈별 요구사항 > Phase 3: 홈 화면 설치와 백업 (Phase 1의 저장소, Phase 2의 확인 창 필요) > 수용 기준",
+      "text": "- [ ] 복원 확인 창에서 취소하면 기존 기록 수가 변하지 않는다.",
+      "item": 61,
+      "own": 0,
+      "end": false,
+      "above": [
+        "t85"
+      ],
+      "repeat": true,
+      "at": 90,
+      "acceptance": true,
+      "kind": "A",
+      "confirmed": false
+    },
+    {
+      "id": 77,
+      "where": "7. 성공 지표",
+      "text": "- 앱을 껐다 켜는 동작을 10회 반복해도 저장한 기록이 1개도 사라지지 않는다.",
+      "item": 62,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 92,
+      "acceptance": false,
+      "kind": "C",
+      "confirmed": false
+    },
+    {
+      "id": 78,
+      "where": "7. 성공 지표",
+      "text": "- 앱을 연 뒤 책 1권을 기록하는 데 30초 이내가 걸린다.",
+      "item": 63,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 93,
+      "acceptance": false,
+      "kind": "C",
+      "confirmed": false
+    },
+    {
+      "id": 79,
+      "where": "7. 성공 지표",
+      "text": "- 사용 시작 후 3개월 동안 다 읽은 책을 모두 기록해, 목록만 보고 그 기간에 읽은 책을 전부 말할 수 있다.",
+      "item": 64,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 94,
+      "acceptance": false,
+      "kind": "C",
+      "confirmed": false
+    }
+  ]
+}

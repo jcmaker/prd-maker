@@ -1,0 +1,3872 @@
+{
+  "yes_confirms": [],
+  "sessions": [
+    {
+      "step": "vote 1",
+      "ok": true,
+      "tokens": {
+        "input": 2,
+        "output": 9806,
+        "cache_write": 8824,
+        "cache_read": 3793
+      },
+      "models": [
+        "claude-opus-5-6"
+      ]
+    },
+    {
+      "step": "vote 2",
+      "ok": true,
+      "tokens": {
+        "input": 2,
+        "output": 9986,
+        "cache_write": 362,
+        "cache_read": 12255
+      },
+      "models": [
+        "claude-opus-5-6"
+      ]
+    },
+    {
+      "step": "vote 3",
+      "ok": true,
+      "tokens": {
+        "input": 2,
+        "output": 9417,
+        "cache_write": 12617,
+        "cache_read": 0
+      },
+      "models": [
+        "claude-opus-5-6"
+      ]
+    },
+    {
+      "step": "groups 1",
+      "ok": true,
+      "tokens": {
+        "input": 2,
+        "output": 656,
+        "cache_write": 5478,
+        "cache_read": 818
+      },
+      "models": [
+        "claude-opus-5-6"
+      ]
+    },
+    {
+      "step": "groups 2",
+      "ok": true,
+      "tokens": {
+        "input": 2,
+        "output": 620,
+        "cache_write": 362,
+        "cache_read": 5934
+      },
+      "models": [
+        "claude-opus-5-6"
+      ]
+    },
+    {
+      "step": "groups 3",
+      "ok": true,
+      "tokens": {
+        "input": 2,
+        "output": 650,
+        "cache_write": 362,
+        "cache_read": 5934
+      },
+      "models": [
+        "claude-opus-5-6"
+      ]
+    }
+  ],
+  "votes": [
+    {
+      "developer_why": "사용자는 빵집 주인이며 기술 이름을 말하거나 코드를 쓴다고 한 적이 없고, 기존 코드에 더하는 제품도 아니다.",
+      "developer": false,
+      "sentences": [
+        {
+          "id": 1,
+          "what": "",
+          "why": "사용자가 말한 현재 상황을 적은 배경이다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none",
+          "team": false
+        },
+        {
+          "id": 2,
+          "what": "도장을 태블릿에서 관리",
+          "why": "쿠폰 분실 문제와 태블릿 사용 답변에서 바로 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 3,
+          "what": "5초 안 적립이 가장 중요",
+          "why": "사용자가 성공 모습으로 직접 고르고 숫자를 말했다.",
+          "quote": "계산하면서 5초 안에 도장을 찍을 수 있으면 돼요.",
+          "settled": "said",
+          "kind": "7",
+          "team": false
+        },
+        {
+          "id": 4,
+          "what": "사장과 알바 2명이 사용",
+          "why": "사용자가 직접 말했다.",
+          "quote": "계산대에서 저랑 알바 2명이 쓸 거예요.",
+          "settled": "said",
+          "kind": "1",
+          "team": false
+        },
+        {
+          "id": 5,
+          "what": "태블릿 한 대 공용",
+          "why": "사용자가 직접 말했다.",
+          "quote": "계산대 옆에 태블릿 한 대 놓고 쓸 거예요.",
+          "settled": "said",
+          "kind": "6",
+          "team": false
+        },
+        {
+          "id": 6,
+          "what": "손님이 뒤 4자리와 이름을 말함",
+          "why": "사용자가 요약을 고치며 뒤 4자리와 이름을 쓰겠다고 했다.",
+          "quote": "손님 정보는 전화번호 전체 말고 뒤 4자리랑 이름, 도장 수를 저장하면 돼요.",
+          "settled": "said",
+          "kind": "1",
+          "team": false
+        },
+        {
+          "id": 7,
+          "what": "도장 10개에 무료 빵",
+          "why": "사용자가 직접 말한 규칙과 목표다.",
+          "quote": "10개 모으면 무료 빵이에요.",
+          "settled": "said",
+          "kind": "1",
+          "team": false
+        },
+        {
+          "id": 8,
+          "what": "손님은 앱을 쓰지 않음",
+          "why": "사용자가 직접 말했다.",
+          "quote": "손님은 앱 안 깔고요.",
+          "settled": "said",
+          "kind": "8",
+          "team": false
+        },
+        {
+          "id": 9,
+          "what": "만드는 순서",
+          "why": "순서는 묻지 않았고 요약에만 가정으로 나오며, 만드는 순서일 뿐이다.",
+          "quote": "이 중 찾기·등록과 적립부터 먼저 만듭니다 `(가정)`.",
+          "settled": "summary_only",
+          "kind": "none",
+          "team": false
+        },
+        {
+          "id": 10,
+          "what": "뒤 4자리로 손님 찾기",
+          "why": "사용자가 요약을 고치며 직접 말했다.",
+          "quote": "손님 찾는 것도 뒤 4자리로 하고요.",
+          "settled": "said",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 11,
+          "what": "같은 뒤 4자리는 모두 보여주고 이름으로 구별",
+          "why": "뒤 4자리로 찾고 이름을 저장한다는 말에서 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 12,
+          "what": "뒤 4자리와 이름으로 등록",
+          "why": "사용자가 저장할 정보를 직접 말했다.",
+          "quote": "손님 정보는 전화번호 전체 말고 뒤 4자리랑 이름, 도장 수를 저장하면 돼요.",
+          "settled": "said",
+          "kind": "6",
+          "team": false
+        },
+        {
+          "id": 13,
+          "what": "동명·같은 뒤 4자리 손님의 중복 등록 금지와 구별 이름",
+          "why": "인터뷰에 없는 등록 규칙으로 손님 응대 방식에 영향을 준다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "1",
+          "team": false
+        },
+        {
+          "id": 14,
+          "what": "버튼 한 번에 도장 1개 증가",
+          "why": "확인된 도장 적립 기능의 흔한 조작 방식이다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 15,
+          "what": "계산 1번에 도장 1개",
+          "why": "사용자가 아직 못 정했다고 했고 요약에 가정으로만 들어갔다.",
+          "quote": "계산 1번에 도장 1개 `(가정)`, 손님 정보는",
+          "settled": "undecided",
+          "kind": "1",
+          "team": false
+        },
+        {
+          "id": 16,
+          "what": "5초 기준을 등록된 손님에게만 적용",
+          "why": "5초는 사용자가 말했지만 등록된 손님으로 한정한 것은 문서가 정했으며 측정 범위의 세부다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 17,
+          "what": "10개 이상이면 사용 버튼 표시",
+          "why": "10개에 무료 빵이라는 규칙에서 바로 따라 나오는 조작이다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 18,
+          "what": "10개 초과 적립과 나머지 도장 이월",
+          "why": "10개를 넘는 도장의 처리는 묻거나 말한 적이 없는 가게 규칙이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "1",
+          "team": false
+        },
+        {
+          "id": 19,
+          "what": "적립 취소 제외",
+          "why": "제외 여부를 묻는 질문에 사용자가 빼도 된다고 답했다.",
+          "quote": "나머지도 다 빼도 돼요.",
+          "settled": "agreed",
+          "kind": "8",
+          "team": false
+        },
+        {
+          "id": 20,
+          "what": "버튼 연타 중복 적립 방지",
+          "why": "인터뷰에 없지만 흔한 오류 방지 구현이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 21,
+          "what": "종이 쿠폰 옮기기 제외",
+          "why": "제외 여부를 묻는 질문에 사용자가 동의했다.",
+          "quote": "나머지도 다 빼도 돼요.",
+          "settled": "agreed",
+          "kind": "8",
+          "team": false
+        },
+        {
+          "id": 22,
+          "what": "새 손님은 도장 0개로 시작",
+          "why": "종이 쿠폰 옮기기를 뺀 데서 바로 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "1",
+          "team": false
+        },
+        {
+          "id": 23,
+          "what": "적립 기록·단골 목록 제외",
+          "why": "제외 여부를 묻는 질문에 사용자가 동의했다.",
+          "quote": "나머지도 다 빼도 돼요.",
+          "settled": "agreed",
+          "kind": "8",
+          "team": false
+        },
+        {
+          "id": 24,
+          "what": "손님용 앱·확인 화면 제외",
+          "why": "제외 여부를 묻는 질문에 사용자가 동의했다.",
+          "quote": "나머지도 다 빼도 돼요.",
+          "settled": "agreed",
+          "kind": "8",
+          "team": false
+        },
+        {
+          "id": 25,
+          "what": "문자·카카오톡 발송 제외",
+          "why": "사용자가 문자 발송은 필요 없고 나머지도 빼도 된다고 했다.",
+          "quote": "네, 결제랑 문자 발송은 필요 없어요. 나머지도 다 빼도 돼요.",
+          "settled": "said",
+          "kind": "8",
+          "team": false
+        },
+        {
+          "id": 26,
+          "what": "결제·포스 연동 제외",
+          "why": "사용자가 결제는 필요 없고 나머지도 빼도 된다고 했다.",
+          "quote": "네, 결제랑 문자 발송은 필요 없어요. 나머지도 다 빼도 돼요.",
+          "settled": "said",
+          "kind": "8",
+          "team": false
+        },
+        {
+          "id": 27,
+          "what": "손님 정보 수정·삭제 화면 제외",
+          "why": "묻지도 요약하지도 않은 제외 범위다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "8",
+          "team": false
+        },
+        {
+          "id": 28,
+          "what": "삭제 요청 시 데이터베이스에서 직접 삭제",
+          "why": "손님 자료 삭제 방식은 인터뷰에 나온 적이 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "5",
+          "team": false
+        },
+        {
+          "id": 29,
+          "what": "적립 규칙 설정 화면 제외",
+          "why": "규칙을 코드에서만 바꾼다는 것은 사용자에게 묻지 않은 제외다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "8",
+          "team": false
+        },
+        {
+          "id": 30,
+          "what": "직원별 계정 없이 공용 사용",
+          "why": "인증 방식은 묻지 않았고 요약의 공용 비밀번호 하나로만 나온다.",
+          "quote": "태블릿은 공용 비밀번호 하나로 잠금 `(가정)`",
+          "settled": "summary_only",
+          "kind": "6",
+          "team": false
+        },
+        {
+          "id": 31,
+          "what": "태블릿 한 대",
+          "why": "사용자가 직접 말했다.",
+          "quote": "계산대 옆에 태블릿 한 대 놓고 쓸 거예요.",
+          "settled": "said",
+          "kind": "6",
+          "team": false
+        },
+        {
+          "id": 32,
+          "what": "저장하는 손님 정보 목록",
+          "why": "사용자가 요약을 고치며 직접 정했다.",
+          "quote": "손님 정보는 전화번호 전체 말고 뒤 4자리랑 이름, 도장 수를 저장하면 돼요.",
+          "settled": "said",
+          "kind": "6",
+          "team": false
+        },
+        {
+          "id": 33,
+          "what": "전화번호 전체 미저장",
+          "why": "사용자가 전화번호 전체 말고 뒤 4자리라고 고쳤다.",
+          "quote": "전화번호 전체 말고 뒤 4자리랑 이름, 도장 수를 저장하면 돼요.",
+          "settled": "said",
+          "kind": "6",
+          "team": false
+        },
+        {
+          "id": 34,
+          "what": "브라우저 웹앱 형태",
+          "why": "제품 형태는 묻지도 요약하지도 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "6",
+          "team": false
+        },
+        {
+          "id": 35,
+          "what": "TypeScript, React, Cloudflare Workers 스택",
+          "why": "스택은 인터뷰와 요약 어디에도 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "6",
+          "team": false
+        },
+        {
+          "id": 36,
+          "what": "Cloudflare 호스팅과 D1 저장",
+          "why": "호스팅과 저장 위치는 인터뷰와 요약 어디에도 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "6",
+          "team": false
+        },
+        {
+          "id": 37,
+          "what": "",
+          "why": "배포 전 확인할 일을 적은 것으로 제품에 대한 결정이 아니다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none",
+          "team": false
+        },
+        {
+          "id": 38,
+          "what": "오프라인 적립 미지원",
+          "why": "인터넷이 끊기면 적립할 수 없다는 범위 제외를 사용자에게 묻지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "8",
+          "team": false
+        },
+        {
+          "id": 39,
+          "what": "공용 비밀번호 하나로 잠금",
+          "why": "묻지 않았고 요약에 가정으로만 나온 인증 결정이다.",
+          "quote": "태블릿은 공용 비밀번호 하나로 잠금 `(가정)`",
+          "settled": "summary_only",
+          "kind": "6",
+          "team": false
+        },
+        {
+          "id": 40,
+          "what": "로그인 30일 유지와 비밀번호 관리 방식",
+          "why": "요약에도 없는 인증 세부 결정이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "6",
+          "team": false
+        },
+        {
+          "id": 41,
+          "what": "손님 찾기·등록·적립",
+          "why": "확인된 기본 기능을 다시 적은 목표다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 42,
+          "what": "비밀번호 로그인 전 접근 차단",
+          "why": "비밀번호 잠금은 요약에만 나온 인증 결정이다.",
+          "quote": "태블릿은 공용 비밀번호 하나로 잠금 `(가정)`",
+          "settled": "summary_only",
+          "kind": "6",
+          "team": false
+        },
+        {
+          "id": 43,
+          "what": "비밀번호 5회 오류 시 1분 차단",
+          "why": "인터뷰에 없지만 쉽게 바꿀 수 있는 보안 구현 세부다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 44,
+          "what": "첫 화면 숫자 키패드",
+          "why": "인터뷰에 없는 화면 구성이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 45,
+          "what": "네 자리 입력 시 자동 검색",
+          "why": "인터뷰에 없는 조작 방식의 세부다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 46,
+          "what": "검색 결과 구성",
+          "why": "뒤 4자리 검색과 적립 기능에서 따라 나오는 화면 구성이다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 47,
+          "what": "새 손님 등록 버튼 상시 표시",
+          "why": "인터뷰에 없는 화면 배치 세부다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 48,
+          "what": "",
+          "why": "앞 요구사항의 이유를 설명한다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none",
+          "team": false
+        },
+        {
+          "id": 49,
+          "what": "등록 화면에 뒤 4자리 자동 채움",
+          "why": "인터뷰에 없는 등록 조작의 세부다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 50,
+          "what": "이름 빈칸 저장 불가",
+          "why": "인터뷰에 없지만 흔한 입력 검사다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 51,
+          "what": "뒤 4자리와 이름이 같으면 등록 거부",
+          "why": "인터뷰에 없는 손님 등록 규칙이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "1",
+          "team": false
+        },
+        {
+          "id": 52,
+          "what": "등록 후 도장 0개 손님 표시",
+          "why": "종이 쿠폰 옮기기를 뺀 것과 적립 기능에서 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 53,
+          "what": "적립 완료 표시 후 첫 화면 복귀",
+          "why": "인터뷰에 없는 화면 흐름 세부다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 54,
+          "what": "중복 적립 요청 방지",
+          "why": "인터뷰에 없는 눈에 보이지 않는 구현 세부다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 55,
+          "what": "적립 실패 안내와 다시 시도",
+          "why": "인터뷰에 없지만 실패를 알리는 흔한 처리다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 56,
+          "what": "도장 규칙 값을 코드 한 곳에 정의",
+          "why": "인터뷰에 없는 코드 구조 세부다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 57,
+          "what": "",
+          "why": "앞 요구사항의 이유를 설명한다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none",
+          "team": false
+        },
+        {
+          "id": 58,
+          "what": "미로그인 API 호출에 401 응답",
+          "why": "인터뷰에 없는 시험용 구현 세부다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 59,
+          "what": "추가 터치 없는 자동 검색",
+          "why": "인터뷰에 없는 조작 방식의 시험 기준이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 60,
+          "what": "같은 뒤 4자리 손님 모두 표시",
+          "why": "뒤 4자리로 찾고 이름을 저장한다는 말에서 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 61,
+          "what": "뒤 4자리와 이름이 같으면 등록 거부",
+          "why": "인터뷰에 없는 등록 규칙을 시험 기준으로 되풀이한다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "1",
+          "team": false
+        },
+        {
+          "id": 62,
+          "what": "총 5번 터치로 적립",
+          "why": "인터뷰에 없는 누르는 횟수의 시험 기준이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 63,
+          "what": "요청 1초 이내 반영",
+          "why": "인터뷰에 없는 시험용 성능 숫자다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 64,
+          "what": "연타 시 도장 1개만 증가",
+          "why": "인터뷰에 없는 중복 방지 구현의 시험 기준이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 65,
+          "what": "인터넷 끊김 시 실패 안내",
+          "why": "인터뷰에 없지만 실패를 알리는 흔한 처리의 시험 기준이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 66,
+          "what": "브라우저 데이터를 지워도 도장 유지",
+          "why": "도장이 사라지는 문제를 없애려는 확인된 목적에서 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "5",
+          "team": false
+        },
+        {
+          "id": 67,
+          "what": "전화번호는 뒤 4자리만 저장",
+          "why": "사용자가 요약을 고치며 직접 말했다.",
+          "quote": "전화번호 전체 말고 뒤 4자리랑 이름, 도장 수를 저장하면 돼요.",
+          "settled": "said",
+          "kind": "6",
+          "team": false
+        },
+        {
+          "id": 68,
+          "what": "지원 화면 크기",
+          "why": "인터뷰에 없는 화면 너비 시험 기준이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 69,
+          "what": "도장 10개로 무료 빵 사용",
+          "why": "사용자가 10개에 무료 빵이라고 직접 말했다.",
+          "quote": "10개 모으면 무료 빵이에요.",
+          "settled": "said",
+          "kind": "1",
+          "team": false
+        },
+        {
+          "id": 70,
+          "what": "10개 이상이면 사용 버튼 표시",
+          "why": "10개에 무료 빵이라는 규칙에서 따라 나오는 조작이다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 71,
+          "what": "10개가 된 그 자리에서 바로 무료 빵 사용 가능",
+          "why": "언제부터 무료 빵을 쓸 수 있는지는 묻지 않은 가게 규칙이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "1",
+          "team": false
+        },
+        {
+          "id": 72,
+          "what": "무료 빵을 다음 방문으로 미룰 수 있음",
+          "why": "무료 빵의 사용 시점과 이월은 인터뷰에 없는 가게 규칙이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "1",
+          "team": false
+        },
+        {
+          "id": 73,
+          "what": "사용 전 한 번 더 확인",
+          "why": "인터뷰에 없는 흔한 확인 절차다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 74,
+          "what": "",
+          "why": "앞 요구사항의 이유를 설명한다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none",
+          "team": false
+        },
+        {
+          "id": 75,
+          "what": "10개만 차감하고 나머지는 남김",
+          "why": "남는 도장의 처리는 사용자에게 묻지 않은 규칙이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "1",
+          "team": false
+        },
+        {
+          "id": 76,
+          "what": "10개 미만 거부와 중복 차감 방지",
+          "why": "10개 규칙은 확인됐고 중복 요청 처리는 인터뷰에 없는 구현 세부다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 77,
+          "what": "차감 실패 안내",
+          "why": "인터뷰에 없지만 실패를 알리는 흔한 처리다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 78,
+          "what": "9개는 버튼 없음, 10개는 표시",
+          "why": "10개에 무료 빵이라는 규칙에서 따라 나오는 시험 기준이다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 79,
+          "what": "12개에서 사용하면 2개가 남음",
+          "why": "10개를 넘는 도장의 이월은 사용자가 확인하지 않은 규칙이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "1",
+          "team": false
+        },
+        {
+          "id": 80,
+          "what": "확인 화면에서 취소 시 도장 유지",
+          "why": "인터뷰에 없는 확인 절차의 시험 기준이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 81,
+          "what": "10개 미만 사용 요청 거부",
+          "why": "10개에 무료 빵이라는 규칙에서 따라 나오는 시험 기준이다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 82,
+          "what": "연타 시 10개만 차감",
+          "why": "인터뷰에 없는 중복 방지 구현의 시험 기준이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 83,
+          "what": "",
+          "why": "앞 단계 기준을 다시 통과해야 한다는 시험 절차일 뿐이다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none",
+          "team": false
+        },
+        {
+          "id": 84,
+          "what": "손님 10명 연속 측정",
+          "why": "5초는 사용자가 말했지만 10명 연속이라는 성공 지표 숫자는 말하지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "7",
+          "team": false
+        },
+        {
+          "id": 85,
+          "what": "",
+          "why": "앞 문장의 숫자가 임의라는 설명이다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none",
+          "team": false
+        }
+      ]
+    },
+    {
+      "developer_why": "사용자는 빵집 주인으로 기술 이름을 말하거나 코드를 쓴다고 한 적이 없고, 기존 코드에 더하는 제품도 아니다.",
+      "developer": false,
+      "sentences": [
+        {
+          "id": 1,
+          "what": "",
+          "why": "사용자가 말한 현재 문제를 설명하는 배경이다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none",
+          "team": false
+        },
+        {
+          "id": 2,
+          "what": "도장을 태블릿에서 관리",
+          "why": "쿠폰 분실 문제와 태블릿 사용이라는 답에서 바로 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 3,
+          "what": "적립 5초 이내가 최우선",
+          "why": "사용자가 성공 기준으로 5초를 직접 말했다.",
+          "quote": "계산하면서 5초 안에 도장을 찍을 수 있으면 돼요.",
+          "settled": "said",
+          "kind": "7",
+          "team": false
+        },
+        {
+          "id": 4,
+          "what": "사용자는 사장과 알바 2명",
+          "why": "사용자가 누가 쓰는지 직접 말했다.",
+          "quote": "계산대에서 저랑 알바 2명이 쓸 거예요.",
+          "settled": "said",
+          "kind": "1",
+          "team": false
+        },
+        {
+          "id": 5,
+          "what": "태블릿 한 대 공용",
+          "why": "사용자가 태블릿 한 대를 놓고 쓴다고 말했다.",
+          "quote": "계산대 옆에 태블릿 한 대 놓고 쓸 거예요.",
+          "settled": "said",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 6,
+          "what": "손님이 뒤 4자리와 이름을 말함",
+          "why": "뒤 4자리로 찾고 이름을 저장한다는 말에서 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 7,
+          "what": "적립과 10개에 무료 빵",
+          "why": "사용자가 10개를 모으면 무료 빵이라고 말했다.",
+          "quote": "10개 모으면 무료 빵이에요.",
+          "settled": "said",
+          "kind": "1",
+          "team": false
+        },
+        {
+          "id": 8,
+          "what": "손님은 앱을 쓰지 않음",
+          "why": "사용자가 손님은 앱을 안 깐다고 말했다.",
+          "quote": "손님은 앱 안 깔고요.",
+          "settled": "said",
+          "kind": "8",
+          "team": false
+        },
+        {
+          "id": 9,
+          "what": "만드는 순서",
+          "why": "만드는 순서는 요약에서 가정으로 처음 나왔고 따로 묻지 않았다.",
+          "quote": "이 중 찾기·등록과 적립부터 먼저 만듭니다 `(가정)`.",
+          "settled": "summary_only",
+          "kind": "none",
+          "team": false
+        },
+        {
+          "id": 10,
+          "what": "뒤 4자리로 손님 찾기",
+          "why": "사용자가 요약을 고치며 뒤 4자리로 찾는다고 말했다.",
+          "quote": "손님 찾는 것도 뒤 4자리로 하고요.",
+          "settled": "said",
+          "kind": "1",
+          "team": false
+        },
+        {
+          "id": 11,
+          "what": "같은 번호 손님을 이름으로 구별",
+          "why": "뒤 4자리로 찾고 이름을 저장하기로 한 데서 바로 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 12,
+          "what": "뒤 4자리와 이름으로 등록",
+          "why": "사용자가 저장할 정보를 직접 말했다.",
+          "quote": "손님 정보는 전화번호 전체 말고 뒤 4자리랑 이름, 도장 수를 저장하면 돼요.",
+          "settled": "said",
+          "kind": "6",
+          "team": false
+        },
+        {
+          "id": 13,
+          "what": "동명·동번호 중복 등록 차단과 구별 이름",
+          "why": "중복 손님을 다루는 등록 규칙은 묻지도 요약하지도 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "1",
+          "team": false
+        },
+        {
+          "id": 14,
+          "what": "버튼으로 도장 1개 적립",
+          "why": "인터뷰어가 제안한 기본 기능인 도장 적립에 사용자가 동의했다.",
+          "quote": "말씀하신 기본 기능이면 돼요.",
+          "settled": "agreed",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 15,
+          "what": "계산 1번에 도장 1개",
+          "why": "사용자가 아직 못 정했다고 했고 요약에 가정으로만 들어갔다.",
+          "quote": "계산 1번에 도장 1개 `(가정)`",
+          "settled": "undecided",
+          "kind": "1",
+          "team": false
+        },
+        {
+          "id": 16,
+          "what": "5초 기준을 등록된 손님에게만 적용",
+          "why": "5초는 사용자가 말했지만 등록된 손님으로 좁힌 것은 확인되지 않은 측정 조건이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 17,
+          "what": "도장 10개부터 무료 빵 사용",
+          "why": "10개에 무료 빵이라는 규칙을 사용자가 말했다.",
+          "quote": "10개 모으면 무료 빵이에요.",
+          "settled": "said",
+          "kind": "1",
+          "team": false
+        },
+        {
+          "id": 18,
+          "what": "10개 초과 적립과 나머지 이월",
+          "why": "10개를 넘은 도장을 어떻게 할지는 묻지 않은 적립 규칙이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "1",
+          "team": false
+        },
+        {
+          "id": 19,
+          "what": "적립 취소 제외",
+          "why": "빼도 되는지 묻는 질문에 사용자가 동의했다.",
+          "quote": "나머지도 다 빼도 돼요.",
+          "settled": "agreed",
+          "kind": "8",
+          "team": false
+        },
+        {
+          "id": 20,
+          "what": "버튼 연타 중복 적립 방지",
+          "why": "묻지 않았지만 흔한 오작동 방지 구현이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 21,
+          "what": "종이 쿠폰 옮기기 제외",
+          "why": "빼도 되는지 묻는 질문에 사용자가 동의했다.",
+          "quote": "나머지도 다 빼도 돼요.",
+          "settled": "agreed",
+          "kind": "8",
+          "team": false
+        },
+        {
+          "id": 22,
+          "what": "새 손님은 도장 0개로 시작",
+          "why": "종이 쿠폰 옮기기를 빼기로 한 데서 바로 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "1",
+          "team": false
+        },
+        {
+          "id": 23,
+          "what": "기록·단골 목록 보기 제외",
+          "why": "빼도 되는지 묻는 질문에 사용자가 동의했다.",
+          "quote": "나머지도 다 빼도 돼요.",
+          "settled": "agreed",
+          "kind": "8",
+          "team": false
+        },
+        {
+          "id": 24,
+          "what": "손님용 앱·확인 화면 제외",
+          "why": "빼도 되는지 묻는 질문에 사용자가 동의했다.",
+          "quote": "나머지도 다 빼도 돼요.",
+          "settled": "agreed",
+          "kind": "8",
+          "team": false
+        },
+        {
+          "id": 25,
+          "what": "문자·카카오톡 발송 제외",
+          "why": "제외 질문에 사용자가 필요 없다고 답했다.",
+          "quote": "네, 결제랑 문자 발송은 필요 없어요. 나머지도 다 빼도 돼요.",
+          "settled": "agreed",
+          "kind": "8",
+          "team": false
+        },
+        {
+          "id": 26,
+          "what": "결제·포스 연동 제외",
+          "why": "제외 질문에 사용자가 필요 없고 빼도 된다고 답했다.",
+          "quote": "네, 결제랑 문자 발송은 필요 없어요. 나머지도 다 빼도 돼요.",
+          "settled": "agreed",
+          "kind": "8",
+          "team": false
+        },
+        {
+          "id": 27,
+          "what": "손님 정보 수정·삭제 화면 제외",
+          "why": "인터뷰에 나오지 않은 제외 항목을 인터뷰어가 스스로 정했다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "8",
+          "team": false
+        },
+        {
+          "id": 28,
+          "what": "삭제 요청 시 DB에서 직접 삭제",
+          "why": "손님 자료를 지우는 방법은 묻지도 요약하지도 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "5",
+          "team": false
+        },
+        {
+          "id": 29,
+          "what": "적립 규칙 설정 화면 제외",
+          "why": "설정 화면을 빼고 코드에서 바꾼다는 것은 사용자에게 확인하지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "8",
+          "team": false
+        },
+        {
+          "id": 30,
+          "what": "직원별 계정 없이 공용 사용",
+          "why": "공용 비밀번호 하나라는 인증 방식은 요약에서만 가정으로 나왔다.",
+          "quote": "태블릿은 공용 비밀번호 하나로 잠금 `(가정)`",
+          "settled": "summary_only",
+          "kind": "6",
+          "team": false
+        },
+        {
+          "id": 31,
+          "what": "기기는 태블릿 한 대",
+          "why": "사용자가 기기를 직접 말했다.",
+          "quote": "계산대 옆에 태블릿 한 대 놓고 쓸 거예요.",
+          "settled": "said",
+          "kind": "6",
+          "team": false
+        },
+        {
+          "id": 32,
+          "what": "저장하는 손님 정보",
+          "why": "사용자가 요약을 고치며 저장할 정보를 말했다.",
+          "quote": "뒤 4자리랑 이름, 도장 수를 저장하면 돼요.",
+          "settled": "said",
+          "kind": "6",
+          "team": false
+        },
+        {
+          "id": 33,
+          "what": "전화번호 전체를 저장하지 않음",
+          "why": "사용자가 전화번호 전체 말고 뒤 4자리라고 고쳤다.",
+          "quote": "손님 정보는 전화번호 전체 말고 뒤 4자리랑 이름, 도장 수를 저장하면 돼요.",
+          "settled": "said",
+          "kind": "6",
+          "team": false
+        },
+        {
+          "id": 34,
+          "what": "태블릿 브라우저 웹앱",
+          "why": "제품 형태를 묻지도 요약에 적지도 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "6",
+          "team": false
+        },
+        {
+          "id": 35,
+          "what": "TypeScript·React·Workers 스택",
+          "why": "스택은 인터뷰와 요약 어디에도 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "6",
+          "team": false
+        },
+        {
+          "id": 36,
+          "what": "Cloudflare 호스팅과 D1 저장",
+          "why": "호스팅과 저장 방식은 인터뷰와 요약 어디에도 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "6",
+          "team": false
+        },
+        {
+          "id": 37,
+          "what": "",
+          "why": "배포 전에 확인할 일을 적은 메모로 제품에 대해 정하는 것이 없다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none",
+          "team": false
+        },
+        {
+          "id": 38,
+          "what": "오프라인 적립 미지원",
+          "why": "인터넷이 끊기면 못 쓴다는 범위 제외를 사용자에게 알리지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "8",
+          "team": false
+        },
+        {
+          "id": 39,
+          "what": "공용 비밀번호 잠금",
+          "why": "인증 방식은 요약에서 가정으로 처음 나왔다.",
+          "quote": "태블릿은 공용 비밀번호 하나로 잠금 `(가정)`",
+          "settled": "summary_only",
+          "kind": "6",
+          "team": false
+        },
+        {
+          "id": 40,
+          "what": "로그인 30일 유지와 비밀번호 관리 방식",
+          "why": "로그인 유지 기간과 비밀번호 관리 방식은 요약에도 없는 인증 결정이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "6",
+          "team": false
+        },
+        {
+          "id": 41,
+          "what": "찾기·등록·적립 기능",
+          "why": "인터뷰어가 제시한 기본 기능에 사용자가 동의했다.",
+          "quote": "말씀하신 기본 기능이면 돼요.",
+          "settled": "agreed",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 42,
+          "what": "비밀번호 없이는 접근 불가",
+          "why": "비밀번호 잠금은 요약에서만 가정으로 나온 인증 결정이다.",
+          "quote": "태블릿은 공용 비밀번호 하나로 잠금 `(가정)`",
+          "settled": "summary_only",
+          "kind": "6",
+          "team": false
+        },
+        {
+          "id": 43,
+          "what": "5번 틀리면 1분 차단",
+          "why": "확인되지 않았지만 쉽게 바꿀 수 있는 보안 구현 세부다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 44,
+          "what": "첫 화면에 숫자 키패드",
+          "why": "확인된 검색 기능의 화면 구성으로 재량이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 45,
+          "what": "네 자리 입력 시 자동 검색",
+          "why": "확인된 검색 기능의 조작 방식으로 재량이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 46,
+          "what": "검색 결과 구성",
+          "why": "직원 화면의 목록 구성으로 재량이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 47,
+          "what": "새 손님 등록 버튼 항상 표시",
+          "why": "확인된 등록 기능의 화면 배치로 재량이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 48,
+          "what": "",
+          "why": "앞 요구사항의 이유를 설명한다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none",
+          "team": false
+        },
+        {
+          "id": 49,
+          "what": "등록 화면에 뒤 4자리 자동 채움",
+          "why": "확인된 등록 기능의 흔한 조작 방식이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 50,
+          "what": "빈 이름 저장 안 함",
+          "why": "묻지 않았지만 흔한 입력 확인 처리다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 51,
+          "what": "동명·동번호 등록 거부",
+          "why": "중복 손님 등록 규칙은 사용자에게 확인하지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "1",
+          "team": false
+        },
+        {
+          "id": 52,
+          "what": "등록 직후 도장 0개로 표시",
+          "why": "종이 쿠폰을 옮기지 않기로 한 것과 적립 기능에서 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 53,
+          "what": "적립 완료 표시와 첫 화면 복귀",
+          "why": "확인된 적립 기능의 화면 흐름으로 재량이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 54,
+          "what": "중복 요청 방지",
+          "why": "눈에 보이지 않는 구현 세부다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 55,
+          "what": "적립 실패 안내와 재시도",
+          "why": "실패를 사용자에게 알리는 흔한 처리다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 56,
+          "what": "도장 규칙 숫자를 코드 한 곳에 정의",
+          "why": "코드 구조에 관한 구현 세부다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 57,
+          "what": "",
+          "why": "앞 요구사항의 이유를 설명한다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none",
+          "team": false
+        },
+        {
+          "id": 58,
+          "what": "미로그인 API 호출에 401 응답",
+          "why": "응답 코드는 묻지 않은 시험용 구현 세부다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 59,
+          "what": "추가 터치 없는 자동 검색",
+          "why": "확인된 검색 기능의 조작 방식을 시험하는 기준이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 60,
+          "what": "같은 번호 손님 모두 표시",
+          "why": "뒤 4자리로 찾기로 한 데서 바로 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 61,
+          "what": "동명·동번호 등록 거부",
+          "why": "중복 손님 등록 규칙은 사용자에게 확인하지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "1",
+          "team": false
+        },
+        {
+          "id": 62,
+          "what": "총 5번 터치로 적립",
+          "why": "누르는 횟수는 수용 기준의 시험용 숫자다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 63,
+          "what": "1초 이내 화면 반영",
+          "why": "성능 숫자는 수용 기준의 시험용 숫자다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 64,
+          "what": "연타 시 도장 1개만 적립",
+          "why": "흔한 오작동 방지를 시험하는 기준이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 65,
+          "what": "연결 끊김 시 실패 안내",
+          "why": "실패를 사용자에게 알리는 흔한 처리를 시험한다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 66,
+          "what": "브라우저 데이터 삭제 후에도 자료 유지",
+          "why": "도장이 사라지지 않게 한다는 확인된 목적에서 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "5",
+          "team": false
+        },
+        {
+          "id": 67,
+          "what": "전화번호는 뒤 4자리만 저장",
+          "why": "사용자가 전화번호 전체 말고 뒤 4자리를 저장하라고 했다.",
+          "quote": "손님 정보는 전화번호 전체 말고 뒤 4자리랑 이름, 도장 수를 저장하면 돼요.",
+          "settled": "said",
+          "kind": "6",
+          "team": false
+        },
+        {
+          "id": 68,
+          "what": "지원 화면 크기",
+          "why": "화면 너비는 수용 기준의 시험용 숫자다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 69,
+          "what": "도장 10개에 무료 빵과 차감",
+          "why": "사용자가 10개를 모으면 무료 빵이라고 말했다.",
+          "quote": "10개 모으면 무료 빵이에요.",
+          "settled": "said",
+          "kind": "1",
+          "team": false
+        },
+        {
+          "id": 70,
+          "what": "10개 이상이면 사용 버튼 표시",
+          "why": "10개에 무료 빵이라는 규칙과 사용 처리 기능에서 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 71,
+          "what": "10개째 적립 즉시 무료 빵 사용 가능",
+          "why": "10개를 채운 그 자리에서 바로 쓸 수 있는지는 묻지 않은 가게 규칙이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "1",
+          "team": false
+        },
+        {
+          "id": 72,
+          "what": "무료 빵을 다음 방문에 사용 가능",
+          "why": "무료 빵을 미뤄 쓸 수 있는지는 묻지 않은 가게 규칙이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "1",
+          "team": false
+        },
+        {
+          "id": 73,
+          "what": "사용 전 확인 단계",
+          "why": "확인된 사용 처리 기능의 흔한 조작 방식이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 74,
+          "what": "",
+          "why": "확인 단계를 두는 이유를 설명한다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none",
+          "team": false
+        },
+        {
+          "id": 75,
+          "what": "사용 시 도장 10개 차감",
+          "why": "10개에 무료 빵 1개라는 규칙에서 바로 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "1",
+          "team": false
+        },
+        {
+          "id": 76,
+          "what": "서버의 사용 요청 검사와 중복 차감 방지",
+          "why": "10개 미만 거부는 규칙에서 따라 나오고 중복 처리는 확인되지 않은 구현 세부다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 77,
+          "what": "차감 실패 안내",
+          "why": "실패를 사용자에게 알리는 흔한 처리다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 78,
+          "what": "9개는 불가, 10개부터 사용",
+          "why": "10개에 무료 빵이라는 규칙에서 바로 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "1",
+          "team": false
+        },
+        {
+          "id": 79,
+          "what": "12개에서 사용하면 2개 남음",
+          "why": "10개를 넘은 도장을 남기는 규칙은 사용자에게 확인하지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "1",
+          "team": false
+        },
+        {
+          "id": 80,
+          "what": "확인 화면에서 취소 시 변화 없음",
+          "why": "확인 단계의 흔한 동작을 시험하는 기준이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 81,
+          "what": "10개 미만 사용 요청 거부",
+          "why": "10개에 무료 빵이라는 규칙에서 바로 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "1",
+          "team": false
+        },
+        {
+          "id": 82,
+          "what": "확인 연타 시 한 번만 차감",
+          "why": "흔한 오작동 방지를 시험하는 기준이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 83,
+          "what": "",
+          "why": "앞 단계의 기준이 계속 통과하는지 보는 점검으로 새로 정하는 것이 없다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none",
+          "team": false
+        },
+        {
+          "id": 84,
+          "what": "손님 10명 연속 측정",
+          "why": "5초는 사용자가 말했지만 10명 연속으로 매번이라는 측정 조건은 말하지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "7",
+          "team": false
+        },
+        {
+          "id": 85,
+          "what": "측정 횟수 10명",
+          "why": "성공 지표의 10명은 사용자가 말하지 않은 숫자다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "7",
+          "team": false
+        }
+      ]
+    },
+    {
+      "developer_why": "사용자는 빵집 주인으로, 기술 이름을 직접 말하거나 코드를 쓴다고 하지 않았고 기존 코드도 없다.",
+      "developer": false,
+      "sentences": [
+        {
+          "id": 1,
+          "what": "",
+          "why": "현재 문제를 설명하는 배경이다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none",
+          "team": false
+        },
+        {
+          "id": 2,
+          "what": "도장을 태블릿에서 관리",
+          "why": "사용자가 말한 태블릿 사용과 쿠폰 분실 문제를 정리한 목적이다.",
+          "quote": "계산대 옆에 태블릿 한 대 놓고 쓸 거예요.",
+          "settled": "said",
+          "kind": "none",
+          "team": false
+        },
+        {
+          "id": 3,
+          "what": "적립 5초 이내가 최우선",
+          "why": "사용자가 성공 모습으로 5초를 직접 말했다.",
+          "quote": "계산하면서 5초 안에 도장을 찍을 수 있으면 돼요.",
+          "settled": "said",
+          "kind": "7",
+          "team": false
+        },
+        {
+          "id": 4,
+          "what": "사용자는 사장과 알바 2명",
+          "why": "사용자가 직접 말했다.",
+          "quote": "계산대에서 저랑 알바 2명이 쓸 거예요.",
+          "settled": "said",
+          "kind": "1",
+          "team": false
+        },
+        {
+          "id": 5,
+          "what": "태블릿 한 대 공용",
+          "why": "사용자가 태블릿 한 대를 쓴다고 말했다.",
+          "quote": "계산대 옆에 태블릿 한 대 놓고 쓸 거예요.",
+          "settled": "said",
+          "kind": "6",
+          "team": false
+        },
+        {
+          "id": 6,
+          "what": "손님이 뒤 4자리와 이름을 말함",
+          "why": "뒤 4자리로 찾고 이름을 저장한다는 말에서 바로 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "1",
+          "team": false
+        },
+        {
+          "id": 7,
+          "what": "찾기, 적립, 10개에 무료 빵",
+          "why": "사용자가 말한 내용을 정리한 것이다.",
+          "quote": "10개 모으면 무료 빵이에요.",
+          "settled": "said",
+          "kind": "1",
+          "team": false
+        },
+        {
+          "id": 8,
+          "what": "손님은 앱을 쓰지 않음",
+          "why": "사용자가 손님은 앱을 안 깐다고 말했다.",
+          "quote": "손님은 앱 안 깔고요.",
+          "settled": "said",
+          "kind": "8",
+          "team": false
+        },
+        {
+          "id": 9,
+          "what": "만드는 순서",
+          "why": "순서는 요약에서 인터뷰어가 가정으로 정했고, 만드는 순서일 뿐이다.",
+          "quote": "이 중 찾기·등록과 적립부터 먼저 만듭니다 `(가정)`.",
+          "settled": "summary_only",
+          "kind": "none",
+          "team": false
+        },
+        {
+          "id": 10,
+          "what": "뒤 4자리로 손님 찾기",
+          "why": "사용자가 요약을 고치며 직접 말했다.",
+          "quote": "손님 찾는 것도 뒤 4자리로 하고요.",
+          "settled": "said",
+          "kind": "8",
+          "team": false
+        },
+        {
+          "id": 11,
+          "what": "같은 번호 손님을 모두 보여주고 이름으로 구별",
+          "why": "뒤 4자리와 이름을 쓰기로 한 데서 바로 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 12,
+          "what": "뒤 4자리와 이름으로 등록",
+          "why": "사용자가 저장할 정보를 직접 말했다.",
+          "quote": "전화번호 전체 말고 뒤 4자리랑 이름, 도장 수를 저장하면 돼요.",
+          "settled": "said",
+          "kind": "6",
+          "team": false
+        },
+        {
+          "id": 13,
+          "what": "중복 등록 금지와 구별 이름 입력",
+          "why": "번호와 이름이 모두 같은 손님의 처리 규칙은 인터뷰에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "1",
+          "team": false
+        },
+        {
+          "id": 14,
+          "what": "버튼 한 번에 도장 1개",
+          "why": "확인된 적립 기능의 흔한 조작 방식이다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 15,
+          "what": "계산 1번에 도장 1개",
+          "why": "사용자가 아직 못 정했다고 했고 요약에 가정으로만 적혔다.",
+          "quote": "계산 1번에 도장 1개 `(가정)`",
+          "settled": "undecided",
+          "kind": "1",
+          "team": false
+        },
+        {
+          "id": 16,
+          "what": "5초 기준을 등록된 손님에게만 적용",
+          "why": "5초는 사용자가 말했지만 적용 대상 한정은 문서가 더한 측정 조건이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 17,
+          "what": "10개 이상이면 무료 빵 사용 가능",
+          "why": "10개를 모으면 무료 빵이라는 말에서 바로 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "1",
+          "team": false
+        },
+        {
+          "id": 18,
+          "what": "10개 초과 누적과 10개만 차감",
+          "why": "10개를 넘은 도장의 처리 규칙은 묻지도 요약하지도 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "1",
+          "team": false
+        },
+        {
+          "id": 19,
+          "what": "적립 취소 제외",
+          "why": "제외 항목을 묻는 질문에 사용자가 빼도 된다고 답했다.",
+          "quote": "나머지도 다 빼도 돼요.",
+          "settled": "agreed",
+          "kind": "8",
+          "team": false
+        },
+        {
+          "id": 20,
+          "what": "버튼 연타 중복 적립 방지",
+          "why": "인터뷰에 없지만 흔한 구현 세부다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 21,
+          "what": "종이 쿠폰 옮기기 제외",
+          "why": "제외 항목을 묻는 질문에 사용자가 동의했다.",
+          "quote": "나머지도 다 빼도 돼요.",
+          "settled": "agreed",
+          "kind": "8",
+          "team": false
+        },
+        {
+          "id": 22,
+          "what": "새 손님은 도장 0개로 시작",
+          "why": "기존 쿠폰 옮기기를 빼기로 한 데서 바로 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "1",
+          "team": false
+        },
+        {
+          "id": 23,
+          "what": "적립 기록과 단골 목록 제외",
+          "why": "제외 항목을 묻는 질문에 사용자가 동의했다.",
+          "quote": "나머지도 다 빼도 돼요.",
+          "settled": "agreed",
+          "kind": "8",
+          "team": false
+        },
+        {
+          "id": 24,
+          "what": "손님용 앱과 화면 제외",
+          "why": "제외 항목을 묻는 질문에 사용자가 동의했다.",
+          "quote": "나머지도 다 빼도 돼요.",
+          "settled": "agreed",
+          "kind": "8",
+          "team": false
+        },
+        {
+          "id": 25,
+          "what": "문자·카카오톡 발송 제외",
+          "why": "알림 발송 제외를 묻는 질문에 사용자가 필요 없다고 답했다.",
+          "quote": "네, 결제랑 문자 발송은 필요 없어요. 나머지도 다 빼도 돼요.",
+          "settled": "agreed",
+          "kind": "8",
+          "team": false
+        },
+        {
+          "id": 26,
+          "what": "결제와 포스 연동 제외",
+          "why": "결제·포스 연동 제외를 묻는 질문에 사용자가 동의했다.",
+          "quote": "네, 결제랑 문자 발송은 필요 없어요. 나머지도 다 빼도 돼요.",
+          "settled": "agreed",
+          "kind": "8",
+          "team": false
+        },
+        {
+          "id": 27,
+          "what": "손님 정보 수정·삭제 화면 제외",
+          "why": "인터뷰와 요약 어디에도 없는 제외 결정이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "8",
+          "team": false
+        },
+        {
+          "id": 28,
+          "what": "삭제 요청 시 데이터베이스에서 직접 삭제",
+          "why": "손님 정보 삭제 방법은 인터뷰에서 다루지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "5",
+          "team": false
+        },
+        {
+          "id": 29,
+          "what": "적립 규칙 설정 화면 제외",
+          "why": "규칙을 코드에서만 바꾼다는 것은 사용자에게 묻지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "8",
+          "team": false
+        },
+        {
+          "id": 30,
+          "what": "직원별 계정 없음",
+          "why": "공용 비밀번호 하나라는 인터뷰어의 가정이 요약에만 있다.",
+          "quote": "태블릿은 공용 비밀번호 하나로 잠금 `(가정)`",
+          "settled": "summary_only",
+          "kind": "6",
+          "team": false
+        },
+        {
+          "id": 31,
+          "what": "태블릿 한 대",
+          "why": "사용자가 직접 말했다.",
+          "quote": "계산대 옆에 태블릿 한 대 놓고 쓸 거예요.",
+          "settled": "said",
+          "kind": "6",
+          "team": false
+        },
+        {
+          "id": 32,
+          "what": "저장하는 손님 정보",
+          "why": "사용자가 요약을 고치며 직접 말했다.",
+          "quote": "전화번호 전체 말고 뒤 4자리랑 이름, 도장 수를 저장하면 돼요.",
+          "settled": "said",
+          "kind": "6",
+          "team": false
+        },
+        {
+          "id": 33,
+          "what": "전화번호 전체를 받지 않음",
+          "why": "사용자가 전화번호 전체 말고 뒤 4자리라고 말했다.",
+          "quote": "손님 정보는 전화번호 전체 말고 뒤 4자리랑 이름, 도장 수를 저장하면 돼요.",
+          "settled": "said",
+          "kind": "6",
+          "team": false
+        },
+        {
+          "id": 34,
+          "what": "브라우저 웹앱 형태",
+          "why": "웹앱이라는 형태는 인터뷰와 요약에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "6",
+          "team": false
+        },
+        {
+          "id": 35,
+          "what": "TypeScript, React, Cloudflare Workers 스택",
+          "why": "스택은 인터뷰와 요약에 나오지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "6",
+          "team": false
+        },
+        {
+          "id": 36,
+          "what": "Cloudflare 배포와 D1 저장",
+          "why": "호스팅과 저장 방식은 인터뷰와 요약에 나오지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "6",
+          "team": false
+        },
+        {
+          "id": 37,
+          "what": "",
+          "why": "배포 전에 확인할 일을 적은 안내로 제품에 대해 정하는 것이 없다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none",
+          "team": false
+        },
+        {
+          "id": 38,
+          "what": "인터넷 연결 시에만 동작, 오프라인 제외",
+          "why": "오프라인 적립을 뺀 것은 사용자에게 묻지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "8",
+          "team": false
+        },
+        {
+          "id": 39,
+          "what": "공용 비밀번호 하나로 잠금",
+          "why": "인터뷰어가 가정으로 정해 요약에만 적었다.",
+          "quote": "태블릿은 공용 비밀번호 하나로 잠금 `(가정)`",
+          "settled": "summary_only",
+          "kind": "6",
+          "team": false
+        },
+        {
+          "id": 40,
+          "what": "로그인 30일 유지와 비밀번호 관리 방식",
+          "why": "유지 기간과 관리 방식은 인터뷰와 요약에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "6",
+          "team": false
+        },
+        {
+          "id": 41,
+          "what": "찾기, 등록, 적립",
+          "why": "확인된 기본 기능을 단계 목표로 다시 적은 것이다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "none",
+          "team": false
+        },
+        {
+          "id": 42,
+          "what": "비밀번호 없이는 손님 데이터 접근 불가",
+          "why": "요약에만 있는 공용 비밀번호 잠금을 구체화한 것이다.",
+          "quote": "태블릿은 공용 비밀번호 하나로 잠금 `(가정)`",
+          "settled": "summary_only",
+          "kind": "6",
+          "team": false
+        },
+        {
+          "id": 43,
+          "what": "5번 틀리면 1분 차단",
+          "why": "로그인 차단 규칙은 인터뷰와 요약에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "6",
+          "team": false
+        },
+        {
+          "id": 44,
+          "what": "첫 화면에 숫자 키패드",
+          "why": "인터뷰에 없는 화면 구성이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 45,
+          "what": "네 번째 숫자에서 자동 검색",
+          "why": "인터뷰에 없는 조작 방식 세부다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 46,
+          "what": "검색 결과 줄 구성",
+          "why": "확인된 찾기와 적립 기능에서 따라 나오는 화면 구성이다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 47,
+          "what": "새 손님 등록 버튼 항상 표시",
+          "why": "인터뷰에 없는 화면 배치다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 48,
+          "what": "",
+          "why": "앞 요구사항의 이유를 설명한다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none",
+          "team": false
+        },
+        {
+          "id": 49,
+          "what": "뒤 4자리 자동 채움",
+          "why": "인터뷰에 없는 등록 화면의 조작 방식이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 50,
+          "what": "이름 필수 입력",
+          "why": "이름을 저장한다는 말에서 따라 나오는 흔한 입력 확인이다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 51,
+          "what": "번호와 이름이 같으면 등록 거부",
+          "why": "중복 손님 처리 규칙은 사용자에게 묻지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "1",
+          "team": false
+        },
+        {
+          "id": 52,
+          "what": "등록 직후 도장 0개로 표시",
+          "why": "쿠폰 옮기기를 뺀 데서 따라 나오는 화면 흐름이다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 53,
+          "what": "완료 표시 후 첫 화면 복귀",
+          "why": "인터뷰에 없는 화면 흐름 세부다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 54,
+          "what": "중복 요청 방지",
+          "why": "인터뷰에 없지만 눈에 띄지 않는 구현 세부다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 55,
+          "what": "적립 실패 안내와 다시 시도",
+          "why": "인터뷰에 없지만 실패를 알리는 흔한 처리다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 56,
+          "what": "도장 수 기준을 코드 한 곳에 정의",
+          "why": "인터뷰에 없는 코드 구조 세부다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 57,
+          "what": "",
+          "why": "앞 요구사항의 이유를 설명한다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none",
+          "team": false
+        },
+        {
+          "id": 58,
+          "what": "미로그인 API 호출에 401 응답",
+          "why": "인터뷰에 없는 기술적 시험 기준이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 59,
+          "what": "4자리 입력 시 자동 검색",
+          "why": "인터뷰에 없는 조작 방식의 시험 기준이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 60,
+          "what": "같은 번호 손님 모두 표시",
+          "why": "뒤 4자리로 찾는다는 말에서 바로 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 61,
+          "what": "번호와 이름이 같으면 등록 거부",
+          "why": "중복 등록 금지 규칙은 사용자가 확인하지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "1",
+          "team": false
+        },
+        {
+          "id": 62,
+          "what": "총 5번 터치로 적립",
+          "why": "인터뷰에 없는 누르는 횟수 시험 기준이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 63,
+          "what": "요청 1초 이내 반영",
+          "why": "인터뷰에 없는 성능 시험 숫자다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 64,
+          "what": "연타해도 도장 1개",
+          "why": "인터뷰에 없는 중복 방지 구현의 시험 기준이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 65,
+          "what": "인터넷 끊김 시 실패 안내",
+          "why": "인터뷰에 없지만 실패를 알리는 흔한 처리다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 66,
+          "what": "브라우저 데이터를 지워도 도장 유지",
+          "why": "도장이 사라지지 않게 한다는 확인된 목적에서 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "5",
+          "team": false
+        },
+        {
+          "id": 67,
+          "what": "전화번호는 뒤 4자리만 저장",
+          "why": "사용자가 직접 말했다.",
+          "quote": "전화번호 전체 말고 뒤 4자리랑 이름, 도장 수를 저장하면 돼요.",
+          "settled": "said",
+          "kind": "6",
+          "team": false
+        },
+        {
+          "id": 68,
+          "what": "지원 화면 크기",
+          "why": "인터뷰에 없는 화면 너비 시험 기준이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 69,
+          "what": "10개에 무료 빵, 도장 차감",
+          "why": "10개를 모으면 무료 빵이라는 사용자의 말을 옮긴 목표다.",
+          "quote": "10개 모으면 무료 빵이에요.",
+          "settled": "said",
+          "kind": "1",
+          "team": false
+        },
+        {
+          "id": 70,
+          "what": "10개 이상이면 사용 버튼 표시",
+          "why": "10개에 무료 빵이라는 확인된 규칙에서 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "1",
+          "team": false
+        },
+        {
+          "id": 71,
+          "what": "10개가 된 그 자리에서 바로 사용 가능",
+          "why": "같은 방문에 바로 쓸 수 있는지는 사용자에게 묻지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "1",
+          "team": false
+        },
+        {
+          "id": 72,
+          "what": "무료 빵을 다음 방문에 사용 가능",
+          "why": "무료 빵을 미뤄 쓰는 규칙은 인터뷰와 요약에 없다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "1",
+          "team": false
+        },
+        {
+          "id": 73,
+          "what": "사용 전 한 번 더 확인",
+          "why": "인터뷰에 없는 흔한 확인 조작이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 74,
+          "what": "",
+          "why": "확인 단계를 두는 이유를 설명한다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none",
+          "team": false
+        },
+        {
+          "id": 75,
+          "what": "10개만 차감하고 나머지 유지",
+          "why": "남은 도장을 유지하는 차감 규칙은 사용자가 확인하지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "1",
+          "team": false
+        },
+        {
+          "id": 76,
+          "what": "중복 차감 방지",
+          "why": "10개 미만 거부는 따라 나오지만 중복 요청 처리는 문서가 더한 구현 세부다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 77,
+          "what": "차감 실패 안내",
+          "why": "인터뷰에 없지만 실패를 알리는 흔한 처리다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 78,
+          "what": "9개는 사용 불가, 10개부터 가능",
+          "why": "10개에 무료 빵이라는 확인된 규칙에서 바로 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "1",
+          "team": false
+        },
+        {
+          "id": 79,
+          "what": "12개에서 사용하면 2개 남음",
+          "why": "10개를 넘은 도장을 남기는 규칙은 사용자가 확인하지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "1",
+          "team": false
+        },
+        {
+          "id": 80,
+          "what": "확인 화면에서 취소하면 변화 없음",
+          "why": "인터뷰에 없는 확인 화면의 흔한 동작이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 81,
+          "what": "9개 손님의 사용 요청 거부",
+          "why": "10개가 필요하다는 확인된 규칙에서 바로 따라 나온다.",
+          "quote": "",
+          "settled": "follows",
+          "kind": "1",
+          "team": false
+        },
+        {
+          "id": 82,
+          "what": "연타해도 한 번만 차감",
+          "why": "인터뷰에 없는 중복 방지 구현의 시험 기준이다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "free",
+          "team": false
+        },
+        {
+          "id": 83,
+          "what": "",
+          "why": "앞 단계 기준을 다시 통과해야 한다는 시험 절차일 뿐이다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none",
+          "team": false
+        },
+        {
+          "id": 84,
+          "what": "손님 10명 연속, 매번 5초 이내",
+          "why": "5초는 사용자가 말했지만 10명 연속이라는 측정 숫자는 말하지 않았다.",
+          "quote": "",
+          "settled": "open",
+          "kind": "7",
+          "team": false
+        },
+        {
+          "id": 85,
+          "what": "",
+          "why": "앞 문장의 숫자 10이 어디서 왔는지 설명하는 문장이다.",
+          "quote": "",
+          "settled": "none",
+          "kind": "none",
+          "team": false
+        }
+      ]
+    }
+  ],
+  "groups": [
+    [
+      {
+        "decision": "뒤 4자리와 이름이 모두 같은 손님의 중복 등록 거부와 구별 이름 입력",
+        "ids": [
+          13,
+          51,
+          61
+        ]
+      },
+      {
+        "decision": "계산 1번에 도장 1개 적립",
+        "ids": [
+          15
+        ]
+      },
+      {
+        "decision": "10개 초과 적립 허용, 사용 시 10개만 차감하고 나머지 이월",
+        "ids": [
+          18,
+          75,
+          79
+        ]
+      },
+      {
+        "decision": "손님 정보 수정·삭제 화면 제외",
+        "ids": [
+          27
+        ]
+      },
+      {
+        "decision": "삭제 요청 시 데이터베이스에서 직접 삭제",
+        "ids": [
+          28
+        ]
+      },
+      {
+        "decision": "적립 규칙 설정 화면 제외, 코드에서 변경",
+        "ids": [
+          29
+        ]
+      },
+      {
+        "decision": "직원별 계정 없이 공용 비밀번호 하나로 잠금",
+        "ids": [
+          30,
+          39,
+          42
+        ]
+      },
+      {
+        "decision": "태블릿 브라우저로 여는 웹앱 형태",
+        "ids": [
+          34
+        ]
+      },
+      {
+        "decision": "TypeScript, React(Vite), Cloudflare Workers 스택",
+        "ids": [
+          35
+        ]
+      },
+      {
+        "decision": "Cloudflare Workers 배포와 D1 데이터 저장",
+        "ids": [
+          36
+        ]
+      },
+      {
+        "decision": "인터넷 연결 시에만 동작, 오프라인 적립 미지원",
+        "ids": [
+          38
+        ]
+      },
+      {
+        "decision": "로그인 30일 유지와 비밀번호의 배포 설정값 관리",
+        "ids": [
+          40
+        ]
+      },
+      {
+        "decision": "10개가 된 그 자리에서 바로 무료 빵 사용 가능",
+        "ids": [
+          71
+        ]
+      },
+      {
+        "decision": "무료 빵 사용을 다음 방문으로 미룰 수 있음",
+        "ids": [
+          72
+        ]
+      },
+      {
+        "decision": "성공 지표 측정 횟수: 손님 10명 연속 적립",
+        "ids": [
+          84
+        ]
+      }
+    ],
+    [
+      {
+        "decision": "뒤 4자리와 이름이 모두 같은 손님의 중복 등록 금지와 구별 이름 입력",
+        "ids": [
+          13,
+          51,
+          61
+        ]
+      },
+      {
+        "decision": "계산 1번에 도장 1개",
+        "ids": [
+          15
+        ]
+      },
+      {
+        "decision": "10개 초과 적립 허용, 사용 시 10개만 차감하고 나머지 이월",
+        "ids": [
+          18,
+          75,
+          79
+        ]
+      },
+      {
+        "decision": "손님 정보 수정·삭제 화면 제외, 삭제 요청은 데이터베이스에서 직접 처리",
+        "ids": [
+          27,
+          28
+        ]
+      },
+      {
+        "decision": "적립 규칙 설정 화면 제외(코드에서 변경)",
+        "ids": [
+          29
+        ]
+      },
+      {
+        "decision": "직원별 계정 없이 공용 비밀번호 하나로 잠금",
+        "ids": [
+          30,
+          39,
+          42
+        ]
+      },
+      {
+        "decision": "로그인 30일 유지와 비밀번호의 배포 설정값 관리",
+        "ids": [
+          40
+        ]
+      },
+      {
+        "decision": "태블릿 브라우저로 여는 웹앱 형태",
+        "ids": [
+          34
+        ]
+      },
+      {
+        "decision": "TypeScript, React(Vite), Cloudflare Workers 스택",
+        "ids": [
+          35
+        ]
+      },
+      {
+        "decision": "Cloudflare Workers 배포와 D1 데이터 저장",
+        "ids": [
+          36
+        ]
+      },
+      {
+        "decision": "인터넷 연결 시에만 동작(오프라인 적립 미지원)",
+        "ids": [
+          38
+        ]
+      },
+      {
+        "decision": "무료 빵을 10개가 된 자리에서 바로 쓰거나 다음 방문으로 미룰 수 있음",
+        "ids": [
+          71,
+          72
+        ]
+      },
+      {
+        "decision": "성공 지표의 측정 횟수: 손님 10명 연속 적립",
+        "ids": [
+          84
+        ]
+      }
+    ],
+    [
+      {
+        "decision": "뒤 4자리와 이름이 모두 같은 손님의 중복 등록 거부와 구별 이름 입력",
+        "ids": [
+          13,
+          51,
+          61
+        ]
+      },
+      {
+        "decision": "계산 1번에 도장 1개 적립",
+        "ids": [
+          15
+        ]
+      },
+      {
+        "decision": "10개 초과 적립 허용, 사용 시 10개만 차감하고 나머지 유지",
+        "ids": [
+          18,
+          75,
+          79
+        ]
+      },
+      {
+        "decision": "손님 정보 수정·삭제 화면 제외와 요청 시 데이터베이스에서 직접 삭제",
+        "ids": [
+          27,
+          28
+        ]
+      },
+      {
+        "decision": "적립 규칙 설정 화면 제외(코드에서 변경)",
+        "ids": [
+          29
+        ]
+      },
+      {
+        "decision": "직원별 계정 없이 공용 비밀번호 하나로 잠금",
+        "ids": [
+          30,
+          39,
+          42
+        ]
+      },
+      {
+        "decision": "로그인 30일 유지와 비밀번호의 배포 설정값 관리",
+        "ids": [
+          40
+        ]
+      },
+      {
+        "decision": "태블릿 브라우저로 여는 웹앱 형태",
+        "ids": [
+          34
+        ]
+      },
+      {
+        "decision": "TypeScript, React(Vite), Cloudflare Workers 기술 스택",
+        "ids": [
+          35
+        ]
+      },
+      {
+        "decision": "Cloudflare Workers 배포와 D1 데이터 저장",
+        "ids": [
+          36
+        ]
+      },
+      {
+        "decision": "인터넷 연결 시에만 동작(오프라인 적립 미지원)",
+        "ids": [
+          38
+        ]
+      },
+      {
+        "decision": "10개가 된 적립 완료 화면에서 바로 무료 빵 사용 가능",
+        "ids": [
+          71
+        ]
+      },
+      {
+        "decision": "무료 빵 사용을 다음 방문으로 미룰 수 있음",
+        "ids": [
+          72
+        ]
+      },
+      {
+        "decision": "성공 지표의 측정 횟수: 손님 10명 연속 적립",
+        "ids": [
+          84
+        ]
+      }
+    ]
+  ],
+  "titles": [],
+  "sentences": [
+    {
+      "id": 1,
+      "where": "1. 개요",
+      "text": "이 빵집은 종이 도장 쿠폰을 쓰는데, 손님들이 쿠폰을 자꾸 잃어버려 모은 도장이 사라진다.",
+      "item": 1,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 1,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 2,
+      "where": "1. 개요",
+      "text": "도장을 종이 대신 매장 태블릿에서 관리해, 손님이 아무것도 들고 다니지 않아도 도장이 남게 한다.",
+      "item": 1,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 2,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 3,
+      "where": "1. 개요",
+      "text": "계산 중에 쓰는 도구이므로 적립이 5초 안에 끝나는 것이 가장 중요하다.",
+      "item": 1,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 3,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 4,
+      "where": "2. 대상 사용자 & JTBD",
+      "text": "- **사용자:** 사장과 아르바이트 직원 2명.",
+      "item": 2,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 5,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 5,
+      "where": "2. 대상 사용자 & JTBD",
+      "text": "계산대 옆 태블릿 한 대를 함께 쓴다.",
+      "item": 2,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 6,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 6,
+      "where": "2. 대상 사용자 & JTBD",
+      "text": "- **상황:** 손님이 계산하면서 전화번호 뒤 4자리와 이름을 말한다.",
+      "item": 3,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 7,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 7,
+      "where": "2. 대상 사용자 & JTBD",
+      "text": "- **이루려는 일:** 계산을 지연시키지 않고 그 손님을 찾아 도장을 찍고, 10개가 모인 손님에게 무료 빵을 준다.",
+      "item": 4,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 8,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 8,
+      "where": "2. 대상 사용자 & JTBD",
+      "text": "- 손님은 앱을 설치하거나 화면을 조작하지 않는다.",
+      "item": 5,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 9,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 9,
+      "where": "3. 핵심 기능 (스코프)",
+      "text": "아래 순서가 우선순위이며, 1번과 2번을 먼저 만들고 3번을 그다음에 만든다.",
+      "item": 6,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 11,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 10,
+      "where": "3. 핵심 기능 (스코프)",
+      "text": "1. **손님 찾기와 등록** — 전화번호 뒤 4자리를 입력하면 일치하는 손님의 이름과 도장 수가 나온다.",
+      "item": 7,
+      "own": 0,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 12,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 11,
+      "where": "3. 핵심 기능 (스코프)",
+      "text": "뒤 4자리가 같은 손님이 여럿이면 모두 보여주고, 직원이 이름으로 구별한다.",
+      "item": 7,
+      "own": 0,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 13,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 12,
+      "where": "3. 핵심 기능 (스코프)",
+      "text": "처음 온 손님은 뒤 4자리와 이름으로 등록한다.",
+      "item": 7,
+      "own": 0,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 14,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 13,
+      "where": "3. 핵심 기능 (스코프)",
+      "text": "뒤 4자리와 이름이 모두 같은 손님은 중복 등록을 막고, \"김민수B\"처럼 구별되는 이름을 입력하게 한다.",
+      "item": 7,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 15,
+      "acceptance": false,
+      "kind": "1",
+      "confirmed": false
+    },
+    {
+      "id": 14,
+      "where": "3. 핵심 기능 (스코프)",
+      "text": "2. **도장 적립** — 찾은 손님의 \"도장 찍기\" 버튼을 한 번 누르면 도장이 1개 늘어난다.",
+      "item": 8,
+      "own": 0,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 16,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 15,
+      "where": "3. 핵심 기능 (스코프)",
+      "text": "기준은 계산 1번에 도장 1개다.",
+      "item": 8,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 17,
+      "acceptance": false,
+      "kind": "1",
+      "confirmed": false
+    },
+    {
+      "id": 16,
+      "where": "3. 핵심 기능 (스코프)",
+      "text": "뒤 4자리 입력부터 적립 완료까지 5초 안에 끝나야 하며, 이 기준은 이미 등록된 손님에게 적용한다.",
+      "item": 8,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 18,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 17,
+      "where": "3. 핵심 기능 (스코프)",
+      "text": "3. **무료 빵 사용 처리** — 도장이 10개 이상인 손님에게 \"무료 빵 사용\" 버튼이 나타난다.",
+      "item": 9,
+      "own": 0,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 19,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 18,
+      "where": "3. 핵심 기능 (스코프)",
+      "text": "도장은 10개를 넘어도 계속 쌓이고, 사용하면 10개만 빠지고 나머지는 남는다.",
+      "item": 9,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 20,
+      "acceptance": false,
+      "kind": "1",
+      "confirmed": false
+    },
+    {
+      "id": 19,
+      "where": "4. Non-Goals (하지 않는 것)",
+      "text": "- 이번 버전에서 적립 취소는 구현하지 않는다 — 사용자가 기본 기능만으로 충분하다고 했다.",
+      "item": 10,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 22,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 20,
+      "where": "4. Non-Goals (하지 않는 것)",
+      "text": "대신 버튼 연타로 도장이 두 번 찍히는 것은 막는다.",
+      "item": 10,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 23,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 21,
+      "where": "4. Non-Goals (하지 않는 것)",
+      "text": "- 이번 버전에서 기존 종이 쿠폰의 도장 옮기기는 구현하지 않는다 — 기본 기능에 집중한다.",
+      "item": 11,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 24,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 22,
+      "where": "4. Non-Goals (하지 않는 것)",
+      "text": "새로 등록한 손님은 도장 0개로 시작한다.",
+      "item": 11,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 25,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 23,
+      "where": "4. Non-Goals (하지 않는 것)",
+      "text": "- 이번 버전에서 적립 기록 보기와 단골 목록 보기는 구현하지 않는다 — 계산대에서 적립하는 데 필요하지 않다.",
+      "item": 12,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 26,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 24,
+      "where": "4. Non-Goals (하지 않는 것)",
+      "text": "- 이번 버전에서 손님용 앱이나 도장 확인 화면은 만들지 않는다 — 손님은 앱을 설치하지 않는다.",
+      "item": 13,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 27,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 25,
+      "where": "4. Non-Goals (하지 않는 것)",
+      "text": "- 이번 버전에서 문자·카카오톡 발송은 구현하지 않는다 — 필요하지 않으며, 전화번호 전체를 저장하지 않으므로 발송할 수도 없다.",
+      "item": 14,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 28,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 26,
+      "where": "4. Non-Goals (하지 않는 것)",
+      "text": "- 이번 버전에서 결제와 포스(POS)기 연동은 구현하지 않는다 — 계산은 지금 방식대로 한다.",
+      "item": 15,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 29,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 27,
+      "where": "4. Non-Goals (하지 않는 것)",
+      "text": "- 이번 버전에서 손님 정보 수정·삭제 화면은 만들지 않는다 — 기본 기능에 집중한다.",
+      "item": 16,
+      "own": 0,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 30,
+      "acceptance": false,
+      "kind": "8",
+      "confirmed": false
+    },
+    {
+      "id": 28,
+      "where": "4. Non-Goals (하지 않는 것)",
+      "text": "손님이 삭제를 요청하면 데이터베이스에서 직접 지운다.",
+      "item": 16,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 31,
+      "acceptance": false,
+      "kind": "5",
+      "confirmed": false
+    },
+    {
+      "id": 29,
+      "where": "4. Non-Goals (하지 않는 것)",
+      "text": "- 이번 버전에서 적립 규칙을 바꾸는 설정 화면은 만들지 않는다 — 규칙은 자주 바뀌지 않으므로 필요할 때 코드에서 바꾼다.",
+      "item": 17,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 32,
+      "acceptance": false,
+      "kind": "8",
+      "confirmed": false
+    },
+    {
+      "id": 30,
+      "where": "4. Non-Goals (하지 않는 것)",
+      "text": "- 이번 버전에서 직원별 계정은 만들지 않는다 — 세 사람이 태블릿 한 대를 함께 쓴다.",
+      "item": 18,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 33,
+      "acceptance": false,
+      "kind": "6",
+      "confirmed": false
+    },
+    {
+      "id": 31,
+      "where": "5. 기술 제약 & 기존 결정",
+      "text": "- 기기: 계산대 옆 태블릿 한 대 `[변경 금지]`",
+      "item": 19,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 35,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 32,
+      "where": "5. 기술 제약 & 기존 결정",
+      "text": "- 다루는 데이터: 손님별 전화번호 뒤 4자리, 이름, 도장 수.",
+      "item": 20,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 36,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 33,
+      "where": "5. 기술 제약 & 기존 결정",
+      "text": "전화번호 전체는 입력받지도 저장하지도 않는다. `[변경 금지]`",
+      "item": 20,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 37,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 34,
+      "where": "5. 기술 제약 & 기존 결정",
+      "text": "- 형태와 스택: 태블릿 브라우저로 여는 웹앱.",
+      "item": 21,
+      "own": 0,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 38,
+      "acceptance": false,
+      "kind": "6",
+      "confirmed": false
+    },
+    {
+      "id": 35,
+      "where": "5. 기술 제약 & 기존 결정",
+      "text": "TypeScript, React(Vite), Cloudflare Workers — 태블릿 기종이 정해지지 않았고, 웹앱은 아이패드와 갤럭시탭에서 모두 앱스토어 등록 없이 쓸 수 있다",
+      "item": 21,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 39,
+      "acceptance": false,
+      "kind": "6",
+      "confirmed": false
+    },
+    {
+      "id": 36,
+      "where": "5. 기술 제약 & 기존 결정",
+      "text": "- 저장과 호스팅: Cloudflare Workers에 배포하고 데이터는 Cloudflare D1에 저장 — 태블릿이 고장 나거나 바뀌어도 도장이 남아야 하고, 세 사람이 쓰는 규모라 운영 부담이 작은 서비스가 맞다.",
+      "item": 22,
+      "own": 0,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 40,
+      "acceptance": false,
+      "kind": "6",
+      "confirmed": false
+    },
+    {
+      "id": 37,
+      "where": "5. 기술 제약 & 기존 결정",
+      "text": "요금과 이용 조건은 배포 전에 확인한다",
+      "item": 22,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 41,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 38,
+      "where": "5. 기술 제약 & 기존 결정",
+      "text": "- 인터넷 연결: 연결된 상태에서만 동작한다 — 오프라인 적립은 데이터 충돌 처리가 필요해 첫 버전에는 과하다",
+      "item": 23,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 42,
+      "acceptance": false,
+      "kind": "8",
+      "confirmed": false
+    },
+    {
+      "id": 39,
+      "where": "5. 기술 제약 & 기존 결정",
+      "text": "- 로그인: 공용 비밀번호 하나로 잠근다.",
+      "item": 24,
+      "own": 0,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 43,
+      "acceptance": false,
+      "kind": "6",
+      "confirmed": false
+    },
+    {
+      "id": 40,
+      "where": "5. 기술 제약 & 기존 결정",
+      "text": "한 번 입력하면 30일간 유지하고, 비밀번호는 배포 설정값으로 관리한다 — 손님 이름이 인터넷에 있으므로 잠금이 필요하지만, 계산할 때마다 물으면 5초 기준을 지킬 수 없다",
+      "item": 24,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 44,
+      "acceptance": false,
+      "kind": "6",
+      "confirmed": false
+    },
+    {
+      "id": 41,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 손님 찾기, 등록, 도장 적립",
+      "text": "**목표:** 직원이 태블릿에서 손님을 찾거나 등록하고 도장을 찍을 수 있다.",
+      "item": 25,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": true,
+      "at": 47,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 42,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 손님 찾기, 등록, 도장 적립 > 요구사항",
+      "text": "1. 로그인하지 않은 상태에서는 비밀번호 화면만 보이고, 서버도 손님 데이터 요청을 거부한다.",
+      "item": 26,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 49,
+      "acceptance": false,
+      "kind": "6",
+      "confirmed": false
+    },
+    {
+      "id": 43,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 손님 찾기, 등록, 도장 적립 > 요구사항",
+      "text": "2. 비밀번호를 5번 연속 틀리면 1분간 입력을 막는다.",
+      "item": 27,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 50,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 44,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 손님 찾기, 등록, 도장 적립 > 요구사항",
+      "text": "3. 로그인하면 첫 화면에 뒤 4자리를 입력하는 숫자 키패드가 바로 나온다.",
+      "item": 28,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 51,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 45,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 손님 찾기, 등록, 도장 적립 > 요구사항",
+      "text": "4. 네 번째 숫자를 입력하면 별도 버튼 없이 자동으로 검색한다.",
+      "item": 29,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 52,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 46,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 손님 찾기, 등록, 도장 적립 > 요구사항",
+      "text": "5. 검색 결과에는 일치하는 모든 손님의 이름, 도장 수, \"도장 찍기\" 버튼이 한 줄씩 나온다.",
+      "item": 30,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 53,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 47,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 손님 찾기, 등록, 도장 적립 > 요구사항",
+      "text": "6. 검색 결과가 있든 없든 \"새 손님 등록\" 버튼이 나온다.",
+      "item": 31,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 54,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 48,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 손님 찾기, 등록, 도장 적립 > 요구사항",
+      "text": "처음 온 손님의 뒤 4자리가 기존 손님과 같을 수 있기 때문이다.",
+      "item": 31,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 55,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 49,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 손님 찾기, 등록, 도장 적립 > 요구사항",
+      "text": "7. 등록 화면에는 검색한 뒤 4자리가 채워져 있고, 이름만 입력하면 저장된다.",
+      "item": 32,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 56,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 50,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 손님 찾기, 등록, 도장 적립 > 요구사항",
+      "text": "이름이 비어 있으면 저장하지 않는다.",
+      "item": 32,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 57,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 51,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 손님 찾기, 등록, 도장 적립 > 요구사항",
+      "text": "8. 뒤 4자리와 이름이 모두 같은 손님이 이미 있으면 저장하지 않고, 구별되는 이름을 입력하라는 안내를 보여준다.",
+      "item": 33,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 58,
+      "acceptance": false,
+      "kind": "1",
+      "confirmed": false
+    },
+    {
+      "id": 52,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 손님 찾기, 등록, 도장 적립 > 요구사항",
+      "text": "9. 등록이 끝나면 도장 0개인 새 손님이 \"도장 찍기\" 버튼과 함께 나온다.",
+      "item": 34,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 59,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 53,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 손님 찾기, 등록, 도장 적립 > 요구사항",
+      "text": "10. \"도장 찍기\"를 누르면 도장 수를 1 늘리고, 손님 이름과 새 도장 수를 담은 완료 표시를 보여준 뒤 첫 화면으로 돌아간다.",
+      "item": 35,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 60,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 54,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 손님 찾기, 등록, 도장 적립 > 요구사항",
+      "text": "11. 적립을 처리하는 동안 버튼을 비활성화하고, 같은 요청이 서버에 두 번 도착해도 도장은 1개만 늘린다.",
+      "item": 36,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 61,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 55,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 손님 찾기, 등록, 도장 적립 > 요구사항",
+      "text": "12. 저장에 실패하거나 인터넷이 끊기면 완료 표시 대신 \"적립되지 않았습니다\"라는 안내와 \"다시 시도\" 버튼을 보여준다.",
+      "item": 37,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 62,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 56,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 손님 찾기, 등록, 도장 적립 > 요구사항",
+      "text": "13. 계산당 도장 수와 무료 빵에 필요한 도장 수는 코드 한 곳에서 정의한다.",
+      "item": 38,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 63,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 57,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 손님 찾기, 등록, 도장 적립 > 요구사항",
+      "text": "적립 기준이 바뀔 수 있기 때문이다.",
+      "item": 38,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 64,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 58,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 손님 찾기, 등록, 도장 적립 > 수용 기준",
+      "text": "- [ ] 로그인하지 않고 손님 데이터 API를 호출하면 401 응답이 온다",
+      "item": 39,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": true,
+      "at": 66,
+      "acceptance": true,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 59,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 손님 찾기, 등록, 도장 적립 > 수용 기준",
+      "text": "- [ ] 숫자 4개를 입력하면 추가 터치 없이 검색 결과가 나온다",
+      "item": 40,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": true,
+      "at": 67,
+      "acceptance": true,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 60,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 손님 찾기, 등록, 도장 적립 > 수용 기준",
+      "text": "- [ ] 뒤 4자리가 같고 이름이 다른 손님 2명을 등록한 뒤 검색하면 2명이 모두 나온다",
+      "item": 41,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": true,
+      "at": 68,
+      "acceptance": true,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 61,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 손님 찾기, 등록, 도장 적립 > 수용 기준",
+      "text": "- [ ] 뒤 4자리와 이름이 모두 같은 손님을 다시 등록하면 거부되고, 저장된 손님 수가 그대로다",
+      "item": 42,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": true,
+      "at": 69,
+      "acceptance": true,
+      "kind": "1",
+      "confirmed": false
+    },
+    {
+      "id": 62,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 손님 찾기, 등록, 도장 적립 > 수용 기준",
+      "text": "- [ ] 등록된 손님은 숫자 4번과 \"도장 찍기\" 1번, 총 5번의 터치로 적립된다",
+      "item": 43,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": true,
+      "at": 70,
+      "acceptance": true,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 63,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 손님 찾기, 등록, 도장 적립 > 수용 기준",
+      "text": "- [ ] 검색과 적립 요청이 각각 1초 이내에 화면에 반영된다",
+      "item": 44,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": true,
+      "at": 71,
+      "acceptance": true,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 64,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 손님 찾기, 등록, 도장 적립 > 수용 기준",
+      "text": "- [ ] \"도장 찍기\"를 빠르게 두 번 눌러도 도장이 1개만 늘어난다",
+      "item": 45,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": true,
+      "at": 72,
+      "acceptance": true,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 65,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 손님 찾기, 등록, 도장 적립 > 수용 기준",
+      "text": "- [ ] 인터넷을 끊고 \"도장 찍기\"를 누르면 실패 안내가 나오고, 다시 연결해 조회하면 도장 수가 그대로다",
+      "item": 46,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": true,
+      "at": 73,
+      "acceptance": true,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 66,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 손님 찾기, 등록, 도장 적립 > 수용 기준",
+      "text": "- [ ] 브라우저 데이터를 지우고 다시 로그인해도 손님과 도장 수가 그대로 나온다",
+      "item": 47,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": true,
+      "at": 74,
+      "acceptance": true,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 67,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 손님 찾기, 등록, 도장 적립 > 수용 기준",
+      "text": "- [ ] 데이터베이스의 손님 정보에 전화번호 항목은 뒤 4자리만 있다",
+      "item": 48,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": true,
+      "at": 75,
+      "acceptance": true,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 68,
+      "where": "6. 페이즈별 요구사항 > Phase 1: 손님 찾기, 등록, 도장 적립 > 수용 기준",
+      "text": "- [ ] 1024×768과 768×1024 화면에서 가로 스크롤 없이 모든 버튼을 누를 수 있다",
+      "item": 49,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": true,
+      "at": 76,
+      "acceptance": true,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 69,
+      "where": "6. 페이즈별 요구사항 > Phase 2: 무료 빵 사용 처리 (Phase 1의 손님 데이터와 도장 적립 필요)",
+      "text": "**목표:** 도장 10개를 모은 손님에게 무료 빵을 주고 도장을 차감할 수 있다.",
+      "item": 50,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": true,
+      "at": 78,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 70,
+      "where": "6. 페이즈별 요구사항 > Phase 2: 무료 빵 사용 처리 (Phase 1의 손님 데이터와 도장 적립 필요) > 요구사항",
+      "text": "1. 도장이 10개 이상인 손님은 검색 결과에 \"무료 빵 사용\" 버튼이 함께 나온다.",
+      "item": 51,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 80,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 71,
+      "where": "6. 페이즈별 요구사항 > Phase 2: 무료 빵 사용 처리 (Phase 1의 손님 데이터와 도장 적립 필요) > 요구사항",
+      "text": "2. 적립으로 도장이 10개 이상이 되면 완료 표시에 무료 빵을 받을 수 있다고 알리고, 그 자리에서 \"무료 빵 사용\"을 누를 수 있다.",
+      "item": 52,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 81,
+      "acceptance": false,
+      "kind": "1",
+      "confirmed": false
+    },
+    {
+      "id": 72,
+      "where": "6. 페이즈별 요구사항 > Phase 2: 무료 빵 사용 처리 (Phase 1의 손님 데이터와 도장 적립 필요) > 요구사항",
+      "text": "누르지 않으면 다음 방문에 쓸 수 있다.",
+      "item": 52,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 82,
+      "acceptance": false,
+      "kind": "1",
+      "confirmed": false
+    },
+    {
+      "id": 73,
+      "where": "6. 페이즈별 요구사항 > Phase 2: 무료 빵 사용 처리 (Phase 1의 손님 데이터와 도장 적립 필요) > 요구사항",
+      "text": "3. \"무료 빵 사용\"을 누르면 손님 이름과 차감될 도장 수를 보여주고 한 번 더 확인받는다.",
+      "item": 53,
+      "own": 0,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 83,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 74,
+      "where": "6. 페이즈별 요구사항 > Phase 2: 무료 빵 사용 처리 (Phase 1의 손님 데이터와 도장 적립 필요) > 요구사항",
+      "text": "취소 기능이 없어 실수를 되돌릴 수 없기 때문이다.",
+      "item": 53,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 84,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 75,
+      "where": "6. 페이즈별 요구사항 > Phase 2: 무료 빵 사용 처리 (Phase 1의 손님 데이터와 도장 적립 필요) > 요구사항",
+      "text": "4. 확인하면 도장을 10개 차감하고 남은 도장 수를 보여준다.",
+      "item": 54,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 85,
+      "acceptance": false,
+      "kind": "1",
+      "confirmed": false
+    },
+    {
+      "id": 76,
+      "where": "6. 페이즈별 요구사항 > Phase 2: 무료 빵 사용 처리 (Phase 1의 손님 데이터와 도장 적립 필요) > 요구사항",
+      "text": "5. 서버는 도장이 10개 미만인 손님의 사용 요청을 거부하고, 같은 요청이 두 번 도착해도 한 번만 차감한다.",
+      "item": 55,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 86,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 77,
+      "where": "6. 페이즈별 요구사항 > Phase 2: 무료 빵 사용 처리 (Phase 1의 손님 데이터와 도장 적립 필요) > 요구사항",
+      "text": "6. 차감에 실패하면 완료 표시 대신 실패 안내를 보여준다.",
+      "item": 56,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": false,
+      "at": 87,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 78,
+      "where": "6. 페이즈별 요구사항 > Phase 2: 무료 빵 사용 처리 (Phase 1의 손님 데이터와 도장 적립 필요) > 수용 기준",
+      "text": "- [ ] 도장 9개인 손님에게는 \"무료 빵 사용\" 버튼이 없고, 1개를 더 찍으면 나타난다",
+      "item": 57,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": true,
+      "at": 89,
+      "acceptance": true,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 79,
+      "where": "6. 페이즈별 요구사항 > Phase 2: 무료 빵 사용 처리 (Phase 1의 손님 데이터와 도장 적립 필요) > 수용 기준",
+      "text": "- [ ] 도장 10개인 손님이 사용하면 0개, 12개인 손님이 사용하면 2개가 남는다",
+      "item": 58,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": true,
+      "at": 90,
+      "acceptance": true,
+      "kind": "1",
+      "confirmed": false
+    },
+    {
+      "id": 80,
+      "where": "6. 페이즈별 요구사항 > Phase 2: 무료 빵 사용 처리 (Phase 1의 손님 데이터와 도장 적립 필요) > 수용 기준",
+      "text": "- [ ] 확인 화면에서 취소하면 도장 수가 그대로다",
+      "item": 59,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": true,
+      "at": 91,
+      "acceptance": true,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 81,
+      "where": "6. 페이즈별 요구사항 > Phase 2: 무료 빵 사용 처리 (Phase 1의 손님 데이터와 도장 적립 필요) > 수용 기준",
+      "text": "- [ ] 도장 9개인 손님의 사용 요청을 API로 직접 보내면 거부되고 도장 수가 그대로다",
+      "item": 60,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": true,
+      "at": 92,
+      "acceptance": true,
+      "kind": "-",
+      "confirmed": true
+    },
+    {
+      "id": 82,
+      "where": "6. 페이즈별 요구사항 > Phase 2: 무료 빵 사용 처리 (Phase 1의 손님 데이터와 도장 적립 필요) > 수용 기준",
+      "text": "- [ ] 확인 버튼을 빠르게 두 번 눌러도 도장이 10개만 차감된다",
+      "item": 61,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": true,
+      "at": 93,
+      "acceptance": true,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 83,
+      "where": "6. 페이즈별 요구사항 > Phase 2: 무료 빵 사용 처리 (Phase 1의 손님 데이터와 도장 적립 필요) > 수용 기준",
+      "text": "- [ ] Phase 1의 수용 기준이 모두 그대로 통과한다",
+      "item": 62,
+      "own": 0,
+      "end": false,
+      "above": [],
+      "repeat": true,
+      "at": 94,
+      "acceptance": true,
+      "kind": "-",
+      "confirmed": false
+    },
+    {
+      "id": 84,
+      "where": "7. 성공 지표",
+      "text": "- 실제 계산대에서 등록된 손님 10명을 연속으로 적립할 때, 첫 숫자 입력부터 완료 표시까지 매번 5초 이내다.",
+      "item": 63,
+      "own": 0,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 96,
+      "acceptance": false,
+      "kind": "7",
+      "confirmed": false
+    },
+    {
+      "id": 85,
+      "where": "7. 성공 지표",
+      "text": "측정 횟수 10명은 임의로 정한 값이다.",
+      "item": 63,
+      "own": 1,
+      "end": true,
+      "above": [],
+      "repeat": false,
+      "at": 97,
+      "acceptance": false,
+      "kind": "-",
+      "confirmed": false
+    }
+  ]
+}
