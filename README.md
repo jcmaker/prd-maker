@@ -24,10 +24,30 @@
 
 prd-maker interviews you, then writes a PRD (product requirements document) from a template. **You do not need to know how to code.**
 
+## Quick start
+
+Install the plugin in Claude Code:
+
+```
+/plugin marketplace add jcmaker/prd-maker
+/plugin install prd-maker@prd-maker
+```
+
+Then start Claude Code in an empty project directory and describe your idea:
+
+```
+/prd-maker I run a bakery. I want something to keep track of my regulars.
+```
+
+prd-maker asks you questions one at a time. Then it saves `PRD.md` in the current directory. To see the result, open [a full example](docs/examples/consumer-app.md).
+
+For Codex, see [Install](#codex). For Cursor and other tools, see [Using it in other agents](#using-it-in-other-agents-codex--cursor).
+
 ---
 
 ## Table of contents
 
+- [Quick start](#quick-start)
 - [What is a PRD?](#what-is-a-prd)
 - [Why it exists](#why-it-exists)
 - [What makes an agent PRD different](#what-makes-an-agent-prd-different)
