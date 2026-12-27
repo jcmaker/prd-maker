@@ -48,12 +48,12 @@ That last row is the one people get wrong, so it is worth stating plainly: addin
 
 Breaking changes get their own note in the release, whatever the number says — pre-1.0 the version cannot express them.
 
-When you bump, change both manifests (CI checks that they agree):
+When you bump, change all four places (CI checks the two manifests agree, but nothing checks the badges):
 
 - `.claude-plugin/plugin.json`
 - `.codex-plugin/plugin.json`
-
-The release badge in both READMEs reads the latest GitHub release, so it needs no change.
+- the version badge in `README.md`
+- the version badge in `README.ko.md`
 
 Releases are cut from `main` as a `vX.Y.Z` tag plus a GitHub release. Note anything a user has to know in the release body, including known limitations — shipping a rough edge is fine, hiding it is not.
 
