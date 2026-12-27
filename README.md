@@ -33,7 +33,7 @@ Install the plugin in Claude Code:
 /plugin install prd-maker@prd-maker
 ```
 
-Then open an empty project directory and describe your idea:
+Then start Claude Code in an empty project directory and describe your idea:
 
 ```
 /prd-maker I run a bakery. I want something to keep track of my regulars.

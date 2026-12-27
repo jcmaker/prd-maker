@@ -33,7 +33,7 @@ Claude Code에서 플러그인을 설치합니다:
 /plugin install prd-maker@prd-maker
 ```
 
-빈 프로젝트 폴더를 열고 아이디어를 말합니다:
+빈 프로젝트 폴더에서 Claude Code를 시작하고 아이디어를 말합니다:
 
 ```
 /prd-maker 빵집을 하는데요, 단골 손님을 관리하는 걸 만들고 싶어요
