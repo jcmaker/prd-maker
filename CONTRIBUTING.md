@@ -24,6 +24,7 @@ All checks must pass. CI runs them on every pull request. `ruff` is optional loc
 
 ## Conventions that keep the skill healthy
 
+- **Edit both READMEs together** — keep the top-level heading levels and order of `README.md` and `README.ko.md` in sync; the check recognizes ATX and conventional Setext headings, not translated wording or nested Markdown markup.
 - **`SKILL.md` stays thin** (≤ 150 lines) — it orchestrates; details live in `references/`.
 - **Judgment in markdown, determinism in code** — interview and PRD logic are instructions; structural checks live in `validate_prd.py`.
 - **The skill is language-agnostic** — it interviews and writes the PRD in the *user's* language. Keep the instruction files in English; don't hardcode a single output language.
