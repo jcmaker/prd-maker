@@ -84,3 +84,42 @@ jobs:
         run: |
           pip install ruff
           ruff check .
+
+  script-tests:
+    # Branch protection uses these names, so they hold no version number.
+    name: Script tests (${{ matrix.os }}, ${{ matrix.python }} Python)
+    runs-on: ${{ matrix.os }}-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu, windows, macos]
+        python: [oldest, newest]
+        include:
+          # The minimum version in README.md, README.ko.md and CONTRIBUTING.md.
+          - python: oldest
+            version: "3.10"
+          - python: newest
+            version: "3.x"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.version }}
+          check-latest: true
+      # No PYTHONIOENCODING or PYTHONUTF8 here: they would hide what a Windows user sees.
+      # Each suite runs even if an earlier one failed.
+      - name: Run validate_prd.py test suite
+        run: python skills/prd-maker/scripts/test_validate_prd.py
+      - name: Run prd_to_html.py test suite
+        if: ${{ !cancelled() }}
+        run: python skills/prd-maker/scripts/test_prd_to_html.py
+      - name: Run eval scoring test suite (calls no model)
+        if: ${{ !cancelled() }}
+        run: python evals/test_score.py
+      - name: Run check_examples.py test suite
+        if: ${{ !cancelled() }}
+        run: python .github/scripts/test_check_examples.py
+      - name: Run check_skill_structure.py test suite
+        if: ${{ !cancelled() }}
+        run: python .github/scripts/test_check_skill_structure.py
