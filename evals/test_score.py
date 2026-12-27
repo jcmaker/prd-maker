@@ -742,5 +742,25 @@ class JudgeTest(unittest.TestCase):
                     self.assertEqual(got["verdict"], case[2], got)
 
 
+class MissingResults(unittest.TestCase):
+    def test_missing_results_directory(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            missing = str(Path(tmp) / "results")
+            for args in (["narrow.py", "report", "--set", "after", "--out", missing],
+                         ["sentences.py", "report", "--out", missing],
+                         ["score.py", "--compare", missing, tmp],
+                         ["score.py", "--compare", tmp, missing]):
+                with self.subTest(args=args):
+                    result = subprocess.run([sys.executable, *args], cwd=Path(__file__).parent,
+                                            capture_output=True, encoding="utf-8",
+                                            env=dict(os.environ, PYTHONIOENCODING="utf-8"))
+                    self.assertEqual(result.returncode, 1)
+                    self.assertEqual(result.stdout, "")
+                    self.assertEqual(len(result.stderr.splitlines()), 1)
+                    self.assertIn(missing, result.stderr)
+                    self.assertIn("clone", result.stderr)
+                    self.assertIn("prd-maker-evals", result.stderr)
+
+
 if __name__ == "__main__":
     unittest.main()
