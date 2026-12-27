@@ -1,8 +1,11 @@
 {
   "name": "prd-maker",
+  "displayName": "PRD Maker",
   "version": "0.3.1",
   "license": "MIT",
-  "description": "Interview-driven PRD generator: turns anyone's product idea into an agent-executable PRD.md through an adaptive interview",
+  "homepage": "https://github.com/jcmaker/prd-maker#readme",
+  "repository": "https://github.com/jcmaker/prd-maker",
+  "description": "Asks you about your idea one question at a time, then writes a PRD.md: a short document that tells a coding agent what to build, what to leave out, and how to check it. You don't need to know how to code.",
   "author": {
     "name": "jcmaker",
     "email": "jcmaker0627@gmail.com"
