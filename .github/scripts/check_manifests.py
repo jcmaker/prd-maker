@@ -5,7 +5,8 @@ A stdlib-only safety net that always gates CI even if the platform CLIs
 (`claude plugin validate`, Codex tooling) are unavailable in the runner.
 Checks both the Claude Code and Codex manifest pairs: that each JSON file
 parses, carries its required fields, that each marketplace lists its plugin,
-and that the two plugin manifests do not drift on name/version.
+that the two plugin manifests do not drift on name/version, and that the
+version badge in both READMEs shows the version of the Claude Code manifest.
 
 Usage: python3 .github/scripts/check_manifests.py
 Exit 0 if valid, 1 otherwise.
@@ -13,6 +14,7 @@ Exit 0 if valid, 1 otherwise.
 
 import json
 import pathlib
+import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -21,6 +23,10 @@ CLAUDE_PLUGIN = ROOT / ".claude-plugin" / "plugin.json"
 CLAUDE_MARKET = ROOT / ".claude-plugin" / "marketplace.json"
 CODEX_PLUGIN = ROOT / ".codex-plugin" / "plugin.json"
 CODEX_MARKET = ROOT / ".agents" / "plugins" / "marketplace.json"
+
+READMES = ("README.md", "README.ko.md")
+# shields.io reads "-" as a separator, so a dash in the version is written twice.
+VERSION_BADGE = re.compile(r"img\.shields\.io/badge/version-((?:[^-\s)]|--)+)-")
 
 
 def load(path):
@@ -70,6 +76,24 @@ def check_pair(label, plugin_path, market_path):
     return errors, plugin
 
 
+def check_badges(root, version):
+    """Compare the version badge in each README with the manifest version. Returns errors."""
+    errors = []
+    for name in READMES:
+        try:
+            text = (root / name).read_text(encoding="utf-8")
+        except FileNotFoundError:
+            errors.append(f"{name} does not exist")
+            continue
+        shown = [badge.replace("--", "-") for badge in VERSION_BADGE.findall(text)]
+        if not shown:
+            errors.append(f"{name} has no version badge (expected version {version})")
+        for badge in shown:
+            if badge != version:
+                errors.append(f"{name} version badge shows {badge}, but .claude-plugin/plugin.json has {version}")
+    return errors
+
+
 def check():
     errors = []
 
@@ -86,6 +110,9 @@ def check():
                     f"claude={claude_plugin.get(key)!r} vs codex={codex_plugin.get(key)!r}"
                 )
 
+    if claude_plugin and claude_plugin.get("version"):
+        errors += check_badges(ROOT, claude_plugin["version"])
+
     return errors
 
 
@@ -97,7 +124,7 @@ def main():
             print(f"FAIL - {e}")
         print("\nManifest checks failed.")
         return 1
-    print("PASS - Claude Code and Codex manifests valid, in agreement, and version-aligned.")
+    print("PASS - Claude Code and Codex manifests valid, in agreement, and version-aligned with the README badges.")
     return 0
 
 
