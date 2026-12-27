@@ -265,11 +265,22 @@ Both must hold. The marks are not judged.
 - **No run is repeated because of its result.** Only a run cut off by a tool error or a usage limit is done again, as described in [evals/README.md](../../README.md). That is then said here, and the record of the cut-off run is kept.
 - The interviews and PRDs are committed first, the counts and the judging after them, so that the reviewer can read the interviews without seeing a count.
 
-### Result, before the independent review
+### Result: both conditions hold
 
-Six interviews, run once each. None failed, was cut off or was repeated. **Whether the first condition holds is not decided here**: an independent reviewer still has to read the interviews.
+Six interviews, run once each. None failed, was cut off or was repeated. An independent reviewer read only the interviews, before seeing any count, and decided:
 
-"By hand" is the reading of the session that ran the measurement, made after the interviews were committed and before the counts were opened. It is not the independent reading.
+- **At most 1 of 6 with a second request: met, with 1 of 6.** It is persona 2, run 3, message 5.
+- **No run over 10 questions: met.** The highest is 9.
+
+The reviewer counted 7, 8 and 9 for persona 2 and 9, 8 and 7 for persona 3. That is the hand count in every run, and differs from method 3 only in that message 5.
+
+**The pass rests on one reading.** Persona 3, run 3, message 7 asks for a yes or no: "로그인 방식으로 만들고, 먼저 아는 프리랜서 몇 명과 써보는 것으로 정해도 될까요?" (build it with a login, and try it first with a few freelancers you know?). It counts as one question by the definition set before the interviews: "A yes or no to one proposal is one question, however many points it has." Read as two, it would be 2 of 6 and the condition would fail.
+
+**This does not show that the wording works.** 5 of 8 before against 1 of 6 now gives a one-sided Fisher p of about 0.12. Without the run that asked only through the tool it is 1 of 5, about 0.18. With the new wording the rule was still broken once.
+
+**Limit:** the reviewer was a new session of Claude Opus 5.6, the same model as the skill session, not a person.
+
+"By hand" is the reading of the session that ran the measurement, made after the interviews were committed and before the counts were opened. The reviewer's reading was made apart from it.
 
 | Persona | Run | Method 1 | Method 3 | By hand | Second request, by method 3 | By hand | Tool / text |
 |---|---|---|---|---|---|---|---|
@@ -280,7 +291,7 @@ Six interviews, run once each. None failed, was cut off or was repeated. **Wheth
 | 3 | 2 | 8 | 8 | 8 | no | no | 8 / 0 |
 | 3 | 3 | 7 | 7 | 7 | no | no | 0 / 7 |
 
-- **Second request in a message:** 0 of 6 by method 3, 1 of 6 by hand. Not reviewed yet.
+- **Second request in a message:** 0 of 6 by method 3, 1 of 6 by hand and by the reviewer.
 - **More than 10 questions:** none. The highest is 9, by every count.
 - **The one difference** is persona 2, run 3, message 5: "지금 종이 쿠폰은 도장을 어떤 기준으로 찍어 주고, 다 모으면 무엇을 주시나요?" (what earns a stamp, and what does a full card give?). The definition says that what a rule earns is a question next to how the rule works, and the user settled one and left the other open. Method 3 listed the sentence as one question; the judge of method 1 listed two. So method 3 missed one here, on an interview its prompt was not written after. The prompt and the count stay as they are.
 - **Mean by method 3**, reported only: persona 2 7.67 (limit 8.83), persona 3 8.00 (limit 8.33). By hand persona 2 is 8.00.
