@@ -78,6 +78,20 @@ class CheckHiddenCharsTest(unittest.TestCase):
             f"a.md:{line}: U+{point:04X}" for line, point in enumerate(points, 1)
         ])
 
+    def test_additional_invisible_ranges_are_rejected(self):
+        points = [
+            0x034F, *range(0x180B, 0x1810), *range(0x206A, 0x2070), 0xFFA0,
+            *range(0xE0080, 0xE0100), *range(0xE01F0, 0xE1000),
+        ]
+        self.errors(content="".join(f"a{chr(point)}b\n" for point in points))
+        code, out = self.run_script()
+        self.assertEqual(code, 1, out)
+        for line, point in enumerate(points, 1):
+            self.assertIn(f"a.md:{line}: U+{point:04X}\n", out)
+
+    def test_normal_korean_and_emoji_pass(self):
+        self.assertEqual(self.errors(content="한글 테스트 😀 ❤\ufe0f 👩\u200d💻\n"), [])
+
     def test_variation_selector_run_fails_in_cli(self):
         self.errors(content="one\na\ufe00\ufe0f\U000e0100\n")
         code, out = self.run_script()
