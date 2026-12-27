@@ -8,7 +8,9 @@ Run with: python3 .github/scripts/test_check_hidden_chars.py
 import contextlib
 import io
 import pathlib
+import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 from unittest import mock
@@ -31,6 +33,23 @@ class CheckHiddenCharsTest(unittest.TestCase):
         (self.root / name).write_bytes(data)
         self.git("add", "-f", "-A")
         return check_hidden_chars.check(self.root, **kwargs)[0]
+
+    def check_index(self):
+        return check_hidden_chars.check(self.root)[0]
+
+    def run_script(self):
+        """Run a copy of the script, as CI does, with the test folder as the repo root."""
+        folder = self.root / ".github" / "scripts"
+        folder.mkdir(parents=True, exist_ok=True)
+        script = shutil.copy(check_hidden_chars.__file__, folder)
+        done = subprocess.run([sys.executable, script], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        return done.returncode, done.stdout.decode()
+
+    def add_entries(self, *entries):
+        lines = "".join(f"{entry}\n" for entry in entries)
+        subprocess.run(
+            ["git", "update-index", "--index-info"], cwd=self.root, input=lines.encode(), check=True
+        )
 
     def test_each_hidden_character_is_named_with_file_line_and_code_point(self):
         points = [
@@ -122,12 +141,73 @@ class CheckHiddenCharsTest(unittest.TestCase):
                     self.errors(content=data), ["a.md: not UTF-8 text, and not a known binary type"]
                 )
 
-    def test_unreadable_file_fails(self):
-        self.errors()
+    def test_gitattributes_cannot_hide_the_committed_bytes(self):
+        self.errors(content="x\u202ey\n")
+        (self.root / ".gitattributes").write_text("a.md working-tree-encoding=UTF-7\n")
         (self.root / "a.md").unlink()
+        self.git("add", ".gitattributes")
+        self.git("checkout", "--", "a.md")
+        # The file on disk is now plain ASCII. Only the stored bytes show the character.
+        self.assertTrue((self.root / "a.md").read_bytes().isascii())
+        self.assertEqual(self.check_index(), ["a.md:1: U+202E"])
+
+    def test_edit_that_is_not_staged_is_checked(self):
+        self.errors(content="clean\n")
+        (self.root / "a.md").write_text("x\u200by\n", encoding="utf-8")
+        self.assertEqual(self.check_index(), ["a.md:1: U+200B"])
+
+    def test_file_deleted_on_disk_is_still_checked(self):
+        self.errors(content="\u200b")
+        (self.root / "a.md").unlink()
+        self.assertEqual(self.check_index(), ["a.md:1: U+200B"])
+
+    def test_unreadable_file_fails(self):
+        self.errors(content="clean\n")
+        (self.root / "a.md").unlink()
+        (self.root / "a.md").mkdir()
         errors, _ = check_hidden_chars.check(self.root)
         self.assertEqual(len(errors), 1)
         self.assertIn("a.md: cannot be read", errors[0])
+
+    def test_object_missing_from_git_fails(self):
+        self.add_entries(f"100644 {'1' * 40} 0\tgone.md")
+        self.assertEqual(
+            self.check_index(), ["gone.md: cannot be read (git has no object for it)"]
+        )
+
+    def test_submodule_fails_with_the_reason(self):
+        self.add_entries(f"160000 {'1' * 40} 0\tsub")
+        self.assertEqual(
+            self.check_index(), ["sub: is a submodule, so its files cannot be checked here"]
+        )
+
+    def test_every_side_of_a_merge_conflict_is_checked(self):
+        ids = []
+        for content in (b"base\n", b"ours\n", "x\u202ey\n".encode()):
+            made = subprocess.run(
+                ["git", "hash-object", "-w", "--stdin"],
+                cwd=self.root, input=content, stdout=subprocess.PIPE, check=True,
+            )
+            ids.append(made.stdout.decode().strip())
+        self.add_entries(*(f"100644 {i} {stage}\ta.md" for stage, i in enumerate(ids, 1)))
+        self.assertEqual(self.check_index(), ["a.md:1: U+202E"])
+
+    def test_exit_code_of_the_script(self):
+        self.errors(content="clean\n")
+        code, out = self.run_script()
+        self.assertEqual(code, 0)
+        self.assertIn("PASS", out)
+        self.errors(content="x\u202ey\n")
+        code, out = self.run_script()
+        self.assertEqual(code, 1)
+        self.assertIn("a.md:1: U+202E", out)
+
+    def test_script_does_not_pass_when_git_fails(self):
+        self.errors(content="clean\n")
+        (self.root / ".git" / "index").write_bytes(b"broken")
+        code, out = self.run_script()
+        self.assertNotEqual(code, 0)
+        self.assertNotIn("PASS", out)
 
     def test_symlink_is_not_followed_but_its_target_path_is_checked(self):
         with tempfile.TemporaryDirectory() as outside:
