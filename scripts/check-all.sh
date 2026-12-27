@@ -10,6 +10,8 @@ python3 .github/scripts/test_check_examples.py
 python3 .github/scripts/check_examples.py
 python3 .github/scripts/test_check_skill_structure.py
 python3 .github/scripts/check_skill_structure.py
+python3 .github/scripts/test_check_hidden_chars.py
+python3 .github/scripts/check_hidden_chars.py
 python3 .github/scripts/check_manifests.py
 
 if command -v ruff >/dev/null 2>&1; then
