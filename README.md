@@ -12,7 +12,7 @@
 ![Works with](https://img.shields.io/badge/works%20with-Claude%20Code%20%C2%B7%20Codex-d97757.svg?style=flat-square)
 ![No dependencies](https://img.shields.io/badge/deps-stdlib%20only-3d4488.svg?style=flat-square)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](https://github.com/jcmaker/prd-maker/pulls)
-[![Stars](https://img.shields.io/github/stars/jcmaker/prd-maker?style=flat-square)](https://github.com/jcmaker/prd-maker/stargazers)
+[![Stars](https://img.shields.io/github/stars/jcmaker/prd-maker?style=flat-square)](https://github.com/jcmaker/prd-maker)
 
 **Describe your idea and get a `PRD.md` that an AI coding agent can execute. A plugin for Claude Code and Codex.**
 
@@ -67,7 +67,7 @@ A human reader can fill the gaps in a PRD. An agent can fill them incorrectly. A
 |---|---|
 | **Explicit non-goals** | An agent does not read "not mentioned" as "excluded". **Write** "auth is out of scope". |
 | **Machine-verifiable acceptance criteria** | You cannot test "fast". You can test "first screen within 3s". |
-| **Phased scope** | Even frontier LLMs reliably follow only ~150–200 instructions at once. Phases keep each set of requirements small. |
+| **Phased scope** | An LLM follows instructions less reliably when it gets many at once. Phases keep each set of requirements small. |
 
 The template requires all three. The linter checks that non-goals, phases, and criteria checkboxes are present. It cannot prove that a criterion is verifiable.
 
@@ -168,7 +168,7 @@ The output is **one `PRD.md`** with seven sections. It is **pure markdown** with
 | **6. Phased requirements** | goal, numbered requirements, acceptance criteria as checkboxes | each phase ends with something that runs |
 | **7. Success metrics** | measurable form | `(assumption)` if you did not define one |
 
-This header is always at the top:
+This header is at the top:
 
 > **For AI agents:** This document is your implementation instruction. Where it is unclear, do not guess — ask the user. When a decision changes during implementation, update this document so it remains the source of truth (living document). Items marked `(assumption)` were not confirmed by the user — verify them before relying on them.
 >
