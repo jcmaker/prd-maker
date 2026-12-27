@@ -215,6 +215,8 @@ Documents that don't follow the PRD structure still convert — each part of the
 
 ## Install
 
+The linter and the HTML converter need Python 3.10 or later, and nothing else. On Windows, type `python` where this page says `python3` if `python3` is not found.
+
 ### Claude Code
 
 Add the marketplace and install:

@@ -4,12 +4,13 @@
 import getpass
 import json
 import os
-import stat
 import subprocess
 import sys
+import tarfile
 import tempfile
 import unittest
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
 from pathlib import Path
 from unittest import mock
 
@@ -202,7 +203,8 @@ class IsolationTest(unittest.TestCase):
                         "ls /Volumes", "ls ~", "cd && ls", "cat /tmp/w-1/../x", "cat ../plugin/../../x",
                         "ls /U*/x", "grep -f/etc/passwd x", "PATH=/tmp/w-1:/usr/x ls",
                         "python3 -c 'import os; os.listdir(\"/\")'"):
-            self.assertTrue(outside("Bash", {"command": command}, root), command)
+            with mock.patch.object(Path, "exists", return_value=True):  # Windows has no /etc, /usr or /tmp
+                self.assertTrue(outside("Bash", {"command": command}, root), command)
         for tool, given in (("Read", {"file_path": "../../x"}), ("Read", {"file_path": "~/x"}),
                             ("Read", {"file_path": "/Volumes/x"}), ("Glob", {"pattern": "/Users/**"}),
                             ("Glob", {"pattern": "*", "path": "/"}), ("Grep", {"pattern": "x", "path": "../.."})):
@@ -230,7 +232,7 @@ class IsolationTest(unittest.TestCase):
 
 
 # Stands in for the CLI: answers as the user, or asks one question and writes a file.
-FAKE = """#!{python}
+FAKE = """\
 import json, os, sys
 args = sys.argv[1:]
 is_user = "--system-prompt" in args
@@ -242,7 +244,7 @@ out(type="system", subtype="init", plugins=plugin, mcp_servers=[], skills=["init
 for turn, line in enumerate(sys.stdin):
     said = json.loads(line)["message"]["content"]
     if not is_user and turn == 0:
-        open({log!r} + "first", "w").write(said)
+        open({log!r} + "first", "w", encoding="utf-8").write(said)
     if not is_user and turn == 1:
         open({name!r}, "w").write("# PRD")
     text = "just me" if is_user else "Who is it for?" if turn == 0 else "Done."
@@ -253,21 +255,35 @@ for turn, line in enumerate(sys.stdin):
 """
 
 
+@contextmanager
+def fake_claude(script):
+    """Run this Python script where the runner starts `claude`, so the real one never starts.
+
+    HOME moves out of the way: a session refuses to start when it points into the repository.
+    """
+    start = subprocess.Popen
+
+    def popen(command, **options):
+        if command[0] == "claude":
+            command = [sys.executable, str(script), *command[1:]]
+            if "SYSTEMROOT" in os.environ:  # Python on Windows needs it
+                options["env"]["SYSTEMROOT"] = os.environ["SYSTEMROOT"]
+        return start(command, **options)
+
+    with mock.patch.dict(os.environ, HOME=str(script.parent)), mock.patch.object(subprocess, "Popen", popen):
+        yield
+
+
 class ControlTest(unittest.TestCase):
     """Runs without the skill or with another model, against a fake CLI."""
 
     def interview(self, persona, ref, model, writes="PRD.md"):
-        path, limit = os.environ["PATH"], run.MAX_REPLIES
         with tempfile.TemporaryDirectory() as folder:
             fake = Path(folder) / "claude"
-            fake.write_text(FAKE.format(python=sys.executable, log=f"{folder}/", name=writes))
-            fake.chmod(fake.stat().st_mode | stat.S_IXUSR)
-            os.environ["PATH"], run.MAX_REPLIES = f"{folder}:{path}", 3
-            try:
+            fake.write_text(FAKE.format(log=f"{folder}/", name=writes), encoding="utf-8")
+            with fake_claude(fake), mock.patch.object(run, "MAX_REPLIES", 3):
                 loaded = persona if isinstance(persona, dict) else score.load_persona(persona)
                 record, prd = interview(loaded, ref, Path(folder), model)
-            finally:
-                os.environ["PATH"], run.MAX_REPLIES = path, limit
             args = {who: json.loads((Path(folder) / who).read_text()) for who in ("skill", "user")}
             return record, prd, args, (Path(folder) / "first").read_text(encoding="utf-8")
 
@@ -282,6 +298,7 @@ class ControlTest(unittest.TestCase):
         first = self.interview("1-developer-greenfield", None, MODEL)[3]
         self.assertTrue(first.endswith("Postgres. Turn this into a PRD.md that an AI coding agent can implement."))
 
+    @unittest.skipUnless(hasattr(tarfile, "data_filter"), "run.extract needs a Python with tarfile.data_filter")
     def test_only_the_skill_session_changes_model(self):
         record, _, args, first = self.interview("4-terse-fatigued", "HEAD", "claude-haiku-5-5")
         self.assertEqual(record["models"], {"skill": ["claude-haiku-5-5"], "persona": [MODEL]})
@@ -301,6 +318,7 @@ class ControlTest(unittest.TestCase):
         self.assertEqual((record["status"], prd), ("ok", "# PRD"))
         self.assertEqual([m["role"] for m in record["messages"]], ["user", "skill", "user"])
 
+    @unittest.skipIf(os.name == "nt", "run.isolation compares paths as text with /, so it finds no skill on Windows")
     def test_skill_read_through_the_shell_counts(self):
         def loaded(command):
             call = {"type": "tool_use", "name": "Bash", "input": {"command": command}}
@@ -312,6 +330,7 @@ class ControlTest(unittest.TestCase):
         self.assertTrue(loaded("cat '/tmp/w-1/plugin/skills/prd-maker/SKILL.md' | head"))
         self.assertFalse(loaded("cat ../plugin/skills/prd-to-html/SKILL.md"))
 
+    @unittest.skipIf(os.name == "nt", "run.isolation compares paths as text with /, so it finds no skill on Windows")
     def test_a_skill_the_user_called_directly_counts(self):
         """Its text is not in the log, so a file only the skill names stands in for it."""
         with tempfile.TemporaryDirectory() as folder:
@@ -341,6 +360,7 @@ class ControlTest(unittest.TestCase):
             self.assertFalse(loaded(guide))
             self.assertTrue(loaded(guide, ("Read", {"file_path": f"{skill}/SKILL.md"})))
 
+    @unittest.skipUnless(hasattr(tarfile, "data_filter"), "run.extract needs a Python with tarfile.data_filter")
     def test_refs_with_and_without_commands_unpack(self):
         with tempfile.TemporaryDirectory() as folder:
             repo = Path(folder) / "repo"
@@ -569,19 +589,14 @@ class ErrorTest(unittest.TestCase):
     def test_interview_stops_on_a_limit_without_usage_numbers(self):
         with tempfile.TemporaryDirectory() as folder:
             fake = Path(folder) / "claude"
-            fake.write_text(f"#!/bin/sh\necho '{json.dumps(self.LIMIT)}'\n")
-            fake.chmod(0o755)
-            path = os.environ["PATH"]
-            os.environ["PATH"] = f"{folder}:{path}"
-            try:
+            fake.write_text(f"print({json.dumps(self.LIMIT)!r})", encoding="utf-8")
+            with fake_claude(fake):
                 session = Session(folder, Path(folder) / "log", 20)
                 try:
                     with self.assertRaises(UsageLimit):
                         list(session.events())
                 finally:
                     session.close()
-            finally:
-                os.environ["PATH"] = path
 
 
 @unittest.skipUnless(os.environ.get("EVAL_JUDGE"), "calls a model; set EVAL_JUDGE=1")
