@@ -12,6 +12,8 @@ Thanks for helping make prd-maker better! Issues, ideas, and pull requests are a
 
 This is a prompt-asset plugin: markdown instructions plus a small standard-library Python linter. There's no build step.
 
+The scripts support Python 3.10 and later, on Linux, Windows and macOS. CI runs their tests on 3.10 and on the newest stable Python. When the minimum changes, change it here, in both READMEs and in `.github/workflows/ci.yml`.
+
 Run the same checks CI runs, from the repo root:
 
 ```bash
