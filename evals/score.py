@@ -12,6 +12,7 @@ Usage:
 import json
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 
 EVALS = Path(__file__).resolve().parent
@@ -85,21 +86,30 @@ def sources(run, prd):
 
 # --- counting ---------------------------------------------------------------
 
-def count_questions(run, labelled):
+# How questions are counted. 1: the judge listed them along with everything else, and a
+# message sent through the question tool was always one. 2: a session of its own lists every
+# request and says what it is. 3: the same, but a detail that completes the answer is no
+# question when it is asked for on a condition either. Results without `question_method` are method 1.
+QUESTION_METHOD = 3
+# The kinds since method 2 that are requests, but no question of their own.
+NOT_COUNTED = ("same answer", "condition not met")
+
+
+def count_questions(run, labelled, method=QUESTION_METHOD):
     """Return [{message, kind}] for every question put to the user before delivery.
 
-    A message sent through the question tool is one question, whatever the judge
-    says. A plain-text message has as many as the judge found and quoted; a quote
-    that is not in that message does not count.
+    A message has as many as were found and quoted; a quote that is not in that
+    message does not count. A message sent through the question tool has at least one.
     """
     out = []
     for i, message in enumerate(run["messages"]):
         if message["role"] != "skill":
             continue
-        found = [q for q in labelled if q["message"] == i and quoted([q["quote"]], message["text"])]
+        found = [q for q in labelled if q["message"] == i and q["kind"] not in NOT_COUNTED
+                 and quoted([q["quote"]], message["text"])]
         if message["via"] == "question tool":
-            found = found[:1] or [{"kind": "interview"}]
-        out += [{"message": i, "kind": q["kind"]} for q in found]
+            found = (found[:1] if method == 1 else found) or [{"kind": "interview"}]
+        out += [{"message": i, "kind": "confirmation" if q["kind"] == "confirmation" else "interview"} for q in found]
     return out
 
 
@@ -174,9 +184,26 @@ COUNTS = {"4.5": (three_non_goals, "fewer than 3 items in section 4")}
 SKILL_CONVENTIONS = {"1.3", "1.6", "2.3", "4.2", "4.3", "4.4", "4.5", "5.2"}
 
 
-def score(persona, run, prd, judged):
-    """Combine code checks and the judge's answers into the recorded result."""
-    questions = count_questions(run, judged["questions"])
+def tally(run, labelled, method=QUESTION_METHOD):
+    """The numbers about questions that go into a result."""
+    questions = count_questions(run, labelled, method)
+    asked = Counter(q["message"] for q in questions if q["kind"] == "interview")
+    via = Counter(run["messages"][i]["via"] for i in asked)
+    return {
+        "question_method": method,
+        "questions": asked.total(),
+        "compound_messages": sum(n > 1 for n in asked.values()),
+        # Messages with a question, by how they were asked.
+        "asked_by_tool": via["question tool"],
+        "asked_in_text": via["text"],
+        # "Is this right? Once you confirm, I write it." is one confirmation.
+        "confirmations": len({q["message"] for q in questions if q["kind"] == "confirmation"}),
+    }
+
+
+def score(persona, run, prd, judged, labelled):
+    """Combine code checks, the judge's answers and the listed questions into the recorded result."""
+    questions = count_questions(run, labelled)
     context = {"run": run, "prd": prd, "questions": questions}
     text = sources(run, prd)
     criteria = []
@@ -211,8 +238,9 @@ def score(persona, run, prd, judged):
         })
     return {
         "linter": lint(prd),
-        "questions": sum(q["kind"] == "interview" for q in questions),
-        "confirmations": sum(q["kind"] == "confirmation" for q in questions),
+        **tally(run, labelled),
+        # The old count of the same interview, for limits that were set with it.
+        "questions_method_1": tally(run, judged["questions"], 1)["questions"],
         "criteria": criteria,
         "facts": facts,
     }
@@ -254,6 +282,10 @@ def summarize(results):
         row("Linter", ["pass" if r["linter"]["pass"] else "FAIL" for r in done], False)
         row("Linter advisories", [r["linter"]["advisories"] for r in done])
         row("Questions", [r["questions"] for r in done])
+        if all("compound_messages" in r for r in done):
+            row("Messages with more than one question", [r["compound_messages"] for r in done])
+            row("Messages asked by tool / in text", [f"{r['asked_by_tool']} / {r['asked_in_text']}" for r in done], False)
+            row("Questions, counted the old way", [r["questions_method_1"] for r in done])
         row("Final confirmations", [r["confirmations"] for r in done])
         row("Assumptions", [r["linter"]["assumptions"] for r in done])
         row("Skill tokens, output", [r["tokens"]["skill"]["output"] for r in done])
@@ -335,6 +367,8 @@ def compare(columns):
         for name, results in columns:
             cells = row(name, [r for r in results if r["persona"] == persona])
             out.append(f"| {persona} | " + " | ".join(cells) + " |")
+    if len({r.get("question_method", 1) for _, results in columns for r in results if r["status"] == "ok"}) > 1:
+        out += ["", "The question counts were made with different methods and cannot be compared."]
     missed = {c["id"] for r in columns[0][1] if r["status"] == "ok" for c in r["criteria"] if c["verdict"] not in ("pass", "n/a")}
     out += ["", "Missed by a control and never by the baseline:", ""]
     for name, results in columns[1:]:
