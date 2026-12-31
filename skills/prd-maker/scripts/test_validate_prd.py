@@ -428,6 +428,22 @@ class TestBacktickedMarkerAdvisory(unittest.TestCase):
         self.assertIn(str(line_of(text, "Metric 2")), lines[0])
         self.assertIn("ASSUMPTIONS (2):", out)  # exit code and count unchanged
 
+    def test_heading_line_backticked_marker_is_advised(self):
+        text = make_valid_prd().replace("## 1.", "## 1. `(가정)`", 1)
+        _, out = run_validator(text)
+        lines = advisory_for_backticks(out)
+        self.assertEqual(len(lines), 1, msg=out)
+        self.assertIn(f"L{line_of(text, '`(가정)`')}", lines[0])
+
+    def test_multiple_lines_are_listed(self):
+        text = make_valid_prd().replace(
+            "- 지표 1 (가정)", "- 지표 1 (가정)\n- A `(가정)`\n- B `(assumption)`"
+        )
+        _, out = run_validator(text)
+        lines = advisory_for_backticks(out)
+        self.assertEqual(len(lines), 1, msg=out)
+        self.assertIn(f"L{line_of(text, '- A ')}, L{line_of(text, '- B ')}", lines[0])
+
     def test_header_blockquote_mention_gives_no_advisory(self):
         for marker in ("(가정)", "(assumption)"):
             with self.subTest(marker=marker):

@@ -466,7 +466,6 @@ def find_backticked_assumptions(lines):
     for i, line in enumerate(lines):
         if HEADING_RE.match(line):
             in_header = False
-            continue
         if i == 0:
             in_header = True
         if in_header and line.lstrip().startswith(">"):
@@ -523,9 +522,8 @@ def run_checks(text):
     backticked = find_backticked_assumptions(lines)
     if backticked:
         report_lines.append(
-            "ADVISORY - assumption marker in backticks on line(s) "
-            f"{', '.join(map(str, backticked))}: it is in backticks and not "
-            "counted. If it applies, write it bare."
+            f"ADVISORY - {', '.join(f'L{n}' for n in backticked)}: assumption marker "
+            "is in backticks and is not counted; write it bare if it applies to this line"
         )
 
     assumptions = find_assumptions(lines)
