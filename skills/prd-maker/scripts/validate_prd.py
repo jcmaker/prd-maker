@@ -457,6 +457,24 @@ def find_assumptions(lines):
     ]
 
 
+def find_backticked_assumptions(lines):
+    """Line numbers where a code span holding just the marker appears outside the header
+    blockquote (the blockquote lines before the first `## ` heading), where the
+    document is allowed to name the marker.
+    """
+    found = []
+    for i, line in enumerate(lines):
+        if HEADING_RE.match(line):
+            in_header = False
+        if i == 0:
+            in_header = True
+        if in_header and line.lstrip().startswith(">"):
+            continue
+        if any(ASSUMPTION_RE.fullmatch(m[0].strip("`").strip()) for m in INLINE_CODE_RE.finditer(line)):
+            found.append(i + 1)
+    return found
+
+
 def run_checks(text):
     # Not splitlines(): it also breaks on U+2028 and the like, which editors do
     # not count as lines, so reported line numbers would drift.
@@ -499,6 +517,13 @@ def run_checks(text):
         report_lines.append(
             f'ADVISORY - L{line_no}: acceptance criterion says "{word}" '
             "with no number, unit, or backticked command"
+        )
+
+    backticked = find_backticked_assumptions(lines)
+    if backticked:
+        report_lines.append(
+            f"ADVISORY - {', '.join(f'L{n}' for n in backticked)}: assumption marker "
+            "is in backticks and is not counted; write it bare if it applies to this line"
         )
 
     assumptions = find_assumptions(lines)
