@@ -793,7 +793,8 @@ def main(argv):
         print("Error: file not found: %s" % src, file=sys.stderr)
         return 2
     try:
-        text = src.read_text(encoding="utf-8")
+        # -sig: some Windows editors put a byte order mark in front of the text.
+        text = src.read_text(encoding="utf-8-sig")
     except UnicodeDecodeError:
         print("Error: %s is not valid UTF-8 text." % src, file=sys.stderr)
         return 2

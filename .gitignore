@@ -1,3 +1,6 @@
 
 __pycache__/
 *.pyc
+
+# Eval results live in https://github.com/jcmaker/prd-maker-evals
+/evals/results

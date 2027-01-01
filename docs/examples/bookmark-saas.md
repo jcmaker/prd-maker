@@ -17,17 +17,17 @@ Current bookmark managers suffer from cluttered organizational hierarchies and l
 3. **Authentication & Data Sync** — User login via Supabase Auth with real-time PostgreSQL database persistence.
 
 ## 4. Non-Goals
-- AI-based auto-tagging suggestions are not implemented in this version.
-- Paid subscription billing and Stripe checkout are not implemented in this version.
-- Multi-user collaborative workspace sharing is not implemented in this version.
-- Browser extensions for Firefox or Safari are not supported in this version.
+- AI-based auto-tagging suggestions are not implemented in this version, because quick manual tags are enough.
+- Paid subscription billing and Stripe checkout are not implemented in this version, because the first version is free.
+- Multi-user collaborative workspace sharing is not implemented in this version, because each user saves links for themselves.
+- Browser extensions for Firefox or Safari are not supported in this version, because the target users work in Chrome.
 - Folder/collection-based classification is not implemented in this version (tags cover it).
 
 ## 5. Technical Constraints & Prior Decisions
 - Framework: Next.js 14 App Router on Vercel [DO NOT CHANGE]
 - Database & Auth: Supabase (PostgreSQL + Row Level Security) [DO NOT CHANGE]
 - Extension: Manifest V3 Chrome Extension
-- Managed Data: URL, title, description, favicon_url, tags, created_at, user_id
+- Managed Data: URL, title, description, favicon_url (assumption), tags, created_at, user_id
 
 ## 6. Phased Requirements
 
@@ -37,23 +37,24 @@ Current bookmark managers suffer from cluttered organizational hierarchies and l
 1. Setup Next.js boilerplate and Supabase authentication tables.
 2. Create Chrome Extension popup interface with URL and title auto-fill.
 3. Implement POST /api/bookmarks endpoint with JWT token verification.
+4. Saving a URL again updates the existing bookmark instead of creating a duplicate. (assumption)
 **Acceptance criteria:**
 - [ ] User can authenticate in Chrome extension via Supabase OAuth.
-- [ ] After login, the save button is reachable within 2 clicks from the extension icon.
-- [ ] Clicking save creates a new record in the Supabase `bookmarks` table within 500ms.
+- [ ] After login, the save button is reachable within 2 clicks from the extension icon. (assumption)
+- [ ] Clicking save creates a new record in the Supabase `bookmarks` table within 500ms. (assumption)
 - [ ] Re-saving the same URL updates the existing record instead of creating a duplicate.
 
 ### Phase 2: Web Management Dashboard
 **Goal:** Users can browse, search, and tag their saved bookmarks in a clean web UI.
 **Requirements:**
-1. Build responsive list and card views for bookmarks.
+1. Build responsive list and card views for bookmarks, 20 per page. (assumption)
 2. Implement instant client-side search by title and tags.
 3. Support tag management (create, assign, remove tags).
 **Acceptance criteria:**
 - [ ] Dashboard displays all user bookmarks with pagination (20 per page).
-- [ ] Searching a keyword updates displayed list in < 100ms.
+- [ ] Searching a keyword updates displayed list in < 100ms. (assumption)
 - [ ] Tag clicks filter the bookmark stream accurately.
 
 ## 7. Success Metrics
-- Average time to save a bookmark from extension is under 2 seconds.
-- 95% of user link searches complete in under 3 seconds.
+- Average time to save a bookmark from extension is under 2 seconds. (assumption)
+- 95% of user link searches complete in under 3 seconds. (assumption)

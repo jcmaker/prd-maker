@@ -545,7 +545,8 @@ def main(argv):
         return 2
 
     try:
-        text = path.read_text(encoding="utf-8")
+        # -sig: some Windows editors put a byte order mark in front of the text.
+        text = path.read_text(encoding="utf-8-sig")
     except UnicodeDecodeError:
         print(f"Error: {path} is not valid UTF-8 text.", file=sys.stderr)
         return 2

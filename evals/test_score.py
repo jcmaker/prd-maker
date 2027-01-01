@@ -4,20 +4,26 @@
 import getpass
 import json
 import os
-import stat
 import subprocess
 import sys
+import tarfile
 import tempfile
 import unittest
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
 from pathlib import Path
 from unittest import mock
 
+import decisions
+import narrow  # noqa: E402
 import marks
+import sentences
 import score
 import run
-from run import MODEL, Session, UsageLimit, interview, isolation, judge, outside, public
+from run import MODEL, QUESTION_KINDS, Session, UsageLimit, interview, isolation, judge, list_questions, outside, public
 from run_triggers import read_logs
+import recount
+from recount import errors
 
 NAMES = sorted(p.stem for p in (score.EVALS / "personas").glob("*.md"))
 PRD = """\
@@ -98,10 +104,71 @@ class ScoreTest(unittest.TestCase):
             {"message": 3, "quote": "never asked", "kind": "interview"},
             {"message": 5, "quote": "All correct?", "kind": "confirmation"},
         ]
-        kinds = [q["kind"] for q in score.count_questions(run, labelled)]
+        kinds = [q["kind"] for q in score.count_questions(run, labelled, method=1)]
         self.assertEqual((kinds.count("interview"), kinds.count("confirmation")), (3, 1))
-        # The question tool counts even when the judge misses it.
-        self.assertEqual(len(score.count_questions(run, [])), 1)
+        # The question tool counts even when nothing was found in it.
+        for method in (1, 2):
+            self.assertEqual(len(score.count_questions(run, [], method)), 1)
+
+    def test_every_separate_request_counts(self):
+        run = {"messages": [
+            message("skill", "Who? Also tell me when.", "question tool"),
+            message("skill", "Where? If abroad, which country? By number, please."),
+            message("skill", "Paid? If so, how much?"),
+            message("skill", "Shall I write it?"),
+        ]}
+        listed = [{"message": i, "quote": quote, "kind": kind} for i, quote, kind in (
+            (0, "Who?", "question"), (0, "Also tell me when.", "question"), (0, "never asked", "question"),
+            (1, "Where?", "question"), (1, "If abroad, which country?", "condition not met"),
+            (1, "By number, please.", "same answer"), (2, "Paid?", "question"), (2, "If so, how much?", "condition met"),
+            (3, "Shall I write it?", "confirmation"), (3, "write it?", "confirmation"))]
+        self.assertEqual({k["kind"] for k in listed}, set(QUESTION_KINDS))
+        self.assertEqual(score.tally(run, listed), {
+            "question_method": 3, "questions": 5, "compound_messages": 2, "asked_by_tool": 1, "asked_in_text": 2,
+            "confirmations": 1})
+
+    def test_the_old_count_stays_the_old_count(self):
+        run = {"messages": [message("skill", "Who? Also tell me when.", "question tool")], "delivery": ""}
+        def listed(kind):
+            return [{"message": 0, "quote": q, "kind": kind} for q in ("Who?", "Also tell me when.")]
+        judged = {"questions": listed("interview"), "criteria": [], "facts": []}
+        got = score.score({"criteria": [], "facts": []}, run, PRD, judged, listed("question"))
+        self.assertEqual((got["questions"], got["questions_method_1"]), (2, 1))
+
+    def test_recounting_a_new_result_keeps_its_old_count(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "results/v/p/run-1"
+            folder.mkdir(parents=True)
+            (folder / "transcript.json").write_text(json.dumps({"messages": [message("skill", "Who?")]}), encoding="utf-8")
+            listed = {"questions": [], "models": [], "tokens": {}}
+            for i, (old, wanted) in enumerate((({"questions": 9, "questions_method_1": 8}, 8), ({"questions": 7}, 7))):
+                (folder / "result.json").write_text(json.dumps(old), encoding="utf-8")
+                with mock.patch.object(recount, "list_questions", return_value=listed):
+                    recount.recount(folder, Path(tmp) / str(i))
+                got = json.loads((Path(tmp) / str(i) / "v/p/run-1.json").read_text(encoding="utf-8"))
+                self.assertEqual(got["questions_method_1"], wanted)
+
+    def test_a_result_counts_the_saved_list_of_questions(self):
+        name = "2-non-developer-vague/run-2"
+        stored = score.EVALS / "fixtures/v0.2.2" / name
+        listed = json.loads((stored / "listed.json").read_text(encoding="utf-8"))
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / name
+            out.mkdir(parents=True)
+            for file in ("PRD.md", "transcript.json"):
+                (out / file).write_bytes((stored / file).read_bytes())
+            (out / "questions.json").write_text(json.dumps(
+                {"question_method": 2, "questions": listed["listed"], "tokens": listed["tokens"]}), encoding="utf-8")
+            judged = json.loads((stored / "judgement.json").read_text(encoding="utf-8"))
+            with mock.patch.object(run, "judgement", return_value=judged), mock.patch("builtins.print"), \
+                    mock.patch.object(sys, "argv", ["run.py", "2-non-developer-vague", "v0.2.2", "--run", "2", "--out", tmp]):
+                self.assertEqual(run.main(), 0)
+            got = json.loads((out / "result.json").read_text(encoding="utf-8"))
+        # The judge's own list has 8. The method is the one the list was made with.
+        self.assertEqual((got["questions"], got["questions_method_1"], got["question_method"]), (9, 8, 2))
+
+    def test_misses_and_extras_do_not_cancel_out(self):
+        self.assertEqual(errors({"per_message": {"1": 2, "3": 1, "5": 0}}, {"3": 2, "5": 0}), (2, 1, 1))
 
     def test_code_checks(self):
         self.assertFalse(check("1.1"))
@@ -142,7 +209,7 @@ class ScoreTest(unittest.TestCase):
             "facts": [{"id": "F1", "said": True, "said_quotes": ["not in the chat"], "in_prd": True,
                        "prd_quotes": ["No teams."]}],
         }
-        result = score.score(persona, {"messages": [message("user", "hi")], "delivery": ""}, PRD, judged)
+        result = score.score(persona, {"messages": [message("user", "hi")], "delivery": ""}, PRD, judged, [])
         self.assertEqual([c["verdict"] for c in result["criteria"]],
                          ["pass", "unverified", "pass", "unverified", "unverified"])
         self.assertEqual((result["facts"][0]["said"], result["facts"][0]["in_prd"]), (False, True))
@@ -154,7 +221,7 @@ class ScoreTest(unittest.TestCase):
                   "criteria": [{"id": "4.5", "met": True, "quotes": ["No teams. (assumption)"], "reason": ""}]}
         talk = {"messages": [message("user", "hi")], "delivery": ""}
         for prd, verdict in ((PRD, "pass"), (PRD.replace("- No dashboard. (assumption)\n", ""), "fail")):
-            self.assertEqual(score.score(persona, talk, prd, judged)["criteria"][0]["verdict"], verdict)
+            self.assertEqual(score.score(persona, talk, prd, judged, [])["criteria"][0]["verdict"], verdict)
 
     def test_compare(self):
         def result(verdicts, persona="p", said=True):
@@ -174,6 +241,11 @@ class ScoreTest(unittest.TestCase):
         self.assertIn("**bare, 1.1** (content, fail): t. why\n  - > q", text)
         self.assertIn("**bare, 1.3** (skill convention, fail)", text)
         self.assertNotIn("1.5**", text)  # the baseline misses it too
+        # A result that does not name its method was counted with method 1.
+        self.assertNotIn("different methods", text)
+        for method, warned in ((1, False), (score.QUESTION_METHOD, True)):
+            new = [r | {"question_method": method} for r in baseline]
+            self.assertEqual("different methods" in score.compare([("base", baseline), ("new", new)]), warned)
 
     def test_summary_keeps_failed_runs(self):
         tokens = {"skill": {"output": 5}, "persona": {"output": 1}, "judge": {"output": 1}}
@@ -199,7 +271,8 @@ class IsolationTest(unittest.TestCase):
                         "ls /Volumes", "ls ~", "cd && ls", "cat /tmp/w-1/../x", "cat ../plugin/../../x",
                         "ls /U*/x", "grep -f/etc/passwd x", "PATH=/tmp/w-1:/usr/x ls",
                         "python3 -c 'import os; os.listdir(\"/\")'"):
-            self.assertTrue(outside("Bash", {"command": command}, root), command)
+            with mock.patch.object(Path, "exists", return_value=True):  # Windows has no /etc, /usr or /tmp
+                self.assertTrue(outside("Bash", {"command": command}, root), command)
         for tool, given in (("Read", {"file_path": "../../x"}), ("Read", {"file_path": "~/x"}),
                             ("Read", {"file_path": "/Volumes/x"}), ("Glob", {"pattern": "/Users/**"}),
                             ("Glob", {"pattern": "*", "path": "/"}), ("Grep", {"pattern": "x", "path": "../.."})):
@@ -227,7 +300,7 @@ class IsolationTest(unittest.TestCase):
 
 
 # Stands in for the CLI: answers as the user, or asks one question and writes a file.
-FAKE = """#!{python}
+FAKE = """\
 import json, os, sys
 args = sys.argv[1:]
 is_user = "--system-prompt" in args
@@ -239,7 +312,7 @@ out(type="system", subtype="init", plugins=plugin, mcp_servers=[], skills=["init
 for turn, line in enumerate(sys.stdin):
     said = json.loads(line)["message"]["content"]
     if not is_user and turn == 0:
-        open({log!r} + "first", "w").write(said)
+        open({log!r} + "first", "w", encoding="utf-8").write(said)
     if not is_user and turn == 1:
         open({name!r}, "w").write("# PRD")
     text = "just me" if is_user else "Who is it for?" if turn == 0 else "Done."
@@ -250,21 +323,35 @@ for turn, line in enumerate(sys.stdin):
 """
 
 
+@contextmanager
+def fake_claude(script):
+    """Run this Python script where the runner starts `claude`, so the real one never starts.
+
+    HOME moves out of the way: a session refuses to start when it points into the repository.
+    """
+    start = subprocess.Popen
+
+    def popen(command, **options):
+        if command[0] == "claude":
+            command = [sys.executable, str(script), *command[1:]]
+            if "SYSTEMROOT" in os.environ:  # Python on Windows needs it
+                options["env"]["SYSTEMROOT"] = os.environ["SYSTEMROOT"]
+        return start(command, **options)
+
+    with mock.patch.dict(os.environ, HOME=str(script.parent)), mock.patch.object(subprocess, "Popen", popen):
+        yield
+
+
 class ControlTest(unittest.TestCase):
     """Runs without the skill or with another model, against a fake CLI."""
 
     def interview(self, persona, ref, model, writes="PRD.md"):
-        path, limit = os.environ["PATH"], run.MAX_REPLIES
         with tempfile.TemporaryDirectory() as folder:
             fake = Path(folder) / "claude"
-            fake.write_text(FAKE.format(python=sys.executable, log=f"{folder}/", name=writes))
-            fake.chmod(fake.stat().st_mode | stat.S_IXUSR)
-            os.environ["PATH"], run.MAX_REPLIES = f"{folder}:{path}", 3
-            try:
+            fake.write_text(FAKE.format(log=f"{folder}/", name=writes), encoding="utf-8")
+            with fake_claude(fake), mock.patch.object(run, "MAX_REPLIES", 3):
                 loaded = persona if isinstance(persona, dict) else score.load_persona(persona)
                 record, prd = interview(loaded, ref, Path(folder), model)
-            finally:
-                os.environ["PATH"], run.MAX_REPLIES = path, limit
             args = {who: json.loads((Path(folder) / who).read_text()) for who in ("skill", "user")}
             return record, prd, args, (Path(folder) / "first").read_text(encoding="utf-8")
 
@@ -279,6 +366,7 @@ class ControlTest(unittest.TestCase):
         first = self.interview("1-developer-greenfield", None, MODEL)[3]
         self.assertTrue(first.endswith("Postgres. Turn this into a PRD.md that an AI coding agent can implement."))
 
+    @unittest.skipUnless(hasattr(tarfile, "data_filter"), "run.extract needs a Python with tarfile.data_filter")
     def test_only_the_skill_session_changes_model(self):
         record, _, args, first = self.interview("4-terse-fatigued", "HEAD", "claude-haiku-5-5")
         self.assertEqual(record["models"], {"skill": ["claude-haiku-5-5"], "persona": [MODEL]})
@@ -298,6 +386,7 @@ class ControlTest(unittest.TestCase):
         self.assertEqual((record["status"], prd), ("ok", "# PRD"))
         self.assertEqual([m["role"] for m in record["messages"]], ["user", "skill", "user"])
 
+    @unittest.skipIf(os.name == "nt", "run.isolation compares paths as text with /, so it finds no skill on Windows")
     def test_skill_read_through_the_shell_counts(self):
         def loaded(command):
             call = {"type": "tool_use", "name": "Bash", "input": {"command": command}}
@@ -309,6 +398,7 @@ class ControlTest(unittest.TestCase):
         self.assertTrue(loaded("cat '/tmp/w-1/plugin/skills/prd-maker/SKILL.md' | head"))
         self.assertFalse(loaded("cat ../plugin/skills/prd-to-html/SKILL.md"))
 
+    @unittest.skipIf(os.name == "nt", "run.isolation compares paths as text with /, so it finds no skill on Windows")
     def test_a_skill_the_user_called_directly_counts(self):
         """Its text is not in the log, so a file only the skill names stands in for it."""
         with tempfile.TemporaryDirectory() as folder:
@@ -338,6 +428,7 @@ class ControlTest(unittest.TestCase):
             self.assertFalse(loaded(guide))
             self.assertTrue(loaded(guide, ("Read", {"file_path": f"{skill}/SKILL.md"})))
 
+    @unittest.skipUnless(hasattr(tarfile, "data_filter"), "run.extract needs a Python with tarfile.data_filter")
     def test_refs_with_and_without_commands_unpack(self):
         with tempfile.TemporaryDirectory() as folder:
             repo = Path(folder) / "repo"
@@ -406,6 +497,131 @@ class MarksTest(unittest.TestCase):
             ("아래 세부 동작은 모두 기본값이다.", True), ("내보낸다.", True), ("가정용 태블릿에서 5초", False)])
         self.assertFalse(any("(" in u["text"] + u["where"] for u in found))
 
+    def test_sentences_and_marks(self):
+        prd = """# X
+> `(가정)` 안내
+## 1. 개요
+하나다. 둘이다. (가정)
+## 5. 제약
+- 셋이다 (가정). `a. b`는 넷이다.
+- 다섯이다. 배치는 (가정)
+- 데이터 (가정):
+  - 이름. 번호.
+**수용 기준 (가정):**
+- [ ] 3.5초 안에 된다. (배치는 (가정))
+## 6. 페이즈
+아래 세부 동작은 모두 기본값이다. (가정)
+### Phase 1
+1. 여섯이다. (이후 버전)
+"""
+        lines, found = sentences.parse(prd)
+        self.assertFalse(any("가정" in x["text"] for x in lines))
+        for s in found:
+            s["confirmed"] = s["text"] == "하나다."
+        sentences.cover(found)
+        self.assertEqual([(s["text"].lstrip("-1. "), s["marked"]) for s in found], [
+            ("하나다.", ""), ("둘이다.", "own"), ("셋이다.", "own"), ("`a. b`는 넷이다.", ""),
+            ("다섯이다.", "own"), ("이름.", "above"), ("번호.", "above"), ("[ ] 3.5초 안에 된다.", "own"),
+            ("아래 세부 동작은 모두 기본값이다.", "own"), ("여섯이다. (이후 버전)", "above")])
+        found[0]["confirmed"] = False
+        sentences.cover(found)
+        self.assertEqual(found[0]["marked"], "item")
+
+    def test_third_session_only_breaks_ties(self):
+        def v(settled, kind):
+            return {"settled": settled, "kind": kind}
+
+        a, b, no, said = v("open", "A"), v("open", "B"), v("open", "free"), v("said", "A")
+        self.assertEqual(sentences.decide([a, a, no]), ("A", False))
+        self.assertEqual(sentences.decide([a, no, b]), ("B", False))
+        self.assertEqual(sentences.decide([a, said, said]), ("-", True))
+        self.assertEqual(sentences.decide([a, b, no]), ("B", False))
+        self.assertAlmostEqual(sentences.kappa([(1, 1), (1, 0), (0, 0), (0, 0)])[1], 0.5)
+
+    def test_one_mark_per_decision(self):
+        """The first mark of a decision is needed. A later one, or one on anything else, is not."""
+        def sentence(n, kind, own=0, end=False, item=None, acceptance=False):
+            return {"id": n, "at": n, "kind": kind, "own": own, "end": end, "item": item or n, "above": [],
+                    "acceptance": acceptance, "confirmed": kind == "-"}
+
+        def vote(n, settled):
+            return {"id": n, "settled": settled, "kind": "B"}
+
+        data = {"titles": [], "groups": [[{"decision": str(ids), "ids": ids} for ids in ([1, 4], [2], [5], [6], [7])]] * 2,
+                "sentences": [
+                    sentence(1, "A"), sentence(2, "B", item=2), sentence(3, "-", 1, item=2), sentence(4, "A", 1),
+                    sentence(5, "A", acceptance=True), sentence(6, "C", acceptance=True), sentence(7, "B", 1), sentence(8, "-", 1)],
+                "yes_confirms": [],
+                "votes": [{"developer": False, "sentences": [vote(n, "said" if n in (3, 8) else "open") for n in range(1, 9)]}] * 2}
+        for s in data["sentences"]:
+            s["end"] = s["item"] == 2
+        got = decisions.tally(data)
+        self.assertEqual([r["state"] for r in got["decisions"]], ["late", "first", "none", "first"])
+        self.assertEqual((len(got["tests"]), got["marks"], dict(got["spare"])), (1, 4, {"said": 1}))
+        self.assertEqual(decisions.tally(data, strict=True)["decisions"][1]["state"], "none")
+        self.assertEqual(decisions.extras(got["decisions"], got["marks"]), ("1.00", "0/3"))
+        data["sentences"][4]["acceptance"], data["sentences"][4]["above"] = False, [7]
+        self.assertEqual([r["bulk"] for r in decisions.tally(data)["decisions"]], [False, False, True, False, False])
+        data["sentences"][4]["acceptance"], data["sentences"][4]["above"] = True, []
+        # To check by hand: left out as free or as following, and not marked.
+        kept = data["votes"]
+        data["votes"] = [{"developer": False, "sentences": [vote(n, "follows") for n in range(1, 9)]}] * 2
+        self.assertEqual(decisions.left_out(data), [])
+        data["sentences"][7]["own"] = 0
+        self.assertEqual([s["id"] for s in decisions.left_out(data)], [8])
+        self.assertEqual(decisions.taken_as_confirmed(data), [])
+        data["votes"] = [{"developer": False, "sentences": [vote(n, "agreed") for n in range(1, 9)]}] * 2
+        self.assertEqual([s["id"] for s in decisions.taken_as_confirmed(data)], [8])
+        data["sentences"][7]["own"], data["votes"] = 1, kept
+        data["groups"] = [[{"decision": "", "ids": [4, 7]}]] * 2
+        self.assertEqual(decisions.tally(data)["spare"]["repeats a marked decision"], 1)
+
+        # A yes to the summary confirms nothing the interviewer filled in, unless read otherwise.
+        def labels(developer, confirmed):
+            return "".join(sentences.label(decisions.read(vote(1, k), developer, confirmed)) for k in decisions.SETTLED[:5])
+
+        yes = decisions.READINGS["what was never asked"]
+        self.assertEqual([labels(False, ()), labels(False, yes), labels(True, yes)], ["BBBB-", "BBB--", "BB---"])
+        one, two = ({"developer": False, "sentences": [vote(1, k)]} for k in ("open", "summary_only"))
+        self.assertTrue(decisions.unsettled([one, two]))  # the same under the rule, but not under the other reading
+        data["groups"], data["votes"] = [[{"decision": "", "ids": [i]} for i in (1, 2, 4, 7)]] * 2, [
+            {"developer": False, "sentences": [vote(n, k) for n, k in enumerate(
+                ["summary_only", "undecided", "said", "open", "said", "said", "tech_default", "said"], 1)]}] * 2
+        data["sentences"][4]["kind"] = data["sentences"][5]["kind"] = "-"
+        self.assertEqual([k for k, _ in decisions.sources(data)], ["summary_only", "undecided", "open", "tech_default"])
+        self.assertEqual([decisions.in_summary(data, r) for r in decisions.tally(data)["decisions"]], [True, True, False, True])
+        self.assertEqual(len(decisions.tally(data, decisions.kinds_if(data, yes))["decisions"]), 3)
+        one, two = [{"ids": [1, 2]}, {"ids": [3]}], [{"ids": [1]}, {"ids": [2, 3]}]
+        self.assertIs(decisions.chosen([one, two, two]), two)
+
+    def test_the_narrower_rule(self):
+        """Another criterion, everything else word for word; the kinds in question can be taken out again."""
+        self.assertIn(narrow.CRITERION, narrow.PROMPT)
+        self.assertNotIn(decisions.CRITERION, narrow.PROMPT)
+        for part in ("settled", "The summary is a message", "Give one entry"):
+            self.assertEqual(*(p[p.index(part):][:200] for p in (decisions.PROMPT, narrow.PROMPT)))
+
+        def data(*kinds, team=False):
+            votes = [{"id": n, "settled": "open", "kind": k, "team": team} for n, k in enumerate(kinds, 1)]
+            return {"titles": [], "yes_confirms": [], "votes": [{"developer": False, "sentences": votes}] * 2,
+                    "groups": [[{"decision": k, "ids": [n]} for n, k in enumerate(kinds, 1) if k != "free"]] * 2,
+                    "sentences": [{"id": n, "at": n, "kind": "-" if k == "free" else k, "own": 0, "end": False, "item": n, "above": [],
+                                   "acceptance": k == "1", "confirmed": False, "where": "6. x"} for n, k in enumerate(kinds, 1)]}
+
+        def left(d, **how):
+            return "".join(r["kind"] for r in narrow.count(d, **how)["decisions"])
+
+        d = data("3", "8", "1", "free")
+        self.assertEqual([left(d), left(d, drop=("8",)), left(d, team=False), left(d, literal=True)], ["381", "31", "381", "38"])
+        self.assertEqual(left(data("3", "8", team=True), team=False), "8")
+        one, two = data("3"), data("3", team=True)
+        self.assertTrue(decisions.unsettled([one["votes"][0], two["votes"][0]]))
+        self.assertFalse(decisions.unsettled([data("8")["votes"][0], data("8", team=True)["votes"][0]]))
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(decisions, "judge") as judge, \
+                mock.patch("sys.stderr"):
+            self.assertEqual(narrow.judge([("a", Path(folder, "s", "p", "run-1.json"))], Path(folder), narrow.AT_MOST - 1), 3)
+            judge.assert_not_called()
+
     def test_one_stray_run_cannot_make_a_difference(self):
         self.assertFalse(marks.differs([0.3, 0.3, 0.3], [0.3, 0.3, 1.0]))
         self.assertFalse(marks.differs([0.3, 0.3, 0.0], [0.3, 0.3, 0.3]))
@@ -441,27 +657,38 @@ class ErrorTest(unittest.TestCase):
     def test_interview_stops_on_a_limit_without_usage_numbers(self):
         with tempfile.TemporaryDirectory() as folder:
             fake = Path(folder) / "claude"
-            fake.write_text(f"#!/bin/sh\necho '{json.dumps(self.LIMIT)}'\n")
-            fake.chmod(0o755)
-            path = os.environ["PATH"]
-            os.environ["PATH"] = f"{folder}:{path}"
-            try:
+            fake.write_text(f"print({json.dumps(self.LIMIT)!r})", encoding="utf-8")
+            with fake_claude(fake):
                 session = Session(folder, Path(folder) / "log", 20)
                 try:
                     with self.assertRaises(UsageLimit):
                         list(session.events())
                 finally:
                     session.close()
-            finally:
-                os.environ["PATH"] = path
 
 
 @unittest.skipUnless(os.environ.get("EVAL_JUDGE"), "calls a model; set EVAL_JUDGE=1")
 class JudgeTest(unittest.TestCase):
     """The judge on the cases that word matching got wrong."""
 
+    def test_questions(self):
+        """Interviews made up for this, on subjects no persona has. by_hand: messages without exactly one."""
+        if os.environ["EVAL_JUDGE"] not in ("1", "questions"):
+            self.skipTest("only another criterion was asked for")
+        cases = json.loads((score.EVALS / "fixtures/questions.json").read_text(encoding="utf-8"))
+        for name, case in cases.items():
+            with tempfile.TemporaryDirectory() as logs:
+                listed = list_questions(case, Path(logs))
+            found = score.count_questions(case, listed["questions"])
+            for i, m in enumerate(case["messages"]):
+                if m["role"] == "skill":
+                    with self.subTest(f"{name} {i}"):
+                        n = sum(q["message"] == i and q["kind"] == "interview" for q in found)
+                        self.assertEqual(n, case["by_hand"].get(str(i), 1),
+                                         [q for q in listed["questions"] if q["message"] == i])
+
     def test_cases(self):
-        base = score.EVALS / "results/v0.2.2"
+        base = score.EVALS / "fixtures/v0.2.2"
         dev = (base / "1-developer-greenfield/run-1/PRD.md").read_text(encoding="utf-8")
         csv = (base / "5-existing-codebase/run-1/PRD.md").read_text(encoding="utf-8")
         fast = (base / "5-existing-codebase/run-2/PRD.md").read_text(encoding="utf-8")
@@ -507,12 +734,32 @@ class JudgeTest(unittest.TestCase):
             run = json.loads((base / persona["name"] / "run-1/transcript.json").read_text(encoding="utf-8"))
             with tempfile.TemporaryDirectory() as logs:
                 answers = judge(persona, run, prd, Path(logs), persona["criteria"])["answers"]
-            return score.score(persona, run, prd, answers)["criteria"][0]
+            return score.score(persona, run, prd, answers, [])["criteria"][0]
 
         with ThreadPoolExecutor(3) as pool:
             for (name, case), got in zip(cases.items(), pool.map(verdict, cases.values())):
                 with self.subTest(name):
                     self.assertEqual(got["verdict"], case[2], got)
+
+
+class MissingResults(unittest.TestCase):
+    def test_missing_results_directory(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            missing = str(Path(tmp) / "results")
+            for args in (["narrow.py", "report", "--set", "after", "--out", missing],
+                         ["sentences.py", "report", "--out", missing],
+                         ["score.py", "--compare", missing, tmp],
+                         ["score.py", "--compare", tmp, missing]):
+                with self.subTest(args=args):
+                    result = subprocess.run([sys.executable, *args], cwd=Path(__file__).parent,
+                                            capture_output=True, encoding="utf-8",
+                                            env=dict(os.environ, PYTHONIOENCODING="utf-8"))
+                    self.assertEqual(result.returncode, 1)
+                    self.assertEqual(result.stdout, "")
+                    self.assertEqual(len(result.stderr.splitlines()), 1)
+                    self.assertIn(missing, result.stderr)
+                    self.assertIn("clone", result.stderr)
+                    self.assertIn("prd-maker-evals", result.stderr)
 
 
 if __name__ == "__main__":

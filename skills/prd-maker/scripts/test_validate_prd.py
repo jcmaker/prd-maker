@@ -994,6 +994,10 @@ class TestCliUsage(unittest.TestCase):
         self.assertEqual(missing.stdout, "")
         self.assertNotEqual(missing.stderr, "")
 
+    def test_byte_order_mark_is_not_part_of_the_text(self):
+        code, out = run_validator("\ufeff" + VALID_PRD[VALID_PRD.index("> "):])
+        self.assertEqual(code, 0, out)
+
     def test_non_utf8_file_exits_2(self):
         with tempfile.NamedTemporaryFile(
             mode="wb", suffix=".md", delete=False

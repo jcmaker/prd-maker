@@ -18,8 +18,8 @@ jobs:
     name: PRD linter unit tests
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
       - name: Run validate_prd.py test suite
@@ -28,68 +28,111 @@ jobs:
         run: python3 skills/prd-maker/scripts/test_prd_to_html.py
       - name: Run eval scoring test suite (calls no model)
         run: python3 evals/test_score.py
+      - name: Run check_examples.py test suite
+        run: python3 .github/scripts/test_check_examples.py
       - name: Example PRDs must pass the linter
-        shell: bash
-        run: |
-          shopt -s nullglob
-          files=(docs/examples/*.md)
-          if [ ${#files[@]} -eq 0 ]; then
-            echo "no docs/examples/*.md yet - skipped"
-            exit 0
-          fi
-          for f in "${files[@]}"; do
-            echo "--- $f"
-            python3 skills/prd-maker/scripts/validate_prd.py "$f"
-          done
+        run: python3 .github/scripts/check_examples.py
 
   skill-structure:
     name: Skill structure integrity
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
+      - name: Run check_hidden_chars.py test suite
+        run: python3 .github/scripts/test_check_hidden_chars.py
+      - name: No hidden Unicode characters in tracked files
+        run: python3 .github/scripts/check_hidden_chars.py
       - name: Run check_skill_structure.py test suite
         run: python3 .github/scripts/test_check_skill_structure.py
       - name: Check SKILL.md constraints and reference integrity
         run: python3 .github/scripts/check_skill_structure.py
+      - name: Run check_readme_sync.py test suite
+        run: python3 .github/scripts/test_check_readme_sync.py
+      - name: Check localized README heading structure
+        run: python3 .github/scripts/check_readme_sync.py
 
   plugin-manifest:
     name: Plugin manifest validation
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
+      - name: Run check_manifests.py test suite
+        run: python3 .github/scripts/test_check_manifests.py
       # Deterministic gate: manifests parse and carry the required fields.
-      # Runs first so manifest problems fail clearly even if the CLI step is skipped.
+      # Runs before the CLI so manifest problems fail clearly even if the CLI step is skipped.
       - name: Validate manifests (deterministic)
         run: python3 .github/scripts/check_manifests.py
-      # The real thing the maintainer runs locally. Best-effort: the CLI is
-      # installed fresh in the runner; if a future CLI change breaks headless
-      # invocation, the deterministic check above still gates the job.
+      # The real thing the maintainer runs locally. The CLI version is pinned
+      # below and raised by hand; see CONTRIBUTING.md.
       - name: Set up Node.js
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "24"
       - name: claude plugin validate
         run: |
-          npm install -g @anthropic-ai/claude-code
+          npm install -g @anthropic-ai/claude-code@2.1.352
           claude plugin validate .
 
   lint:
     name: Python lint
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
       # Plain pip instead of ruff-action: one less third-party action, and the
       # action still targets Node 20. Rules live in ruff.toml either way.
       - name: Run ruff
         run: |
-          pip install ruff
+          pip install ruff==0.17.8
           ruff check .
+
+  script-tests:
+    # macOS runs weekly in macos.yml. Keep the steps in both files the same.
+    # Branch protection uses these names, so they hold no version number.
+    name: Script tests (${{ matrix.os }}, ${{ matrix.python }} Python)
+    runs-on: ${{ matrix.os }}-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu, windows]
+        python: [oldest, newest]
+        include:
+          # The minimum version in README.md, README.ko.md and CONTRIBUTING.md.
+          - python: oldest
+            version: "3.10"
+          - python: newest
+            version: "3.x"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.version }}
+          check-latest: true
+      # No PYTHONIOENCODING or PYTHONUTF8 here: they would hide what a Windows user sees.
+      # Each suite runs even if an earlier one failed.
+      - name: Run validate_prd.py test suite
+        run: python skills/prd-maker/scripts/test_validate_prd.py
+      - name: Run prd_to_html.py test suite
+        if: ${{ !cancelled() }}
+        run: python skills/prd-maker/scripts/test_prd_to_html.py
+      - name: Run eval scoring test suite (calls no model)
+        if: ${{ !cancelled() }}
+        run: python evals/test_score.py
+      - name: Run check_examples.py test suite
+        if: ${{ !cancelled() }}
+        run: python .github/scripts/test_check_examples.py
+      - name: Run check_skill_structure.py test suite
+        if: ${{ !cancelled() }}
+        run: python .github/scripts/test_check_skill_structure.py
+      - name: Run check_manifests.py test suite
+        if: ${{ !cancelled() }}
+        run: python .github/scripts/test_check_manifests.py

@@ -12,6 +12,8 @@ Thanks for helping make prd-maker better! Issues, ideas, and pull requests are a
 
 This is a prompt-asset plugin: markdown instructions plus a small standard-library Python linter. There's no build step.
 
+The scripts support Python 3.10 and later, on Linux, Windows and macOS. CI runs their tests on 3.10 and on the newest stable Python, on Linux and Windows. macOS is checked once a week by `.github/workflows/macos.yml`, which maintainers can also run by hand from the Actions tab. When the minimum changes, change it here, in both READMEs, in `.github/workflows/ci.yml` and in `.github/workflows/macos.yml`.
+
 Run the same checks CI runs, from the repo root:
 
 ```bash
@@ -20,8 +22,11 @@ Run the same checks CI runs, from the repo root:
 
 All checks must pass. CI runs them on every pull request. `ruff` is optional locally (the script skips it if not installed) but CI always enforces it.
 
+CI installs exact versions of `ruff` and `@anthropic-ai/claude-code`; both are set in `.github/workflows/ci.yml`. Dependabot opens monthly PRs for the GitHub Actions in the workflow files, but not for these two tools, so raise them by hand: change the version there, check that `ruff check .` and `claude plugin validate .` pass with it, and open a PR.
+
 ## Conventions that keep the skill healthy
 
+- **Edit both READMEs together** — keep the top-level heading levels and order of `README.md` and `README.ko.md` in sync; the check recognizes ATX and conventional Setext headings, not translated wording or nested Markdown markup.
 - **`SKILL.md` stays thin** (≤ 150 lines) — it orchestrates; details live in `references/`.
 - **Judgment in markdown, determinism in code** — interview and PRD logic are instructions; structural checks live in `validate_prd.py`.
 - **The skill is language-agnostic** — it interviews and writes the PRD in the *user's* language. Keep the instruction files in English; don't hardcode a single output language.
@@ -29,7 +34,7 @@ All checks must pass. CI runs them on every pull request. `ruff` is optional loc
 
 ## Changing the wording of the skill
 
-A change to the wording of `SKILL.md` or anything in `references/` should come with a before/after run of the [eval set](evals/README.md). Run the personas against the current release and against your branch, commit the results, and put both summaries in the PR. The current release may already have a baseline in `evals/results/`. If you change the `description` in `SKILL.md`, run the trigger queries too.
+A change to the wording of `SKILL.md` or anything in `references/` should come with a before/after run of the [eval set](evals/README.md). Run the personas against the current release and against your branch, add the results to [prd-maker-evals](https://github.com/jcmaker/prd-maker-evals) with a PR there, and put both summaries and a link to that PR in your PR here. The current release may already have a baseline in its [`results/`](https://github.com/jcmaker/prd-maker-evals/tree/main/results) folder. If you change the `description` in `SKILL.md`, run the trigger queries too.
 
 If you can't run it, say so in the PR.
 
