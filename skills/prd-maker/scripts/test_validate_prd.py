@@ -428,6 +428,29 @@ class TestBacktickedMarkerAdvisory(unittest.TestCase):
         self.assertIn(str(line_of(text, "Metric 2")), lines[0])
         self.assertIn("ASSUMPTIONS (2):", out)  # exit code and count unchanged
 
+    def test_first_line_heading_ends_header_before_blockquote(self):
+        text = make_valid_prd()
+        text = text[text.index("## 1. 개요") :].replace(
+            "문제와 목표 2~3문장.", "> 로컬 저장 `(가정)`"
+        )
+        code, out = run_validator(text)
+        self.assertEqual(code, 0, msg=out)
+        lines = advisory_for_backticks(out)
+        self.assertEqual(len(lines), 1, msg=out)
+        self.assertIn("ADVISORY - L2:", lines[0])
+        self.assertIn("ASSUMPTIONS (2):", out)
+
+    def test_only_blockquotes_before_first_heading_are_exempt(self):
+        text = make_valid_prd().replace(
+            "불명확한 부분은 추측하지 마세요.", "Use `(assumption)`."
+        ).replace("## 1. 개요", "## 1. 개요\n> Local storage `(assumption)`")
+        code, out = run_validator(text)
+        self.assertEqual(code, 0, msg=out)
+        lines = advisory_for_backticks(out)
+        self.assertEqual(len(lines), 1, msg=out)
+        self.assertIn(f"ADVISORY - L{line_of(text, 'Local storage')}:", lines[0])
+        self.assertIn("ASSUMPTIONS (2):", out)
+
     def test_heading_line_backticked_marker_is_advised(self):
         text = make_valid_prd().replace("## 1.", "## 1. `(가정)`", 1)
         _, out = run_validator(text)

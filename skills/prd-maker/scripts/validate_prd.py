@@ -463,11 +463,10 @@ def find_backticked_assumptions(lines):
     document is allowed to name the marker.
     """
     found = []
+    in_header = True
     for i, line in enumerate(lines):
         if HEADING_RE.match(line):
             in_header = False
-        if i == 0:
-            in_header = True
         if in_header and line.lstrip().startswith(">"):
             continue
         if any(ASSUMPTION_RE.fullmatch(m[0].strip("`").strip()) for m in INLINE_CODE_RE.finditer(line)):
